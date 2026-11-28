@@ -213,7 +213,9 @@ Newest at the bottom. Include the date and a one-line reason.
    (and the IneG rounds, converted to logs in `private/ineg-concept/logs/` and read with
    `playtest_logs.load_logs`: llmemo cache in `private/ineg-concept/cache/`, outputs kept in `private/`,
    each calibration recorded in the pipeline doc), and see which measures predict
-   solved / failed / skipped and the group's ratings. Only then score the whole pool (screen with a
+   solved / failed / skipped and the group's ratings. For IneG, follow
+   [How to calibrate on IneG](docs/prompt-pipeline.md#how-to-calibrate-on-ineg): use
+   effort (guesses, steps, restarts) and the routes people used, not just found / not found. Only then score the whole pool (screen with a
    cheaper model first). Record only when the owner asks.
 2. **Select round 1: 3 cards, 27 prompts** the group hasn't seen (they've seen cards
    5–6), about 2/3 best candidates and 1/3 to learn from. This replaces the old plan

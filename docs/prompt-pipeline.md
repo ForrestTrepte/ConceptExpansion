@@ -221,6 +221,59 @@ Findings from exploring the English file (2026-11-27), before any rubric scoring
   of use forbid automated collection (sections VII.A and XIII.D). Timing or more games
   could only come from asking the paper's authors.
 
+### How to calibrate on IneG
+
+Notes for the first calibration (written 2026-11-28, before any scoring). Our ~45
+played prompts are the evidence for skips, time, and the group's ratings. IneG adds a
+graded measure of effort and the routes people actually used.
+
+**Outcomes beyond found / not found.** With only 92 failures among the converted
+rounds, use effort as the main outcome, normalized within each game (rank or ratio to
+the game's median), and averaged over repeat plays of the same target (1,110 rounds
+cover about 550 targets):
+
+- guesses and steps until solved;
+- clues placed, and restarts (the Main Concept pawn placed again, groups cleared): a
+  clue-giver changing plan suggests a weak foothold;
+- guesses marked `(Yes)` and guesses sharing words with the target before the
+  `(Correct)` one: guessers who had the idea but not the words.
+
+**Each measure against its own signal**, not just the total:
+
+| Measure | IneG signal to check it against |
+|---|---|
+| D1 foothold | restarts; guesses at step 1; whether the first Main Concept was kept |
+| D2 parts | sub-concepts and icons used; steps |
+| D3 exact wording | `(Yes)` and near-word guesses before solving; guesses after the first `(Yes)` |
+| D4 neighbors | the actual frequent wrong guesses vs. the rubric's predicted neighbors |
+| Q1 routes | distinct Main Concept icons across repeat plays of the same target |
+| Levels | the dataset's band (a designer's label), and whether the rubric separates effort better than the band does |
+
+**Routes.** Compare the rubric's best route with what clue-givers did: does its Main
+Concept match the human `?g` icon, and do its direct parts appear among the first
+icons placed? Where they differ, note why (a secondary label, picture play, a better
+idea the rubric missed). This is the most direct test of whether a model scores
+clueability the way people clue.
+
+**Explore before fitting.** Read a sample of illustrated games
+(`output/illustrated/ineg/`) and look for patterns the rubric doesn't capture yet: how
+people clue people and titles, how often colors and shapes are used, what kinds of
+prompts drive long guess streaks. Feed them back as rubric changes.
+
+**Cautions.**
+
+- Score IneG prompts from the prompt alone, never with the logged routes in the
+  request, or the calibration is circular.
+- Confounds: BGA players may remember base-game cards, some base-game prompts are
+  dated or obscure (score G1 and keep it as a covariate), and the guessers' number and
+  skill are unknown.
+- Rounds with `[BGA move]` lines have less certain routes; check results with and
+  without them.
+- Cost: score each distinct target once (not each round), try a small sample before
+  the whole set, and record only when the owner asks.
+- Committed findings stay at the level of measures and weights, in our own words, with
+  no prompts or per-round results.
+
 ### IneG calibrations
 
 None yet.
