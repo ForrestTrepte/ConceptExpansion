@@ -49,6 +49,22 @@ reason.
 | G5 | **Base-game duplicate** | It matches a base-game prompt, including obvious variants (singular/plural, small wording changes). Checked against the private list, not scored by a model | |
 | G6 | **Pictured on the board** | It's drawn as its own element inside an icon (see below) | Octopus (drawn in A4), Light bulb (drawn in A8) |
 
+**G5 in detail.** G5 is checked by code against `private/base-game/prompts.csv`, never
+by a model: the base-game list must not go into any LLM request, since requests for our
+prompts are stored in the committed cache. The check is skipped when the list is
+missing. It has two levels:
+
+- **Rejected:** the prompt's normalized key equals a base-game prompt's. The key is
+  lowercase, without accents, punctuation, spaces, or a leading "the", "a", or "an"
+  (like `match_key` in `tools/simplay.py`), with each word made singular. So *Bees*,
+  *Lion King*, and *Deja vu* match *Bee*, *The Lion King*, and *Déjà vu*.
+- **Flagged for review:** close but not equal, such as the same key words in another
+  order or a high string similarity. A person decides, since "small wording changes"
+  needs judgment. Flags aren't rejections.
+
+A case-insensitive exact match alone isn't enough: it misses plurals, articles, and
+accents.
+
 **G6 in detail.** Some groups place a cube right on a picture detail, which makes
 pictured prompts trivial. Look at the icon images, not just the labels; the elements
 drawn in each icon are listed in [pictured-elements.md](pictured-elements.md).

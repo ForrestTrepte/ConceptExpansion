@@ -79,7 +79,28 @@ sheet and photos into log entries.
 ## 5. Evaluate and revise
 
 Compare each rubric measure with the playtest results: solved / gave up / skipped,
-time, and the group's difficulty and interest ratings. Questions to answer each round:
+time, and the group's difficulty and interest ratings.
+
+**Which games count, and how much.**
+
+- **Tabletop games** (human clue-giver, human guessers) are the main evidence.
+- **Model-clued games** (`claude-clues` logs, including every `simplay.py play` game) are
+  always reported apart from tabletop games and weigh less: a failure there may be the
+  model's clues, not the prompt. Drop them from the analysis if they add nothing that
+  the tabletop games don't show.
+- **Games with model guessers** (`human-clues` logs) aren't evidence of how people
+  guess. Use them only to compare clue routes.
+- **Prompts named in the rubric text.** The rubric's examples include played prompts,
+  some with their results, so scoring them mostly tests whether the model read the
+  examples. The evaluation finds them automatically: it searches the rubric text that
+  the run actually sent (at the run's pinned revision) for each scored prompt, as a
+  whole word, ignoring case and accents. They are reported as a sanity check, apart
+  from the rest, and the list is printed for review. A common-word prompt may match by
+  accident; that only makes the honest set smaller. The board reference isn't
+  searched: prompts named there (such as pictured elements) are part of the board,
+  not examples.
+
+Questions to answer each round:
 
 - Which measures separate solved from failed or skipped prompts? Which predict nothing?
 - Does the predicted band match the group's difficulty rating?
