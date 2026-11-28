@@ -202,6 +202,25 @@ writes illustrated copies to `output/illustrated/ineg/` (gitignored) when they e
   isn't recorded. Treat routes with `[BGA move]` lines as less certain.
 - **No timing:** the authors removed it when anonymizing the logs.
 
+### What the data can measure
+
+Findings from exploring the English file (2026-11-27), before any rubric scoring:
+
+- **Unsolved rounds are real give-ups.** The 100 unsolved rounds are spread over 49
+  games, and none is the last round of its game. They took more effort than solved
+  ones (median 6 steps, 15 clues, and 15 guesses, against 3, 6, and 6).
+- **"Found" mostly measures persistence.** Guessing is unlimited: half the solved
+  rounds took 5 guesses or fewer, but 15% took more than 20 (up to 161). Guesses and
+  steps per round are the better difficulty signals, and they rise with the band
+  (mean guesses to solve: Blue 8.0, Red 11.7, Black 14.7). Experienced BGA players may
+  also remember cards from the small base deck.
+- **Guessers aren't recorded.** The number and skill of the guessers is unknown, and a
+  big table guesses more. Compare rounds within a game, or adjust for each game's
+  typical guess count.
+- **No more data from BGA.** Board Game Arena has no public log export, and its terms
+  of use forbid automated collection (sections VII.A and XIII.D). Timing or more games
+  could only come from asking the paper's authors.
+
 ### IneG calibrations
 
 None yet.
