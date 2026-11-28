@@ -213,6 +213,23 @@ VS Code's Markdown preview.
   at once. **Tabletop logs never have pauses:** the clue-giver keeps placing markers
   while people guess. For simulated guessers, the script splits a tabletop game into
   steps itself, at each change of group.
+- **Guess lines (optional):** a line starting with `>` in the clue block lists the
+  guesses made at that point, comma-separated, with ` (Yes)` or ` (Correct)` after a
+  guess. A guess line also ends the step, like a pause. Guess lines in a row (or after
+  a pause) belong to the same step, a blank line after one is optional, and a block may
+  end with one. Tabletop logs have none.
+  ```
+  ?g A4
+  + B11
+  > Wasp, Hornet
+
+  !r B11
+  > Fly, Butterfly (Yes)
+  > Moth
+  ```
+  Our own playtests rarely use guess lines mid-game: they usually mark steps with plain
+  pauses and record only the notable guesses (below). Converted IneG/concept games
+  ([prompt-pipeline.md](prompt-pipeline.md#converted-logs)) use them for every guess.
 - **Notable guesses:** comma-separated. Mark guesses the clue-giver answered `Yes` to
   with ` (Yes)` right after them.
 - **Players and ratings (tabletop):** lines right after the first line, each optional:

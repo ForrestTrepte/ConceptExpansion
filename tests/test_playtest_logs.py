@@ -108,3 +108,61 @@ def test_ratings_line(tmp_path: Path) -> None:
         parse_log(write(tmp_path, "2026-01-02-tabletop.md", text.replace("Interest: low", "Interest: meh").replace("  + F9\n\n", "  + F9\n")))
     with pytest.raises(LogFormatError, match="whole minutes"):
         parse_log(write(tmp_path, "2026-01-03-tabletop.md", text.replace("3 min", "1–3 min").replace("  + F9\n\n", "  + F9\n")))
+
+
+GUESSES = """### Card 3, #7: Piece of cake
+- Clue-giver: human · Guessed: yes (step 3)
+- Clues:
+  ```
+  ?g B8
+  + F9
+  > Speech, Quote
+
+  !r A14
+  > Pie (Yes), Tart, Cake (Yes)
+  > Slice
+
+  + B10
+  > Piece of cake (Correct)
+  ```
+"""
+
+
+def test_guess_lines(tmp_path: Path) -> None:
+    (cake,) = parse_log(write(tmp_path, "2026-01-01-claude-clues.md", GUESSES))
+    assert cake.steps == (("?g B8", "+ F9"), ("!r A14",), ("+ B10",))
+    texts = [[g.text for g in step] for step in cake.guesses]
+    assert texts == [["Speech", "Quote"], ["Pie", "Tart", "Cake", "Slice"], ["Piece of cake"]]
+    assert cake.guesses[2][0].mark == "Correct"
+    assert cake.yes == ("Pie", "Cake")
+
+
+def test_guess_lines_mixed_with_pauses(tmp_path: Path) -> None:
+    text = GUESSES.replace("  > Speech, Quote\n\n", "\n")  # a plain pause, then guess lines
+    (cake,) = parse_log(write(tmp_path, "2026-01-01-claude-clues.md", text))
+    assert len(cake.steps) == 3
+    assert cake.guesses[0] == ()
+
+
+@pytest.mark.parametrize(
+    ("name", "old", "new"),
+    [
+        ("2026-01-01-tabletop.md", "", ""),  # no guess lines at the table
+        ("2026-01-01-claude-clues.md", "  ?g B8\n", "  > Early\n  ?g B8\n"),  # before any clue
+        ("2026-01-01-claude-clues.md", "  > Slice\n", "  >\n"),  # no guesses
+        ("2026-01-01-claude-clues.md", "  > Piece of cake (Correct)\n", "\n"),  # ends with a pause
+        ("2026-01-01-claude-clues.md", "### Card 3, #7:", "### IneG card 3, Red:"),  # wrong file
+        ("ineg-123.md", "", ""),  # an ineg file needs IneG headings
+    ],
+)
+def test_guess_line_errors(tmp_path: Path, name: str, old: str, new: str) -> None:
+    text = GUESSES.replace(old, new) if old else GUESSES
+    with pytest.raises(LogFormatError):
+        parse_log(write(tmp_path, name, text))
+
+
+def test_ineg_heading(tmp_path: Path) -> None:
+    text = GUESSES.replace("### Card 3, #7:", "### IneG card 42, Black:")
+    (cake,) = parse_log(write(tmp_path, "ineg-123.md", text))
+    assert (cake.kind, cake.card, cake.number, cake.band) == ("ineg", 42, None, "Black")
+    assert cake.source.endswith("ineg-123.md, IneG card 42")

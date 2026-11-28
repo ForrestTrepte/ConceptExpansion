@@ -99,6 +99,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/simplay.py all` | Replays every recorded simulated run and rewrites its results | [simulated-playtesting.md](docs/simulated-playtesting.md#storing-results) |
 | `LLMEMO_MODE=record uv run python tools/simplay.py play play` | Interactive game: you guess against the clue-giver model on an unplayed draft prompt; the game is logged in `playtests/` (live calls) | [playtesting.md](docs/playtesting.md#playing-against-the-clue-giver-model) |
 | `uv run python tools/playtest_logs.py check` | Checks that the playtest logs in `playtests/` follow the format simulated playtests read | [playtesting.md](docs/playtesting.md#recording-results) |
+| `uv run python tools/ineg_logs.py` | Converts the IneG/concept rounds in `private/` into playtest logs in `private/ineg-concept/logs/` (needs the dataset) | [prompt-pipeline.md](docs/prompt-pipeline.md#converted-logs) |
 | `uv run python tools/player_aid.py` | Downloads the player aid; writes coded PDF and icon images to `output/player-aid/` | [data-and-printing.md](docs/data-and-printing.md#player-aid-with-icon-codes) |
 | `uv run python tools/illustrate_logs.py` | Writes copies of the playtest logs and simulated runs with icon pictures to `output/illustrated/` (needs the player aid) | [playtesting.md](docs/playtesting.md#recording-results) |
 | `uv run python tools/scoresheet.py <cards>` | Writes a printable score sheet for a tabletop round to `output/` (prompts by card and number only) | [playtesting.md](docs/playtesting.md#tabletop-sessions) |
@@ -200,6 +201,8 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-11-25 | The IneG/concept dataset is used only to study and calibrate the clueability rubric: kept in `private/`, never committed, never a prompt source or duplicate check, never used to score our prompts directly. Only the rubric and findings in our own words are committed, with no base-game prompts. Rules in [docs/prompt-pipeline.md](docs/prompt-pipeline.md#the-inegconcept-dataset) | Its terms allow research and non-commercial use only; general lessons aren't licensed, so the deck stays clear for possible commercial licensing |
 | 2026-11-25 | IneG llmemo calls use their own cache in `private/ineg-concept/cache/`. `private/` is its own git repo, backed up to the owner's private GitHub repo and cloned back after a container rebuild. Redacting entries for the public cache was rejected | The cache must survive rebuilds to replay; redacted entries would still reveal base-game items through replies and guessable hashes, and would lose the rubric's reasoning |
 | 2026-11-27 | The base-game list for duplicate checks was transcribed from photos of the owner's deck into `private/base-game/prompts.csv`. The photos stay out of git, even in the private repo | No public list exists, and IneG/concept is reserved for the rubric. Once checked, the CSV is all that's needed |
+| 2026-11-28 | Playtest logs may have guess lines (`> Wasp, Bee (Correct)`) in clue blocks: the guesses made at that point, which also end a step. Our own playtests rarely use them and keep listing notable guesses | IneG games record every guess per step; one format keeps them readable by the same tools |
+| 2026-11-28 | IneG rounds are converted into our log format (`tools/ineg_logs.py`, BGA icon IDs mapped by the committed `data/bga-icon-ids.csv`), kept in `private/ineg-concept/logs/`. Rounds with unmapped clues are skipped; undocumented BGA moves become cubes marked `[BGA move]` | Calibration reads IneG and our games through one parser, and the logs can be illustrated |
 
 ## Next steps
 
@@ -207,7 +210,8 @@ Newest at the bottom. Include the date and a one-line reason.
    [docs/prompt-guidelines.md](docs/prompt-guidelines.md#clueability-rubric) and the
    loop in [docs/prompt-pipeline.md](docs/prompt-pipeline.md). Write the analysis
    script (llmemo, JSON output, screen and rank phases), score the ~45 prompts with human results
-   (and the IneG rounds in `private/ineg-concept/concept_english.jsonl`: llmemo cache in `private/ineg-concept/cache/`, outputs kept in `private/`,
+   (and the IneG rounds, converted to logs in `private/ineg-concept/logs/` and read with
+   `playtest_logs.load_logs`: llmemo cache in `private/ineg-concept/cache/`, outputs kept in `private/`,
    each calibration recorded in the pipeline doc), and see which measures predict
    solved / failed / skipped and the group's ratings. Only then score the whole pool (screen with a
    cheaper model first). Record only when the owner asks.

@@ -172,6 +172,36 @@ dataset was and wasn't used for.
 - These are online games on the base deck's prompts, not tabletop games with our
   group. Weights fit here must still be checked on our own playtests.
 
+### Converted logs
+
+`uv run python tools/ineg_logs.py` converts the English rounds into our playtest-log
+format ([playtesting.md](playtesting.md#recording-results)), one file per Board Game
+Arena game in `private/ineg-concept/logs/ineg-<game>.md`, so analysis code reads IneG
+games and ours through the same parser (`tools/playtest_logs.py`, `load_logs`). The logs
+name base-game prompts, so they stay in `private/`. `tools/illustrate_logs.py` also
+writes illustrated copies to `output/illustrated/ineg/` (gitignored) when they exist.
+
+- **Icons:** BGA numbers the icons 0–117 in its own order. The committed table
+  [data/bga-icon-ids.csv](../data/bga-icon-ids.csv) maps them to our grid codes. Every
+  label was compared with our meanings, and the close pairs (rings, sizes, heights)
+  were checked against the icon pictures.
+- **Entries:** headed `### IneG card N, <band>: Prompt`, with the band from the
+  dataset's difficulty (easy, hard, challenging = Blue, Red, Black). Each BGA step
+  (the clues given until a guesser interrupted) is a part of the clue block, followed by
+  a guess line with all its guesses: ` (Yes)` where BGA's clue-giver marked a guess
+  "almost correct", ` (Correct)` on the guess matching the target. Feedback was given on
+  only about 40% of guesses, so an unmarked guess isn't known to be wrong.
+- **Markers:** colors 1–5 become groups g, r, y, b, k (color 1 holds the Main Concept
+  pawn). A pawn placed again is written as a removal and a new placement.
+- **Not converted:** rounds with a clue that has only pixel coordinates and no icon ID
+  (64), and rounds with no Main Concept pawn (1). Guesses made before any clue (157)
+  are dropped. 1,110 of 1,175 rounds are converted, with 13,255 guesses.
+- **BGA moves:** the dataset's `moves` field isn't documented in the dataset card or
+  the paper. About half repeat a marker already at that spot and are dropped; the rest
+  (324) are written as cubes with the comment `[BGA move]`, since their source spot
+  isn't recorded. Treat routes with `[BGA move]` lines as less certain.
+- **No timing:** the authors removed it when anonymizing the logs.
+
 ### IneG calibrations
 
 None yet.

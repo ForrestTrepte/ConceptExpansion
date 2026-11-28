@@ -30,6 +30,13 @@ have pauses. At the table the clue-giver keeps placing markers while people gues
 tabletop logs never have them; `steps` splits a tabletop game at each change of group
 instead, as an assumption for simulated guessers. Other `###` headings (such as "Card 5
 observations") are not entries.
+
+A guess line (`> Wasp, Fly (Yes), Bee (Correct)`) in a clue block lists the guesses
+made at that point and also counts as a pause. Guess lines right after one another (or
+after a pause) belong to the same step, a blank line after one is optional, and a block
+may end with one. Our own logs rarely use them; converted IneG/concept games
+(`private/ineg-concept/logs/ineg-<game>.md`, headed `### IneG card N, <band>: Prompt`)
+list every guess this way.
 """
 
 from __future__ import annotations
@@ -39,20 +46,29 @@ import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from notation import Board, NotationError
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "playtests"
 
-Kind = Literal["tabletop", "claude-clues", "human-clues"]
+Kind = Literal["tabletop", "claude-clues", "human-clues", "ineg"]
 Result = Literal["solved", "failed", "skipped", "not played"]
-# Logs whose guessers were people, so their games are evidence about human guessing.
+Mark = Literal["", "Yes", "Correct"]
+BANDS = ("Blue", "Red", "Black")
+# Logs in playtests/ whose guessers were people, so their games are evidence about human
+# guessing. (IneG games have human guessers too, but are kept apart: see prompt-pipeline.md.)
 HUMAN_GUESSERS: tuple[Kind, ...] = ("tabletop", "claude-clues")
 
-_FILE = re.compile(r"^\d{4}-\d{2}-\d{2}-(tabletop|claude-clues|human-clues)\.md$")
-_ENTRY = re.compile(r"^### (?:Card (\d+), #(\d)|Pool): (.+)$")
+_FILE = re.compile(r"^(?:\d{4}-\d{2}-\d{2}-(tabletop|claude-clues|human-clues)|(ineg)-\d+)\.md$")
+_ENTRY = re.compile(r"^### (?:Card (\d+), #(\d)|Pool|IneG card (\d+), (Blue|Red|Black)): (.+)$")
+_MARK = re.compile(r"^(.*?) \((Yes|Correct)\)$")
+
+
+class Guess(NamedTuple):
+    text: str
+    mark: Mark = ""
 _STATUS = re.compile(
     r"^- Clue-giver: (Claude|human)(?: \([^)]*\))? · Guessed: (yes|no|skipped|not played)"
     r"(?: \(([^)]*)\))?(?: · Verdict: .+)?$"
@@ -85,12 +101,15 @@ class LogGame:
     result: Result
     solved_step: int | None  # from "Guessed: yes (step N)", if given
     clues: tuple[tuple[str, ...], ...]  # the logged pauses; one part if there were none
-    yes: tuple[str, ...]  # notable guesses marked (Yes)
+    yes: tuple[str, ...]  # guesses marked (Yes), from guess lines and notable guesses
     clue_giver_name: str = ""  # from the Players line (tabletop), e.g. "B"
     guessers: tuple[str, ...] = ()
     minutes: int | None = None  # time taken, if recorded
     difficulty: str = ""  # one of DIFFICULTIES
     interest: str = ""  # one of INTERESTS
+    # Guesses from `>` lines, one tuple per part of `clues` (empty where none were logged)
+    guesses: tuple[tuple[Guess, ...], ...] = ()
+    band: str = ""  # IneG games: the card band, one of BANDS
 
     @property
     def lines(self) -> tuple[str, ...]:
@@ -132,11 +151,26 @@ def _split_guesses(text: str) -> list[str]:
     return [p for p in parts if p]
 
 
+def parse_guesses(text: str) -> list[Guess]:
+    """`Wasp, Fly (Yes), Bee (Correct)` -> guesses with their marks."""
+    out = []
+    for g in _split_guesses(text):
+        m = _MARK.match(g)
+        out.append(Guess(m[1], m[2]) if m else Guess(g))  # type: ignore[arg-type]
+    return out
+
+
+def format_guesses(guesses: Sequence[Guess]) -> str:
+    return ", ".join(g.text + (f" ({g.mark})" if g.mark else "") for g in guesses)
+
+
 def parse_log(path: Path) -> list[LogGame]:
     m = _FILE.match(path.name)
     if not m:
-        raise LogFormatError(f"{path.name}: name must be YYYY-MM-DD-<tabletop|claude-clues|human-clues>.md")
-    kind: Kind = m[1]  # type: ignore[assignment]
+        raise LogFormatError(
+            f"{path.name}: name must be YYYY-MM-DD-<tabletop|claude-clues|human-clues>.md or ineg-<game>.md"
+        )
+    kind: Kind = m[1] or m[2]  # type: ignore[assignment]
     rel = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
     lines = path.read_text(encoding="utf-8").splitlines()
     games: list[LogGame] = []
@@ -150,8 +184,10 @@ def parse_log(path: Path) -> list[LogGame]:
             i += 1
             continue
         head = _ENTRY.match(lines[i])
+        if head and (kind == "ineg") != bool(head[3]):
+            raise fail(i, "IneG headings ('### IneG card N, <band>: Prompt') go in ineg-<game>.md only")
         if not head:
-            if lines[i].startswith(("### Card", "### Pool")) and "observations" not in lines[i]:
+            if lines[i].startswith(("### Card", "### Pool", "### IneG")) and "observations" not in lines[i]:
                 raise fail(
                     i, f"entry heading must be '### Card N, #K: Prompt' or '### Pool: Prompt': {lines[i]!r}"
                 )
@@ -195,19 +231,43 @@ def parse_log(path: Path) -> list[LogGame]:
             indent = body[k][: len(body[k]) - len(body[k].lstrip())]
             k += 1
             clues = [[]]
+            guesses: list[list[Guess]] = [[]]
+            after_guess = False  # the line before was a guess line
             while k < len(body) and body[k].strip() != "```":
                 text = body[k].removeprefix(indent).rstrip()
-                if text:
+                if text.startswith(">"):
+                    if kind == "tabletop":
+                        raise fail(start + 1 + k, "tabletop logs have no guess lines")
+                    said = parse_guesses(text.removeprefix(">").strip())
+                    if not said:
+                        raise fail(start + 1 + k, "a guess line needs at least one guess")
+                    if clues[-1]:
+                        guesses[-1] += said
+                        clues.append([])
+                        guesses.append([])
+                    elif len(clues) > 1:
+                        guesses[-2] += said  # more guesses in the same step
+                    else:
+                        raise fail(start + 1 + k, "guesses must come after a clue line")
+                    after_guess = True
+                elif text:
                     clues[-1].append(text)
+                    after_guess = False
+                elif after_guess:
+                    after_guess = False  # optional blank line after a guess line
                 elif clues[-1]:
                     clues.append([])
+                    guesses.append([])
                 else:
                     raise fail(start + 1 + k, "a pause must come after a clue line, once")
                 k += 1
             if k >= len(body):
                 raise fail(start + 1 + k, "clue block isn't closed")
             if not clues[-1]:
-                raise fail(start + k, "a clue block can't end with a pause")
+                if not guesses[-2] or body[k - 1].strip() == "":
+                    raise fail(start + k, "a clue block can't end with a pause")
+                clues.pop()
+                guesses.pop()
         if len(clue_at) > 1:
             raise fail(start + 1 + clue_at[1], "one '- Clues:' block per entry")
         played = result in ("solved", "failed")
@@ -221,18 +281,24 @@ def parse_log(path: Path) -> list[LogGame]:
                 board.apply_all(part, comments=True)
             except NotationError as e:
                 raise fail(start, f"{head[3]}: {e}") from None
-        yes: list[str] = []
+        yes: list[str] = [g.text for step in guesses for g in step if g.mark == "Yes"] if clues else []
         for b in body:
             if b.startswith("- Notable guesses: "):
                 for g in _split_guesses(b.removeprefix("- Notable guesses: ")):
-                    if g.endswith(" (Yes)"):
+                    if g.endswith(" (Yes)") and g.removesuffix(" (Yes)") not in yes:
                         yes.append(g.removesuffix(" (Yes)"))
+        if head[1]:
+            card, number, where = int(head[1]), int(head[2]), f"card {head[1]} #{head[2]}"
+        elif head[3]:
+            card, number, where = int(head[3]), None, f"IneG card {head[3]}"
+        else:
+            card, number, where = None, None, "pool"
         games.append(
             LogGame(
-                prompt=head[3],
-                card=int(head[1]) if head[1] else None,
-                number=int(head[2]) if head[2] else None,
-                source=f"{rel}, card {head[1]} #{head[2]}" if head[1] else f"{rel}, pool",
+                prompt=head[5],
+                card=card,
+                number=number,
+                source=f"{rel}, {where}",
                 kind=kind,
                 result=result,
                 solved_step=int(step[1]) if step and result == "solved" else None,
@@ -242,6 +308,8 @@ def parse_log(path: Path) -> list[LogGame]:
                 guessers=guessers,
                 minutes=minutes,
                 **rated,
+                guesses=tuple(tuple(g) for g in guesses) if clues else (),
+                band=head[4] or "",
             )
         )
     return games

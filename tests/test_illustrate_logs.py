@@ -51,3 +51,16 @@ def test_tooltips_include_meanings() -> None:
     assert len(meanings) == 118  # 106 icons and 12 colors
     out = illustrate("```\n?g A4\n```\n", Html("i", "m", meanings))
     assert 'title="?g A4 — Fauna / Animal"' in out
+
+
+def test_guess_lines_show_after_their_step() -> None:
+    text = "### X\n```\n?g A4\n> Cat, Dog (Yes)\n\n!r B11\n> Bee <b>\n> Wasp\n```\n"
+    out = illustrate(text, H)
+    assert "<sub>Step 2:</sub>" in out
+    assert "<sub>Guesses:</sub> Cat, Dog (Yes)" in out
+    assert "<sub>Guesses:</sub> Bee &lt;b&gt;, Wasp" in out
+
+
+def test_board_comes_before_guesses() -> None:
+    out = illustrate("### X\n```\n?g A4\n> Cat\n\n-?g\n?g B4\n> Rose\n```\n", H)
+    assert out.index("Board now") < out.index("Guesses:</sub> Rose")

@@ -7,7 +7,8 @@ Writes `output/illustrated/playtests/*.md` and `output/illustrated/sim-playtests
 best viewed in VS Code's Markdown preview. Every code block that is clue notation
 becomes a row of icons, each followed by its marker: a pawn (`?` or `!`) or cubes in
 the group's color, like the examples in the rulebook. A blank line in a block (a pause)
-starts a new step. When earlier steps or removals make the board differ from the step's
+starts a new step, and so does a guess line (`> Wasp, Bee (Correct)`), whose guesses are
+shown after the step. When earlier steps or removals make the board differ from the step's
 own markers, the board after the step follows, one row per group.
 
 Needs the icon images from `uv run python tools/player_aid.py`. Everything is written
@@ -28,7 +29,13 @@ from notation import GROUPS, Board, NotationError
 ROOT = Path(__file__).resolve().parent.parent
 ICONS = ROOT / "output" / "player-aid" / "icons"
 OUT = ROOT / "output" / "illustrated"
-SOURCES = {"playtests": ROOT / "playtests", "sim-playtests": ROOT / "sim-playtests" / "runs"}
+SOURCES = {
+    "playtests": ROOT / "playtests",
+    "sim-playtests": ROOT / "sim-playtests" / "runs",
+    # Converted IneG/concept games (tools/ineg_logs.py), if present. They name base-game
+    # prompts, so they stay in private/ and their copies in output/ (both gitignored).
+    "ineg": ROOT / "private" / "ineg-concept" / "logs",
+}
 
 ICON_PX = 44
 PAWN_PX = 22
@@ -118,9 +125,11 @@ def render_board(board: Board, h: Html) -> list[str]:
     return rows
 
 
-def illustrate_block(steps: list[list[str]], board: Board, h: Html) -> list[str] | None:
+def illustrate_block(
+    steps: list[list[str]], board: Board, h: Html, guesses: list[str] | None = None
+) -> list[str] | None:
     """The HTML lines for one clue block, or None if it isn't notation (the board is
-    then unchanged)."""
+    then unchanged). `guesses` has the text of each step's guess lines, if any."""
     trial = board.copy()
     out: list[str] = []
     try:
@@ -139,6 +148,9 @@ def illustrate_block(steps: list[list[str]], board: Board, h: Html) -> list[str]
                 rows = render_board(trial, h)
                 out += ["", "<sub>Board now:</sub><br>"]
                 out += [row + "<br>" for row in rows[:-1]] + rows[-1:]
+            # The guesses came after the step's clues, so they follow the board.
+            if guesses and guesses[i]:
+                out += ["", f"<sub>Guesses:</sub> {html.escape(guesses[i])}"]
     except NotationError:
         return None
     board.groups, board.last_group = trial.groups, trial.last_group
@@ -165,13 +177,23 @@ def illustrate(text: str, h: Html) -> str:
         indent = fence[1]
         body = [b.strip() for b in lines[i + 1 : end]]
         steps: list[list[str]] = [[]]
+        said: list[str] = [""]
         for b in body:
-            if b:
+            if b.startswith(">"):
+                # The guesses belong to the step they follow; a guess line also ends it.
+                if steps[-1]:
+                    steps.append([])
+                    said.append("")
+                at = max(len(said) - 2, 0)
+                said[at] = ", ".join(x for x in (said[at], b[1:].strip()) if x)
+            elif b:
                 steps[-1].append(b)
             elif steps[-1]:
                 steps.append([])
-        steps = [s for s in steps if s]
-        rendered = illustrate_block(steps, board, h) if steps else None
+                said.append("")
+        kept = [(s, g) for s, g in zip(steps, said) if s]
+        steps, said = [s for s, _ in kept], [g for _, g in kept]
+        rendered = illustrate_block(steps, board, h, said) if steps else None
         if rendered is None:
             out += lines[i : end + 1]
         else:
@@ -191,6 +213,8 @@ def main() -> int:
     meanings = icon_meanings()
     written = 0
     for sub, src in SOURCES.items():
+        if not src.is_dir():
+            continue
         dest = OUT / sub
         dest.mkdir(parents=True, exist_ok=True)
         h = Html("../../player-aid/icons", "../markers", meanings)
