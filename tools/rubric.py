@@ -480,6 +480,7 @@ async def score_set(
     """Score every prompt; returns the run (as written to the runs folder) and the
     cache's totals."""
     from llmemo import Cache, ClaudeCli, Ledger, Result, git_code_version
+    from simplay import UsageProbe
 
     rid = run_id(set_name, phase, docs.rev)
     entries: set[str] = set()
@@ -489,18 +490,22 @@ async def score_set(
     def used(result: Result) -> None:
         entries.add(result.entry_id)
 
+    claude = ClaudeCli()
+    ledger = Ledger(ROOT / "llm-spend")
+    probe = UsageProbe(claude, ledger, f"rubric {rid}")  # names the set, never a prompt
     cache = Cache(
         INEG_CACHE_DIR if is_ineg(set_name) else CACHE_DIR,
         mode="replay",  # LLMEMO_MODE=record overrides this for one command
         failures="replay",
         spend_limit=spend_limit,
-        ledger=Ledger(ROOT / "llm-spend"),
+        ledger=ledger,
         code_version=git_code_version(ROOT),
         tags={"run": rid},  # names the set, never a prompt
         on_entry_used=used,
-        log_calls=lambda line: None if line.startswith("llmemo hit ") else print(line, file=sys.stderr),
+        before_record=probe.before_record,
+        log_calls="misses",
     )
-    claude = ClaudeCli()
+    probe.spend_limit = cache.spend_limit
     sem = asyncio.Semaphore(concurrency)
 
     async def ask(req: dict[str, Any], sample: int, attempt: int) -> object:
@@ -522,7 +527,10 @@ async def score_set(
             return await score_prompt(ask, docs, phase, prompt, sample)
 
     samples = PHASES[phase].samples
-    done = await asyncio.gather(*(one(p, s) for p in prompts for s in range(1, samples + 1)))
+    try:
+        done = await asyncio.gather(*(one(p, s) for p in prompts for s in range(1, samples + 1)))
+    finally:
+        probe.end()
     results = []
     for i, p in enumerate(prompts):
         mine = list(done[i * samples:(i + 1) * samples])

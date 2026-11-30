@@ -741,6 +741,42 @@ def _add_usage(u: dict[str, Any], meta: dict[str, Any]) -> None:
             tokens[k] = tokens.get(k, 0) + v
 
 
+class UsageProbe:
+    """Readings of the Claude subscription's limits around a recording run, written to
+    the ledger as `subscription-usage` rows (llmemo's `ClaudeCli.record_usage`): one just
+    before the run's first backend call, and one at the end. Pass `before_record` to the
+    Cache and call `end()` in a `finally`. A run that only replays makes no backend
+    calls, so it takes no readings and spends nothing."""
+
+    def __init__(self, claude: Any, ledger: Any, source: str) -> None:
+        self.claude, self.ledger, self.source = claude, ledger, source
+        self.spend_limit: Any = None  # the cache's, once it exists
+        self.started = False
+        self._lock = threading.Lock()
+
+    def before_record(self, _info: Any) -> None:
+        with self._lock:
+            if self.started:
+                return
+            self.started = True
+            self.claude.record_usage(self.ledger, source=f"{self.source} start",
+                                     spend_limit=self.spend_limit)
+
+    def end(self) -> None:
+        """The end reading, if the run took a start reading. Past the spend limit there's
+        no end reading (a note, not an error, so it can't hide why the run stopped)."""
+        from llmemo import SpendLimitExceeded
+
+        if not self.started:
+            return
+        try:
+            self.claude.record_usage(self.ledger, source=f"{self.source} end",
+                                     spend_limit=self.spend_limit)
+        except SpendLimitExceeded:
+            print("note: no end reading of the usage limits: the spend limit was reached",
+                  file=sys.stderr)
+
+
 async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
     """Play a spec's games. Returns the run (as written to sim-playtests/runs/) and the
     cache's totals for this run (hits, recorded calls, cost), for the summary line."""
@@ -751,22 +787,24 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
     def used(result: Result) -> None:
         entries.add(result.entry_id)
 
+    claude = ClaudeCli()
+    ledger = Ledger(ROOT / "llm-spend")
+    probe = UsageProbe(claude, ledger, f"simplay {spec.id}")
     cache = Cache(
         CACHE_DIR,
         mode="replay",  # LLMEMO_MODE=record overrides this for one command
         failures="replay",  # a call with no reply is saved, so replays repeat it exactly
         spend_limit=spec.spend_limit_usd,
-        ledger=Ledger(ROOT / "llm-spend"),
+        ledger=ledger,
         code_version=git_code_version(ROOT),
         tags={"run": spec.id},
         on_entry_used=used,
+        before_record=probe.before_record,
         # Live calls (recorded, failed) are progress worth seeing; replayed hits would be
         # hundreds of lines per run, so they're only counted in the summary.
-        # TODO: When a new version of llmemo is released, check https://github.com/ForrestTrepte/llmemo/issues/6 to see if a "misses" mode can be used instead of this lambda.
-        log_calls=lambda line: None if line.startswith(
-            "llmemo hit ") else print(line, file=sys.stderr),
+        log_calls="misses",
     )
-    claude = ClaudeCli()
+    probe.spend_limit = cache.spend_limit
     openrouter = OpenRouter(timeout_s=OPENROUTER_TIMEOUT_S)
 
     async def openrouter_call(request: Any) -> Any:
@@ -824,9 +862,12 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
     jobs: list[tuple[str, LogGame | None]] = [
         (p, h) for p in spec.prompts for h in (humans[p] if humans else [None])
     ]
-    games = await asyncio.gather(
-        *(one(p, h, t) for p, h in jobs for t in range(1, spec.trials + 1))
-    )
+    try:
+        games = await asyncio.gather(
+            *(one(p, h, t) for p, h in jobs for t in range(1, spec.trials + 1))
+        )
+    finally:
+        probe.end()
     run = {
         "spec": asdict(spec),
         "games": [asdict(g) for g in games],

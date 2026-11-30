@@ -188,8 +188,10 @@ the owner licenses it commercially later.
 - Using the data itself to score our prompts: lookups, similarity to IneG items, or
   any model trained on IneG items. Our prompts are scored only by the rubric.
 - Committed llmemo caches holding IneG calls. Scoring IneG items through llmemo
-  uses its own cache, `private/ineg-concept/cache/`, and labels and variants (which
-  go into the committed `llm-spend/` ledger) never name items. Redacting request
+  uses its own cache, `private/ineg-concept/cache/`, and labels, variants, and
+  usage-reading sources (which go into the committed `llm-spend/` ledger) never name
+  items. Since llmemo 0.3.0, ledger rows carry random entry IDs, stored only in the
+  entries, so the public ledger can't be checked against a guessed request. Redacting request
   texts so entries could go in the public cache was considered and rejected: replies
   would still describe the items, a hash can be confirmed by hashing a guessed prompt
   with the public rubric, and numbers-only replies would lose the reasoning.

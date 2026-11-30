@@ -214,6 +214,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-11-28 | Rubric requests also include the game rules (`tools/sim_prompts/rules.md`). All three docs they're built from (rubric, board icons, pictured elements) are pinned to one commit, and run files are named `<set>-<phase>-<commit>` | The rubric assumes the reader knows the game. One pin keeps the board reference from changing under an old run; the commit is the rubric version without a number to keep up by hand |
 | 2026-11-28 | The rank reply adds "one icon gives it away" (for the *too easy* level) and the first guess; G1 at 3 of 5 passes only for a hard level | Code can't compute *too easy* otherwise; the first guess makes the first-guess test checkable; the G1 rule names Blue and Red as needing 4 |
 | 2026-11-28 | Evaluation orders our results as solved in 1 step < solved < failed < skipped, and IneG effort as ratios to each game's median. `ineg-sample` is 33/33/34 per band from targets played at least twice, in a fixed hash order. The pilot set is 5 played prompts the rubric doesn't name (Lego, Drone, Hospital, Sloth, Rat race) | Routine choices: one ordinal outcome for rank correlations; per-game ratios offset table size; repeat plays average out noise; the pilot should test unprimed scoring |
+| 2026-11-30 | Upgrade to llmemo v0.3.0: the cache was converted to entry format 2 (old entries keep their IDs, so runs and ledger rows still match), new entries get random IDs, logs show only calls that reach a backend (`log_calls="misses"`), and recording runs of `simplay.py` and `rubric.py` write usage readings to the ledger at their start and end | Random IDs keep the committed ledger from confirming guesses about private (IneG) requests; the readings measure runs against the Pro limits without manual `/usage` checks |
 
 ## Next steps
 
@@ -227,11 +228,14 @@ Newest at the bottom. Include the date and a one-line reason.
    Remaining order, with an estimate shown and the owner's approval before each
    recording step:
    - **(c) Pilot** on the `pilot` set (5 played prompts), both phases: 5 Sonnet screen
-     calls and 15 Opus rank calls. This is also a controlled usage measurement: the owner
-     notes their Claude Pro usage (`/usage` or claude.ai settings: current session and
-     weekly %) right before, runs nothing else heavy, and notes it again right after.
-     Divide the change by the pilot's API-equivalent cost (printed by the command, and
-     in `llm-spend/`) to get "% of usage per $", and record it here. Commands:
+     calls and 15 Opus rank calls. This is also a controlled usage measurement: each
+     recording run writes `subscription-usage` readings (5-hour and weekly %) to
+     `llm-spend/` at its start and end (see
+     [simulated-playtesting.md](docs/simulated-playtesting.md#backends)). Run nothing
+     else heavy meanwhile. Divide each window's change by the run's API-equivalent cost
+     to get "% of usage per $", and record it here. The readings are whole points, so
+     a ~$1 pilot gives a rough figure; the owner may also check `/usage` before and
+     after as a cross-check. Commands:
      `LLMEMO_MODE=record uv run python tools/rubric.py score pilot --phase screen --spend-limit 1`
      and the same with `--phase rank --spend-limit 2`. Then read `rubric/runs/pilot-*.md`:
      do replies parse, are routes sensible, does the model's own level always match the
