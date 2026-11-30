@@ -64,6 +64,7 @@ INEG_CACHE_DIR = PRIVATE / "cache"
 
 MAX_ATTEMPTS = 3
 MAX_LENGTH = 24  # G4
+MAX_GUESS = 40  # first_guess: one guess, not a sentence
 SETS = ("played", "pilot", "ineg-sample", "ineg", "pool")
 # The pilot: played prompts of different kinds and results that the rubric doesn't name.
 PILOT = ("Lego", "Drone", "Hospital", "Sloth", "Rat race")
@@ -302,9 +303,13 @@ def parse_reply(reply: object, phase: str) -> dict[str, Any]:
         out["q1_routes"] = q1
         for key in ("q2_aha_neighbor", "q3_picture_play", "q4_new_angle"):
             out[key] = _bool(r, key)
-        if not isinstance(r.get("first_guess"), str):
-            raise Invalid("first_guess must be a string")
-        out["first_guess"] = r["first_guess"]
+        guess = r.get("first_guess")
+        if not isinstance(guess, str) or not guess.strip():
+            raise Invalid("first_guess must be a guess")
+        if len(guess) > MAX_GUESS or re.search(r"[/(;]| then ", guess):
+            raise Invalid(f"first_guess must be one guess, as a player would say it, not"
+                          f" {guess!r}: no explanation or alternatives")
+        out["first_guess"] = guess.strip()
     out["one_icon_gives_away"] = _bool(r, "one_icon_gives_away")
     if r.get("level") not in LEVELS:
         raise Invalid(f"level must be one of: {', '.join(LEVELS)}")

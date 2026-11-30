@@ -31,8 +31,10 @@ Fields:
 - `q2_aha_neighbor`, `q3_picture_play`, `q4_new_angle`: Q2–Q4.
 - `one_icon_gives_away`: true if a single icon gives the answer away (the "too easy"
   level).
-- `first_guess`: what a person (not Claude) would most likely guess first from the Main
-  Concept plus the two or three most obvious icons of the best route.
+- `first_guess`: the one answer a person (not Claude) would most likely say first from
+  the Main Concept plus the two or three most obvious icons of the best route. Write
+  only that guess, as a player would say it (e.g. "Turtle"): no explanation, no
+  alternatives, and not what they'd say after more clues. It may be the answer itself.
 - `level`: your own overall level (too easy, easy, medium, hard, or too hard) from the
   first-guess test and the levels in practice, not from the points formula.
 

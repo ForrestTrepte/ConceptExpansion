@@ -75,7 +75,7 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | d3_exact_wording | – | 0.750 |
 | g1_recognition (↓) | – | 0.500 |
 | spread | – | 0.500 |
-| open_neighbors | – | 0.000 |
+| open_neighbors | – | 0.500 |
 | quality | – | 0.500 |
 | q1_routes | – | 0.500 |
 | q2_aha_neighbor | – | 0.500 |
@@ -123,7 +123,7 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Frankenstein | claude-clues | solved | 1 |  |  |  |  |
 | Elbow room | claude-clues | failed | 2 |  |  |  |  |
 | Achilles' heel | claude-clues | solved | 2 |  |  |  |  |
-| Hospital | claude-clues | solved | 1 |  | easy (0) | easy (0.33) | easy |
+| Hospital | claude-clues | solved | 1 |  | easy (0) | easy (0) | easy |
 | Cave | claude-clues | solved | 1 |  |  |  |  |
 | Rock paper scissors | claude-clues | failed | 3 |  |  |  |  |
 | Lollipop | claude-clues | solved | 4 |  |  |  |  |
@@ -137,7 +137,7 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Golden ticket | claude-clues | failed | 2 |  |  |  |  |
 | James Bond | claude-clues | failed | 5 |  |  |  |  |
 | The Sound of Music | claude-clues | failed | 3 |  |  |  |  |
-| Sloth | claude-clues | failed | 2 |  | medium (2) | medium (2.33) | medium |
+| Sloth | claude-clues | failed | 2 |  | medium (2) | medium (2) | medium |
 | Polar bear | claude-clues | solved | 2 |  |  |  |  |
 | Talk of the town | claude-clues | failed | 3 |  |  |  |  |
 | Mister Rogers | claude-clues | solved | 2 |  |  |  |  |

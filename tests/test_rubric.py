@@ -117,6 +117,8 @@ def test_parse_normalizes_codes_and_computes_the_worked_example() -> None:
         ({"g6_pictured": True, "g6_icon": ""}, "g6_icon"),
         ({"level": "medium-hard"}, "level"),
         ({"q1_routes": 0}, "q1_routes"),
+        ({"first_guess": "Turtle (from animal + slow), then Sloth once the tree is added"}, "first_guess"),
+        ({"first_guess": "Mouse race / arms race"}, "first_guess"),
     ],
 )
 def test_invalid_replies_say_what_to_fix(change: dict[str, Any], error: str) -> None:

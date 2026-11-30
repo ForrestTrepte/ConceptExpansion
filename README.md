@@ -238,8 +238,11 @@ Newest at the bottom. Include the date and a one-line reason.
      **First look** (5 prompts, no conclusions): the rank phase rated Lego and Drone
      easy, but the group rated both medium at the table; the screen rated them medium.
      Sloth and Rat race (both failed with model clues) came out medium. The model's own
-     level matched the computed one in 14 of 15 samples. `first_guess` is sometimes a
-     sentence rather than a guess.
+     level matched the computed one in 14 of 15 samples. `first_guess` was sometimes a
+     sentence, so its instruction was tightened and checked by code, and the rank pilot
+     re-recorded ($0.60; levels unchanged, every first guess now one guess). But all
+     three samples now give Rat race itself as the first guess, though it failed in
+     play: the new line "It may be the answer itself" may be nudging toward the answer.
    - **(d)** The `played` set, both phases (the pilot's calls replay free), then
      `eval played`. Estimate for the 47 new prompts: screen 47 calls ≈ $0.55, rank 141
      calls ≈ $5.10, about $5.70 in all, or roughly 17% of a 5-hour window (11–23%).
