@@ -1,0 +1,375 @@
+{
+  "contentSha256": "f4624d4e11b560f164a8976bec0a792bf4eb0a81c24c7c506d9ccc38c9590c38",
+  "entryFormat": 2,
+  "entryId": "e8d73ca7940100bd62107c261c13844bc110a9198c3b27eda822c28e702975d8",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Lego",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "90e5e2f830b402d629631c31ba91e1387be5ae0b1e09bc8a7927bac71fda11f8"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "fff91f67a2a2cee705d67221849907d5e20a4621023b31d241152b511dc122a3"
+        }
+      ]
+    },
+    "variant": "sample-2"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "2b001fa8",
+    "costUsd": 0.1342312,
+    "latencyMs": 12714,
+    "recordedAt": "2026-11-30T21:00:08.419Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "pilot-rank-eddb617"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 13630,
+      "inputTokens": 2,
+      "outputTokens": 1253,
+      "reasoningTokens": 459
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001232,
+        "inputTokens": 1172,
+        "maxOutputTokens": 128000,
+        "outputTokens": 12,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 13630,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 13630,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.134108,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1253,
+        "provider": "firstParty",
+        "thinkingTokens": 459,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "8a08d2ffc83cea8f3d028a3da8486f621c90c403d0f9f71da13cd3adccdecc42"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 3,
+      "d2_parts": [
+        {
+          "icons": [
+            "A13",
+            "B7"
+          ],
+          "part": "toy brand",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "E7",
+            "G6",
+            "G7"
+          ],
+          "part": "plastic brick",
+          "rating": "built"
+        },
+        {
+          "icons": [
+            "F9",
+            "B9"
+          ],
+          "part": "snapping pieces together to build",
+          "rating": "direct"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "Jigsaw puzzle",
+          "separating_icons": [
+            "E7",
+            "G6",
+            "B9"
+          ]
+        },
+        {
+          "neighbor": "Building blocks",
+          "separating_icons": [
+            "B7",
+            "E7"
+          ]
+        },
+        {
+          "neighbor": "Rubik's Cube",
+          "separating_icons": [
+            "F9",
+            "B9"
+          ]
+        }
+      ],
+      "first_guess": "Lego",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "easy",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "A13",
+        "plan": "A toy brand (A13 + B7) made of plastic rectangular bricks (E7 + G6) that snap together into an assembly (F9), in bright primary colors. A Sub-Concept on B9 (building) shows what you make with them.",
+        "supporting": [
+          "B7",
+          "E7",
+          "G6",
+          "F9",
+          "Red",
+          "Yellow",
+          "Blue",
+          "B9"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 13630,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 13630,
+      "cache_read_input_tokens": 0,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 13630,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 13630,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 2,
+          "output_tokens": 1253,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1253,
+      "output_tokens_details": {
+        "thinking_tokens": 459
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

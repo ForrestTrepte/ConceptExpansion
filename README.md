@@ -227,20 +227,23 @@ Newest at the bottom. Include the date and a one-line reason.
    in [How to calibrate on IneG](docs/prompt-pipeline.md#how-to-calibrate-on-ineg).
    Remaining order, with an estimate shown and the owner's approval before each
    recording step:
-   - **(c) Pilot** on the `pilot` set (5 played prompts), both phases: 5 Sonnet screen
-     calls and 15 Opus rank calls. This is also a controlled usage measurement: each
-     recording run writes `subscription-usage` readings (5-hour and weekly %) to
-     `llm-spend/` at its start and end (see
-     [simulated-playtesting.md](docs/simulated-playtesting.md#backends)). Run nothing
-     else heavy meanwhile. Divide each window's change by the run's API-equivalent cost
-     to get "% of usage per $", and record it here. The readings are whole points, so
-     a ~$1 pilot gives a rough figure; the owner may also check `/usage` before and
-     after as a cross-check. Commands:
-     `LLMEMO_MODE=record uv run python tools/rubric.py score pilot --phase screen --spend-limit 1`
-     and the same with `--phase rank --spend-limit 2`. Then read `rubric/runs/pilot-*.md`:
-     do replies parse, are routes sensible, does the model's own level always match the
-     computed one (drop it if so)?
-   - **(d)** The `played` set, both phases (the pilot's calls replay free), then `eval played`.
+   - **(c) Pilot: done 2026-11-30** (`rubric/runs/pilot-*`, `rubric/evals/pilot-*`).
+     20 calls, $1.00 API-equivalent: screen $0.19 (5 calls), rank $0.81 (15). All
+     replies parsed on the first try. The first 3 calls of each phase run in parallel
+     and each pays to write the prompt cache (screen $0.056, rank $0.13); later calls
+     read it (screen $0.009, rank $0.034).
+     **Usage:** the 5-hour window went 11% → 14% across both runs, so about **3% of
+     the 5-hour window per $1** (readings are whole points: roughly 2–4%). The weekly
+     window stayed at 27%, so under about 1% of the week per $1.
+     **First look** (5 prompts, no conclusions): the rank phase rated Lego and Drone
+     easy, but the group rated both medium at the table; the screen rated them medium.
+     Sloth and Rat race (both failed with model clues) came out medium. The model's own
+     level matched the computed one in 14 of 15 samples. `first_guess` is sometimes a
+     sentence rather than a guess.
+   - **(d)** The `played` set, both phases (the pilot's calls replay free), then
+     `eval played`. Estimate for the 47 new prompts: screen 47 calls ≈ $0.55, rank 141
+     calls ≈ $5.10, about $5.70 in all, or roughly 17% of a 5-hour window (11–23%).
+     Suggested spend limits: $1 (screen), $7 (rank).
    - **(e)** `ineg-sample`, then `eval ineg-sample`; then decide whether to score all of
      IneG (possibly with 1 rank sample).
    - **(f)** Write the findings ("IneG calibrations" in the pipeline doc), revise the
