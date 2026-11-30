@@ -220,6 +220,8 @@ def test_ineg_sample_is_a_fixed_third_per_band_of_repeat_targets() -> None:
     sample = rubric.ineg_sample(targets)
     assert len(sample) == 100 and sample == rubric.ineg_sample(dict(reversed(targets.items())))
     assert all(len(targets[p].rounds) >= 2 for p in sample)
+    trial = rubric.ineg_sample(targets, rubric.INEG_TRIAL_PER_BAND)
+    assert len(trial) == 20 and set(trial) <= set(sample)
 
 
 # Evaluation ---------------------------------------------------------------------------

@@ -263,10 +263,26 @@ Newest at the bottom. Include the date and a one-line reason.
        (rank) and did slightly better on model-clued games (ρ +0.29, AUC 0.64). Keep it.
      - So the played set can't calibrate the rubric; IneG (step e) is the real test, and
        later rounds of tabletop play will add honest prompts.
-   - **(e)** `ineg-sample`, then `eval ineg-sample`; then decide whether to score all of
-     IneG (possibly with 1 rank sample). Estimate for 100 targets: screen ≈ $1.00, rank
-     300 calls ≈ $10.80, about $11.80 in all: about 42% of a 5-hour window and 5% of
-     the week, so it may need two windows. Spend limits: $2 (screen), $13 (rank). Then
+   - **(e) Trial done 2026-11-30** on `ineg-trial` (20 targets, 7/7/6 per band, a
+     subset of `ineg-sample`): 80 calls, $2.31, no retries. Report in
+     `private/ineg-concept/rubric/evals/`. With 20 targets, ρ must reach about ±0.44
+     to mean anything, so these are hints only:
+     - **No sign that difficulty scores predict effort.** Rank level vs. guesses (as a
+       ratio to the game's median): ρ −0.30, the wrong direction; rank points −0.16;
+       screen level +0.02. The designers' band itself managed only +0.16 on these 20.
+     - Measures pointing the right way: foothold (−0.34), recognition (G1, −0.34), and
+       the spread between samples (+0.27); picture play (Q3) +0.31. Open neighbors
+       (−0.43) and exact wording (−0.34) point the wrong way.
+     - **Routes look like people's.** The rubric's Main Concept was the most common
+       human first Main Concept for 10 of 20 targets (used in some round for 13), and
+       87% of rounds placed one of the route's icons in their first step. Only 14% of
+       predicted neighbors were actually guessed.
+     - Rank levels run easy: of 6 Black targets, 5 rated medium and 1 hard.
+     Next: the full `ineg-sample` (80 more targets, the trial's 20 replay), then `eval
+     ineg-sample`; then decide whether to score all of IneG (possibly with 1 rank
+     sample). Estimate for the 80 new targets, from the trial's
+     costs: screen ≈ $0.70, rank 240 calls ≈ $8.50, about $9.20 in all: about 33% of
+     a 5-hour window and 4% of the week. Spend limits: $2 (screen), $11 (rank). Then
      commit and push `private/` (the IneG cache and runs).
    - **(f)** Write the findings ("IneG calibrations" in the pipeline doc), revise the
      rubric, and only then score the pool.

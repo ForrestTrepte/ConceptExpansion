@@ -70,7 +70,7 @@ most samples failed.
 
 **Sets.** `played` (prompts with human guessers), `pilot` (5 of them, none named in the
 rubric), `ineg-sample` (33/33/34 IneG targets per band, from those played at least
-twice, in a fixed hash order), `ineg` (all 533), and `pool` (every prompt in
+twice, in a fixed hash order), `ineg-trial` (its first 7/7/6, so a subset), `ineg` (all 533), and `pool` (every prompt in
 `data/prompts.csv` that isn't rejected). Our runs go to `rubric/runs/` (committed);
 IneG runs, effort tables, and evaluations go to `private/ineg-concept/rubric/`.
 
@@ -191,7 +191,8 @@ the owner licenses it commercially later.
   uses its own cache, `private/ineg-concept/cache/`, and labels, variants, and
   usage-reading sources (which go into the committed `llm-spend/` ledger) never name
   items. Since llmemo 0.3.0, ledger rows carry random entry IDs, stored only in the
-  entries, so the public ledger can't be checked against a guessed request. Redacting request
+  entries, so without the private repo the public ledger can't be traced to a request
+  or checked against a guessed one. With it, `Cache.find` looks up any row's entry. Redacting request
   texts so entries could go in the public cache was considered and rejected: replies
   would still describe the items, a hash can be confirmed by hashing a guessed prompt
   with the public rubric, and numbers-only replies would lose the reasoning.

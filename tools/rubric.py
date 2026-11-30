@@ -8,7 +8,8 @@
     uv run python tools/rubric.py outcomes                    # write the outcome tables
 
 Sets: `played` (prompts with human guessers in playtests/), `pilot` (5 of them),
-`ineg-sample` (about 100 IneG/concept targets, a third per band), `ineg` (all of them),
+`ineg-trial` (20 IneG/concept targets, the first of `ineg-sample`), `ineg-sample`
+(about 100 targets, a third per band), `ineg` (all of them),
 and `pool` (every prompt in data/prompts.csv that isn't rejected).
 
 Phases: `screen` (Sonnet, low effort, 1 sample: gates, D1, D2 ratings, D3) and `rank`
@@ -65,10 +66,13 @@ INEG_CACHE_DIR = PRIVATE / "cache"
 MAX_ATTEMPTS = 3
 MAX_LENGTH = 24  # G4
 MAX_GUESS = 40  # first_guess: one guess, not a sentence
-SETS = ("played", "pilot", "ineg-sample", "ineg", "pool")
+SETS = ("played", "pilot", "ineg-trial", "ineg-sample", "ineg", "pool")
 # The pilot: played prompts of different kinds and results that the rubric doesn't name.
 PILOT = ("Lego", "Drone", "Hospital", "Sloth", "Rat race")
 INEG_SAMPLE_PER_BAND = {"Blue": 33, "Red": 33, "Black": 34}
+# The trial: the first targets of each band in the sample's order, so it's a subset of
+# the sample, and its calls replay when the sample is scored.
+INEG_TRIAL_PER_BAND = {"Blue": 7, "Red": 7, "Black": 6}
 
 
 @dataclass(frozen=True)
@@ -405,11 +409,12 @@ def is_ineg(set_name: str) -> bool:
     return set_name.startswith("ineg")
 
 
-def ineg_sample(targets: dict[str, Any]) -> list[str]:
+def ineg_sample(targets: dict[str, Any], per_band: dict[str, int] = INEG_SAMPLE_PER_BAND) -> list[str]:
     """A fixed sample, a third per band, from targets played at least twice (their
-    effort averages over more rounds), in an order set by a hash of the prompt."""
+    effort averages over more rounds), in an order set by a hash of the prompt. A
+    smaller `per_band` gives a subset of a larger one."""
     out = []
-    for band, n in INEG_SAMPLE_PER_BAND.items():
+    for band, n in per_band.items():
         pool = [p for p, t in targets.items() if t.band == band and len(t.rounds) >= 2]
         pool.sort(key=lambda p: hashlib.sha256(p.encode()).hexdigest())
         out += sorted(pool[:n])
@@ -427,11 +432,13 @@ def set_prompts(set_name: str) -> list[str]:
         if missing:
             raise ValueError(f"pilot prompts not played: {missing}")
         return list(PILOT)
-    if set_name in ("ineg", "ineg-sample"):
+    if set_name in ("ineg", "ineg-sample", "ineg-trial"):
         from outcomes import load_ineg
 
         targets = load_ineg()
-        return sorted(targets) if set_name == "ineg" else ineg_sample(targets)
+        if set_name == "ineg":
+            return sorted(targets)
+        return ineg_sample(targets, INEG_TRIAL_PER_BAND if set_name == "ineg-trial" else INEG_SAMPLE_PER_BAND)
     if set_name == "pool":
         with PROMPTS_CSV.open(newline="", encoding="utf-8") as f:
             return [r["prompt"] for r in csv.DictReader(f) if r["status"] != "rejected"]
