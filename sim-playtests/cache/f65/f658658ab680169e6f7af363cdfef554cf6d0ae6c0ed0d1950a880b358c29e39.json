@@ -1,0 +1,360 @@
+{
+  "contentSha256": "aa3a0b8a3e9a2b43f813b449edbe4e7b5819ccbb4d48bddd206f98eb9c89e2da",
+  "entryFormat": 2,
+  "entryId": "8ff30992adb01dca7deaf208bdc09d273baeb58d47f04aea3ce0220dbe808727",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Security camera",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "90e5e2f830b402d629631c31ba91e1387be5ae0b1e09bc8a7927bac71fda11f8"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-3"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "0395775e-dirty",
+    "costUsd": 0.0335484,
+    "latencyMs": 12463,
+    "recordedAt": "2026-11-30T21:37:08.509Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-eddb617"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 13043,
+      "cacheWriteTokens": 626,
+      "inputTokens": 2,
+      "outputTokens": 1290,
+      "reasoningTokens": 569
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001238,
+        "inputTokens": 1173,
+        "maxOutputTokens": 128000,
+        "outputTokens": 13,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 626,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 626,
+        "cacheReadInputTokens": 13043,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0334246,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1290,
+        "provider": "firstParty",
+        "thinkingTokens": 569,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "05ff8576b2a33829ec65a4d6d609a442a694a139103f5e60b34a86410e0a9ba0"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 2,
+      "d2_parts": [
+        {
+          "icons": [
+            "A6",
+            "C14",
+            "C7"
+          ],
+          "part": "camera",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "C4"
+          ],
+          "part": "security",
+          "rating": "direct"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "webcam",
+          "separating_icons": [
+            "C4",
+            "B14"
+          ]
+        },
+        {
+          "neighbor": "surveillance camera",
+          "separating_icons": []
+        },
+        {
+          "neighbor": "alarm system",
+          "separating_icons": [
+            "C14",
+            "A6"
+          ]
+        }
+      ],
+      "first_guess": "camera",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "easy",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "A1",
+        "plan": "Object (A1) that is electronic (C7), sees (C14), and records like a camera (A6); a red Sub-Concept on protection (C4) plus house (B14) and night (E2) shows it watches over a home or store around the clock.",
+        "supporting": [
+          "C7",
+          "C14",
+          "A6",
+          "C4",
+          "B14",
+          "E2"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 626,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 626,
+      "cache_read_input_tokens": 13043,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 626,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 626,
+          "cache_read_input_tokens": 13043,
+          "input_tokens": 2,
+          "output_tokens": 1290,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1290,
+      "output_tokens_details": {
+        "thinking_tokens": 569
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

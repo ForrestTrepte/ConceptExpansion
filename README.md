@@ -246,12 +246,28 @@ Newest at the bottom. Include the date and a one-line reason.
      are now Horse race, Horse race, Rat race, and for Sloth Sloth, Sloth, Turtle (one
      Sloth sample now easy). Each run moved the 5-hour window by 2 points, which fits
      about 3% per $1.
-   - **(d)** The `played` set, both phases (the pilot's calls replay free), then
-     `eval played`. Estimate for the 47 new prompts: screen 47 calls ≈ $0.55, rank 141
-     calls ≈ $5.10, about $5.70 in all, or roughly 17% of a 5-hour window (11–23%).
-     Suggested spend limits: $1 (screen), $7 (rank).
+   - **(d) Played set: done 2026-11-30** (`rubric/runs/played-*`,
+     [rubric/evals/played-eddb617.md](rubric/evals/played-eddb617.md)). 190 new calls,
+     $5.56 (screen $0.41, rank $5.15); 2 retries, no failures. **Usage, better than the
+     pilot's:** the 5-hour window went 24% → 44%, about **3.6% per $1**; the weekly
+     window 29% → 31%, about **0.4% per $1**. Findings:
+     - **Too few honest tabletop prompts.** 12 of the 16 tabletop games are named in the
+       rubric, leaving 4 (Drone, Lego, Statue of Liberty, Elvis Presley). Nothing can be
+       concluded from them, except that the rank phase rated Statue of Liberty (failed)
+       easy and Elvis Presley (failed) medium.
+     - **Model-clued games (27 not named): little signal.** Rank level ρ +0.12, AUC
+       0.52; screen level ρ +0.20, AUC 0.61. These failures may be the clues' fault.
+     - **Named prompts: strong signal** (rank points AUC 0.88), as expected: the model
+       read the examples. They're not evidence.
+     - **The model's own level** differs from the computed one for 13 of 52 prompts
+       (rank) and did slightly better on model-clued games (ρ +0.29, AUC 0.64). Keep it.
+     - So the played set can't calibrate the rubric; IneG (step e) is the real test, and
+       later rounds of tabletop play will add honest prompts.
    - **(e)** `ineg-sample`, then `eval ineg-sample`; then decide whether to score all of
-     IneG (possibly with 1 rank sample).
+     IneG (possibly with 1 rank sample). Estimate for 100 targets: screen ≈ $1.00, rank
+     300 calls ≈ $10.80, about $11.80 in all: about 42% of a 5-hour window and 5% of
+     the week, so it may need two windows. Spend limits: $2 (screen), $13 (rank). Then
+     commit and push `private/` (the IneG cache and runs).
    - **(f)** Write the findings ("IneG calibrations" in the pipeline doc), revise the
      rubric, and only then score the pool.
 2. **Select round 1: 3 cards, 27 prompts** the group hasn't seen (they've seen cards

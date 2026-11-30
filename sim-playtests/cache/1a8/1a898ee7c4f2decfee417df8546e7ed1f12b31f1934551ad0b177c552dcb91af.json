@@ -1,0 +1,245 @@
+{
+  "contentSha256": "a9ee93795f5fe68d756819480283969514271f36859bab5c461a62614740d3cc",
+  "entryFormat": 2,
+  "entryId": "7bfd4b6427e74070e4a570d19ae7ca9b70d1e0ba3ae813f82b145bc376f5c253",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-screen",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "low",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "main_concept": {
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "main_concept",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "one_icon_gives_away",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-sonnet-5-5",
+      "prompt": "Prompt: Talk of the town",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "90e5e2f830b402d629631c31ba91e1387be5ae0b1e09bc8a7927bac71fda11f8"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "93917e417a105d079a89360d4f600d808a7d2aa1139ed91e70324b82031c0252"
+        }
+      ]
+    },
+    "variant": "sample-1"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "0395775e",
+    "costUsd": 0.0087693,
+    "latencyMs": 3990,
+    "recordedAt": "2026-11-30T21:26:48.259Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-sonnet-5-5",
+    "tags": {
+      "run": "played-screen-eddb617"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 12083,
+      "cacheWriteTokens": 893,
+      "inputTokens": 2,
+      "outputTokens": 386,
+      "reasoningTokens": 0
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.000125,
+        "inputTokens": 1175,
+        "maxOutputTokens": 128000,
+        "outputTokens": 15,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-sonnet-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 893,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 893,
+        "cacheReadInputTokens": 12083,
+        "canonicalModel": "claude-sonnet-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0086443,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 386,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": "{\"g1_recognition\":4,\"g2_durable\":true,\"g3_family_friendly\":true,\"g6_pictured\":false,\"g6_icon\":\"\",\"main_concept\":\"B8\",\"d1_foothold\":1,\"d2_parts\":[{\"part\":\"talk (many people talking)\",\"rating\":\"built\"},{\"part\":\"town (city/community)\",\"rating\":\"built\"},{\"part\":\"the meaning: everyone is discussing it / famous locally\",\"rating\":\"far\"}],\"d3_exact_wording\":1,\"one_icon_gives_away\":false,\"level\":\"hard\"}",
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 1,
+      "d2_parts": [
+        {
+          "part": "talk (many people talking)",
+          "rating": "built"
+        },
+        {
+          "part": "town (city/community)",
+          "rating": "built"
+        },
+        {
+          "part": "the meaning: everyone is discussing it / famous locally",
+          "rating": "far"
+        }
+      ],
+      "d3_exact_wording": 1,
+      "g1_recognition": 4,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "hard",
+      "main_concept": "B8",
+      "one_icon_gives_away": false
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 893,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 893,
+      "cache_read_input_tokens": 12083,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 893,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 893,
+          "cache_read_input_tokens": 12083,
+          "input_tokens": 2,
+          "output_tokens": 386,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 386,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "contentSha256": "e56fe87d4a1086a09025babc0ec0a0063981fc4c68ecf1c873d43eec707533e7",
+  "entryFormat": 2,
+  "entryId": "dc156cce1fb4964fb56b9b8a0853251ebe3c48570888288a866a16161df1b2a6",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Snail",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "90e5e2f830b402d629631c31ba91e1387be5ae0b1e09bc8a7927bac71fda11f8"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-3"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "0395775e-dirty",
+    "costUsd": 0.0293996,
+    "latencyMs": 10237,
+    "recordedAt": "2026-11-30T21:31:05.089Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-eddb617"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 13042,
+      "cacheWriteTokens": 630,
+      "inputTokens": 2,
+      "outputTokens": 1081,
+      "reasoningTokens": 324
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001232,
+        "inputTokens": 1172,
+        "maxOutputTokens": 128000,
+        "outputTokens": 12,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 630,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 630,
+        "cacheReadInputTokens": 13042,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0292764,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1081,
+        "provider": "firstParty",
+        "thinkingTokens": 324,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "c20573cd287b4e0df615d71090dfdc24eca745a45ad9e20ca2fc2f85033722b9"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 1,
+      "d2_parts": [
+        {
+          "icons": [
+            "A4",
+            "C3"
+          ],
+          "part": "slow animal",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "G3"
+          ],
+          "part": "spiral shell",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "H10",
+            "F3",
+            "B4"
+          ],
+          "part": "slimy, small garden creature",
+          "rating": "built"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "turtle",
+          "separating_icons": [
+            "G3",
+            "H10"
+          ]
+        },
+        {
+          "neighbor": "slug",
+          "separating_icons": [
+            "G3"
+          ]
+        },
+        {
+          "neighbor": "sloth",
+          "separating_icons": [
+            "G3",
+            "H10"
+          ]
+        }
+      ],
+      "first_guess": "Turtle",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "medium",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": true,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "A4",
+        "plan": "Animal + slow + small points to a slow little creature, which will probably draw 'turtle' first. Then a spiral (G3) for the coiled shell, plus water/slime (F3) and garden plants (B4), turns it into snail.",
+        "supporting": [
+          "C3",
+          "H10",
+          "G3",
+          "F3",
+          "B4"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 630,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 630,
+      "cache_read_input_tokens": 13042,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 630,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 630,
+          "cache_read_input_tokens": 13042,
+          "input_tokens": 2,
+          "output_tokens": 1081,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1081,
+      "output_tokens_details": {
+        "thinking_tokens": 324
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}
