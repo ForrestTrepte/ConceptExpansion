@@ -4,8 +4,8 @@
     uv run python tools/run_all.py
 
 Steps: mypy, pytest (LLM calls replay from the cache), the playtest log check, the
-simulated runs (replayed
-from the cache), the player aid, the illustrated logs, the prompt check, and the card PDF. Each step runs even if an earlier one failed, except that the
+simulated runs and rubric runs (replayed from the cache, with the outcome tables), the
+player aid, the illustrated logs, the prompt check, and the card PDF. Each step runs even if an earlier one failed, except that the
 PDF is skipped when the prompt check fails. Exits nonzero if any step failed.
 `uv run` syncs the environment first, so there is no separate setup step.
 """
@@ -25,6 +25,7 @@ STEPS: list[tuple[str, list[str]]] = [
     ("pytest", [PY, "-m", "pytest", "-q"]),
     ("playtest logs", [PY, "tools/playtest_logs.py", "check"]),
     ("simulated runs", [PY, "tools/simplay.py", "all"]),
+    ("rubric runs", [PY, "tools/rubric.py", "all"]),
     ("player aid", [PY, "tools/player_aid.py"]),
     ("illustrated logs", [PY, "tools/illustrate_logs.py"]),
     ("prompt check", [PY, "tools/cards.py", "check"]),

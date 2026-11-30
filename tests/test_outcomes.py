@@ -1,0 +1,103 @@
+"""Tests for tools/outcomes.py: outcome tables from playtest logs, no LLM calls."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import outcomes
+from playtest_logs import parse_log
+
+TABLETOP = """# Test
+
+### Card 2, #5: Drone
+- Clue-giver: human · Guessed: yes · Verdict: keep
+- Players: clue-giver B; guessers Forrest
+- Time: 2 min
+- Difficulty: medium
+- Interest: high
+- Clues:
+  ```
+  ?g A1
+  + B2
+  !r C3
+  ```
+
+### Card 2, #8: Taco
+- Clue-giver: human · Guessed: skipped · Verdict: drop
+"""
+
+PLAY = """# Test
+
+### Pool: Sloth
+- Clue-giver: Claude (claude-opus-5-5, effort high) · Guessed: no · Verdict: unclear
+- Clues:
+  ```
+  ?g A4
+  + D3
+
+  + D3
+  ```
+"""
+
+INEG = """# IneG test
+
+### IneG card 1, Red: Toaster
+- Clue-giver: human · Guessed: yes (step 3)
+- Clues:
+  ```
+  ?g B12
+  > Umbrella
+
+  -g all
+  ?g A14
+  > Fork, Toast rack (Yes)
+
+  + E3
+  > Oven, Toaster (Correct)
+  ```
+
+### IneG card 2, Blue: Bee
+- Clue-giver: human · Guessed: yes (step 1)
+- Clues:
+  ```
+  ?g A4
+  > Bee (Correct)
+  ```
+"""
+
+
+def test_our_outcomes_one_row_per_game(tmp_path: Path) -> None:
+    (tmp_path / "2026-01-01-tabletop.md").write_text(TABLETOP)
+    (tmp_path / "2026-01-02-claude-clues.md").write_text(PLAY)
+    csv = tmp_path / "prompts.csv"
+    csv.write_text("card,difficulty,prompt,category,source,license,status,notes\n"
+                   ",black,Sloth,animal,original,x,draft,\n")
+    rows = outcomes.our_outcomes(tmp_path, csv)
+    drone, taco, sloth = rows
+    # Tabletop steps are counted at each change of group.
+    assert (drone.band, drone.result, drone.steps, drone.minutes, drone.difficulty) == (
+        "Red", "solved", 2, 2, "medium")
+    assert drone.effort == "solved"
+    assert (taco.band, taco.effort, taco.steps) == ("Black", "skipped", None)
+    assert (sloth.kind, sloth.band, sloth.steps, sloth.effort) == ("claude-clues", "Black", 2, "failed")
+    md = outcomes.outcomes_markdown(rows)
+    assert "## Tabletop games (2: 1 solved, 1 skipped)" in md
+    assert "| Drone | Red | solved | 2 | 2 | medium | high |" in md
+
+
+def test_ineg_effort_per_round_and_target(tmp_path: Path) -> None:
+    log = tmp_path / "ineg-1.md"
+    log.write_text(INEG)
+    games = parse_log(log)
+    toaster = outcomes.round_effort(games[0])
+    assert (toaster.found, toaster.steps, toaster.guesses) == (True, 3, 5)
+    assert toaster.clues == 3 and toaster.restarts == 2  # ?g again, and a group cleared
+    assert toaster.yes == 1 and toaster.near == 1  # Toast rack: toast ~ toaster
+    assert toaster.main_concepts == ("B12", "A14") and toaster.first_step == ("B12",)
+    assert toaster.wrong == ("Umbrella", "Fork", "Toast rack", "Oven")
+    targets = outcomes.ineg_effort(games)
+    # The game's median guesses is (5 + 1) / 2 = 3.
+    assert targets["Toaster"].guess_ratios == [5 / 3]
+    assert targets["Bee"].row()["guess_ratio"] == "0.33"
+    outcomes.write_ineg_effort(targets, tmp_path / "out")
+    assert "| Red | 1 | 1 |" in (tmp_path / "out" / "effort.md").read_text()

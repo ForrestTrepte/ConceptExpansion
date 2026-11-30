@@ -40,16 +40,39 @@ breaks clueability into separate measurements (foothold, parts and their distanc
 the icons, exact wording, neighbors, routes, fun) rather than a single opinion, so each
 measurement can be checked against playtest results.
 
-A script will apply the rubric to every candidate through llmemo (cached, so a rubric
-change re-scores at a known cost and unchanged prompts replay free). It runs in two
-phases to keep the cost down on the ~650-prompt pool:
+`tools/rubric.py` applies the rubric through llmemo (cached, so a rubric change
+re-scores at a known cost and unchanged prompts replay free). It runs in two phases to
+keep the cost down on the ~780-prompt pool:
 
-- **Screen** (a cheaper model and a short prompt): the measures that rule prompts out:
-  familiarity, foothold, far parts, exact-wording traps, pictured on the board,
-  family-friendly. Clear failures are marked `rejected` with the reason.
-- **Rank** (a stronger model, the full rubric, 2–3 samples per prompt): routes,
-  neighbors, and fun for the prompts that pass. Disagreement between samples is
-  itself a signal that a prompt is borderline.
+- **Screen** (Sonnet, low effort, 1 sample): the measures that rule prompts out:
+  the gates, foothold, the parts' ratings, and exact wording. Its points leave out
+  neighbors, so they're a lower bound. Clear failures are marked `rejected` with the
+  reason.
+- **Rank** (Opus, high effort, 3 samples per prompt): the full rubric, with the best
+  route's icons, neighbors, and fun. Disagreement between samples (the `spread` of
+  levels) is itself a signal that a prompt is borderline.
+
+**What the model sees.** The system text is the game rules
+(`tools/sim_prompts/rules.md`), the rubric (from "Clueability rubric" through "Levels in
+practice"), the `list` board reference, and the phase's instructions
+(`tools/rubric_prompts/`). The message is only the prompt, never its `notes` or a
+logged route. The three docs (rubric, board icons, pictured elements) are read at one
+pinned commit, `docs_rev` in the run file, so a run keeps replaying after the docs
+change; recording refuses uncommitted changes to them. Run files are named
+`<set>-<phase>-<rev>` after that commit.
+
+**What code works out.** The model scores G1–G3, G6, D1–D4, Q1–Q4, whether one icon
+gives the answer away, a first guess, and its own level. Code checks every grid code
+(an invalid reply is retried, up to 3 tries, with the reason), and computes G4, part
+counts, points, the level, and quality. G1 at 3 of 5 passes only for a hard level. Per
+prompt, the summary is the median level over samples, the mean points, and the gates
+most samples failed.
+
+**Sets.** `played` (prompts with human guessers), `pilot` (5 of them, none named in the
+rubric), `ineg-sample` (33/33/34 IneG targets per band, from those played at least
+twice, in a fixed hash order), `ineg` (all 533), and `pool` (every prompt in
+`data/prompts.csv` that isn't rejected). Our runs go to `rubric/runs/` (committed);
+IneG runs, effort tables, and evaluations go to `private/ineg-concept/rubric/`.
 
 An AI session reviews the results, especially borderline prompts, and assembles cards.
 The script's output is evidence, not the final word.
@@ -99,6 +122,14 @@ time, and the group's difficulty and interest ratings.
   accident; that only makes the honest set smaller. The board reference isn't
   searched: prompts named there (such as pictured elements) are part of the board,
   not examples.
+
+**The outcome tables.** `rubric.py outcomes` (also run by `all`) writes
+[rubric/outcomes.md](../rubric/outcomes.md): every game with human guessers, with its
+kind, result, steps, time, ratings, and the band it was played in. For correlations the
+result is ordered solved in 1 step < solved < failed < skipped. The IneG effort table
+(see below) goes to `private/ineg-concept/rubric/effort.csv`. `rubric.py eval <set>`
+compares a set's runs (at the newest docs revision, or `--rev`) with these tables and
+writes a report to `rubric/evals/` (IneG: `private/ineg-concept/rubric/evals/`).
 
 Questions to answer each round:
 
@@ -258,6 +289,13 @@ cover about 550 targets):
   clue-giver changing plan suggests a weak foothold;
 - guesses marked `(Yes)` and guesses sharing words with the target before the
   `(Correct)` one: guessers who had the idea but not the words.
+
+`tools/outcomes.py` computes these per round and per target (533 targets): guesses and
+steps also as a ratio to their game's median, restarts as the `?g` pawn placed again
+plus groups cleared, and near-word guesses as sharing a content word with the target
+(or a 4+ letter prefix: *toast* ~ *toaster*). Effort rises with the band: mean guesses
+per target 8.3 (Blue), 12.7 (Red), 17.6 (Black); ratio to the game's median 1.20,
+1.51, 1.76.
 
 **Each measure against its own signal**, not just the total:
 

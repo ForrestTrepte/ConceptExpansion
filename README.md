@@ -103,6 +103,10 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/player_aid.py` | Downloads the player aid; writes coded PDF and icon images to `output/player-aid/` | [data-and-printing.md](docs/data-and-printing.md#player-aid-with-icon-codes) |
 | `uv run python tools/illustrate_logs.py` | Writes copies of the playtest logs and simulated runs with icon pictures to `output/illustrated/` (needs the player aid) | [playtesting.md](docs/playtesting.md#recording-results) |
 | `uv run python tools/scoresheet.py <cards>` | Writes a printable score sheet for a tabletop round to `output/` (prompts by card and number only) | [playtesting.md](docs/playtesting.md#tabletop-sessions) |
+| `uv run python tools/rubric.py preview <prompt>` | Prints the rubric request for a prompt (no call) | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
+| `uv run python tools/rubric.py score <set> --phase screen\|rank` | Scores a set of prompts with the clueability rubric, replaying from the cache | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
+| `uv run python tools/rubric.py all` | Rewrites the outcome tables and replays every rubric run | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
+| `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 | `uv run python tools/cards.py pdf` | Builds `output/cards.pdf` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 
@@ -207,47 +211,36 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-11-28 | Rubric scoring: the rank phase uses Opus at high effort with 3 samples; the screen uses Sonnet at low effort (Haiku tried on the played set). An estimate is shown and approved before each recording step | Opus at high effort read the `list` board reference reliably in `play`; estimates keep spending visible |
 | 2026-11-28 | Rubric runs record the git revision of `prompt-guidelines.md` they used, and replays rebuild requests from it. Recording refuses uncommitted changes to that doc | Old runs keep replaying after the rubric changes, so a round can be re-scored with the version used to select it |
 | 2026-11-28 | In rubric evaluation, model-clued games are reported apart from tabletop games, weigh less, and are dropped if they add nothing. Played prompts named in the rubric text are found automatically from the text each run sent and reported only as a sanity check. See [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) | A failure on model clues may be the clues' fault; 21 of 52 played prompts are rubric examples, some with their results |
+| 2026-11-28 | Rubric requests also include the game rules (`tools/sim_prompts/rules.md`). All three docs they're built from (rubric, board icons, pictured elements) are pinned to one commit, and run files are named `<set>-<phase>-<commit>` | The rubric assumes the reader knows the game. One pin keeps the board reference from changing under an old run; the commit is the rubric version without a number to keep up by hand |
+| 2026-11-28 | The rank reply adds "one icon gives it away" (for the *too easy* level) and the first guess; G1 at 3 of 5 passes only for a hard level | Code can't compute *too easy* otherwise; the first guess makes the first-guess test checkable; the G1 rule names Blue and Red as needing 4 |
+| 2026-11-28 | Evaluation orders our results as solved in 1 step < solved < failed < skipped, and IneG effort as ratios to each game's median. `ineg-sample` is 33/33/34 per band from targets played at least twice, in a fixed hash order. The pilot set is 5 played prompts the rubric doesn't name (Lego, Drone, Hospital, Sloth, Rat race) | Routine choices: one ordinal outcome for rank correlations; per-game ratios offset table size; repeat plays average out noise; the pilot should test unprimed scoring |
 
 ## Next steps
 
-1. **Check the rubric against played prompts.** The rubric is in
-   [docs/prompt-guidelines.md](docs/prompt-guidelines.md#clueability-rubric), the loop
-   and which games count in [docs/prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise),
-   and the IneG method in [How to calibrate on IneG](docs/prompt-pipeline.md#how-to-calibrate-on-ineg).
-   The plan agreed on 2026-11-28:
-   - **Script:** `tools/rubric.py` with `preview <prompt>` (prints the request, no
-     call), `score <set> --phase screen|rank`, `all` (replays every run), and `eval`.
-     Sets: `played` (the 52 prompts with human guessers, from
-     `playtest_logs.human_guessed()`), `ineg-sample` (about 100 IneG prompts, a third
-     per band), `ineg` (all 533), and `pool`.
-   - **Requests:** the system text is the rubric section of `prompt-guidelines.md`
-     (through "Levels in practice") plus the `list` board reference. The message is the
-     prompt text only: never the `notes` column, never IneG's logged routes. The doc's
-     revision is pinned in each run file (see Decisions); run file names carry the
-     rubric version so new runs don't overwrite old ones.
-   - **Reply (JSON):** G1 (count 0–5), G2, G3, G6 (with icon), the best route (Main
-     Concept and supporting codes), D1, D2 parts (rating and icons each), D3, D4
-     neighbors (separating icon or none), Q1–Q4, and the model's own overall level from
-     the first-guess test, not the points formula (drop it if it always matches the
-     computed level). Code computes G4, points, level, and quality, and checks grid
-     codes, retrying invalid replies. G5 isn't part of it.
-   - **Models:** see Decisions. Both phases score every played prompt, so the screen is
-     checked too.
-   - **Storage:** our prompts use `sim-playtests/cache/`, with runs committed in
-     `rubric/runs/`. IneG uses `private/ineg-concept/cache/` and
-     `private/ineg-concept/rubric/`; labels and tags never name a prompt.
-   - **Order:** (a) outcome tables for our games and the IneG effort table (no calls);
-     (b) build the script with tests; (c) pilot on 5 played prompts. Before the pilot,
-     ask the owner to check their Claude Pro usage (`/usage` or claude.ai settings) and
-     note the current and weekly percentages, then check again right after, with nothing
-     else heavy running. Divide the change by the pilot's API-equivalent cost in
-     `llm-spend/` to get "% of usage per $", and use it to turn later estimates into
-     shares of the Pro limits; (d) the played
-     set, then `eval`; (e) `ineg-sample`, then `eval`, then decide whether to score all
-     of IneG (possibly with 1 rank sample); (f) write the findings ("IneG
-     calibrations" in the pipeline doc), revise the rubric, and only then score the
-     pool. Show an estimate before each recording step, and record only when the owner
-     approves.
+1. **Check the rubric against played prompts.** `tools/rubric.py` (scoring, replay,
+   `eval`) and the outcome tables ([rubric/outcomes.md](rubric/outcomes.md), and the
+   private IneG effort table) are built and tested, with no calls recorded yet. How
+   requests, sets, and scores work is in
+   [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze); which games count, in
+   [Evaluate and revise](docs/prompt-pipeline.md#5-evaluate-and-revise); the IneG method,
+   in [How to calibrate on IneG](docs/prompt-pipeline.md#how-to-calibrate-on-ineg).
+   Remaining order, with an estimate shown and the owner's approval before each
+   recording step:
+   - **(c) Pilot** on the `pilot` set (5 played prompts), both phases: 5 Sonnet screen
+     calls and 15 Opus rank calls. This is also a controlled usage measurement: the owner
+     notes their Claude Pro usage (`/usage` or claude.ai settings: current session and
+     weekly %) right before, runs nothing else heavy, and notes it again right after.
+     Divide the change by the pilot's API-equivalent cost (printed by the command, and
+     in `llm-spend/`) to get "% of usage per $", and record it here. Commands:
+     `LLMEMO_MODE=record uv run python tools/rubric.py score pilot --phase screen --spend-limit 1`
+     and the same with `--phase rank --spend-limit 2`. Then read `rubric/runs/pilot-*.md`:
+     do replies parse, are routes sensible, does the model's own level always match the
+     computed one (drop it if so)?
+   - **(d)** The `played` set, both phases (the pilot's calls replay free), then `eval played`.
+   - **(e)** `ineg-sample`, then `eval ineg-sample`; then decide whether to score all of
+     IneG (possibly with 1 rank sample).
+   - **(f)** Write the findings ("IneG calibrations" in the pipeline doc), revise the
+     rubric, and only then score the pool.
 2. **Select round 1: 3 cards, 27 prompts** the group hasn't seen (they've seen cards
    5–6), about 2/3 best candidates and 1/3 to learn from. This replaces the old plan
    to reassemble cards 1–18: prompts on those cards are candidates like any other,
