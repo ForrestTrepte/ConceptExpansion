@@ -338,7 +338,40 @@ prompts drive long guess streaks. Feed them back as rubric changes.
 
 ### IneG calibrations
 
-None yet.
+**2026-11-30, rubric at docs revision eddb617, dataset commit 847f416.** Scored
+`ineg-sample` (100 targets played at least twice, a third per band; 4 left out as named
+in the rubric text) with both phases, and compared each measure with each target's
+effort, averaged over its rounds. With 96 targets, |ρ| above about 0.20 is unlikely by
+chance. Effort: guesses and steps as a ratio to the game's median, restarts, and
+`(Yes)` plus near-word guesses.
+
+- **The rank phase predicts effort, modestly; the screen doesn't.** Rank points: ρ
+  +0.28 with guesses, +0.34 with steps, +0.40 with `(Yes)` and near-word guesses, and
+  +0.27 within bands. Screen points: +0.04, +0.11, +0.16, +0.00.
+- **It adds to the designers' band**, which on this sample barely tracks effort
+  (guesses +0.04, steps +0.08; +0.20 over all 533 targets).
+- **Foothold (D1) is the strongest single measure:** −0.38 with guesses, −0.43 with
+  steps. Built parts: +0.23 and +0.36. Far parts, exact wording (D3), open neighbors
+  (D4), and recognition (G1) show little or nothing on guesses and steps; D3 does
+  track the signal it was meant for, `(Yes)` and near-word guesses (+0.25).
+- **Spread between samples** (+0.19 with guesses) is a weak sign that borderline
+  prompts take more effort.
+- **Quality measures** aren't checked by effort; Q2 (aha neighbor) correlates +0.22
+  with guesses, as expected from near-misses.
+- **Simpler scores did better here:** (3 − D1) + built gave ρ +0.34 / +0.43 (guesses /
+  steps), and (3 − D1) alone +0.38 / +0.43, against +0.28 / +0.34 for the current
+  points. These were chosen after seeing the data, so they need checking on targets
+  not used to choose them. Weights are computed by code from stored replies, so
+  testing a new formula costs no calls.
+- **Routes look like people's:** the rubric's Main Concept was the most common human
+  first Main Concept for 51% of targets and was used in some round for 75%; 94% of
+  rounds placed one of the route's icons in their first step. Only 19% of predicted
+  neighbors were actually guessed.
+- **Levels run easy:** of 34 Black targets, the rank phase rated 8 easy, 20 medium, 5
+  hard, and 1 too hard.
+
+No rubric change yet. A 20-target trial before this sample pointed the other way on
+several measures, a reminder of how noisy small sets are.
 
 ## Backlog
 
