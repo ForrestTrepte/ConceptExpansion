@@ -39,21 +39,24 @@ PLAY = """# Test
   ```
 """
 
+# An invented round on one of our own prompts, in the converted IneG log format (never
+# copy rounds or base-game prompts from the dataset into committed files), plus the
+# rulebook's Bee example.
 INEG = """# IneG test
 
-### IneG card 1, Red: Toaster
+### IneG card 1, Red: Food truck
 - Clue-giver: human · Guessed: yes (step 3)
 - Clues:
   ```
-  ?g B12
-  > Umbrella
+  ?g C5
+  > Car
 
   -g all
   ?g A14
-  > Fork, Toast rack (Yes)
+  > Picnic, Trucker (Yes)
 
-  + E3
-  > Oven, Toaster (Correct)
+  + C5
+  > Diner, Food truck (Correct)
   ```
 
 ### IneG card 2, Blue: Bee
@@ -89,15 +92,15 @@ def test_ineg_effort_per_round_and_target(tmp_path: Path) -> None:
     log = tmp_path / "ineg-1.md"
     log.write_text(INEG)
     games = parse_log(log)
-    toaster = outcomes.round_effort(games[0])
-    assert (toaster.found, toaster.steps, toaster.guesses) == (True, 3, 5)
-    assert toaster.clues == 3 and toaster.restarts == 2  # ?g again, and a group cleared
-    assert toaster.yes == 1 and toaster.near == 1  # Toast rack: toast ~ toaster
-    assert toaster.main_concepts == ("B12", "A14") and toaster.first_step == ("B12",)
-    assert toaster.wrong == ("Umbrella", "Fork", "Toast rack", "Oven")
+    truck = outcomes.round_effort(games[0])
+    assert (truck.found, truck.steps, truck.guesses) == (True, 3, 5)
+    assert truck.clues == 3 and truck.restarts == 2  # ?g again, and a group cleared
+    assert truck.yes == 1 and truck.near == 1  # Trucker: truck ~ trucker
+    assert truck.main_concepts == ("C5", "A14") and truck.first_step == ("C5",)
+    assert truck.wrong == ("Car", "Picnic", "Trucker", "Diner")
     targets = outcomes.ineg_effort(games)
     # The game's median guesses is (5 + 1) / 2 = 3.
-    assert targets["Toaster"].guess_ratios == [5 / 3]
+    assert targets["Food truck"].guess_ratios == [5 / 3]
     assert targets["Bee"].row()["guess_ratio"] == "0.33"
     outcomes.write_ineg_effort(targets, tmp_path / "out")
     assert "| Red | 1 | 1 |" in (tmp_path / "out" / "effort.md").read_text()
