@@ -240,9 +240,12 @@ Newest at the bottom. Include the date and a one-line reason.
      Sloth and Rat race (both failed with model clues) came out medium. The model's own
      level matched the computed one in 14 of 15 samples. `first_guess` was sometimes a
      sentence, so its instruction was tightened and checked by code, and the rank pilot
-     re-recorded ($0.60; levels unchanged, every first guess now one guess). But all
-     three samples now give Rat race itself as the first guess, though it failed in
-     play: the new line "It may be the answer itself" may be nudging toward the answer.
+     re-recorded. A first version with "It may be the answer itself" and the example
+     "Turtle" gave Rat race as its own first guess in all 3 samples, so both were
+     removed and the rank pilot re-recorded again ($0.79): first guesses for Rat race
+     are now Horse race, Horse race, Rat race, and for Sloth Sloth, Sloth, Turtle (one
+     Sloth sample now easy). Each run moved the 5-hour window by 2 points, which fits
+     about 3% per $1.
    - **(d)** The `played` set, both phases (the pilot's calls replay free), then
      `eval played`. Estimate for the 47 new prompts: screen 47 calls ≈ $0.55, rank 141
      calls ≈ $5.10, about $5.70 in all, or roughly 17% of a 5-hour window (11–23%).

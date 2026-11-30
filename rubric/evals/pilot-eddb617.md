@@ -67,14 +67,14 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Measure | ρ outcome | AUC unsolved |
 |---|---|---|
 | level | – | 1.000 |
-| model_level | – | 1.000 |
+| model_level | – | 0.750 |
 | points | – | 1.000 |
 | d1_foothold (↓) | – | 0.000 |
 | built | – | 1.000 |
 | far | – | 0.500 |
 | d3_exact_wording | – | 0.750 |
 | g1_recognition (↓) | – | 0.500 |
-| spread | – | 0.500 |
+| spread | – | 0.750 |
 | open_neighbors | – | 0.500 |
 | quality | – | 0.500 |
 | q1_routes | – | 0.500 |
@@ -117,7 +117,7 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Lighthouse | tabletop | solved | 1 | easy |  |  |  |
 | Emoji | tabletop | skipped |  |  |  |  |  |
 | Once in a blue moon | tabletop | solved | 4 | medium |  |  |  |
-| Lego | tabletop | solved | 1 | medium | medium (2) | easy (0.67) | easy |
+| Lego | tabletop | solved | 1 | medium | medium (2) | easy (0.33) | easy |
 | Rain check | tabletop | failed | 3 | hard |  |  |  |
 | New Year's resolution | claude-clues | failed | 3 |  |  |  |  |
 | Frankenstein | claude-clues | solved | 1 |  |  |  |  |
@@ -137,7 +137,7 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Golden ticket | claude-clues | failed | 2 |  |  |  |  |
 | James Bond | claude-clues | failed | 5 |  |  |  |  |
 | The Sound of Music | claude-clues | failed | 3 |  |  |  |  |
-| Sloth | claude-clues | failed | 2 |  | medium (2) | medium (2) | medium |
+| Sloth | claude-clues | failed | 2 |  | medium (2) | medium (1.67) | easy |
 | Polar bear | claude-clues | solved | 2 |  |  |  |  |
 | Talk of the town | claude-clues | failed | 3 |  |  |  |  |
 | Mister Rogers | claude-clues | solved | 2 |  |  |  |  |

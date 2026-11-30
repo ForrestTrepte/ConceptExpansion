@@ -33,8 +33,8 @@ Fields:
   level).
 - `first_guess`: the one answer a person (not Claude) would most likely say first from
   the Main Concept plus the two or three most obvious icons of the best route. Write
-  only that guess, as a player would say it (e.g. "Turtle"): no explanation, no
-  alternatives, and not what they'd say after more clues. It may be the answer itself.
+  only that guess, as a player would say it: no explanation, no alternatives, and not
+  what they'd say after more clues.
 - `level`: your own overall level (too easy, easy, medium, hard, or too hard) from the
   first-guess test and the levels in practice, not from the points formula.
 
