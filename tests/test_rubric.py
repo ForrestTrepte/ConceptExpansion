@@ -271,3 +271,20 @@ def test_eval_ours_reports_tabletop_model_clued_and_named_apart() -> None:
     assert "| points | +1.00 | 1.000 | – |" in report  # only 3 rated: too few for rho
     assert "| hard |  | 1 |" in report  # C: predicted hard, failed
     assert "| Named\\* | tabletop | solved |" in report
+
+
+def test_eval_ineg_lists_targets_by_band_then_effort() -> None:
+    from outcomes import RoundEffort, TargetEffort
+
+    def target(name: str, band: str, ratio: float, main: str) -> TargetEffort:
+        r = RoundEffort(name, band, "g", True, 2, 4, 3, 0, 0, 0, (main,), (main,), ())
+        return TargetEffort(name, band, [r], [ratio], [ratio])
+
+    targets = {"A": target("A", "Red", 0.5, "B8"), "B": target("B", "Blue", 1.0, "A4"),
+               "C": target("C", "Red", 2.0, "B8"), "D": target("D", "Black", 1.5, "C2")}
+    run = fake_run({p: ("medium", 2) for p in "ABCD"}, [])
+    run["set"], run["prompts"] = "ineg-sample", list("ABCD")
+    report = rubric_eval.eval_ineg({"rank": run}, targets)
+    rows = [line for line in report.splitlines() if line[:4] in ("| A ", "| B ", "| C ", "| D ")]
+    assert [r[2] for r in rows] == ["B", "C", "A", "D"]  # Blue; Red by effort; Black
+    assert rows[1].startswith("| C | Red | 1 | 1.00 | 2.00 | 2.00 | medium (2) | medium | 0 | B8 | B8 |")

@@ -330,7 +330,48 @@ def eval_ineg(runs: dict[str, dict[str, Any]], targets: dict[str, TargetEffort])
         out.append("")
         if phase == "rank":
             out += route_checks(run, targets, set(feats))
+    out += target_table(runs, targets, named)
     return "\n".join(out)
+
+
+def target_table(runs: dict[str, dict[str, Any]], targets: dict[str, TargetEffort],
+                 named: set[str]) -> list[str]:
+    """One row per scored target, by band, then from the most effort to the least (guess
+    ratio), so the rubric's biggest misses are easy to find. Private: it names targets."""
+    phases = [ph for ph in PHASES if ph in runs]
+    by_phase = {ph: {r["prompt"]: r for r in runs[ph]["results"]} for ph in phases}
+    scored = [p for p in runs[phases[-1]]["prompts"] if p in targets]
+    bands = ("Blue", "Red", "Black")
+    scored.sort(key=lambda p: (bands.index(targets[p].band), -statistics.mean(targets[p].guess_ratios)))
+    out = ["## Targets", "",
+           "\\* named in the rubric text (left out of the statistics). Human `?g`: the most"
+           " common first Main Concept over the target's rounds.", "",
+           "| Target | Band | Rounds | Found | Guess ratio | Step ratio | "
+           + " | ".join(f"{ph} level (points)" for ph in phases)
+           + " | Model's level | Spread | Rubric `?g` | Human `?g` |",
+           "|---|---|---|---|---|---|" + "---|" * len(phases) + "---|---|---|---|"]
+    for p in scored:
+        t = targets[p]
+        cells = []
+        for ph in phases:
+            s = by_phase[ph].get(p, {}).get("summary", {})
+            cells.append("" if not s or s.get("error") else f"{s['level']} ({s['points']})")
+        last = by_phase[phases[-1]][p]
+        s = last["summary"]
+        scores = [x["score"] for x in last["samples"] if x["score"]]
+        key = "route" if scores and "route" in scores[0] else ""
+        mains = Counter(x["route"]["main_concept"] if key else x["main_concept"] for x in scores)
+        humans = Counter(r.main_concepts[0] for r in t.rounds if r.main_concepts)
+        star = "\\*" if p in named else ""
+        out.append(
+            f"| {p}{star} | {t.band} | {len(t.rounds)} | {t.found_rate:.2f} |"
+            f" {statistics.mean(t.guess_ratios):.2f} | {statistics.mean(t.step_ratios):.2f} | "
+            + " | ".join(cells)
+            + f" | {s.get('model_level', '')} | {s.get('spread', '')} |"
+            f" {mains.most_common(1)[0][0] if mains else ''} |"
+            f" {humans.most_common(1)[0][0] if humans else ''} |"
+        )
+    return out + [""]
 
 
 def route_checks(run: dict[str, Any], targets: dict[str, TargetEffort], keep: set[str]) -> list[str]:
