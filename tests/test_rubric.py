@@ -288,3 +288,9 @@ def test_eval_ineg_lists_targets_by_band_then_effort() -> None:
     rows = [line for line in report.splitlines() if line[:4] in ("| A ", "| B ", "| C ", "| D ")]
     assert [r[2] for r in rows] == ["B", "C", "A", "D"]  # Blue; Red by effort; Black
     assert rows[1].startswith("| C | Red | 1 | 1.00 | 2.00 | 2.00 | medium (2) | medium | 0 | B8 | B8 |")
+
+
+def test_evals_index_links_our_reports_and_the_private_ones(tmp_path: Path) -> None:
+    md = rubric_eval.index_markdown([tmp_path / "played-abc1234.md"], [tmp_path / "ineg-sample-abc1234.md"])
+    assert "| [played-abc1234.md](played-abc1234.md) | `played`: every prompt" in md
+    assert "(../../private/ineg-concept/rubric/evals/ineg-sample-abc1234.md)" in md

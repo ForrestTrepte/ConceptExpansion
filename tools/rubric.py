@@ -684,6 +684,9 @@ def cmd_all() -> int:
     for path in paths:
         old = json.loads(path.read_text(encoding="utf-8"))
         status |= cmd_score(old["set"], old["phase"], old["docs_rev"], 0.0, 3, old["prompts"])
+    from rubric_eval import write_index
+
+    write_index()
     return status
 
 

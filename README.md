@@ -106,7 +106,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/rubric.py preview <prompt>` | Prints the rubric request for a prompt (no call) | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
 | `uv run python tools/rubric.py score <set> --phase screen\|rank` | Scores a set of prompts with the clueability rubric, replaying from the cache | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
 | `uv run python tools/rubric.py all` | Rewrites the outcome tables and replays every rubric run | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
-| `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
+| `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 | `uv run python tools/cards.py pdf` | Builds `output/cards.pdf` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 

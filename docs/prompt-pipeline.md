@@ -129,7 +129,8 @@ kind, result, steps, time, ratings, and the band it was played in. For correlati
 result is ordered solved in 1 step < solved < failed < skipped. The IneG effort table
 (see below) goes to `private/ineg-concept/rubric/effort.csv`. `rubric.py eval <set>`
 compares a set's runs (at the newest docs revision, or `--rev`) with these tables and
-writes a report to `rubric/evals/` (IneG: `private/ineg-concept/rubric/evals/`).
+writes a report to `rubric/evals/` (IneG: `private/ineg-concept/rubric/evals/`), and
+rewrites the index of both, [rubric/evals/README.md](../rubric/evals/README.md).
 
 Questions to answer each round:
 
