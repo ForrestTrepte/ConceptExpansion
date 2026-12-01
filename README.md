@@ -216,6 +216,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-11-28 | Evaluation orders our results as solved in 1 step < solved < failed < skipped, and IneG effort as ratios to each game's median. `ineg-sample` is 33/33/34 per band from targets played at least twice, in a fixed hash order. The pilot set is 5 played prompts the rubric doesn't name (Lego, Drone, Hospital, Sloth, Rat race) | Routine choices: one ordinal outcome for rank correlations; per-game ratios offset table size; repeat plays average out noise; the pilot should test unprimed scoring |
 | 2026-11-30 | Upgrade to llmemo v0.3.0: the cache was converted to entry format 2 (old entries keep their IDs, so runs and ledger rows still match), new entries get random IDs, logs show only calls that reach a backend (`log_calls="misses"`), and recording runs of `simplay.py` and `rubric.py` write usage readings to the ledger at their start and end | Random IDs keep the committed ledger from confirming guesses about private (IneG) requests; the readings measure runs against the Pro limits without manual `/usage` checks |
 | 2026-11-30 | Round 1 (cards 19–21, content v0.2) was chosen by reading, without rubric scores, as a dry run of the playtest loop: approved prompts that no logged game has used, not named in the rubric text, off cards 5–6, with no pictured part. They cover the IneG findings: weak-foothold concepts, literal idioms whose exact words must be found, famous people and landmarks, titles, and built-part objects. Printed from a copy of the CSV holding only those cards, since the other cards are unbalanced | Game night came before the pool could be scored; tabletop results on prompts the rubric doesn't name are the evidence calibration lacks |
+| 2026-11-30 | Card size 60.5 × 85.9 mm confirmed: the round 1 cards, hand-cut, fit standard MTG sleeves | First print at that size, checked at game night |
 
 ## Next steps
 
@@ -279,25 +280,26 @@ Newest at the bottom. Include the date and a one-line reason.
      second sample of about 100 targets with the same rubric (about $9.50, about 34% of
      a 5-hour window), or all remaining 433 (rank only, 3 samples: about $47, about 165%
      of a 5-hour window and 19% of the week, over several windows). Either way, drop the
-     screen phase for IneG.
+     screen phase for IneG. Owner, 2026-12-01: finish the round 1 playtest (next step 2)
+     before resuming this.
    - **(f)** Write the findings ("IneG calibrations" in the pipeline doc), revise the
      rubric, and only then score the pool.
-2. **Round 1 playtest (cards 19–21, v0.2), game night 2026-11-30.** Selected and
-   printed (`output/cards-19-21.pdf`, `output/scoresheet-19-21.pdf`; to rebuild, run
-   `cards.py pdf --cards 19-21` on a copy of `data/prompts.csv` with only those cards,
-   since `check` fails on the unbalanced cards). After the session: turn the score sheet
-   and board photos into `playtests/2026-11-30-tabletop.md`, then score cards 19–21 with
-   the rubric (a new `round1` set, rank phase) and evaluate them as honest tabletop
-   evidence. Still to do for later rounds: track who has seen what (`- Players:` lines
-   in text-playtest logs, `simplay.py play` writing one, a per-player listing), and
-   score the pool before selecting.
-3. **Test print at the new size.** Round 1's cards are the first printed at this size:
-   check them at game night. Otherwise, once the cards are rebalanced, print
-   `output/cards.pdf` (run `uv run python tools/cards.py pdf`) at 100% scale. The cards are
-   now 60.5 × 85.9 mm, which hasn't been printed yet. Cut out a few cards and check
-   that they slide into MTG sleeves and the text is easy to read. Adjust the layout in
-   `tools/cards.py` if needed.
-4. **Repeat the loop** (score, select 27, playtest, evaluate, revise) toward about 25
+2. **Round 1 playtest (cards 19–21, v0.2).** Printed (`output/cards-19-21.pdf`,
+   `output/scoresheet-19-21.pdf`; to rebuild, run `cards.py pdf --cards 19-21` on a copy
+   of `data/prompts.csv` with only those cards, since `check` fails on the unbalanced
+   cards). The owner is a player, so don't reveal unplayed prompts (see CLAUDE.md,
+   "Printed rounds").
+   - **2026-11-30:** the 18 Blue and Red prompts were played; every one was solved
+     without much effort. Next: log them in `playtests/2026-11-30-tabletop.md` from the
+     score sheet and board photos (a new conversation). If Red was rated mostly *easy*,
+     the Red band is too easy; that's a result, not a failed test.
+   - **Next week:** play the 9 Black prompts and log them in that day's log.
+   - **Then:** score all 27 with the rubric (a new `round1` set, rank phase, one run),
+     evaluate them as honest tabletop evidence, and resume step 1 (e).
+   - Still to do for later rounds: track who has seen what (`- Players:` lines in
+     text-playtest logs, `simplay.py play` writing one, a per-player listing), and score
+     the pool before selecting.
+3. **Repeat the loop** (score, select 27, playtest, evaluate, revise) toward about 25
    playtest-tested cards, then 100. After a couple of rounds, publish an alpha on BGG
    for feedback and outside playtesters.
 

@@ -61,6 +61,14 @@ pinned commit, `docs_rev` in the run file, so a run keeps replaying after the do
 change; recording refuses uncommitted changes to them. Run files are named
 `<set>-<phase>-<rev>` after that commit.
 
+The rules text and the phase instructions (`tools/sim_prompts/rules.md`,
+`tools/rubric_prompts/`) are *not* pinned: editing them changes every request, so
+existing runs stop replaying (`rubric.py all` fails on a cache miss) until they're
+re-recorded. Change them only when you mean to re-score, and include the cost in the
+estimate. Keep examples out of the instructions: in the pilot, an example guess and the
+line "It may be the answer itself" pulled `first_guess` toward the answer (one prompt
+named itself in all 3 samples); without them, its first guesses were near-misses.
+
 **What code works out.** The model scores G1–G3, G6, D1–D4, Q1–Q4, whether one icon
 gives the answer away, a first guess, and its own level. Code checks every grid code
 (an invalid reply is retried, up to 3 tries, with the reason), and computes G4, part

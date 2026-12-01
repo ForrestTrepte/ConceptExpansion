@@ -38,9 +38,17 @@ contributor, put it in README.md or a linked doc in `docs/` instead.
   borrowed prompt only when it is clearly better, and record its source and license.
 - The IneG/concept dataset (base-game rounds in `private/ineg-concept/`) is for rubric
   calibration only. Follow [docs/prompt-pipeline.md](docs/prompt-pipeline.md#the-inegconcept-dataset),
-  and don't read it while drafting prompts.
+  and don't read it while drafting prompts. Never base test fixtures, examples, or
+  docs on its rounds or targets: invent rounds on our own prompts instead.
 - Do not commit any base-game prompt list. If the user provides one for duplicate
   checks, keep it out of git (gitignored or in the scratchpad).
+
+## Printed rounds
+
+- The owner plays in the tabletop rounds. Until a printed card has been fully played,
+  don't show its unplayed prompts in replies, file names, or summaries, and don't score
+  it with the rubric (run files and reports name every prompt). Name only prompts
+  already played. Round 1 (cards 19–21): Blue and Red played 2026-11-30; Black not yet.
 
 ## Text playtests
 
