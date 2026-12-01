@@ -282,8 +282,8 @@ Newest at the bottom. Include the date and a one-line reason.
      of a 5-hour window and 19% of the week, over several windows). Either way, drop the
      screen phase for IneG. Owner, 2026-12-01: finish the round 1 playtest (next step 2)
      before resuming this.
-   - **(f)** Write the findings ("IneG calibrations" in the pipeline doc), revise the
-     rubric, and only then score the pool.
+   - **(f)** Revise the rubric (next step 3), record the findings under "IneG
+     calibrations" in the pipeline doc, and only then score the pool.
 2. **Round 1 playtest (cards 19–21, v0.2).** Printed (`output/cards-19-21.pdf`,
    `output/scoresheet-19-21.pdf`; to rebuild, run `cards.py pdf --cards 19-21` on a copy
    of `data/prompts.csv` with only those cards, since `check` fails on the unbalanced
@@ -299,7 +299,41 @@ Newest at the bottom. Include the date and a one-line reason.
    - Still to do for later rounds: track who has seen what (`- Players:` lines in
      text-playtest logs, `simplay.py play` writing one, a per-player listing), and score
      the pool before selecting.
-3. **Repeat the loop** (score, select 27, playtest, evaluate, revise) toward about 25
+3. **Proposed (2026-12-01): a new rubric version with examples nobody has played, and
+   the revised formula.** 21 of the 52 played prompts are rubric examples, including 12
+   of the 16 tabletop games, so they aren't evidence. Replacing them would make about 43
+   tabletop prompts honest evidence (16 plus round 1's 27).
+   - **Examples:** take them from a small reserved list of prompts that never go on
+     cards (kept out of `data/prompts.csv`, or marked as rubric examples), so future
+     rounds don't have to avoid them. Never use IneG targets (the rubric is committed).
+     Explain the reasoning instead of stating play results ("skipped", "failed"), and
+     remove paraphrased hints too (a lesson about routes to "self" still points at
+     *Selfie*); the named-prompt check only matches exact words.
+   - **Formula:** include the revised points formula, e.g. (3 − D1) + built (step 1
+     (e)). It's computed by code, so both versions' stored replies can be scored with
+     either formula for free, which keeps the two effects apart.
+   - **Measure:** re-score the IneG sample (96 targets) and all 52 played prompts, rank
+     phase only, and compare old and new on each target. On IneG the current version
+     has ρ +0.28 (guesses) and +0.34 (steps); a paired comparison can detect
+     differences of about 0.1. Switch if the new version is about as good. Estimate:
+     about 444 calls, about $16, about 56% of a 5-hour window and 6% of the week.
+4. **Proposed (2026-12-01): check simulation against IneG.** Simulated guessers were
+   set aside on 44 games with only solved / failed outcomes. IneG has 1,110 rounds with
+   every human clue and guess, so the model can be compared step by step: steps to
+   solve, and overlap between its guesses and people's at each step.
+   - **(a) Model guesser on human clues** (`human-clues` mode on IneG rounds): does it
+     read human clues like people? Start with the IneG sample's 283 rounds (Haiku
+     guesser, Sonnet judge: about $6–7, about 25% of a 5-hour window; all 1,110 rounds
+     about $25). Set the pass mark before running, e.g. ρ ≥ 0.3 between model and human
+     steps per round.
+   - **(b) Model clue-giver and guesser** (`model-clues` on IneG targets), compared
+     with human effort per target: the version that could help screen our pool, which
+     has no human clues. Only if (a) passes, and only if it adds to the rubric's
+     ρ ≈ 0.3. Roughly $30–60 for 96 targets.
+   - **Engineering first:** `simplay.py` needs the routing `rubric.py` has for IneG: the
+     private cache, and specs and runs in `private/`, since specs name prompts; labels
+     and tags must never name targets.
+5. **Repeat the loop** (score, select 27, playtest, evaluate, revise) toward about 25
    playtest-tested cards, then 100. After a couple of rounds, publish an alpha on BGG
    for feedback and outside playtesters.
 
