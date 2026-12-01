@@ -215,6 +215,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-11-28 | The rank reply adds "one icon gives it away" (for the *too easy* level) and the first guess; G1 at 3 of 5 passes only for a hard level | Code can't compute *too easy* otherwise; the first guess makes the first-guess test checkable; the G1 rule names Blue and Red as needing 4 |
 | 2026-11-28 | Evaluation orders our results as solved in 1 step < solved < failed < skipped, and IneG effort as ratios to each game's median. `ineg-sample` is 33/33/34 per band from targets played at least twice, in a fixed hash order. The pilot set is 5 played prompts the rubric doesn't name (Lego, Drone, Hospital, Sloth, Rat race) | Routine choices: one ordinal outcome for rank correlations; per-game ratios offset table size; repeat plays average out noise; the pilot should test unprimed scoring |
 | 2026-11-30 | Upgrade to llmemo v0.3.0: the cache was converted to entry format 2 (old entries keep their IDs, so runs and ledger rows still match), new entries get random IDs, logs show only calls that reach a backend (`log_calls="misses"`), and recording runs of `simplay.py` and `rubric.py` write usage readings to the ledger at their start and end | Random IDs keep the committed ledger from confirming guesses about private (IneG) requests; the readings measure runs against the Pro limits without manual `/usage` checks |
+| 2026-11-30 | Round 1 (cards 19–21, content v0.2) was chosen by reading, without rubric scores, as a dry run of the playtest loop: approved prompts that no logged game has used, not named in the rubric text, off cards 5–6, with no pictured part. They cover the IneG findings: weak-foothold concepts, literal idioms whose exact words must be found, famous people and landmarks, titles, and built-part objects. Printed from a copy of the CSV holding only those cards, since the other cards are unbalanced | Game night came before the pool could be scored; tabletop results on prompts the rubric doesn't name are the evidence calibration lacks |
 
 ## Next steps
 
@@ -281,17 +282,17 @@ Newest at the bottom. Include the date and a one-line reason.
      screen phase for IneG.
    - **(f)** Write the findings ("IneG calibrations" in the pipeline doc), revise the
      rubric, and only then score the pool.
-2. **Select round 1: 3 cards, 27 prompts** the group hasn't seen (they've seen cards
-   5–6), about 2/3 best candidates and 1/3 to learn from. This replaces the old plan
-   to reassemble cards 1–18: prompts on those cards are candidates like any other,
-   and the tabletop re-banding and pictured-elements notes (Taco, Popcorn, Snail,
-   Statue of Liberty; "Compounds to re-band" in
-   [docs/pictured-elements.md](docs/pictured-elements.md)) feed into the scores. Print
-   a score sheet (`tools/scoresheet.py`). Bump `data/VERSION` when the cards change.
-   First, track who has seen what: add `- Players:` lines to the text-playtest logs,
-   have `simplay.py play` write one (guesser Forrest), and add a listing of the
-   prompts each player has clued or guessed, so selection can exclude them.
-3. **Test print at the new size.** Once the cards are rebalanced, print
+2. **Round 1 playtest (cards 19–21, v0.2), game night 2026-11-30.** Selected and
+   printed (`output/cards-19-21.pdf`, `output/scoresheet-19-21.pdf`; to rebuild, run
+   `cards.py pdf --cards 19-21` on a copy of `data/prompts.csv` with only those cards,
+   since `check` fails on the unbalanced cards). After the session: turn the score sheet
+   and board photos into `playtests/2026-11-30-tabletop.md`, then score cards 19–21 with
+   the rubric (a new `round1` set, rank phase) and evaluate them as honest tabletop
+   evidence. Still to do for later rounds: track who has seen what (`- Players:` lines
+   in text-playtest logs, `simplay.py play` writing one, a per-player listing), and
+   score the pool before selecting.
+3. **Test print at the new size.** Round 1's cards are the first printed at this size:
+   check them at game night. Otherwise, once the cards are rebalanced, print
    `output/cards.pdf` (run `uv run python tools/cards.py pdf`) at 100% scale. The cards are
    now 60.5 × 85.9 mm, which hasn't been printed yet. Cut out a few cards and check
    that they slide into MTG sleeves and the text is easy to read. Adjust the layout in
