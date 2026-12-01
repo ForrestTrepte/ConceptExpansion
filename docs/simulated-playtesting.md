@@ -184,6 +184,14 @@ aliases such as `sonnet`).
     reset time, so the change across a run, divided by the run's cost, gives "% of
     usage per $". The readings cover the whole account, so other use at the same time
     counts too. A run that only replays takes no readings.
+  - **Current rates (2026-11-30):** about **3.5% of the 5-hour window** and **0.4% of
+    the week per $1** API-equivalent, so a full 5-hour window is about $28 and a week
+    about $250. Measured by hand from the readings of the rubric runs (README, next step
+    1 (c)–(e); about $17 of calls). The weekly figure rests on only a few points of
+    change. Pro has a 5-hour and a weekly window, no daily one. A proposed llmemo
+    feature (`llmemo usage`) will compute these from the ledger; until then, update
+    them after a recording run of a few dollars or more, skipping any window that
+    reset during the run (its `resetsAt` changed).
   - **Speed:** the smoke call (Haiku, structured output) took 14 s. Structured output
     costs the CLI an extra turn. A game of about 12 calls may take a few minutes, so run
     games in parallel with `Cache.acall`, and compare plain-text replies if that's too
