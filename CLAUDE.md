@@ -79,9 +79,9 @@ Follow [docs/playtesting.md](docs/playtesting.md). Agent-specific rules:
   estimate and wait for approval: the number of calls by model and role, the expected
   cost (from past per-call costs for that model and role in `llm-spend/`, or the last
   pilot), and the `spend_limit` you'll set. Also give it as shares of the owner's Claude
-  Pro limits (5-hour and weekly windows), from the current rates in
-  [docs/simulated-playtesting.md](docs/simulated-playtesting.md#backends), and update
-  those rates after a recording run of a few dollars or more.
+  Pro limits (5-hour and weekly windows), using the rates from `uv run llmemo limits`
+  (see [docs/simulated-playtesting.md](docs/simulated-playtesting.md#backends)). Run it
+  before the estimate, so the rates include every recorded run.
 
 ## Python
 

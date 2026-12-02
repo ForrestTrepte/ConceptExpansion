@@ -107,6 +107,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/rubric.py score <set> --phase screen\|rank` | Scores a set of prompts with the clueability rubric, replaying from the cache | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
 | `uv run python tools/rubric.py all` | Rewrites the outcome tables and replays every rubric run | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
+| `uv run llmemo limits` | How much of the Claude Pro 5-hour and weekly windows $1 of API-equivalent calls uses, and how much is left now, from the ledger | [simulated-playtesting.md](docs/simulated-playtesting.md#backends) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 | `uv run python tools/cards.py pdf` | Builds `output/cards.pdf` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 
@@ -217,6 +218,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-11-30 | Upgrade to llmemo v0.3.0: the cache was converted to entry format 2 (old entries keep their IDs, so runs and ledger rows still match), new entries get random IDs, logs show only calls that reach a backend (`log_calls="misses"`), and recording runs of `simplay.py` and `rubric.py` write usage readings to the ledger at their start and end | Random IDs keep the committed ledger from confirming guesses about private (IneG) requests; the readings measure runs against the Pro limits without manual `/usage` checks |
 | 2026-11-30 | Round 1 (cards 19–21, content v0.2) was chosen by reading, without rubric scores, as a dry run of the playtest loop: approved prompts that no logged game has used, not named in the rubric text, off cards 5–6, with no pictured part. They cover the IneG findings: weak-foothold concepts, literal idioms whose exact words must be found, famous people and landmarks, titles, and built-part objects. Printed from a copy of the CSV holding only those cards, since the other cards are unbalanced | Game night came before the pool could be scored; tabletop results on prompts the rubric doesn't name are the evidence calibration lacks |
 | 2026-11-30 | Card size 60.5 × 85.9 mm confirmed: the round 1 cards, hand-cut, fit standard MTG sleeves | First print at that size, checked at game night |
+| 2026-12-02 | Upgrade to llmemo v0.4.0. Estimates of Pro usage come from `uv run llmemo limits`, which computes % per $1 from the ledger's readings and calls (5-hour window 3.37%, week 0.35% on 2026-12-02) | Replaces hand-computed rates; the figures stay current as runs are recorded |
 
 ## Next steps
 
