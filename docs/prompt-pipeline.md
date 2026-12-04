@@ -40,16 +40,47 @@ breaks clueability into separate measurements (foothold, parts and their distanc
 the icons, exact wording, neighbors, routes, fun) rather than a single opinion, so each
 measurement can be checked against playtest results.
 
-A script will apply the rubric to every candidate through llmemo (cached, so a rubric
-change re-scores at a known cost and unchanged prompts replay free). It runs in two
-phases to keep the cost down on the ~650-prompt pool:
+`tools/rubric.py` applies the rubric through llmemo (cached, so a rubric change
+re-scores at a known cost and unchanged prompts replay free). It runs in two phases to
+keep the cost down on the ~780-prompt pool:
 
-- **Screen** (a cheaper model and a short prompt): the measures that rule prompts out:
-  familiarity, foothold, far parts, exact-wording traps, pictured on the board,
-  family-friendly. Clear failures are marked `rejected` with the reason.
-- **Rank** (a stronger model, the full rubric, 2–3 samples per prompt): routes,
-  neighbors, and fun for the prompts that pass. Disagreement between samples is
-  itself a signal that a prompt is borderline.
+- **Screen** (Sonnet, low effort, 1 sample): the measures that rule prompts out:
+  the gates, foothold, the parts' ratings, and exact wording. Its points leave out
+  neighbors, so they're a lower bound. Clear failures are marked `rejected` with the
+  reason.
+- **Rank** (Opus, high effort, 3 samples per prompt): the full rubric, with the best
+  route's icons, neighbors, and fun. Disagreement between samples (the `spread` of
+  levels) is itself a signal that a prompt is borderline.
+
+**What the model sees.** The system text is the game rules
+(`tools/sim_prompts/rules.md`), the rubric (from "Clueability rubric" through "Levels in
+practice"), the `list` board reference, and the phase's instructions
+(`tools/rubric_prompts/`). The message is only the prompt, never its `notes` or a
+logged route. The three docs (rubric, board icons, pictured elements) are read at one
+pinned commit, `docs_rev` in the run file, so a run keeps replaying after the docs
+change; recording refuses uncommitted changes to them. Run files are named
+`<set>-<phase>-<rev>` after that commit.
+
+The rules text and the phase instructions (`tools/sim_prompts/rules.md`,
+`tools/rubric_prompts/`) are *not* pinned: editing them changes every request, so
+existing runs stop replaying (`rubric.py all` fails on a cache miss) until they're
+re-recorded. Change them only when you mean to re-score, and include the cost in the
+estimate. Keep examples out of the instructions: in the pilot, an example guess and the
+line "It may be the answer itself" pulled `first_guess` toward the answer (one prompt
+named itself in all 3 samples); without them, its first guesses were near-misses.
+
+**What code works out.** The model scores G1–G3, G6, D1–D4, Q1–Q4, whether one icon
+gives the answer away, a first guess, and its own level. Code checks every grid code
+(an invalid reply is retried, up to 3 tries, with the reason), and computes G4, part
+counts, points, the level, and quality. G1 at 3 of 5 passes only for a hard level. Per
+prompt, the summary is the median level over samples, the mean points, and the gates
+most samples failed.
+
+**Sets.** `played` (prompts with human guessers), `pilot` (5 of them, none named in the
+rubric), `ineg-sample` (33/33/34 IneG targets per band, from those played at least
+twice, in a fixed hash order), `ineg-trial` (its first 7/7/6, so a subset), `ineg` (all 533), and `pool` (every prompt in
+`data/prompts.csv` that isn't rejected). Our runs go to `rubric/runs/` (committed);
+IneG runs, effort tables, and evaluations go to `private/ineg-concept/rubric/`.
 
 An AI session reviews the results, especially borderline prompts, and assembles cards.
 The script's output is evidence, not the final word.
@@ -58,6 +89,9 @@ The script's output is evidence, not the final word.
 
 - **27 prompts on 3 cards**, balanced as in
   [prompt-guidelines.md](prompt-guidelines.md#building-cards-from-the-pool).
+- **No overlapping prompts.** Run `tools/overlap.py` on the round's cards against
+  the cards of earlier rounds, and swap out flagged candidates (see
+  [data-and-printing.md](data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv)).
 - **Only prompts the guessers haven't seen.** A player has seen a prompt if they
   clued or guessed it in a logged game. So far that's cards 5 and 6 for the group
   (tabletop 2026-11-16), plus, for Forrest, the text playtests and every `play` game.
@@ -99,6 +133,15 @@ time, and the group's difficulty and interest ratings.
   accident; that only makes the honest set smaller. The board reference isn't
   searched: prompts named there (such as pictured elements) are part of the board,
   not examples.
+
+**The outcome tables.** `rubric.py outcomes` (also run by `all`) writes
+[rubric/outcomes.md](../rubric/outcomes.md): every game with human guessers, with its
+kind, result, steps, time, ratings, and the band it was played in. For correlations the
+result is ordered solved in 1 step < solved < failed < skipped. The IneG effort table
+(see below) goes to `private/ineg-concept/rubric/effort.csv`. `rubric.py eval <set>`
+compares a set's runs (at the newest docs revision, or `--rev`) with these tables and
+writes a report to `rubric/evals/` (IneG: `private/ineg-concept/rubric/evals/`), and
+rewrites the index of both, [rubric/evals/README.md](../rubric/evals/README.md).
 
 Questions to answer each round:
 
@@ -157,8 +200,11 @@ the owner licenses it commercially later.
 - Using the data itself to score our prompts: lookups, similarity to IneG items, or
   any model trained on IneG items. Our prompts are scored only by the rubric.
 - Committed llmemo caches holding IneG calls. Scoring IneG items through llmemo
-  uses its own cache, `private/ineg-concept/cache/`, and labels and variants (which
-  go into the committed `llm-spend/` ledger) never name items. Redacting request
+  uses its own cache, `private/ineg-concept/cache/`, and labels, variants, and
+  usage-reading sources (which go into the committed `llm-spend/` ledger) never name
+  items. Since llmemo 0.3.0, ledger rows carry random entry IDs, stored only in the
+  entries, so without the private repo the public ledger can't be traced to a request
+  or checked against a guessed one. With it, `Cache.find` looks up any row's entry. Redacting request
   texts so entries could go in the public cache was considered and rejected: replies
   would still describe the items, a hash can be confirmed by hashing a guessed prompt
   with the public rubric, and numbers-only replies would lose the reasoning.
@@ -259,6 +305,13 @@ cover about 550 targets):
 - guesses marked `(Yes)` and guesses sharing words with the target before the
   `(Correct)` one: guessers who had the idea but not the words.
 
+`tools/outcomes.py` computes these per round and per target (533 targets): guesses and
+steps also as a ratio to their game's median, restarts as the `?g` pawn placed again
+plus groups cleared, and near-word guesses as sharing a content word with the target
+(or a 4+ letter prefix: *toast* ~ *toaster*). Effort rises with the band: mean guesses
+per target 8.3 (Blue), 12.7 (Red), 17.6 (Black); ratio to the game's median 1.20,
+1.51, 1.76.
+
 **Each measure against its own signal**, not just the total:
 
 | Measure | IneG signal to check it against |
@@ -297,7 +350,40 @@ prompts drive long guess streaks. Feed them back as rubric changes.
 
 ### IneG calibrations
 
-None yet.
+**2026-11-30, rubric at docs revision eddb617, dataset commit 847f416.** Scored
+`ineg-sample` (100 targets played at least twice, a third per band; 4 left out as named
+in the rubric text) with both phases, and compared each measure with each target's
+effort, averaged over its rounds. With 96 targets, |ρ| above about 0.20 is unlikely by
+chance. Effort: guesses and steps as a ratio to the game's median, restarts, and
+`(Yes)` plus near-word guesses.
+
+- **The rank phase predicts effort, modestly; the screen doesn't.** Rank points: ρ
+  +0.28 with guesses, +0.34 with steps, +0.40 with `(Yes)` and near-word guesses, and
+  +0.27 within bands. Screen points: +0.04, +0.11, +0.16, +0.00.
+- **It adds to the designers' band**, which on this sample barely tracks effort
+  (guesses +0.04, steps +0.08; +0.20 over all 533 targets).
+- **Foothold (D1) is the strongest single measure:** −0.38 with guesses, −0.43 with
+  steps. Built parts: +0.23 and +0.36. Far parts, exact wording (D3), open neighbors
+  (D4), and recognition (G1) show little or nothing on guesses and steps; D3 does
+  track the signal it was meant for, `(Yes)` and near-word guesses (+0.25).
+- **Spread between samples** (+0.19 with guesses) is a weak sign that borderline
+  prompts take more effort.
+- **Quality measures** aren't checked by effort; Q2 (aha neighbor) correlates +0.22
+  with guesses, as expected from near-misses.
+- **Simpler scores did better here:** (3 − D1) + built gave ρ +0.34 / +0.43 (guesses /
+  steps), and (3 − D1) alone +0.38 / +0.43, against +0.28 / +0.34 for the current
+  points. These were chosen after seeing the data, so they need checking on targets
+  not used to choose them. Weights are computed by code from stored replies, so
+  testing a new formula costs no calls.
+- **Routes look like people's:** the rubric's Main Concept was the most common human
+  first Main Concept for 51% of targets and was used in some round for 75%; 94% of
+  rounds placed one of the route's icons in their first step. Only 19% of predicted
+  neighbors were actually guessed.
+- **Levels run easy:** of 34 Black targets, the rank phase rated 8 easy, 20 medium, 5
+  hard, and 1 too hard.
+
+No rubric change yet. A 20-target trial before this sample pointed the other way on
+several measures, a reminder of how noisy small sets are.
 
 ## Backlog
 

@@ -44,10 +44,50 @@ or moving prompts between cards or bands). Don't bump it for layout or other
 cosmetic changes, or for edits that only touch the unassigned pool. Versions 0.x are
 playtest decks; the first public release will be 1.0.
 
+## Overlapping prompts: `data/overlap-reviewed.csv`
+
+Prompts may not overlap: strictly within a round, more loosely across the deck (see
+[Building cards from the pool](prompt-guidelines.md#building-cards-from-the-pool)).
+When a round is selected, check its cards against each other and against the cards of
+earlier rounds:
+
+```sh
+uv run python tools/overlap.py --cards 22-24 --against 19-21
+```
+
+It lists the pairs code flags as possible overlaps:
+
+- **Within the round:** a shared key word (plurals count, and a word inside a compound:
+  *Bat*, *Batman*), or routes that share at least 3 icons and most of their weight.
+- **Against earlier rounds:** only an exact shared word or a very strong route
+  overlap.
+
+A prompt's route is read from its `Clue:` and `Hard:` notes plus every icon used in its
+logged games, so a played prompt is checked against how it was really clued. Rarer
+icons weigh more.
+
+The session selecting the round swaps out a flagged candidate rather than asking, since
+the pool is large. A decision is recorded only when someone wants to keep both prompts
+of a flagged pair (`ok`) or confirms a conflict found in play (`conflict`). The output
+names prompts, so the owner, who plays in the rounds, shouldn't run it on cards that
+haven't been played.
+
+| Column | Meaning |
+|---|---|
+| `prompt_a`, `prompt_b` | The two prompts, as in `prompts.csv` (order doesn't matter) |
+| `decision` | `ok` (both may be in the deck) or `conflict` (only one may be on a card) |
+| `date` | When it was decided |
+| `note` | Why, briefly |
+
+Reviewed pairs aren't flagged again, and `cards.py check` fails if both prompts of a
+`conflict` are on cards. Cards from before the playtest loop (1–18) aren't checked
+until a round selects their prompts again.
+
 ## Commands
 
 ```sh
 uv run python tools/cards.py check                  # validate data/prompts.csv
+uv run python tools/overlap.py --cards 22-24 --against 19-21  # possible overlaps in a round
 uv run python tools/cards.py pdf                    # all draft + approved cards -> output/cards.pdf
 uv run python tools/cards.py pdf --cards 1-9        # just cards 1-9
 uv run python tools/cards.py pdf --no-cut-lines     # margin cut marks only, no corner + marks

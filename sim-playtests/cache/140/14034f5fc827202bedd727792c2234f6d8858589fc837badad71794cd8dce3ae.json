@@ -1,0 +1,370 @@
+{
+  "contentSha256": "f7d608e1b0fd48de138d9d36bac4cf786342d917cbb85ec6096907d69cfdbd34",
+  "entryFormat": 2,
+  "entryId": "38cdcfc7e06d170392956b46817d1ed234d8774cf2535a57c8eacc447bd6a6c0",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Pandora's box",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "90e5e2f830b402d629631c31ba91e1387be5ae0b1e09bc8a7927bac71fda11f8"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-1"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "0395775e-dirty",
+    "costUsd": 0.051997600000000005,
+    "latencyMs": 20488,
+    "recordedAt": "2026-11-30T21:36:56.021Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-eddb617"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 12783,
+      "cacheWriteTokens": 891,
+      "inputTokens": 2,
+      "outputTokens": 2109,
+      "reasoningTokens": 1308
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.000125,
+        "inputTokens": 1175,
+        "maxOutputTokens": 128000,
+        "outputTokens": 15,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 891,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 891,
+        "cacheReadInputTokens": 12783,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.051872600000000005,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 2109,
+        "provider": "firstParty",
+        "thinkingTokens": 1308,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "eb910488d3e9ef640aaf41cc230b37fa83af32866b99ab915dc7369f83b40bc0"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 2,
+      "d2_parts": [
+        {
+          "icons": [
+            "A1"
+          ],
+          "part": "box",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "C9",
+            "C2",
+            "B2",
+            "D5",
+            "E9",
+            "E8",
+            "E10"
+          ],
+          "part": "Pandora (the mythical woman who released evils)",
+          "rating": "built"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "Ark of the Covenant",
+          "separating_icons": [
+            "C2",
+            "D5",
+            "E9"
+          ]
+        },
+        {
+          "neighbor": "Coffin",
+          "separating_icons": [
+            "C9",
+            "E9",
+            "E8"
+          ]
+        },
+        {
+          "neighbor": "Jack-in-the-box",
+          "separating_icons": [
+            "C9",
+            "D5"
+          ]
+        }
+      ],
+      "first_guess": "Pandora's box",
+      "g1_recognition": 4,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "medium",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "A1",
+        "plan": "Main Concept on A1 (box) with green cubes on C9 (myth) and D5 (bad). A Sub-Concept shows many evils (D5 + E9) coming out (E8 + E10). Another shows the mythical woman who opened it (C2 + B2 + C9), which brings out the name Pandora.",
+        "supporting": [
+          "C9",
+          "D5",
+          "E9",
+          "E8",
+          "E10",
+          "C2",
+          "B2"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 891,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 891,
+      "cache_read_input_tokens": 12783,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 891,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 891,
+          "cache_read_input_tokens": 12783,
+          "input_tokens": 2,
+          "output_tokens": 2109,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 2109,
+      "output_tokens_details": {
+        "thinking_tokens": 1308
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

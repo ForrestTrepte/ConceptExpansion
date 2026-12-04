@@ -38,9 +38,18 @@ contributor, put it in README.md or a linked doc in `docs/` instead.
   borrowed prompt only when it is clearly better, and record its source and license.
 - The IneG/concept dataset (base-game rounds in `private/ineg-concept/`) is for rubric
   calibration only. Follow [docs/prompt-pipeline.md](docs/prompt-pipeline.md#the-inegconcept-dataset),
-  and don't read it while drafting prompts.
+  and don't read it while drafting prompts. Never base test fixtures, examples, or
+  docs on its rounds or targets: invent rounds on our own prompts instead.
 - Do not commit any base-game prompt list. If the user provides one for duplicate
   checks, keep it out of git (gitignored or in the scratchpad).
+
+## Printed rounds
+
+- The owner plays in the tabletop rounds. Until a printed card has been fully played,
+  don't show its unplayed prompts in replies, file names, or summaries, and don't score
+  it with the rubric (run files and reports name every prompt). Name only prompts
+  already played. Round 1 (cards 19–21): #1–#5 of each card and 20 #8 (skipped) played 2026-11-30;
+  the rest not yet.
 
 ## Text playtests
 
@@ -70,9 +79,10 @@ Follow [docs/playtesting.md](docs/playtesting.md). Agent-specific rules:
 - Before each recording step (a pilot, a full run, a re-score), show the owner an
   estimate and wait for approval: the number of calls by model and role, the expected
   cost (from past per-call costs for that model and role in `llm-spend/`, or the last
-  pilot), and the `spend_limit` you'll set. Once the rubric pilot has measured "% of
-  usage per $" (README, next step 1), also give the estimate as shares of the owner's
-  Claude Pro usage limits.
+  pilot), and the `spend_limit` you'll set. Also give it as shares of the owner's Claude
+  Pro limits (5-hour and weekly windows), using the rates from `uv run llmemo limits`
+  (see [docs/simulated-playtesting.md](docs/simulated-playtesting.md#backends)). Run it
+  before the estimate, so the rates include every recorded run.
 
 ## Python
 

@@ -235,11 +235,13 @@ VS Code's Markdown preview.
 - **Players and ratings (tabletop):** lines right after the first line, each optional:
   ```
   - Players: clue-giver B; guessers Forrest, C
-  - Time: 3 min
+  - Time: 1:25
   - Difficulty: hard (we nearly had it)
   - Interest: high
   ```
-  Time is whole minutes. Difficulty and interest must be one of the values under
+  Time is minutes and seconds (`1:25`) when the game was timed, or whole minutes
+  (`3 min`) when it was only estimated. Write it as it was recorded; don't round a timed
+  game to minutes or turn an estimate into seconds. Difficulty and interest must be one of the values under
   [Tabletop sessions](#tabletop-sessions), optionally followed by a short comment in
   parentheses. Skipped prompts usually have only the Players line.
 
@@ -253,7 +255,8 @@ fill it in. For each prompt, tick:
 - **Result:** solved, gave up, or skipped. Skipping is allowed: the clue-giver may skip
   after about a minute of planning if they can't see how to start, and should say why
   in a few words. A skip is useful data (no foothold), so don't force an attempt.
-- **Time:** roughly how many minutes it took, rounded to a whole number.
+- **Time:** how long it took, in minutes and seconds (`1:25`) from a timer, or whole
+  minutes (`3 min`) if nobody timed it.
 - **Difficulty**, agreed by the group: too easy, easy, medium, hard, too hard.
 - **Interest**, agreed by the group: low, medium, high, fantastic.
 - **Who** gave the clues and who guessed. Use a first name or an initial (B).
@@ -264,9 +267,17 @@ where people got stuck) go on the back of the sheet.
 
 Afterwards, give the sheet and photos to an AI session, which writes the log entries
 (clues converted to notation, the players and ratings lines, comments). In the log, the ratings
-become `Time: <N> min`, `Difficulty: too easy | easy |
-medium | hard | too hard`, and `Interest: low | medium | high | fantastic`. A skip
-is `Guessed: skipped (<reason>)`; gave up is `Guessed: no`.
+become `Time: <m:ss>` (or `Time: <N> min`), `Difficulty: too easy | easy | medium | hard |
+too hard`, and `Interest: low | medium | high | fantastic`. Gave up is `Guessed: no`.
+
+A skip is `Guessed: skipped (<reason in a few words>)`, with the Players line and no
+Clues. Add Time or ratings only if the group recorded them. A `- Comments:` line says
+who decided to skip and why, in more detail: for example, the clue-giver didn't
+recognize the prompt, recognized it but couldn't see how to clue one part, or thought
+the group wouldn't know it. That difference is the useful data: a prompt people don't
+know points to `unclear`, and one with no foothold points to `too hard`. If the
+clue-giver named a route they considered, record it as in the Taco and Déjà vu entries
+of the 2026-11-16 log.
 
 **Verdicts:** `keep`, `too easy`, `too hard`, `unclear` (players didn't recognize it),
 `reword`.

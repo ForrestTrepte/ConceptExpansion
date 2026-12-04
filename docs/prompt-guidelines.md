@@ -244,7 +244,8 @@ Each of these scores badly on the rubric; the list is a reminder when drafting.
 - Archaic, regional, or specialist vocabulary (G1).
 - Things with only one clueable feature: purely abstract single words with no concrete
   angle (D1).
-- Near-synonyms of a prompt already on the same card (see building cards, below).
+- Near-synonyms of a prompt already on the same card, and prompts that overlap
+  another in the same round or the deck (see building cards, below).
 
 ## Recording a candidate
 
@@ -280,5 +281,14 @@ slot.
      news*).
    - Red and Blue lean toward concrete things, with a few phrases and titles in Red.
    - Real people stay rare, roughly one per few cards.
+   - **No overlapping prompts.** Overlapping prompts replay each other: the second one
+     is clued the same way, or the guessers jump to the first (*Time flies* and *When
+     pigs fly* were clued with the same three icons in round 1).
+     - **Within a round** (the cards played together), no two prompts share a key word
+       or clue alike.
+     - **Across the deck** the rule is looser: no two prompts clue alike or feel like
+       the same joke. Sharing an ordinary word (*Ice cream*, *Break the ice*) is fine.
+     - `tools/overlap.py` flags candidates when a round is selected. See
+       [data-and-printing.md](data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv).
 5. **Leave the rest in the pool** (blank `card`). Mark prompts `rejected` only when
    they fail a gate, so they aren't suggested again.

@@ -1,0 +1,376 @@
+{
+  "contentSha256": "67777b74cbfcc9108d6826c58b4097827419365a9938f414c660edc41955810b",
+  "entryFormat": 2,
+  "entryId": "4796238f0223f8ef2816b21fec549c07e533d38c8dd82a7206d64546742d3503",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Lifeguard",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "90e5e2f830b402d629631c31ba91e1387be5ae0b1e09bc8a7927bac71fda11f8"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-1"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "0395775e-dirty",
+    "costUsd": 0.0403056,
+    "latencyMs": 14443,
+    "recordedAt": "2026-11-30T21:28:13.144Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-eddb617"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 12783,
+      "cacheWriteTokens": 892,
+      "inputTokens": 2,
+      "outputTokens": 1524,
+      "reasoningTokens": 702
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.000125,
+        "inputTokens": 1175,
+        "maxOutputTokens": 128000,
+        "outputTokens": 15,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 892,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 892,
+        "cacheReadInputTokens": 12783,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0401806,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1524,
+        "provider": "firstParty",
+        "thinkingTokens": 702,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "1187879c2f60b993eca584d83f59c8ec7dbf5b10a08a8810dc8d59285e00a4e7"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 2,
+      "d2_parts": [
+        {
+          "icons": [
+            "A3"
+          ],
+          "part": "occupation / person on duty",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "A11",
+            "F3"
+          ],
+          "part": "swimming / water",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "C5"
+          ],
+          "part": "life",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "C4"
+          ],
+          "part": "guard",
+          "rating": "direct"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "coast guard",
+          "separating_icons": [
+            "C5",
+            "F1"
+          ]
+        },
+        {
+          "neighbor": "sailor / navy",
+          "separating_icons": [
+            "C4",
+            "C5"
+          ]
+        },
+        {
+          "neighbor": "swim instructor",
+          "separating_icons": [
+            "C4"
+          ]
+        }
+      ],
+      "first_guess": "Coast guard",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "medium",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "A3",
+        "plan": "Occupation (A3) linked to swimming and water (A11, F3) and protection (C4) gives a job that keeps people safe in the water. Life (C5) gives the first word, and sun (F1) points to the beach rather than the sea. If needed, the opposite (E8) of death (D5) shows that a lifeguard saves people from drowning.",
+        "supporting": [
+          "A11",
+          "F3",
+          "C4",
+          "C5",
+          "F1",
+          "D5",
+          "E8"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 892,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 892,
+      "cache_read_input_tokens": 12783,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 892,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 892,
+          "cache_read_input_tokens": 12783,
+          "input_tokens": 2,
+          "output_tokens": 1524,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1524,
+      "output_tokens_details": {
+        "thinking_tokens": 702
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

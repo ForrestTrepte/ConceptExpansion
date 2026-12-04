@@ -17,11 +17,12 @@ The format is in docs/playtesting.md (Recording results). Each prompt is an entr
     - Notable guesses: Birthday party (Yes), Slice
 
 Tabletop entries may add player and rating lines right after the first line, each
-optional (see docs/playtesting.md). Time is in whole minutes; a rating may be
-followed by a comment in parentheses:
+optional (see docs/playtesting.md). Time is minutes and seconds (`1:25`) when it was
+timed, or whole minutes (`3 min`) when it was estimated; a rating may be followed by a
+comment in parentheses:
 
     - Players: clue-giver B; guessers Forrest, C
-    - Time: 3 min
+    - Time: 1:25
     - Difficulty: hard (we nearly had it)
     - Interest: high
 
@@ -75,7 +76,7 @@ _STATUS = re.compile(
 )
 _RATING_LINE = re.compile(r"^- (Players|Time|Difficulty|Interest): (.*)$")
 _PLAYERS = re.compile(r"^clue-giver (?P<giver>[^;]+); guessers (?P<guessers>.+)$")
-_MINUTES = re.compile(r"^(\d+) min$")
+_TIME = re.compile(r"^(?:(?P<min>\d+) min|(?P<m>\d+):(?P<s>[0-5]\d))$")
 DIFFICULTIES = ("too easy", "easy", "medium", "hard", "too hard")
 INTERESTS = ("low", "medium", "high", "fantastic")
 _CLUES = re.compile(r"^- Clues(?: \([^)]*\))?:$")
@@ -91,6 +92,15 @@ class LogFormatError(ValueError):
     pass
 
 
+def time_seconds(time: str) -> int | None:
+    """Seconds for a logged time ("1:25" or "3 min"), or None for ""."""
+    if not (m := _TIME.match(time)):
+        return None
+    if m["min"] is not None:
+        return int(m["min"]) * 60
+    return int(m["m"]) * 60 + int(m["s"])
+
+
 @dataclass(frozen=True)
 class LogGame:
     prompt: str  # as it was played, which may differ from data/prompts.csv today
@@ -104,12 +114,17 @@ class LogGame:
     yes: tuple[str, ...]  # guesses marked (Yes), from guess lines and notable guesses
     clue_giver_name: str = ""  # from the Players line (tabletop), e.g. "B"
     guessers: tuple[str, ...] = ()
-    minutes: int | None = None  # time taken, if recorded
+    time: str = ""  # time taken as logged, e.g. "1:25" (timed) or "3 min" (estimated)
     difficulty: str = ""  # one of DIFFICULTIES
     interest: str = ""  # one of INTERESTS
     # Guesses from `>` lines, one tuple per part of `clues` (empty where none were logged)
     guesses: tuple[tuple[Guess, ...], ...] = ()
     band: str = ""  # IneG games: the card band, one of BANDS
+
+    @property
+    def seconds(self) -> int | None:
+        """The time in seconds (whole minutes count as N × 60), or None if not logged."""
+        return time_seconds(self.time)
 
     @property
     def lines(self) -> tuple[str, ...]:
@@ -202,7 +217,7 @@ def parse_log(path: Path) -> list[LogGame]:
         result = _RESULTS[status[2]]
         step = re.search(r"\bstep (\d+)\b", status[3] or "")
         giver, guessers = "", tuple[str, ...]()
-        minutes: int | None = None
+        time = ""
         rated = {"difficulty": "", "interest": ""}
         allowed = {"difficulty": DIFFICULTIES, "interest": INTERESTS}
         k = 1
@@ -214,9 +229,10 @@ def parse_log(path: Path) -> list[LogGame]:
                 giver = players["giver"].strip()
                 guessers = tuple(g.strip() for g in players["guessers"].split(","))
             elif field == "time":
-                if not (m := _MINUTES.match(value)):
-                    raise fail(start + 1 + k, "time must be whole minutes, e.g. '- Time: 3 min'")
-                minutes = int(m[1])
+                if not _TIME.match(value):
+                    raise fail(start + 1 + k, "time must be minutes and seconds or whole minutes,"
+                               " e.g. '- Time: 1:25' or '- Time: 3 min'")
+                time = value
             else:
                 if value not in allowed[field]:
                     raise fail(start + 1 + k, f"{field} must be one of: {', '.join(allowed[field])}")
@@ -306,7 +322,7 @@ def parse_log(path: Path) -> list[LogGame]:
                 yes=tuple(yes),
                 clue_giver_name=giver,
                 guessers=guessers,
-                minutes=minutes,
+                time=time,
                 **rated,
                 guesses=tuple(tuple(g) for g in guesses) if clues else (),
                 band=head[4] or "",

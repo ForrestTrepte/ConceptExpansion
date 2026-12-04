@@ -4,7 +4,7 @@ Plan for playtests where one model gives clues and another guesses. Back to
 [README](../README.md).
 
 **Status (2026-11-22): phase 1 done.** LLM calls go through
-[llmemo](https://github.com/ForrestTrepte/llmemo) v0.2.0, pinned in `pyproject.toml`.
+[llmemo](https://github.com/ForrestTrepte/llmemo) (v0.4.0 since 2026-12-02), pinned in `pyproject.toml`.
 `tools/simplay.py` plays both modes. The dry run (`sim-playtests/runs/dry-run-*.md`)
 cost $0.13 API-equivalent for 6 games, about 8k tokens and 3–5 s per call, nearly all
 of it the shared system prompt. Haiku as guesser solved every prompt, including ones
@@ -176,6 +176,24 @@ aliases such as `sonnet`).
   - **Usage limit:** when the limit refuses a call, llmemo raises `UsageLimitReached`
     (never cached). `simplay.py run` stops, writes nothing for that spec, and prints when
     the limit resets. Rerun the same command after that; calls already recorded replay.
+  - **Usage readings:** when a run records, `simplay.py` and `rubric.py` write two
+    `subscription-usage` rows to the ledger (llmemo's `ClaudeCli.record_usage`, a tiny
+    Haiku probe of about $0.0002): one just before the run's first backend call and one
+    at the end, with the source `simplay <spec>` or `rubric <run>` plus `start` or
+    `end`. Each holds every limit window's utilization (whole percentage points) and
+    reset time, so the change across a run, divided by the run's cost, gives "% of
+    usage per $". The readings cover the whole account, so other use at the same time
+    counts too. A run that only replays takes no readings.
+  - **Current rates:** run `uv run llmemo limits`. From the ledger's readings and
+    calls, it prints each window's % per $1 API-equivalent (with a range from the
+    whole-point readings), a full window in API $, the latest reading, and about how
+    many API $ are left now. It pairs readings within each run by default, so
+    interactive use between runs doesn't count. On 2026-12-02 (10 spans, $19.91): the
+    5-hour window **3.37% per $1** (3.36–3.59), about **$30** per window; the week
+    **0.35% per $1** (0.34–0.56), about **$284** per week, still a wide range since
+    only a few weekly points have moved. Pro has a 5-hour and a weekly window, no daily
+    one. Quote the command's current figures in estimates; the numbers here are only a
+    snapshot.
   - **Speed:** the smoke call (Haiku, structured output) took 14 s. Structured output
     costs the CLI an extra turn. A game of about 12 calls may take a few minutes, so run
     games in parallel with `Cache.acall`, and compare plain-text replies if that's too

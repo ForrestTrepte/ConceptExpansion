@@ -103,10 +103,12 @@ def test_ratings_line(tmp_path: Path) -> None:
     )
     rain = parse_log(write(tmp_path, "2026-01-01-tabletop.md", text.replace("  + F9\n\n", "  + F9\n")))[1]
     assert (rain.clue_giver_name, rain.guessers) == ("B", ("Forrest", "C"))
-    assert (rain.minutes, rain.difficulty, rain.interest) == (3, "too hard", "low")
+    assert (rain.time, rain.seconds, rain.difficulty, rain.interest) == ("3 min", 180, "too hard", "low")
+    timed = parse_log(write(tmp_path, "2026-01-04-tabletop.md", text.replace("3 min", "1:25").replace("  + F9\n\n", "  + F9\n")))[1]
+    assert (timed.time, timed.seconds) == ("1:25", 85)
     with pytest.raises(LogFormatError, match="interest must be one of"):
         parse_log(write(tmp_path, "2026-01-02-tabletop.md", text.replace("Interest: low", "Interest: meh").replace("  + F9\n\n", "  + F9\n")))
-    with pytest.raises(LogFormatError, match="whole minutes"):
+    with pytest.raises(LogFormatError, match="minutes and seconds or whole minutes"):
         parse_log(write(tmp_path, "2026-01-03-tabletop.md", text.replace("3 min", "1–3 min").replace("  + F9\n\n", "  + F9\n")))
 
 

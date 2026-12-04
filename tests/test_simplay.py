@@ -377,3 +377,19 @@ def test_call_summary() -> None:
     assert simplay.call_summary(replayed) == "186 calls (186 cached, 0 recorded), $0.42 API-equivalent"
     mixed = Totals(hits=10, misses=5, cached_cost_usd=0.1, uncached_cost_usd=0.05)
     assert simplay.call_summary(mixed).endswith("$0.15 API-equivalent, $0.05 spent now")
+
+
+def test_usage_probe_reads_before_the_first_backend_call_and_at_the_end() -> None:
+    calls: list[str] = []
+
+    class FakeClaude:
+        def record_usage(self, ledger: object, *, source: str, spend_limit: object) -> None:
+            calls.append(source)
+
+    probe = simplay.UsageProbe(FakeClaude(), object(), "simplay x")
+    probe.end()
+    assert calls == []  # only replays: no readings
+    probe.before_record(None)
+    probe.before_record(None)
+    probe.end()
+    assert calls == ["simplay x start", "simplay x end"]
