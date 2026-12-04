@@ -27,7 +27,7 @@ COLUMNS: list[tuple[str, float, tuple[str, ...] | None]] = [
     ("Clue-giver", 0.7, None),
     ("Guessers", 0.95, None),
     ("Result", 1.65, ("solved", "gave up", "skipped")),
-    ("Minutes", 1.1, None),
+    ("Time (m:ss)", 1.1, None),
     ("Difficulty", 2.6, ("too easy", "easy", "medium", "hard", "too hard")),
     ("Interest", 2.0, ("low", "medium", "high", "fantastic")),
     ("Photo", 0.45, ("",)),

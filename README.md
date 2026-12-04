@@ -109,6 +109,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run llmemo limits` | How much of the Claude Pro 5-hour and weekly windows $1 of API-equivalent calls uses, and how much is left now, from the ledger | [simulated-playtesting.md](docs/simulated-playtesting.md#backends) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
+| `uv run python tools/overlap.py --cards <round> --against <earlier>` | Lists pairs in a round's cards that may overlap each other or earlier rounds' prompts (shared word or route) | [data-and-printing.md](docs/data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv) |
 | `uv run python tools/cards.py pdf` | Builds `output/cards.pdf` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 
 **Recording LLM calls:** code always asks llmemo for replay, so a cache miss fails
@@ -219,6 +220,9 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-11-30 | Round 1 (cards 19–21, content v0.2) was chosen by reading, without rubric scores, as a dry run of the playtest loop: approved prompts that no logged game has used, not named in the rubric text, off cards 5–6, with no pictured part. They cover the IneG findings: weak-foothold concepts, literal idioms whose exact words must be found, famous people and landmarks, titles, and built-part objects. Printed from a copy of the CSV holding only those cards, since the other cards are unbalanced | Game night came before the pool could be scored; tabletop results on prompts the rubric doesn't name are the evidence calibration lacks |
 | 2026-11-30 | Card size 60.5 × 85.9 mm confirmed: the round 1 cards, hand-cut, fit standard MTG sleeves | First print at that size, checked at game night |
 | 2026-12-02 | Upgrade to llmemo v0.4.0. Estimates of Pro usage come from `uv run llmemo limits`, which computes % per $1 from the ledger's readings and calls (5-hour window 3.37%, week 0.35% on 2026-12-02) | Replaces hand-computed rates; the figures stay current as runs are recorded |
+| 2026-12-03 | Tabletop times are logged as timed, in minutes and seconds (`Time: 1:25`); whole minutes (`Time: 3 min`) only for estimates. The score sheet's column is "Time (m:ss)". Replaces whole minutes only (2026-11-25) | The group timed round 1 to the second; rounding lost most of the spread, since 11 of 15 games took under a minute |
+| 2026-12-03 | Round 1 verdicts: Ice cream and Robot are too easy (to the pool), Tent moves to Red, and Time flies is dropped to keep When pigs fly. The card moves are applied after the round's last session | Owner's call from the 2026-11-30 ratings and the players' note; moving prompts now would renumber the unplayed ones in the CSV |
+| 2026-12-04 | Overlapping prompts: within a round, no two share a key word or clue alike; across the deck, no two clue alike or feel like the same joke (a shared ordinary word is fine). `tools/overlap.py` flags candidates for a round's cards against each other (words, compounds, routes sharing at least 3 icons) and against earlier rounds' cards (exact words, very strong routes only). The selecting session swaps out flagged candidates; `data/overlap-reviewed.csv` records only pairs kept on purpose (`ok`) or conflicts confirmed in play, and `check` fails on a conflict with both prompts on cards | Time flies and When pigs fly were on different cards, so the same-card rule missed them. Checking all 154 prompts on cards flagged 72 pairs, mostly among prompts that may never make the deck, and a deck of 900 would flag thousands; per round it's a few, and swapping from the large pool needs no decision |
 
 ## Next steps
 
@@ -291,11 +295,27 @@ Newest at the bottom. Include the date and a one-line reason.
    of `data/prompts.csv` with only those cards, since `check` fails on the unbalanced
    cards). The owner is a player, so don't reveal unplayed prompts (see CLAUDE.md,
    "Printed rounds").
-   - **2026-11-30:** the 18 Blue and Red prompts were played; every one was solved
-     without much effort. Next: log them in `playtests/2026-11-30-tabletop.md` from the
-     score sheet and board photos (a new conversation). If Red was rated mostly *easy*,
-     the Red band is too easy; that's a result, not a failed test.
-   - **Next week:** play the 9 Black prompts and log them in that day's log.
+   - **2026-11-30, logged** in
+     [playtests/2026-11-30-tabletop.md](playtests/2026-11-30-tabletop.md): #1–#5 of
+     each card were played (15 prompts), all solved in under 3 minutes. #6 (Red) wasn't
+     reached on any card, and Pet peeve (20 #8) was skipped (too niche). Red is not too
+     easy: rated medium 3, hard 3. Blue: too easy 2, easy 4, medium 2, hard 1 (Tent).
+     Owner decisions (2026-12-03) are in the log: Ice cream and Robot are too easy, Tent
+     moves to Red, Time flies is dropped to keep When pigs fly.
+   - **Next session:** play the remaining 11 prompts (#6–#9 on cards 19 and 21; #6, #7,
+     and #9 on card 20) and log them in that day's log, by their printed numbers.
+   - **After the round's last session:** apply the owner's card moves to
+     `data/prompts.csv` (Ice cream, Robot, and Time flies off their cards to the pool;
+     Tent to Red), which leaves cards 19–21 unbalanced, and bump `data/VERSION`. They
+     wait so that the CSV numbering of the unplayed prompts still matches the printed
+     cards. Each prompt's notes say what to do.
+   - **Owner to decide:** Pet peeve's verdict (provisional: *unclear*).
+   - **Overlap check, after the round's last session:** run
+     `uv run python tools/overlap.py --cards 19-21` and record any conflicts the round
+     showed in `data/overlap-reviewed.csv` (Time flies / When pigs fly is already
+     there). Not before: its output names unplayed prompts. From round 2 on, the
+     selecting session runs it with `--against` the earlier rounds' cards (see
+     [prompt-pipeline.md](docs/prompt-pipeline.md#2-select-a-round)).
    - **Then:** score all 27 with the rubric (a new `round1` set, rank phase, one run),
      evaluate them as honest tabletop evidence, and resume step 1 (e).
    - Still to do for later rounds: track who has seen what (`- Players:` lines in

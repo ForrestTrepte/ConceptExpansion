@@ -78,14 +78,14 @@ def test_our_outcomes_one_row_per_game(tmp_path: Path) -> None:
     rows = outcomes.our_outcomes(tmp_path, csv)
     drone, taco, sloth = rows
     # Tabletop steps are counted at each change of group.
-    assert (drone.band, drone.result, drone.steps, drone.minutes, drone.difficulty) == (
-        "Red", "solved", 2, 2, "medium")
+    assert (drone.band, drone.result, drone.steps, drone.time, drone.difficulty) == (
+        "Red", "solved", 2, "2 min", "medium")
     assert drone.effort == "solved"
     assert (taco.band, taco.effort, taco.steps) == ("Black", "skipped", None)
     assert (sloth.kind, sloth.band, sloth.steps, sloth.effort) == ("claude-clues", "Black", 2, "failed")
     md = outcomes.outcomes_markdown(rows)
     assert "## Tabletop games (2: 1 solved, 1 skipped)" in md
-    assert "| Drone | Red | solved | 2 | 2 | medium | high |" in md
+    assert "| Drone | Red | solved | 2 | 2 min | medium | high |" in md
 
 
 def test_ineg_effort_per_round_and_target(tmp_path: Path) -> None:

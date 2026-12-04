@@ -89,6 +89,9 @@ The script's output is evidence, not the final word.
 
 - **27 prompts on 3 cards**, balanced as in
   [prompt-guidelines.md](prompt-guidelines.md#building-cards-from-the-pool).
+- **No overlapping prompts.** Run `tools/overlap.py` on the round's cards against
+  the cards of earlier rounds, and swap out flagged candidates (see
+  [data-and-printing.md](data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv)).
 - **Only prompts the guessers haven't seen.** A player has seen a prompt if they
   clued or guessed it in a logged game. So far that's cards 5 and 6 for the group
   (tabletop 2026-11-16), plus, for Forrest, the text playtests and every `play` game.

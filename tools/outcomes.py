@@ -47,7 +47,7 @@ class OurOutcome:
     source: str
     result: str  # solved, failed, skipped
     steps: int | None  # steps played (until solved, or all of them); None if skipped
-    minutes: int | None
+    time: str  # as logged: "1:25" (timed) or "3 min" (estimated), or ""
     difficulty: str  # the group's rating (tabletop), or ""
     interest: str
     band: str  # the band it was played in (card slot, or a pool draft's band), or ""
@@ -77,7 +77,7 @@ def our_outcomes(logs_dir: Path = LOGS, prompts_csv: Path = PROMPTS_CSV) -> list
             elif g.result == "failed":
                 steps = len(g.steps)
             band = BAND_OF_NUMBER[g.number] if g.number else bands.get(prompt, "")
-            out.append(OurOutcome(prompt, g.kind, g.source, g.result, steps, g.minutes,
+            out.append(OurOutcome(prompt, g.kind, g.source, g.result, steps, g.time,
                                   g.difficulty, g.interest, band))
     return out
 
@@ -101,13 +101,13 @@ def outcomes_markdown(rows: Sequence[OurOutcome]) -> str:
             + ", ".join(f"{counts[k]} {k}" for k in ("solved", "failed", "skipped") if counts[k])
             + ")",
             "",
-            "| Prompt | Band played | Result | Steps | Time (min) | Difficulty | Interest |",
+            "| Prompt | Band played | Result | Steps | Time | Difficulty | Interest |",
             "|---|---|---|---|---|---|---|",
         ]
         for r in subset:
             out.append(
                 f"| {r.prompt} | {r.band} | {r.result} | {r.steps or ''} |"
-                f" {r.minutes if r.minutes is not None else ''} | {r.difficulty} | {r.interest} |"
+                f" {r.time} | {r.difficulty} | {r.interest} |"
             )
         out.append("")
     return "\n".join(out)

@@ -250,7 +250,7 @@ def fake_run(levels: dict[str, tuple[str, int]], named: list[str]) -> dict[str, 
 
 def test_eval_ours_reports_tabletop_model_clued_and_named_apart() -> None:
     def game(p: str, kind: str, result: str, steps: int | None, rating: str = "") -> OurOutcome:
-        return OurOutcome(p, kind, "x", result, steps, None, rating, "high" if rating else "", "Red")
+        return OurOutcome(p, kind, "x", result, steps, "", rating, "high" if rating else "", "Red")
 
     games = [
         game("A", "tabletop", "solved", 1, "easy"),

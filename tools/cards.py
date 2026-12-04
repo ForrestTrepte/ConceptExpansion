@@ -281,6 +281,13 @@ def main(argv: list[str] | None = None) -> int:
     if not errors:
         check_errors, warnings = check(prompts)
         errors += check_errors
+        if args.data == DEFAULT_DATA:  # reviewed overlap conflicts (data/overlap-reviewed.csv)
+            import overlap
+
+            try:
+                errors += overlap.conflicts_on_cards(prompts, overlap.load_reviewed())
+            except ValueError as e:
+                errors.append(str(e))
         for w in warnings:
             print(f"warning: {w}", file=sys.stderr)
     for error in errors:

@@ -6,30 +6,46 @@ guessers). The clueability rubric is checked against this table; see
 games are the main evidence; model-clued games (`claude-clues`) weigh less.
 Steps in tabletop games are counted at each change of group.
 
-## Tabletop games (16: 8 solved, 5 failed, 3 skipped)
+## Tabletop games (32: 23 solved, 5 failed, 4 skipped)
 
-| Prompt | Band played | Result | Steps | Time (min) | Difficulty | Interest |
+| Prompt | Band played | Result | Steps | Time | Difficulty | Interest |
 |---|---|---|---|---|---|---|
-| Octopus | Blue | solved | 1 | 1 | too easy | low |
+| Octopus | Blue | solved | 1 | 1 min | too easy | low |
 | Taco | Blue | skipped |  |  |  |  |
-| Light bulb | Blue | solved | 1 | 1 | too easy | low |
-| Star Wars | Red | solved | 1 | 1 | easy | low |
-| Drone | Red | solved | 1 | 2 | medium | high |
-| Statue of Liberty | Red | failed | 4 | 10 | hard | high |
-| Couch potato | Black | solved | 3 | 4 | hard | high |
+| Light bulb | Blue | solved | 1 | 1 min | too easy | low |
+| Star Wars | Red | solved | 1 | 1 min | easy | low |
+| Drone | Red | solved | 1 | 2 min | medium | high |
+| Statue of Liberty | Red | failed | 4 | 10 min | hard | high |
+| Couch potato | Black | solved | 3 | 4 min | hard | high |
 | Déjà vu | Black | skipped |  |  |  |  |
-| Elvis Presley | Black | failed | 1 | 8 | hard | low |
-| Popcorn | Blue | failed | 4 | 8 | medium | high |
-| Snail | Blue | failed | 1 | 7 | medium | medium |
-| Lighthouse | Blue | solved | 1 | 1 | easy | low |
+| Elvis Presley | Black | failed | 1 | 8 min | hard | low |
+| Popcorn | Blue | failed | 4 | 8 min | medium | high |
+| Snail | Blue | failed | 1 | 7 min | medium | medium |
+| Lighthouse | Blue | solved | 1 | 1 min | easy | low |
 | Emoji | Red | skipped |  |  |  |  |
-| Once in a blue moon | Red | solved | 4 | 2 | medium | medium |
-| Lego | Red | solved | 1 | 3 | medium | high |
-| Rain check | Black | failed | 3 | 9 | hard | medium |
+| Once in a blue moon | Red | solved | 4 | 2 min | medium | medium |
+| Lego | Red | solved | 1 | 3 min | medium | high |
+| Rain check | Black | failed | 3 | 9 min | hard | medium |
+| Ice cream | Blue | solved | 1 | 0:28 | too easy | medium |
+| Bicycle | Blue | solved | 1 | 0:40 | easy | medium |
+| Dentist | Blue | solved | 1 | 0:40 | easy | medium |
+| Time flies | Red | solved | 3 | 0:53 | medium | medium |
+| Escalator | Red | solved | 3 | 1:21 | hard | high |
+| Kangaroo | Blue | solved | 2 | 0:47 | medium | high |
+| Tent | Blue | solved | 1 | 2:54 | hard | medium |
+| Tornado | Blue | solved | 1 | 0:07 | easy | high |
+| When pigs fly | Red | solved | 4 | 0:32 | medium | high |
+| Mount Rushmore | Red | solved | 1 | 0:41 | medium | high |
+| Pet peeve | Black | skipped |  |  |  |  |
+| Igloo | Blue | solved | 1 | 0:20 | easy | medium |
+| Robot | Blue | solved | 1 | 0:30 | too easy | low |
+| Hot air balloon | Blue | solved | 1 | 0:35 | medium | high |
+| Piece of cake | Red | solved | 2 | 2:35 | hard | high |
+| Vending machine | Red | solved | 3 | 1:17 | hard | high |
 
 ## Model-clued games (36: 20 solved, 16 failed)
 
-| Prompt | Band played | Result | Steps | Time (min) | Difficulty | Interest |
+| Prompt | Band played | Result | Steps | Time | Difficulty | Interest |
 |---|---|---|---|---|---|---|
 | Pizza | Blue | solved | 1 |  |  |  |
 | Umbrella | Blue | solved | 1 |  |  |  |
