@@ -35,6 +35,7 @@ import asyncio
 import csv
 import hashlib
 import json
+import math
 import os
 import re
 import statistics
@@ -497,6 +498,7 @@ async def score_set(
     rid = run_id(set_name, phase, docs.rev)
     entries: set[str] = set()
     usage: dict[str, Any] = {"calls": 0, "cost_usd": 0.0}
+    costs: list[float] = []  # summed once at the end: calls finish in any order
     tokens: dict[str, int] = {}
 
     def used(result: Result) -> None:
@@ -528,7 +530,7 @@ async def score_set(
         meta = result.meta
         usage["calls"] += 1
         if isinstance(meta.get("costUsd"), (int, float)):
-            usage["cost_usd"] = round(usage["cost_usd"] + meta["costUsd"], 6)
+            costs.append(meta["costUsd"])
         for k, v in (meta.get("usage") or {}).items():
             if isinstance(v, int):
                 tokens[k] = tokens.get(k, 0) + v
@@ -543,6 +545,7 @@ async def score_set(
         done = await asyncio.gather(*(one(p, s) for p in prompts for s in range(1, samples + 1)))
     finally:
         probe.end()
+    usage["cost_usd"] = round(math.fsum(costs), 6)  # exact sum, the same in any order
     results = []
     for i, p in enumerate(prompts):
         mine = list(done[i * samples:(i + 1) * samples])
