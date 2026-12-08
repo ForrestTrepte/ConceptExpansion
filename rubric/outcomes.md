@@ -6,7 +6,7 @@ guessers). The clueability rubric is checked against this table; see
 games are the main evidence; model-clued games (`claude-clues`) weigh less.
 Steps in tabletop games are counted at each change of group.
 
-## Tabletop games (32: 23 solved, 5 failed, 4 skipped)
+## Tabletop games (43: 32 solved, 6 failed, 5 skipped)
 
 | Prompt | Band played | Result | Steps | Time | Difficulty | Interest |
 |---|---|---|---|---|---|---|
@@ -42,6 +42,17 @@ Steps in tabletop games are counted at each change of group.
 | Hot air balloon | Blue | solved | 1 | 0:35 | medium | high |
 | Piece of cake | Red | solved | 2 | 2:35 | hard | high |
 | Vending machine | Red | solved | 3 | 1:17 | hard | high |
+| Batman | Red | solved | 2 | 0:30 | easy | medium |
+| Spill the beans | Black | skipped |  |  |  |  |
+| Bite the bullet | Black | solved | 3 | 1:56 | hard | medium |
+| Midlife crisis | Black | solved | 5 | 5:13 | hard | high |
+| Back to the Future | Red | solved | 2 | 0:15 | medium | high |
+| Burn bridges | Black | solved | 3 | 1:04 | hard | medium |
+| Neil Armstrong | Black | solved | 1 | 1:19 | medium | medium |
+| Albert Einstein | Red | solved | 2 | 1:15 | hard | medium |
+| Needle in a haystack | Black | solved | 4 | 3:15 | hard | high |
+| Going viral | Black | failed | 4 | 6:34 | too hard | medium |
+| The Matrix | Black | solved | 1 | 0:13 | medium | medium |
 
 ## Model-clued games (36: 20 solved, 16 failed)
 
