@@ -223,6 +223,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-03 | Tabletop times are logged as timed, in minutes and seconds (`Time: 1:25`); whole minutes (`Time: 3 min`) only for estimates. The score sheet's column is "Time (m:ss)". Replaces whole minutes only (2026-11-25) | The group timed round 1 to the second; rounding lost most of the spread, since 11 of 15 games took under a minute |
 | 2026-12-03 | Round 1 verdicts: Ice cream and Robot are too easy (to the pool), Tent moves to Red, and Time flies is dropped to keep When pigs fly. The card moves are applied after the round's last session | Owner's call from the 2026-11-30 ratings and the players' note; moving prompts now would renumber the unplayed ones in the CSV |
 | 2026-12-04 | Overlapping prompts: within a round, no two share a key word or clue alike; across the deck, no two clue alike or feel like the same joke (a shared ordinary word is fine). `tools/overlap.py` flags candidates for a round's cards against each other (words, compounds, routes sharing at least 3 icons) and against earlier rounds' cards (exact words, very strong routes only). The selecting session swaps out flagged candidates; `data/overlap-reviewed.csv` records only pairs kept on purpose (`ok`) or conflicts confirmed in play, and `check` fails on a conflict with both prompts on cards | Time flies and When pigs fly were on different cards, so the same-card rule missed them. Checking all 154 prompts on cards flagged 72 pairs, mostly among prompts that may never make the deck, and a deck of 900 would flag thousands; per round it's a few, and swapping from the large pool needs no decision |
+| 2026-12-08 | Round 1, second session verdicts: Batman to Blue; Neil Armstrong and The Matrix to Red; Going viral off its card (too hard); Pet peeve removed (rejected); Albert Einstein stays in Red despite a hard rating; Spill the beans left open. Moves applied with the 2026-12-03 ones as content v0.3 | Owner's call from the 2026-12-07 ratings. Pet peeve was skipped by a player and "peeve" is very hard to narrow in on; Spill the beans was skipped on a whim; Einstein scores medium by the rubric |
 
 ## Next steps
 
@@ -287,40 +288,34 @@ Newest at the bottom. Include the date and a one-line reason.
      a 5-hour window), or all remaining 433 (rank only, 3 samples: about $47, about 165%
      of a 5-hour window and 19% of the week, over several windows). Either way, drop the
      screen phase for IneG. Owner, 2026-12-01: finish the round 1 playtest (next step 2)
-     before resuming this.
+     before resuming this (played by 2026-12-07).
    - **(f)** Revise the rubric (next step 3), record the findings under "IneG
      calibrations" in the pipeline doc, and only then score the pool.
-2. **Round 1 playtest (cards 19–21, v0.2).** Printed (`output/cards-19-21.pdf`,
-   `output/scoresheet-19-21.pdf`; to rebuild, run `cards.py pdf --cards 19-21` on a copy
-   of `data/prompts.csv` with only those cards, since `check` fails on the unbalanced
-   cards). The owner is a player, so don't reveal unplayed prompts (see CLAUDE.md,
-   "Printed rounds").
-   - **2026-11-30, logged** in
-     [playtests/2026-11-30-tabletop.md](playtests/2026-11-30-tabletop.md): #1–#5 of
-     each card were played (15 prompts), all solved in under 3 minutes. #6 (Red) wasn't
-     reached on any card, and Pet peeve (20 #8) was skipped (too niche). Red is not too
-     easy: rated medium 3, hard 3. Blue: too easy 2, easy 4, medium 2, hard 1 (Tent).
-     Owner decisions (2026-12-03) are in the log: Ice cream and Robot are too easy, Tent
-     moves to Red, Time flies is dropped to keep When pigs fly.
-   - **Next session:** play the remaining 11 prompts (#6–#9 on cards 19 and 21; #6, #7,
-     and #9 on card 20) and log them in that day's log, by their printed numbers.
-   - **After the round's last session:** apply the owner's card moves to
-     `data/prompts.csv` (Ice cream, Robot, and Time flies off their cards to the pool;
-     Tent to Red), which leaves cards 19–21 unbalanced, and bump `data/VERSION`. They
-     wait so that the CSV numbering of the unplayed prompts still matches the printed
-     cards. Each prompt's notes say what to do.
-   - **Owner to decide:** Pet peeve's verdict (provisional: *unclear*).
-   - **Overlap check, after the round's last session:** run
-     `uv run python tools/overlap.py --cards 19-21` and record any conflicts the round
-     showed in `data/overlap-reviewed.csv` (Time flies / When pigs fly is already
-     there). Not before: its output names unplayed prompts. From round 2 on, the
-     selecting session runs it with `--against` the earlier rounds' cards (see
-     [prompt-pipeline.md](docs/prompt-pipeline.md#2-select-a-round)).
-   - **Then:** score all 27 with the rubric (a new `round1` set, rank phase, one run),
-     evaluate them as honest tabletop evidence, and resume step 1 (e).
+2. **Round 1 playtest (cards 19–21, v0.2): played.** Logged in
+   [playtests/2026-11-30-tabletop.md](playtests/2026-11-30-tabletop.md) (#1–#5 of each
+   card, and Pet peeve skipped) and
+   [playtests/2026-12-07-tabletop.md](playtests/2026-12-07-tabletop.md) (the other 11).
+   Of 27 prompts, 24 were solved, Going viral was given up (too hard), and Pet peeve and
+   Spill the beans were skipped. Round observations are at the end of the second log.
+   - **Done 2026-12-08:** the owner's 2026-12-03 moves are applied (Ice cream, Robot,
+     and Time flies off their cards to the pool; Tent to Red), and `data/VERSION` is
+     0.3. Cards 19–21 are now unbalanced, like cards 1–18. `overlap.py --cards 19-21`
+     flags nothing new.
+   - **Done 2026-12-08, the 2026-12-07 verdicts** (see Decisions): Batman to Blue,
+     Neil Armstrong and The Matrix to Red, Going viral off card 21 to the pool, Pet
+     peeve off card 20 and rejected, Albert Einstein kept in Red. Spill the beans stays
+     on card 19 with its verdict open. Still in v0.3, since nothing was printed between
+     the two sets of moves.
+   - **Next:** score all 27 with the rubric (a new `round1` set, rank phase, one run;
+     show an estimate first), evaluate them as honest tabletop evidence, and resume step
+     1 (e).
    - Still to do for later rounds: track who has seen what (`- Players:` lines in
      text-playtest logs, `simplay.py play` writing one, a per-player listing), and score
-     the pool before selecting.
+     the pool before selecting. From round 2 on, the selecting session runs `overlap.py`
+     with `--against` the earlier rounds' cards (see
+     [prompt-pipeline.md](docs/prompt-pipeline.md#2-select-a-round)). To print a round
+     while other cards are unbalanced, run `cards.py pdf --cards <round>` on a copy of
+     `data/prompts.csv` holding only that round's cards.
 3. **Proposed (2026-12-01): a new rubric version with examples nobody has played, and
    the revised formula.** 21 of the 52 played prompts are rubric examples, including 12
    of the 16 tabletop games, so they aren't evidence. Replacing them would make about 43
@@ -331,6 +326,9 @@ Newest at the bottom. Include the date and a one-line reason.
      Explain the reasoning instead of stating play results ("skipped", "failed"), and
      remove paraphrased hints too (a lesson about routes to "self" still points at
      *Selfie*); the named-prompt check only matches exact words.
+   - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without naming
+     played prompts: nouns can be built from parts, but verbs mostly can't, so a verb
+     with no close icon is a far part, and a vague verb ("going") may have no route.
    - **Formula:** include the revised points formula, e.g. (3 − D1) + built (step 1
      (e)). It's computed by code, so both versions' stored replies can be scored with
      either formula for free, which keeps the two effects apart.

@@ -48,8 +48,8 @@ contributor, put it in README.md or a linked doc in `docs/` instead.
 - The owner plays in the tabletop rounds. Until a printed card has been fully played,
   don't show its unplayed prompts in replies, file names, or summaries, and don't score
   it with the rubric (run files and reports name every prompt). Name only prompts
-  already played. Round 1 (cards 19–21): #1–#5 of each card and 20 #8 (skipped) played 2026-11-30;
-  the rest not yet.
+  already played. Round 1 (cards 19–21) was fully played by 2026-12-07, so its prompts
+  can be named.
 
 ## Text playtests
 
