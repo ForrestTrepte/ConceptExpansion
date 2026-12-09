@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score prompts with the clueability rubric (docs/prompt-guidelines.md) through llmemo.
 
-    uv run python tools/rubric.py preview "Black sheep" [--phase screen|rank]  # print the request
+    uv run python tools/rubric.py preview "Cash cow" [--phase screen|rank]  # print the request
     uv run python tools/rubric.py score played --phase rank   # score a set (replays from the cache)
     uv run python tools/rubric.py all                         # replay every run, rewrite outcomes
     uv run python tools/rubric.py eval played                 # check the scores against play
@@ -442,7 +442,7 @@ def set_prompts(set_name: str) -> list[str]:
         return ineg_sample(targets, INEG_TRIAL_PER_BAND if set_name == "ineg-trial" else INEG_SAMPLE_PER_BAND)
     if set_name == "pool":
         with PROMPTS_CSV.open(newline="", encoding="utf-8") as f:
-            return [r["prompt"] for r in csv.DictReader(f) if r["status"] != "rejected"]
+            return [r["prompt"] for r in csv.DictReader(f) if r["status"] not in ("rejected", "example")]
     raise ValueError(f"set must be one of {', '.join(SETS)}, not {set_name!r}")
 
 

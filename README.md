@@ -224,6 +224,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-03 | Round 1 verdicts: Ice cream and Robot are too easy (to the pool), Tent moves to Red, and Time flies is dropped to keep When pigs fly. The card moves are applied after the round's last session | Owner's call from the 2026-11-30 ratings and the players' note; moving prompts now would renumber the unplayed ones in the CSV |
 | 2026-12-04 | Overlapping prompts: within a round, no two share a key word or clue alike; across the deck, no two clue alike or feel like the same joke (a shared ordinary word is fine). `tools/overlap.py` flags candidates for a round's cards against each other (words, compounds, routes sharing at least 3 icons) and against earlier rounds' cards (exact words, very strong routes only). The selecting session swaps out flagged candidates; `data/overlap-reviewed.csv` records only pairs kept on purpose (`ok`) or conflicts confirmed in play, and `check` fails on a conflict with both prompts on cards | Time flies and When pigs fly were on different cards, so the same-card rule missed them. Checking all 154 prompts on cards flagged 72 pairs, mostly among prompts that may never make the deck, and a deck of 900 would flag thousands; per round it's a few, and swapping from the large pool needs no decision |
 | 2026-12-08 | Round 1, second session verdicts: Batman to Blue; Neil Armstrong and The Matrix to Red; Going viral off its card (too hard); Pet peeve removed (rejected); Albert Einstein stays in Red despite a hard rating; Spill the beans left open. Moves applied with the 2026-12-03 ones as content v0.3 | Owner's call from the 2026-12-07 ratings. Pet peeve was skipped by a player and "peeve" is very hard to narrow in on; Spill the beans was skipped on a whim; Einstein scores medium by the rubric |
+| 2026-12-09 | The rubric is revised one change at a time, each tested before the next. First change: the examples. Three variants are scored on the same prompts: (a) the current examples (`eddb617`), (b) reserved examples written for the purpose, never put on cards, and (c) no examples. Tabletop and IneG results are reported separately, with paired-bootstrap 95% intervals, by a `rubric.py compare` command | The owner wants to see each change's effect. Base-game examples would prime the IneG calibration targets and reopen three decisions. Rejected prompts make thin examples. One shared prompt set keeps the variants directly comparable |
 
 ## Next steps
 
@@ -290,7 +291,9 @@ Newest at the bottom. Include the date and a one-line reason.
      screen phase for IneG. Owner, 2026-12-01: finish the round 1 playtest (next step 2)
      before resuming this. Round 1 is played and scored (2026-12-09, step 2): on its 31
      honest tabletop prompts both formulas did about equally well, and the rubric's
-     levels ran about one step easy. The decision is open again.
+     levels ran about one step easy. Owner, 2026-12-09: no second IneG sample for now;
+     revise the rubric one change at a time instead (step 3), the formula after the
+     examples.
    - **(f)** Revise the rubric (next step 3), record the findings under "IneG
      calibrations" in the pipeline doc, and only then score the pool.
 2. **Round 1 playtest (cards 19–21, v0.2): played.** Logged in
@@ -332,28 +335,63 @@ Newest at the bottom. Include the date and a one-line reason.
      [prompt-pipeline.md](docs/prompt-pipeline.md#2-select-a-round)). To print a round
      while other cards are unbalanced, run `cards.py pdf --cards <round>` on a copy of
      `data/prompts.csv` holding only that round's cards.
-3. **Proposed (2026-12-01): a new rubric version with examples nobody has played, and
-   the revised formula.** 21 of the 52 played prompts are rubric examples, including 12
-   of the 16 tabletop games, so they aren't evidence. Replacing them would make about 43
-   tabletop prompts honest evidence (16 plus round 1's 27).
-   - **Examples:** take them from a small reserved list of prompts that never go on
-     cards (kept out of `data/prompts.csv`, or marked as rubric examples), so future
-     rounds don't have to avoid them. Never use IneG targets (the rubric is committed).
-     Explain the reasoning instead of stating play results ("skipped", "failed"), and
-     remove paraphrased hints too (a lesson about routes to "self" still points at
-     *Selfie*); the named-prompt check only matches exact words.
-   - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without naming
-     played prompts: nouns can be built from parts, but verbs mostly can't, so a verb
-     with no close icon is a far part, and a vague verb ("going") may have no route.
-   - **Formula:** include the revised points formula, e.g. (3 − D1) + built (step 1
-     (e)). It's computed by code, so both versions' stored replies can be scored with
-     either formula for free, which keeps the two effects apart.
-   - **Measure:** re-score the IneG sample (96 targets) and all 52 played prompts, rank
-     phase only, and compare old and new on each target. On IneG the current version
-     has ρ +0.28 (guesses) and +0.34 (steps); a paired comparison can detect
-     differences of about 0.1. Switch if the new version is about as good. Estimate:
-     about 444 calls, about $16, about 56% of a 5-hour window and 6% of the week.
-4. **Proposed (2026-12-01): check simulation against IneG.** Simulated guessers were
+3. **Revise the rubric one change at a time** (decision 2026-12-09). Each change is a
+   commit of `docs/prompt-guidelines.md`, scored and compared before the next. Variant
+   commits must stay reachable (merge PRs with merge commits, not squash), since runs
+   replay from them.
+   - **First change, in progress: the examples.** The section of the rubric that's sent
+     (from "Clueability rubric" through "Levels in practice") names about 30 of our
+     own prompts, most of them on cards 1–18 (21 of them played), plus paraphrased
+     hints ("self", "snooze", "check"). Plan:
+     1. **Done 2026-12-09 (owner approved):** 24 reserved examples, 16 new and 8
+        unplayed pool drafts, with status `example` in `data/prompts.csv`; each one's
+        `notes` give its route and the rule it illustrates. The policy is in
+        [Rubric examples](docs/prompt-guidelines.md#rubric-examples). None is played,
+        on a card, or a base-game prompt (checked by code).
+     2. **Written 2026-12-09, not yet committed:** variant (b) in
+        `docs/prompt-guidelines.md`: every example replaced, reasoning instead of play
+        results, no paraphrased hints, and ordinary words that are also prompts
+        reworded ("key", "up"). `cards.py check` now fails if the sent rubric names
+        any CSV prompt other than examples and unplayed rejected ones (the current
+        rubric (a) fails with 41 errors), or if an example is on a card or played.
+        Commit (b) on its own, since its commit is its version, before writing (c).
+     3. Variant (c): every example removed, each criterion still clear without them.
+        Owner reviews (b) and (c).
+     4. `rubric.py compare <versions>`: one report for the owner, scored on the prompts
+        no variant names: the 31 honest tabletop prompts and the 96-target IneG sample,
+        shown separately, with each measure's ρ and AUC per variant and the paired
+        bootstrap 95% interval of each difference. Set the pass marks before recording.
+     5. Record (b) and (c) small first (1 sample per prompt, compared with sample 1 of
+        the stored (a) runs), then at full scale (3 samples) if the result is close.
+        Estimates from past costs: about $5 per variant small, about $15 full (about
+        105% of a 5-hour window for both at full scale).
+   - **Later changes,** one at a time in the same way:
+     - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without
+       naming played prompts: nouns can be built from parts, but verbs mostly can't,
+       so a verb with no close icon is a far part, and a vague verb ("going") may have
+       no route.
+     - **Formula:** the revised points formula, e.g. (3 − D1) + built (step 1 (e)). It's
+       computed by code, so stored replies can be scored with either formula for free.
+     - **Level thresholds:** round 1's levels ran about one step easy.
+     - **Points out of the level examples** (owner, 2026-12-09): drop the numbers after
+       examples in the "Levels in practice" table (e.g. "Doughnut 0"), so it only names
+       examples. Points stay in "Worked scores" and the full example, which can grow if
+       more numbers help. Numbers scattered through the definitions are hard to keep
+       right when scoring changes.
+   - **Measuring a change:** on IneG the current version has ρ +0.28 (guesses) and
+     +0.34 (steps); a paired comparison on the 96-target sample can detect differences
+     of about 0.1.
+4. **Build the G5 duplicate check** (moved up by the owner, 2026-12-09: do it right after
+   the examples change in step 3). The base-game list is in
+   `private/base-game/prompts.csv` (all 990 prompts, transcribed 2026-11-27 from photos
+   of the owner's deck; never commit it to this repo). A rough code check on
+   2026-12-09 found at least 14 approved prompts on cards 1–18 that exactly match
+   base-game prompts, so printed cards are affected (names kept out of the repo, since
+   each match reveals a base-game prompt). Build the check as described in
+   [G5 in detail](docs/prompt-guidelines.md#gates): code only, in `cards.py check`,
+   normalized-key matches rejected and near matches flagged for review; then the owner
+   decides what happens to the matched prompts on cards.
+5. **Proposed (2026-12-01): check simulation against IneG.** Simulated guessers were
    set aside on 44 games with only solved / failed outcomes. IneG has 1,110 rounds with
    every human clue and guess, so the model can be compared step by step: steps to
    solve, and overlap between its guesses and people's at each step.
@@ -369,18 +407,13 @@ Newest at the bottom. Include the date and a one-line reason.
    - **Engineering first:** `simplay.py` needs the routing `rubric.py` has for IneG: the
      private cache, and specs and runs in `private/`, since specs name prompts; labels
      and tags must never name targets.
-5. **Repeat the loop** (score, select 27, playtest, evaluate, revise) toward about 25
+6. **Repeat the loop** (score, select 27, playtest, evaluate, revise) toward about 25
    playtest-tested cards, then 100. After a couple of rounds, publish an alpha on BGG
    for feedback and outside playtesters.
 
 ### Future tasks
 
 - **Prompt generation pipeline** (more candidates, testers outside the group): see [docs/prompt-pipeline.md](docs/prompt-pipeline.md#backlog).
-- **Duplicate check against the base game.** The base-game list is in
-  `private/base-game/prompts.csv` (all 990 prompts, transcribed 2026-11-27 from photos
-  of the owner's deck; never commit it to this repo). Still to do: build the G5 check
-  as described in [G5 in detail](docs/prompt-guidelines.md#gates): code only, with
-  normalized-key matches rejected and near matches flagged for review.
 - **Publish the printable PDF for others to download.** Plan: publish it as a GitHub
   Release asset (e.g. `v0.1-playtest`, `v1.0`), ideally built automatically by a
   GitHub Action when a version tag is pushed, rather than committing the PDF to the

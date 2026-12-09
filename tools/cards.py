@@ -25,7 +25,7 @@ VERSION_FILE = ROOT / "data" / "VERSION"  # content version, printed after the s
 
 COLUMNS = ["card", "difficulty", "prompt", "category", "source", "license", "status", "notes"]
 DIFFICULTIES = ["blue", "red", "black"]  # band order on the card, top to bottom
-STATUSES = {"draft", "approved", "rejected"}
+STATUSES = {"draft", "approved", "rejected", "example"}  # example: reserved for the rubric, never on cards
 MAX_PROMPT_CHARS = 24
 SET_MARK = "NN"  # New Notions
 CARD_WIDTH_MM = 60.5
@@ -103,10 +103,11 @@ def check(prompts: list[Prompt]) -> tuple[list[str], list[str]]:
             warnings.append(f"{where}: should start with a capital letter")
         if len(p.prompt) > MAX_PROMPT_CHARS:
             warnings.append(f"{where}: longer than {MAX_PROMPT_CHARS} characters")
-        if p.status == "rejected":
+        if p.status in ("rejected", "example"):
             if p.card is not None:
-                errors.append(f"{where}: rejected prompts must not be assigned to a card")
-            continue
+                errors.append(f"{where}: {p.status} prompts must not be assigned to a card")
+            if p.status == "rejected":
+                continue
         key = normalize(p.prompt)
         if key in seen:
             errors.append(f"{where}: duplicate of line {seen[key].line} ({seen[key].prompt!r})")
@@ -120,6 +121,25 @@ def check(prompts: list[Prompt]) -> tuple[list[str], list[str]]:
             if n != 3:
                 errors.append(f"card {card}: has {n} {d} prompts, needs exactly 3")
     return errors, warnings
+
+
+def rubric_name_errors(prompts: list[Prompt], named: list[str], played: set[str]) -> list[str]:
+    """The rubric may name only reserved examples and rejected prompts nobody has played,
+    and examples are never played (prompt-guidelines.md, "Rubric examples"). `named` is
+    the prompts the rubric text names; `played` holds normalized prompts from the logs."""
+    by_prompt = {p.prompt: p for p in prompts}
+    errors = []
+    for name in named:
+        p = by_prompt[name]
+        if p.status == "example" or (p.status == "rejected" and normalize(name) not in played):
+            continue
+        why = "played" if normalize(name) in played else p.status + (f", card {p.card}" if p.card else "")
+        errors.append(f"line {p.line} ({name!r}, {why}) is named in the rubric; only examples and"
+                      " unplayed rejected prompts may be (reword, or use an example)")
+    for p in prompts:
+        if p.status == "example" and normalize(p.prompt) in played:
+            errors.append(f"line {p.line} ({p.prompt!r}): examples must never be played")
+    return errors
 
 
 def cards_from(prompts: list[Prompt]) -> dict[int, list[Prompt]]:
@@ -288,6 +308,12 @@ def main(argv: list[str] | None = None) -> int:
                 errors += overlap.conflicts_on_cards(prompts, overlap.load_reviewed())
             except ValueError as e:
                 errors.append(str(e))
+            import playtest_logs
+            import rubric
+
+            text = rubric.rubric_text((ROOT / rubric.GUIDELINES).read_text(encoding="utf-8"))
+            played = {normalize(g.prompt) for g in playtest_logs.load_logs()}
+            errors += rubric_name_errors(prompts, rubric.named_in(text, [p.prompt for p in prompts]), played)
         for w in warnings:
             print(f"warning: {w}", file=sys.stderr)
     for error in errors:
@@ -297,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
 
     cards = cards_from(prompts)
     if args.cmd == "check":
-        pool = sum(1 for p in prompts if p.card is None and p.status != "rejected")
+        pool = sum(1 for p in prompts if p.card is None and p.status not in ("rejected", "example"))
         print(f"OK: v{version}, {len(prompts)} prompts, {len(cards)} cards, {pool} unassigned")
         return 0
 

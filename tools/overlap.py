@@ -202,8 +202,8 @@ def flags(prompts: list[Prompt], cards: set[int], against: set[int] | None = Non
           logs_dir: Path = LOGS, reviewed: dict[tuple[str, str], str] | None = None) -> list[Flag]:
     """Unreviewed flagged pairs within the round's `cards`, and between them and the
     `against` cards (earlier rounds), words first, then by route score. Icon weights
-    come from every prompt that isn't rejected."""
-    live = [p for p in prompts if p.status != "rejected"]
+    come from every prompt that isn't rejected or a rubric example."""
+    live = [p for p in prompts if p.status not in ("rejected", "example")]
     labels, logged = label_codes(), logged_codes(logs_dir)
     routes = {p.line: note_codes(p.notes, labels) | logged.get(normalize(p.prompt), set()) for p in live}
     df = Counter(code for route in routes.values() for code in route)

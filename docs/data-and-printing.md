@@ -19,7 +19,7 @@ and the cards.
 | `category` | Free-form tag (food, animal, expression, title, …), used to balance cards. |
 | `source` | `original` for prompts we wrote. For borrowed prompts, the dataset name or URL. |
 | `license` | `CC-BY-NC-SA-4.0` for originals. For borrowed prompts, the source's license. |
-| `status` | `draft` (not yet reviewed by a person), `approved`, or `rejected`. |
+| `status` | `draft` (not yet reviewed by a person), `approved`, `rejected`, or `example` (reserved for the rubric's examples, never on cards; see [Rubric examples](prompt-guidelines.md#rubric-examples)). |
 | `notes` | Anything useful. Drafts start with `Clue:` and the icons a clue-giver could use. Add playtest feedback here. |
 
 Rules enforced by `check`:

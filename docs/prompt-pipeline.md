@@ -124,10 +124,12 @@ time, and the group's difficulty and interest ratings.
   the tabletop games don't show.
 - **Games with model guessers** (`human-clues` logs) aren't evidence of how people
   guess. Use them only to compare clue routes.
-- **Prompts named in the rubric text.** The rubric's examples include played prompts,
-  some with their results, so scoring them mostly tests whether the model read the
-  examples. The evaluation finds them automatically: it searches the rubric text that
-  the run actually sent (at the run's pinned revision) for each scored prompt, as a
+- **Prompts named in the rubric text.** The rubric's examples at `eddb617` and earlier
+  include played prompts, some with their results, so scoring them mostly tests whether
+  the model read the examples. Later versions name only reserved examples (see
+  [Rubric examples](prompt-guidelines.md#rubric-examples)), but the search still runs.
+  The evaluation finds them automatically: it searches the rubric text that the run
+  actually sent (at the run's pinned revision) for each scored prompt, as a
   whole word, ignoring case and accents. They are reported as a sanity check, apart
   from the rest, and the list is printed for review. A common-word prompt may match by
   accident; that only makes the honest set smaller. The board reference isn't

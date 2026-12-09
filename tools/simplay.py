@@ -199,7 +199,7 @@ def load_spec(spec_id: str, specs_dir: Path = SPECS_DIR) -> Spec:
 
 def deck_prompts(path: Path = PROMPTS_CSV) -> set[str]:
     with path.open(newline="", encoding="utf-8") as f:
-        return {r["prompt"] for r in csv.DictReader(f) if r["status"] != "rejected"}
+        return {r["prompt"] for r in csv.DictReader(f) if r["status"] not in ("rejected", "example")}
 
 
 # Matching guesses ---------------------------------------------------------------------
