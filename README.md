@@ -288,7 +288,9 @@ Newest at the bottom. Include the date and a one-line reason.
      a 5-hour window), or all remaining 433 (rank only, 3 samples: about $47, about 165%
      of a 5-hour window and 19% of the week, over several windows). Either way, drop the
      screen phase for IneG. Owner, 2026-12-01: finish the round 1 playtest (next step 2)
-     before resuming this (played by 2026-12-07).
+     before resuming this. Round 1 is played and scored (2026-12-09, step 2): on its 31
+     honest tabletop prompts both formulas did about equally well, and the rubric's
+     levels ran about one step easy. The decision is open again.
    - **(f)** Revise the rubric (next step 3), record the findings under "IneG
      calibrations" in the pipeline doc, and only then score the pool.
 2. **Round 1 playtest (cards 19–21, v0.2): played.** Logged in
@@ -306,9 +308,23 @@ Newest at the bottom. Include the date and a one-line reason.
      peeve off card 20 and rejected, Albert Einstein kept in Red. Spill the beans stays
      on card 19 with its verdict open. Still in v0.3, since nothing was printed between
      the two sets of moves.
-   - **Next:** score all 27 with the rubric (a new `round1` set, rank phase, one run;
-     show an estimate first), evaluate them as honest tabletop evidence, and resume step
-     1 (e).
+   - **Done 2026-12-09: round 1 scored.** The `played` set is built from the logs, so
+     rescoring it (`score played --phase rank --rev eddb617`) recorded only round 1's 27
+     prompts: 82 calls, $3.22 (about $0.04 per call). Report:
+     [rubric/evals/played-eddb617.md](rubric/evals/played-eddb617.md). Tabletop prompts
+     the rubric doesn't name are now 31 (5 unsolved). Findings:
+     - **The rank phase predicts tabletop play:** points ρ +0.74 with the outcome
+       (AUC 0.81) and +0.58 with the group's difficulty rating; level +0.63 / +0.57.
+       Foothold (D1, ρ −0.63) and built parts (+0.62) carry it, as on IneG. Quality
+       measures (Q1–Q4) predict nothing, including interest.
+     - **Levels run about one step too easy.** Of 18 prompts predicted easy, 10 were
+       rated medium or hard and Statue of Liberty failed. Both skips were predicted
+       hard or too hard.
+     - **The revised formula, (3 − D1) + built, on these held-out prompts:** ρ +0.68
+       with outcome (AUC 0.82), +0.65 with difficulty, against the current formula's
+       +0.74 / +0.58. A tie at n = 31, so this doesn't settle step 1 (e).
+     - Caveats: one group, 31 prompts, and the outcome mostly separates solved in one
+       step from solved in more.
    - Still to do for later rounds: track who has seen what (`- Players:` lines in
      text-playtest logs, `simplay.py play` writing one, a per-player listing), and score
      the pool before selecting. From round 2 on, the selecting session runs `overlap.py`
