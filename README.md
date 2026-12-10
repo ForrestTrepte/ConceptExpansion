@@ -348,17 +348,20 @@ Newest at the bottom. Include the date and a one-line reason.
         `notes` give its route and the rule it illustrates. The policy is in
         [Rubric examples](docs/prompt-guidelines.md#rubric-examples). None is played,
         on a card, or a base-game prompt (checked by code).
-     2. **Written 2026-12-09, not yet committed:** variant (b) in
-        `docs/prompt-guidelines.md`: every example replaced, reasoning instead of play
-        results, no paraphrased hints, and ordinary words that are also prompts
-        reworded ("key", "up"). `cards.py check` now fails if the sent rubric names
-        any CSV prompt other than examples and unplayed rejected ones (the current
-        rubric (a) fails with 41 errors), or if an example is on a card or played.
-        Commit (b) on its own, since its commit is its version, before writing (c).
-     3. Variant (c): every example removed, each criterion still clear without them.
-        Owner reviews (b) and (c).
-     4. `rubric.py compare <versions>`: one report for the owner, scored on the prompts
-        no variant names: the 31 honest tabletop prompts and the 96-target IneG sample,
+     2. **Done 2026-12-09:** variant (b) committed as `3ae4645` (its rubric version):
+        every example replaced, reasoning instead of play results, no paraphrased
+        hints, and ordinary words that are also prompts reworded ("key", "up").
+        `cards.py check` now fails if the sent rubric names any CSV prompt other than
+        examples and unplayed rejected ones (the current rubric (a) fails with 41
+        errors), or if an example is on a card or played.
+     3. **Done 2026-12-10 (owner approved):** variant (c) committed as `35a52d0` (its
+        rubric version; the live rubric is now (c) until the comparison picks one). Every
+        example column, named example, worked score, and the full example are gone;
+        rules that only had an example now say it in general terms. Descriptions of
+        kinds (G2's "memes, single-season hits") stay, since they define a criterion.
+        The sent rubric is about 1,850 words against (b)'s 2,460.
+     4. **Next:** `rubric.py compare <versions>` (a `eddb617`, b `3ae4645`, c
+        `35a52d0`): one report for the owner, scored on the prompts no variant names: the 31 honest tabletop prompts and the 96-target IneG sample,
         shown separately, with each measure's ρ and AUC per variant and the paired
         bootstrap 95% interval of each difference. Set the pass marks before recording.
      5. Record (b) and (c) small first (1 sample per prompt, compared with sample 1 of
