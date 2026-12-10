@@ -374,10 +374,31 @@ Newest at the bottom. Include the date and a one-line reason.
         - Run full scale (3 samples) before deciding if the decision rests on a
           difference smaller than 0.1. Level bias is reported but decides nothing here.
         (a) can't stay live: `cards.py check` fails on it.
-     5. **In progress 2026-12-10:** record (b) and (c) with 1 sample on `played` and
-        `ineg-sample` (358 calls, about $14, about 47% of a 5-hour window), then
-        `compare eddb617 3ae4645 35a52d0 --samples 1`. Full scale (3 samples) is about
-        $41 more for both, over two windows; sample 1 replays.
+     5. **Done 2026-12-10:** (b) and (c) recorded with 1 sample on `played` and
+        `ineg-sample` (369 calls, $14.35: played $3.35 / $3.24, IneG $3.82 / $3.94).
+        Reports: [rubric/compare/eddb617-3ae4645-35a52d0-s1.md](rubric/compare/eddb617-3ae4645-35a52d0-s1.md)
+        (31 tabletop prompts, 96 IneG targets that no version names) and
+        [rubric/compare/3ae4645-35a52d0-s1.md](rubric/compare/3ae4645-35a52d0-s1.md)
+        (c against b directly; 43 / 100, since only (b) and (c) need be unnamed).
+        Points' ρ, a / b / c:
+        - **IneG:** guess ratio +0.25 / +0.26 / +0.23, step ratio +0.30 / +0.31 /
+          +0.27. (b) − (a) is +0.02 / +0.01. (c) − (b) is −0.03 / −0.04 on the 96, and
+          −0.04 / −0.06 on the 100. No interval excludes 0.
+        - **Tabletop:** outcome +0.75 / +0.66 / +0.55, rating +0.64 / +0.52 / +0.34.
+          (b) − (a) on outcome is −0.09 [−0.22, −0.00], just below 0; (c) − (a) on
+          rating is −0.30 [−0.57, −0.06]. (c) − (b) crosses 0 on every outcome.
+        - Level bias is unchanged (about −0.6 tabletop, −0.3 IneG).
+        - **Against the pass marks:** (c) is right at the 0.05 mark (inside it on the
+          96, outside on step ratio on the 100); (b) passes its 0.10 mark easily. The
+          choice between (b) and (c) rests on differences under 0.1, so the marks call
+          for full scale before deciding.
+     6. **Next (owner's approval needed): full scale.** Record samples 2–3 of (b) and
+        (c) on both sets (sample 1 replays): about 740 calls, about $29 at this run's
+        $0.039 per call, `--spend-limit` 8 per command (four commands). That's about
+        98% of a 5-hour window and 12% of the week, so it needs a fresh window. Then
+        `compare eddb617 3ae4645 35a52d0` (3 samples) and apply the marks. (c) stays
+        live until then; if (b) wins, revert the sent section of
+        `docs/prompt-guidelines.md` to `3ae4645`.
    - **Later changes,** one at a time in the same way:
      - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without
        naming played prompts: nouns can be built from parts, but verbs mostly can't,
