@@ -168,6 +168,34 @@ now:
 
 Record what changed in prompt-guidelines.md, and re-score the pool.
 
+### Comparing rubric versions
+
+The rubric is changed one step at a time, and each step is tested against the version
+before it (decision of 2026-12-09). A version is a commit of the docs the requests are
+built from, so each one gets its own run files.
+
+1. Commit the change on its own. Its commit is the new version.
+2. Score the `played` and `ineg-sample` sets at that commit, rank phase only. To try
+   a change cheaply first, record one sample per prompt (`--samples 1`); a later run
+   with the default 3 replays that sample and records the other two.
+3. Run `uv run python tools/rubric.py compare <old> <new> ...` (oldest first; the first
+   is the baseline). Add `--samples 1` to compare only each run's first sample, so a
+   1-sample run of a new version meets sample 1 of an older one.
+
+The report goes to `rubric/compare/` and is committed: its IneG section gives
+statistics only, never a target. Only prompts every version scored, and that no
+version's rubric names, are used, so the versions are compared on the same items. For
+each version it gives the points' ρ with play (tabletop: the outcome and the group's
+difficulty rating; IneG: guess and step ratios), the AUC for unsolved prompts, and the
+level bias (mean predicted level minus the group's rating, or the designers' band on
+IneG). Intervals are 95% percentile intervals from 2,000 bootstrap resamples of the
+prompts, the same resamples for every version, so each difference from the baseline is
+paired: above 0 is a real improvement, below 0 a real loss, across 0 within noise.
+Tabletop sets are small (about 30 prompts), so their intervals are wide; IneG (96
+targets) can detect differences of about 0.1.
+
+Set the pass marks before recording a change, and record them in the README.
+
 ## The IneG/concept dataset
 
 [IneG/concept](https://huggingface.co/datasets/IneG/concept) holds Board Game Arena

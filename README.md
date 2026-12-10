@@ -104,8 +104,9 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/illustrate_logs.py` | Writes copies of the playtest logs and simulated runs with icon pictures to `output/illustrated/` (needs the player aid) | [playtesting.md](docs/playtesting.md#recording-results) |
 | `uv run python tools/scoresheet.py <cards>` | Writes a printable score sheet for a tabletop round to `output/` (prompts by card and number only) | [playtesting.md](docs/playtesting.md#tabletop-sessions) |
 | `uv run python tools/rubric.py preview <prompt>` | Prints the rubric request for a prompt (no call) | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
-| `uv run python tools/rubric.py score <set> --phase screen\|rank` | Scores a set of prompts with the clueability rubric, replaying from the cache | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
+| `uv run python tools/rubric.py score <set> --phase screen\|rank [--samples N]` | Scores a set of prompts with the clueability rubric, replaying from the cache | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
 | `uv run python tools/rubric.py all` | Rewrites the outcome tables and replays every rubric run | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
+| `uv run python tools/rubric.py compare <rev> <rev> ... [--samples N]` | Compares rubric versions on the same prompts, tabletop and IneG apart, with bootstrap intervals; writes a report to `rubric/compare/` | [prompt-pipeline.md](docs/prompt-pipeline.md#comparing-rubric-versions) |
 | `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run llmemo limits` | How much of the Claude Pro 5-hour and weekly windows $1 of API-equivalent calls uses, and how much is left now, from the ledger | [simulated-playtesting.md](docs/simulated-playtesting.md#backends) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
@@ -360,14 +361,23 @@ Newest at the bottom. Include the date and a one-line reason.
         rules that only had an example now say it in general terms. Descriptions of
         kinds (G2's "memes, single-season hits") stay, since they define a criterion.
         The sent rubric is about 1,850 words against (b)'s 2,460.
-     4. **Next:** `rubric.py compare <versions>` (a `eddb617`, b `3ae4645`, c
-        `35a52d0`): one report for the owner, scored on the prompts no variant names: the 31 honest tabletop prompts and the 96-target IneG sample,
-        shown separately, with each measure's ρ and AUC per variant and the paired
-        bootstrap 95% interval of each difference. Set the pass marks before recording.
-     5. Record (b) and (c) small first (1 sample per prompt, compared with sample 1 of
-        the stored (a) runs), then at full scale (3 samples) if the result is close.
-        Estimates from past costs: about $5 per variant small, about $15 full (about
-        105% of a 5-hour window for both at full scale).
+     4. **Done 2026-12-10:** `rubric.py compare` (see
+        [Comparing rubric versions](docs/prompt-pipeline.md#comparing-rubric-versions))
+        and `score --samples N`. On sample 1 of (a): 31 tabletop prompts (points ρ
+        +0.75 with the outcome, level bias −0.62) and 96 IneG targets.
+        **Pass marks (owner approved 2026-12-10),** on points' ρ; IneG (step and guess
+        ratios) is the main evidence, tabletop supports:
+        - Keep (c) if it's within 0.05 of (b) on both IneG outcomes and not clearly worse
+          on tabletop (its interval not entirely below 0).
+        - Otherwise keep (b) if it's within 0.10 of (a) on both IneG outcomes.
+        - Otherwise stop and look at why particular examples matter.
+        - Run full scale (3 samples) before deciding if the decision rests on a
+          difference smaller than 0.1. Level bias is reported but decides nothing here.
+        (a) can't stay live: `cards.py check` fails on it.
+     5. **In progress 2026-12-10:** record (b) and (c) with 1 sample on `played` and
+        `ineg-sample` (358 calls, about $14, about 47% of a 5-hour window), then
+        `compare eddb617 3ae4645 35a52d0 --samples 1`. Full scale (3 samples) is about
+        $41 more for both, over two windows; sample 1 replays.
    - **Later changes,** one at a time in the same way:
      - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without
        naming played prompts: nouns can be built from parts, but verbs mostly can't,
