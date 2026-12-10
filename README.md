@@ -226,6 +226,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-04 | Overlapping prompts: within a round, no two share a key word or clue alike; across the deck, no two clue alike or feel like the same joke (a shared ordinary word is fine). `tools/overlap.py` flags candidates for a round's cards against each other (words, compounds, routes sharing at least 3 icons) and against earlier rounds' cards (exact words, very strong routes only). The selecting session swaps out flagged candidates; `data/overlap-reviewed.csv` records only pairs kept on purpose (`ok`) or conflicts confirmed in play, and `check` fails on a conflict with both prompts on cards | Time flies and When pigs fly were on different cards, so the same-card rule missed them. Checking all 154 prompts on cards flagged 72 pairs, mostly among prompts that may never make the deck, and a deck of 900 would flag thousands; per round it's a few, and swapping from the large pool needs no decision |
 | 2026-12-08 | Round 1, second session verdicts: Batman to Blue; Neil Armstrong and The Matrix to Red; Going viral off its card (too hard); Pet peeve removed (rejected); Albert Einstein stays in Red despite a hard rating; Spill the beans left open. Moves applied with the 2026-12-03 ones as content v0.3 | Owner's call from the 2026-12-07 ratings. Pet peeve was skipped by a player and "peeve" is very hard to narrow in on; Spill the beans was skipped on a whim; Einstein scores medium by the rubric |
 | 2026-12-09 | The rubric is revised one change at a time, each tested before the next. First change: the examples. Three variants are scored on the same prompts: (a) the current examples (`eddb617`), (b) reserved examples written for the purpose, never put on cards, and (c) no examples. Tabletop and IneG results are reported separately, with paired-bootstrap 95% intervals, by a `rubric.py compare` command | The owner wants to see each change's effect. Base-game examples would prime the IneG calibration targets and reopen three decisions. Rejected prompts make thin examples. One shared prompt set keeps the variants directly comparable |
+| 2026-12-10 | Rubric examples: keep variant (c), no examples (`35a52d0`), as the live rubric. Later rubric changes are measured against it at 3 samples | Full-scale comparison: (c) within 0.05 of (b) on IneG (+0.02 / +0.01) and no worse on tabletop, the approved pass mark; one sample had pointed the other way |
 
 ## Next steps
 
@@ -340,7 +341,7 @@ Newest at the bottom. Include the date and a one-line reason.
    commit of `docs/prompt-guidelines.md`, scored and compared before the next. Variant
    commits must stay reachable (merge PRs with merge commits, not squash), since runs
    replay from them.
-   - **First change, in progress: the examples.** The section of the rubric that's sent
+   - **First change, done 2026-12-10: the examples.** The section of the rubric that's sent
      (from "Clueability rubric" through "Levels in practice") names about 30 of our
      own prompts, most of them on cards 1–18 (21 of them played), plus paraphrased
      hints ("self", "snooze", "check"). Plan:
@@ -392,13 +393,21 @@ Newest at the bottom. Include the date and a one-line reason.
           96, outside on step ratio on the 100); (b) passes its 0.10 mark easily. The
           choice between (b) and (c) rests on differences under 0.1, so the marks call
           for full scale before deciding.
-     6. **Next (owner's approval needed): full scale.** Record samples 2–3 of (b) and
-        (c) on both sets (sample 1 replays): about 740 calls, about $29 at this run's
-        $0.039 per call, `--spend-limit` 8 per command (four commands). That's about
-        98% of a 5-hour window and 12% of the week, so it needs a fresh window. Then
-        `compare eddb617 3ae4645 35a52d0` (3 samples) and apply the marks. (c) stays
-        live until then; if (b) wins, revert the sent section of
-        `docs/prompt-guidelines.md` to `3ae4645`.
+     6. **Done 2026-12-10: full scale** (samples 2–3 of (b) and (c) on both sets:
+        about 740 calls, $27.48, over two 5-hour windows, since a 30-minute codespace
+        idle timeout stopped the first attempt). Report:
+        [rubric/compare/eddb617-3ae4645-35a52d0.md](rubric/compare/eddb617-3ae4645-35a52d0.md)
+        (and [3ae4645-35a52d0.md](rubric/compare/3ae4645-35a52d0.md), c against b).
+        Points' ρ, a / b / c, IneG guesses +0.28 / +0.19 / +0.21, steps +0.34 / +0.24 /
+        +0.26; tabletop outcome +0.74 / +0.67 / +0.68. (c) − (b) is +0.02 / +0.01, so
+        **(c) is kept** by the pass marks and stays live. Details in
+        [IneG calibrations](docs/prompt-pipeline.md#ineg-calibrations).
+        **Open (owner):** (a) beat both on IneG by about 0.08 ((b) − (a) −0.10, interval
+        just below 0). Its examples name our prompts, not IneG targets, so something it
+        teaches may help: the worked scores tied to play results, or the paraphrased
+        hints. Options: look into it now (e.g. a variant that adds worked scores on
+        reserved examples), or move on to step 4 and the later changes, measured
+        against (c).
    - **Later changes,** one at a time in the same way:
      - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without
        naming played prompts: nouns can be built from parts, but verbs mostly can't,
@@ -412,9 +421,10 @@ Newest at the bottom. Include the date and a one-line reason.
        examples. Points stay in "Worked scores" and the full example, which can grow if
        more numbers help. Numbers scattered through the definitions are hard to keep
        right when scoring changes.
-   - **Measuring a change:** on IneG the current version has ρ +0.28 (guesses) and
-     +0.34 (steps); a paired comparison on the 96-target sample can detect differences
-     of about 0.1.
+   - **Measuring a change:** on IneG the live version (c) has ρ +0.21 (guesses) and
+     +0.26 (steps) at 3 samples ((a) had +0.28 / +0.34). A paired
+     comparison on the 96-target sample can detect differences of about 0.08–0.1.
+     Compare at 3 samples; one sample misled on the examples.
 4. **Build the G5 duplicate check** (moved up by the owner, 2026-12-09: do it right after
    the examples change in step 3). The base-game list is in
    `private/base-game/prompts.csv` (all 990 prompts, transcribed 2026-11-27 from photos

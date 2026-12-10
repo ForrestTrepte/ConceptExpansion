@@ -415,6 +415,25 @@ chance. Effort: guesses and steps as a ratio to the game's median, restarts, and
 No rubric change yet. A 20-target trial before this sample pointed the other way on
 several measures, a reminder of how noisy small sets are.
 
+**2026-12-10, the examples (eddb617 / 3ae4645 / 35a52d0), same sample.** Rank phase,
+3 samples each, compared with `rubric.py compare`
+([report](../rubric/compare/eddb617-3ae4645-35a52d0.md)). Points' ρ on the 96 targets
+no version names, (a) current examples / (b) reserved examples / (c) no examples:
+
+- **Guesses +0.28 / +0.19 / +0.21, steps +0.34 / +0.24 / +0.26.** (b) − (a) is −0.10
+  on both, with intervals just below 0; (c) − (a) is −0.07 / −0.08, crossing 0.
+  (c) − (b) is +0.02 / +0.01 on the 100 targets neither names.
+- **Tabletop** (31 prompts): outcome +0.74 / +0.67 / +0.68, rating +0.58 / +0.60 /
+  +0.43; no difference is clear.
+- **Levels** run easy in all three by about the same amount (−0.3 to −0.4 on IneG,
+  −0.7 on tabletop), so examples don't fix that.
+- **One sample misleads:** at 1 sample (b) led (c) on IneG and (a) led by less; with 3
+  samples (b) fell 0.07 and (a) rose 0.03.
+- **Outcome:** (c) is kept by the pass marks (within 0.05 of (b)). Open: why (a) did
+  about 0.08 better on IneG. Its examples name our prompts, not IneG targets, so it may
+  be what its examples teach (worked scores against outcomes, the paraphrased hints)
+  rather than priming.
+
 ## Backlog
 
 - **More candidates.** There are about 630 unplayed drafts, enough for many rounds. If

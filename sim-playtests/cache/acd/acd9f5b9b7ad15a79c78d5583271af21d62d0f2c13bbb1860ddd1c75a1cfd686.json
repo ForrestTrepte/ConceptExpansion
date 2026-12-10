@@ -1,0 +1,360 @@
+{
+  "contentSha256": "9799bdc38240d4539e7fc6b87c740899ec0b9f667b162fe2e7eb4c4d686f5376",
+  "entryFormat": 2,
+  "entryId": "da9554276a51cee0342104e9afbcb3353d1b969a55514f2cf47db58bca8784c1",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Once in a blue moon",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "872f0c50679667f419d4d5ba417451a703eccb1423a16ccaeb5b3d779af74ff2"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-2"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "eb6bd549-dirty",
+    "costUsd": 0.0366466,
+    "latencyMs": 13291,
+    "recordedAt": "2026-12-10T10:40:41.417Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-35a52d0"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 11182,
+      "cacheWriteTokens": 897,
+      "inputTokens": 2,
+      "outputTokens": 1355,
+      "reasoningTokens": 583
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001262,
+        "inputTokens": 1177,
+        "maxOutputTokens": 128000,
+        "outputTokens": 17,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 897,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 897,
+        "cacheReadInputTokens": 11182,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0365204,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1355,
+        "provider": "firstParty",
+        "thinkingTokens": 583,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "7f553dc61543fb0607379a299573f47a8e6cd0a2fc45c04cefe13356efb7c73f"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 3,
+      "d2_parts": [
+        {
+          "icons": [
+            "F11",
+            "D8"
+          ],
+          "part": "once",
+          "rating": "built"
+        },
+        {
+          "icons": [
+            "Blue"
+          ],
+          "part": "blue",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "E2"
+          ],
+          "part": "moon",
+          "rating": "direct"
+        }
+      ],
+      "d3_exact_wording": 1,
+      "d4_neighbors": [
+        {
+          "neighbor": "Blue Moon (song/beer)",
+          "separating_icons": [
+            "B8",
+            "F11",
+            "D8"
+          ]
+        },
+        {
+          "neighbor": "Over the moon",
+          "separating_icons": [
+            "Blue"
+          ]
+        }
+      ],
+      "first_guess": "Once in a blue moon",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "medium",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "B8",
+        "plan": "The Main Concept goes on B8 (expression), with a red pawn on E2 (moon) plus a cube on Blue for \"blue moon.\" If needed, a yellow pawn on F11 (one) plus D8 (time) gives \"once.\" Most guessers will finish the idiom as soon as they see \"blue moon\" next to the expression icon.",
+        "supporting": [
+          "E2",
+          "Blue",
+          "F11",
+          "D8"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 897,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 897,
+      "cache_read_input_tokens": 11182,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 897,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 897,
+          "cache_read_input_tokens": 11182,
+          "input_tokens": 2,
+          "output_tokens": 1355,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1355,
+      "output_tokens_details": {
+        "thinking_tokens": 583
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

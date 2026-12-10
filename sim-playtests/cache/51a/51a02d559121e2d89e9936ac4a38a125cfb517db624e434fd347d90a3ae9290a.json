@@ -1,0 +1,373 @@
+{
+  "contentSha256": "e7ae533edb1c765e02ec82de3f1463cb36188172ab2b234e1a0a2be791646e70",
+  "entryFormat": 2,
+  "entryId": "87ca23ee49bae20d636e3c556202227fd1125f45107b0ecfceb065ab579394e3",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Mister Rogers",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "17a68cddb7928508a36dd8b3f1d5a833a9891b1db1b11f5adf5fb05749cbd444"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-3"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "eb6bd549",
+    "costUsd": 0.0423496,
+    "latencyMs": 16593,
+    "recordedAt": "2026-12-10T10:32:38.105Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-3ae4645"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 13060,
+      "cacheWriteTokens": 628,
+      "inputTokens": 2,
+      "outputTokens": 1729,
+      "reasoningTokens": 895
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001256,
+        "inputTokens": 1176,
+        "maxOutputTokens": 128000,
+        "outputTokens": 16,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 628,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 628,
+        "cacheReadInputTokens": 13060,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.042224000000000005,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1729,
+        "provider": "firstParty",
+        "thinkingTokens": 895,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "2550bf2012e1e56d063f49cce73e8a6c32d0155ade6befbe05fd899b969648c8"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 3,
+      "d2_parts": [
+        {
+          "icons": [
+            "A2",
+            "A7",
+            "C1"
+          ],
+          "part": "children's TV host (the person)",
+          "rating": "built"
+        },
+        {
+          "icons": [
+            "B13",
+            "Red"
+          ],
+          "part": "red cardigan",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "B14",
+            "B9"
+          ],
+          "part": "the neighborhood",
+          "rating": "direct"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "Bill Nye",
+          "separating_icons": [
+            "C10"
+          ]
+        },
+        {
+          "neighbor": "Sesame Street",
+          "separating_icons": [
+            "A2",
+            "B13",
+            "Red"
+          ]
+        },
+        {
+          "neighbor": "Bob Ross",
+          "separating_icons": [
+            "B6",
+            "H3"
+          ]
+        }
+      ],
+      "first_guess": "Mister Rogers",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "easy",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "A2",
+        "plan": "Main Concept on the real person (A2), with green cubes on TV (A7), children (C1), and happy/kind (C6). That points to a kindly children's TV host. A red Sub-Concept on clothing (B13) plus Red for the cardigan, and a yellow Sub-Concept on house (B14) plus city (B9) for the neighborhood, confirm Mister Rogers.",
+        "supporting": [
+          "A7",
+          "C1",
+          "C6",
+          "B13",
+          "Red",
+          "B14",
+          "B9"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 628,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 628,
+      "cache_read_input_tokens": 13060,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 628,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 628,
+          "cache_read_input_tokens": 13060,
+          "input_tokens": 2,
+          "output_tokens": 1729,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1729,
+      "output_tokens_details": {
+        "thinking_tokens": 895
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}
