@@ -229,6 +229,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-09 | The rubric is revised one change at a time, each tested before the next. First change: the examples. Three variants are scored on the same prompts: (a) the current examples (`eddb617`), (b) reserved examples written for the purpose, never put on cards, and (c) no examples. Tabletop and IneG results are reported separately, with paired-bootstrap 95% intervals, by a `rubric.py compare` command | The owner wants to see each change's effect. Base-game examples would prime the IneG calibration targets and reopen three decisions. Rejected prompts make thin examples. One shared prompt set keeps the variants directly comparable |
 | 2026-12-10 | Rubric examples: keep variant (c), no examples (`35a52d0`), as the live rubric. Later rubric changes are measured against it at 3 samples | Full-scale comparison: (c) within 0.05 of (b) on IneG (+0.02 / +0.01) and no worse on tabletop, the approved pass mark; one sample had pointed the other way |
 | 2026-12-11 | Rubric variant (d), play lessons as rules without names (`1c55f6a`), is not kept: (c) stays live | Points' ρ on IneG fell to +0.15 / +0.22 (guesses / steps) against (c)'s +0.21 / +0.26 and (a)'s +0.28 / +0.34; the approved pass mark needed within 0.05 of (a) or 0.05 ahead of (c) |
+| 2026-12-11 | Prompts that fail G5 are removed from `data/prompts.csv`: deleted, or kept as `rejected` when logs, specs, or rubric runs use them. The 50 on cards come off, leaving the cards short until the next assembly round | Owner's call. Deleting keeps the current files free of a list of base-game prompts; the used ones are already named in committed logs, and keeping them keeps replays and outcomes working |
 
 ## Next steps
 
@@ -446,24 +447,18 @@ Newest at the bottom. Include the date and a one-line reason.
      +0.26 (steps) at 3 samples ((a) had +0.28 / +0.34). A paired
      comparison on the 96-target sample can detect differences of about 0.08–0.1.
      Compare at 3 samples; one sample misled on the examples.
-4. **G5 duplicate check: built 2026-12-11; the owner decides what to do with the
-   matches.** `cards.py check` checks every prompt that isn't rejected against
-   `private/base-game/prompts.csv` (990 prompts; never commit it to this repo), and
-   `cards.py g5` writes the names to `private/base-game/g5-report.md`. See
+4. **G5 duplicate check: done 2026-12-11.** `cards.py check` checks every prompt that
+   isn't rejected against `private/base-game/prompts.csv` (990 prompts; never commit it
+   to this repo), and `cards.py g5` writes the names to `private/base-game/g5-report.md`
+   and adds new near matches to `private/base-game/g5-reviewed.csv` for a verdict. See
    [Base-game duplicates (G5)](docs/data-and-printing.md#base-game-duplicates-g5).
-   Errors give only line and card, since a match reveals a base-game prompt and cards
-   1–18 have unplayed prompts. Found: **178 matches** (125 of them single words): 49
-   on cards (40 on cards 1–18, 9 on round 1's cards 19–21), 127 drafts and 2 approved
-   prompts in the pool. Of 8 near matches, the owner reviewed 5 as duplicates (one on
-   card 17, four pool drafts) and 3 as fine, so 183 prompts fail G5, 50 of them on
-   cards. Until
-   the matches are dealt with, `cards.py check` fails, so no PDF can be built.
-   **Owner decisions:**
-   - **How to take matches out of `data/prompts.csv`:** delete the rows, or mark them
-     `rejected`. Either way the commit shows which of our prompts are in the base
-     game (the played ones already show in the logs).
-   - **Cards:** take the 50 off their cards, leaving the cards unbalanced until the
-     next assembly round, or replace them now.
+   183 prompts failed (178 matches, 125 of them single words, plus 5 near matches the
+   owner reviewed as duplicates; 3 near matches are fine). Per the owner, they're out
+   of `data/prompts.csv`: 154 rows deleted, and 29 that logs, specs, or rubric runs use
+   kept as `rejected`, so replays and the outcome table keep working. **50 came off
+   cards** (40 from cards 1–18, 9 from round 1's cards 19–21, 1 more on card 17), so
+   most cards are now short and must be refilled at the next assembly round. Still
+   content v0.3: nothing has been printed since v0.3.
 5. **Proposed (2026-12-01): check simulation against IneG.** Simulated guessers were
    set aside on 44 games with only solved / failed outcomes. IneG has 1,110 rounds with
    every human clue and guess, so the model can be compared step by step: steps to

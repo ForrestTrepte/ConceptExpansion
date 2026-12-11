@@ -106,6 +106,10 @@ reveals a base-game prompt and cards may hold prompts the owner hasn't played.
 `cards.py g5` writes both sides of every match and near match to
 `private/base-game/g5-report.md`, which stays in `private/`.
 
+Prompts that fail G5 don't stay in `data/prompts.csv`: delete the row, or, if a
+playtest log, simulation spec, or rubric run uses the prompt, mark it `rejected` with
+the reason in `notes`, so those keep replaying.
+
 ## Commands
 
 ```sh
