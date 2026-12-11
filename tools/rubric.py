@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score prompts with the clueability rubric (docs/prompt-guidelines.md) through llmemo.
 
-    uv run python tools/rubric.py preview "Black sheep" [--phase screen|rank]  # print the request
+    uv run python tools/rubric.py preview "Cash cow" [--phase screen|rank]  # print the request
     uv run python tools/rubric.py score played --phase rank   # score a set (replays from the cache)
     uv run python tools/rubric.py all                         # replay every run, rewrite outcomes
     uv run python tools/rubric.py eval played                 # check the scores against play
@@ -442,7 +442,7 @@ def set_prompts(set_name: str) -> list[str]:
         return ineg_sample(targets, INEG_TRIAL_PER_BAND if set_name == "ineg-trial" else INEG_SAMPLE_PER_BAND)
     if set_name == "pool":
         with PROMPTS_CSV.open(newline="", encoding="utf-8") as f:
-            return [r["prompt"] for r in csv.DictReader(f) if r["status"] != "rejected"]
+            return [r["prompt"] for r in csv.DictReader(f) if r["status"] not in ("rejected", "example")]
     raise ValueError(f"set must be one of {', '.join(SETS)}, not {set_name!r}")
 
 
@@ -488,10 +488,12 @@ def runs_dir(set_name: str) -> Path:
 
 async def score_set(
     set_name: str, phase: str, prompts: Sequence[str], docs: Docs, *,
-    spend_limit: float = 0.0, concurrency: int = 3,
+    spend_limit: float = 0.0, concurrency: int = 3, samples: int | None = None,
 ) -> tuple[dict[str, Any], Any]:
-    """Score every prompt; returns the run (as written to the runs folder) and the
-    cache's totals."""
+    """Score every prompt with `samples` samples each (the phase's default if None);
+    returns the run (as written to the runs folder) and the cache's totals. Sample k
+    is the same call whatever the count, so a later run with more samples replays the
+    first ones."""
     from llmemo import Cache, ClaudeCli, Ledger, Result, git_code_version
     from simplay import UsageProbe
 
@@ -540,7 +542,7 @@ async def score_set(
         async with sem:
             return await score_prompt(ask, docs, phase, prompt, sample)
 
-    samples = PHASES[phase].samples
+    samples = samples or PHASES[phase].samples
     try:
         done = await asyncio.gather(*(one(p, s) for p in prompts for s in range(1, samples + 1)))
     finally:
@@ -643,7 +645,8 @@ def cmd_preview(prompt: str, phase: str) -> int:
 
 
 def cmd_score(set_name: str, phase: str, rev: str | None, spend_limit: float,
-              concurrency: int, prompts: Sequence[str] | None = None) -> int:
+              concurrency: int, prompts: Sequence[str] | None = None,
+              samples: int | None = None) -> int:
     from llmemo import CacheMiss, UsageLimitReached
     from simplay import call_summary
 
@@ -660,8 +663,8 @@ def cmd_score(set_name: str, phase: str, rev: str | None, spend_limit: float,
     docs = load_docs(rev or docs_rev())
     prompts = list(prompts) if prompts is not None else set_prompts(set_name)
     try:
-        run, totals = asyncio.run(score_set(set_name, phase, prompts, docs,
-                                            spend_limit=spend_limit, concurrency=concurrency))
+        run, totals = asyncio.run(score_set(set_name, phase, prompts, docs, spend_limit=spend_limit,
+                                            concurrency=concurrency, samples=samples))
     except UsageLimitReached as e:
         when = e.resets_at.astimezone().strftime("%Y-%m-%d %H:%M %Z") if e.resets_at else "unknown"
         print(f"stopped: the Claude usage limit was reached ({e}). Resets at {when}; rerun"
@@ -686,7 +689,8 @@ def cmd_all() -> int:
         print("no recorded rubric runs")
     for path in paths:
         old = json.loads(path.read_text(encoding="utf-8"))
-        status |= cmd_score(old["set"], old["phase"], old["docs_rev"], 0.0, 3, old["prompts"])
+        status |= cmd_score(old["set"], old["phase"], old["docs_rev"], 0.0, 3, old["prompts"],
+                            old.get("samples"))
     from rubric_eval import write_index
 
     write_index()
@@ -718,7 +722,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--spend-limit", type=float, default=0.0,
                    help="US dollars, API-equivalent; required when recording")
     p.add_argument("--concurrency", type=int, default=3)
+    p.add_argument("--samples", type=int, help="samples per prompt (default: the phase's)")
     sub.add_parser("all", help="replay every run and rewrite the outcome tables")
+    p = sub.add_parser("compare", help="compare rubric versions on the same prompts")
+    p.add_argument("revs", nargs="+", help="docs revisions, oldest first; the first is the baseline")
+    p.add_argument("--samples", type=int, help="use only each run's first N samples")
     p = sub.add_parser("eval", help="check a set's scores against play")
     p.add_argument("set", choices=SETS)
     p.add_argument("--rev", help="the docs revision of the runs (default: the latest run)")
@@ -727,7 +735,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.cmd == "preview":
         return cmd_preview(args.prompt, args.phase)
     if args.cmd == "score":
-        return cmd_score(args.set, args.phase, args.rev, args.spend_limit, args.concurrency)
+        return cmd_score(args.set, args.phase, args.rev, args.spend_limit, args.concurrency,
+                         samples=args.samples)
+    if args.cmd == "compare":
+        from rubric_compare import cmd_compare
+
+        return cmd_compare(args.revs, args.samples)
     if args.cmd == "all":
         return cmd_all()
     if args.cmd == "eval":

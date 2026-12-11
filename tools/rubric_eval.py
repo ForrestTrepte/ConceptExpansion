@@ -438,7 +438,7 @@ SET_NOTES = {
     "ineg-trial": "20 IneG targets (7/7/6 per band), a subset of `ineg-sample`",
     "ineg-sample": "100 IneG targets played at least twice (33/33/34 per band)",
     "ineg": "all 533 IneG targets",
-    "pool": "every prompt in `data/prompts.csv` that isn't rejected",
+    "pool": "every prompt in `data/prompts.csv` that isn't rejected or a rubric example",
 }
 
 

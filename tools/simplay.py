@@ -198,8 +198,10 @@ def load_spec(spec_id: str, specs_dir: Path = SPECS_DIR) -> Spec:
 
 
 def deck_prompts(path: Path = PROMPTS_CSV) -> set[str]:
+    """Every prompt in the CSV except reserved rubric examples. Rejected prompts count,
+    so specs recorded before a prompt was rejected keep replaying."""
     with path.open(newline="", encoding="utf-8") as f:
-        return {r["prompt"] for r in csv.DictReader(f) if r["status"] != "rejected"}
+        return {r["prompt"] for r in csv.DictReader(f) if r["status"] != "example"}
 
 
 # Matching guesses ---------------------------------------------------------------------
@@ -836,7 +838,7 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
         return ask
 
     # Human-clues prompts are named as they were played, so they're checked against the
-    # logs; model-clues prompts against the deck.
+    # logs; model-clues prompts against the CSV, to catch typos.
     humans = human_guessed() if spec.mode == "human-clues" else {}
     deck = deck_prompts()
     for p in spec.prompts:
@@ -845,7 +847,7 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
                 f"{spec.id}: no game with human guessers for {p!r} in playtests/")
         if spec.mode == "model-clues" and p not in deck:
             raise ValueError(
-                f"{spec.id}: {p!r} isn't an active prompt in data/prompts.csv")
+                f"{spec.id}: {p!r} isn't a prompt in data/prompts.csv")
 
     async def one(prompt: str, human: LogGame | None, trial: int) -> Game:
         async with sem:

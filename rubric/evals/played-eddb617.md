@@ -57,25 +57,25 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 
 ## Phase: rank (claude-opus-5-5, effort high, 3 sample(s))
 
-### Tabletop games: 4 prompts, 2 unsolved
+### Tabletop games: 31 prompts, 5 unsolved
 
 | Measure | ρ outcome | AUC unsolved | ρ difficulty rating | ρ interest |
 |---|---|---|---|---|
-| level | +0.58 | 0.750 | +0.58 | – |
-| model_level | +0.58 | 0.750 | +0.58 | – |
-| points | +0.71 | 0.875 | +0.71 | – |
-| d1_foothold (↓) | -0.58 | 0.250 | -0.58 | – |
-| built | +0.58 | 0.750 | +0.58 | – |
-| far | – | 0.500 | – | – |
-| d3_exact_wording | – | 0.500 | – | – |
+| level | +0.63 | 0.762 | +0.57 | – |
+| model_level | +0.62 | 0.808 | +0.59 | – |
+| points | +0.74 | 0.808 | +0.58 | – |
+| d1_foothold (↓) | -0.63 | 0.223 | -0.53 | – |
+| built | +0.62 | 0.788 | +0.60 | – |
+| far | +0.32 | 0.600 | – | – |
+| d3_exact_wording | +0.58 | 0.665 | +0.37 | – |
 | g1_recognition (↓) | – | 0.500 | – | – |
-| spread | – | 0.500 | – | – |
-| open_neighbors | – | 0.500 | – | – |
-| quality | +0.00 | 0.500 | +0.00 | -0.82 |
-| q1_routes | +0.00 | 0.500 | +0.00 | -0.77 |
-| q2_aha_neighbor | -0.58 | 0.250 | -0.58 | -0.33 |
-| q3_picture_play | +0.24 | 0.625 | +0.24 | -0.82 |
-| q4_new_angle | – | 0.500 | – | – |
+| spread | +0.43 | 0.704 | -0.06 | – |
+| open_neighbors | +0.00 | 0.573 | -0.27 | – |
+| quality | -0.17 | 0.373 | +0.22 | -0.23 |
+| q1_routes | -0.18 | 0.488 | -0.05 | -0.25 |
+| q2_aha_neighbor | -0.25 | 0.423 | -0.09 | -0.02 |
+| q3_picture_play | -0.28 | 0.242 | +0.05 | -0.08 |
+| q4_new_angle | +0.25 | 0.581 | +0.38 | +0.03 |
 
 ### Model-clued games: 27 prompts, 14 unsolved
 
@@ -121,8 +121,10 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 
 | Predicted | skipped | failed | too easy | easy | medium | hard | too hard |
 |---|---|---|---|---|---|---|---|
-| easy |  | 1 |  |  | 2 |  |  |
-| medium |  | 1 |  |  |  |  |  |
+| easy |  | 1 | 2 | 5 | 7 | 3 |  |
+| medium |  | 2 |  |  | 3 | 3 |  |
+| hard | 1 |  |  |  |  | 3 |  |
+| too hard | 1 |  |  |  |  |  |  |
 
 ## Prompts
 
@@ -182,4 +184,31 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Security camera | claude-clues | solved | 1 |  | medium (2) | medium (2) | easy |
 | Bend over backwards | claude-clues | solved | 1 |  | too hard (8) | medium (4.67) | medium |
 | In the doghouse | claude-clues | failed | 3 |  | hard (4) | medium (3) | medium |
+| Ice cream | tabletop | solved | 1 | too easy |  | easy (1) | easy |
+| Bicycle | tabletop | solved | 1 | easy |  | easy (0.33) | easy |
+| Dentist | tabletop | solved | 1 | easy |  | easy (0.67) | easy |
+| Time flies | tabletop | solved | 3 | medium |  | easy (1.33) | easy |
+| Escalator | tabletop | solved | 3 | hard |  | medium (2) | medium |
+| Kangaroo | tabletop | solved | 2 | medium |  | medium (3.33) | easy |
+| Tent | tabletop | solved | 1 | hard |  | easy (0.33) | easy |
+| Tornado | tabletop | solved | 1 | easy |  | easy (0) | easy |
+| When pigs fly | tabletop | solved | 4 | medium |  | medium (3.33) | medium |
+| Mount Rushmore | tabletop | solved | 1 | medium |  | easy (1) | easy |
+| Pet peeve | tabletop | skipped |  |  |  | too hard (6) | hard |
+| Igloo | tabletop | solved | 1 | easy |  | easy (0) | easy |
+| Robot | tabletop | solved | 1 | too easy |  | easy (0.33) | easy |
+| Hot air balloon | tabletop | solved | 1 | medium |  | easy (0.67) | easy |
+| Piece of cake | tabletop | solved | 2 | hard |  | medium (3) | medium |
+| Vending machine | tabletop | solved | 3 | hard |  | easy (0.67) | easy |
+| Batman | tabletop | solved | 2 | easy |  | easy (1) | easy |
+| Spill the beans | tabletop | skipped |  |  |  | hard (5) | hard |
+| Bite the bullet | tabletop | solved | 3 | hard |  | hard (4) | medium |
+| Midlife crisis | tabletop | solved | 5 | hard |  | medium (2.67) | medium |
+| Back to the Future | tabletop | solved | 2 | medium |  | easy (1.33) | easy |
+| Burn bridges | tabletop | solved | 3 | hard |  | hard (4) | medium |
+| Neil Armstrong | tabletop | solved | 1 | medium |  | easy (1) | easy |
+| Albert Einstein | tabletop | solved | 2 | hard |  | easy (1) | easy |
+| Needle in a haystack | tabletop | solved | 4 | hard |  | hard (4.33) | medium |
+| Going viral | tabletop | failed | 4 | too hard |  | medium (3.67) | medium |
+| The Matrix | tabletop | solved | 1 | medium |  | medium (2) | medium |
 

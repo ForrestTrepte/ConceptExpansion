@@ -1,0 +1,372 @@
+{
+  "contentSha256": "026fd867d2e50f75b8895046970e6eac1f823bec81394f8db5ce5e68f124ab8d",
+  "entryFormat": 2,
+  "entryId": "4d4f289d12b906e9d374181aad6742b636478ead3efdc4b8f79df67c2fff3457",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Drone",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "17a68cddb7928508a36dd8b3f1d5a833a9891b1db1b11f5adf5fb05749cbd444"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-3"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "eb6bd549",
+    "costUsd": 0.0344344,
+    "latencyMs": 13294,
+    "recordedAt": "2026-12-10T10:27:43.888Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-3ae4645"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 13056,
+      "cacheWriteTokens": 629,
+      "inputTokens": 2,
+      "outputTokens": 1333,
+      "reasoningTokens": 521
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001232,
+        "inputTokens": 1172,
+        "maxOutputTokens": 128000,
+        "outputTokens": 12,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 629,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 629,
+        "cacheReadInputTokens": 13056,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0343112,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1333,
+        "provider": "firstParty",
+        "thinkingTokens": 521,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "764dd106b4d3b95895af74563940e015531c94b569abd71814eddd56ead945df"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 3,
+      "d2_parts": [
+        {
+          "icons": [
+            "B11"
+          ],
+          "part": "flying machine",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "C7",
+            "H10"
+          ],
+          "part": "small and electronic",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "E11",
+            "D2",
+            "H14"
+          ],
+          "part": "unmanned / remote-controlled",
+          "rating": "built"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "helicopter",
+          "separating_icons": [
+            "C7",
+            "H10",
+            "E11"
+          ]
+        },
+        {
+          "neighbor": "remote-control airplane",
+          "separating_icons": [
+            "C14",
+            "A6"
+          ]
+        },
+        {
+          "neighbor": "satellite",
+          "separating_icons": [
+            "E2",
+            "H10"
+          ]
+        }
+      ],
+      "first_guess": "drone",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "easy",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "B11",
+        "plan": "Main Concept on Aircraft, with green cubes for electronic and small. If needed, a Sub-Concept for 'no person' (Zero + Male) shows it's unmanned, and another for a camera (Eye + Movie) shows the filming drone.",
+        "supporting": [
+          "C7",
+          "H10",
+          "E11",
+          "D2",
+          "C14",
+          "A6"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 629,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 629,
+      "cache_read_input_tokens": 13056,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 629,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 629,
+          "cache_read_input_tokens": 13056,
+          "input_tokens": 2,
+          "output_tokens": 1333,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1333,
+      "output_tokens_details": {
+        "thinking_tokens": 521
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -40,25 +40,25 @@ Band colors are used only for card slots: a prompt rated *medium* goes in a Red 
 Yes/no each. A prompt that fails a gate is marked `rejected`, with the gate as the
 reason.
 
-| # | Gate | Fails when | Examples |
-|---|---|---|---|
-| G1 | **Recognition** | Of 5 typical American adults, fewer than 3 would know it instantly once guessed, or fewer than 4 for Blue and Red. Score the count (0–5). Nobody should need it explained | Rain check 4, Elbow room 3 |
-| G2 | **Durability** | It's unlikely to be familiar in 5–10 years. Recent pop culture is welcome if it has already lasted or crossed into the mainstream (a franchise, an app everyone uses, a widely known star) | memes, single-season hits, short-lived celebrities |
-| G3 | **Family-friendly** | It's crude, sexual, hateful, or likely to upset people at a mixed table | |
-| G4 | **Length** | It's longer than about 24 characters | |
-| G5 | **Base-game duplicate** | It matches a base-game prompt, including obvious variants (singular/plural, small wording changes). Checked against the private list, not scored by a model | |
-| G6 | **Pictured on the board** | It's drawn as its own element inside an icon (see below) | Octopus (drawn in A4), Light bulb (drawn in A8) |
+| # | Gate | Fails when |
+|---|---|---|
+| G1 | **Recognition** | Of 5 typical American adults, fewer than 3 would know it instantly once guessed, or fewer than 4 for Blue and Red. Score the count (0–5). Nobody should need it explained |
+| G2 | **Durability** | It's unlikely to be familiar in 5–10 years: memes, single-season hits, and short-lived celebrities fail. Recent pop culture is welcome if it has already lasted or crossed into the mainstream (a franchise, an app everyone uses, a widely known star) |
+| G3 | **Family-friendly** | It's crude, sexual, hateful, or likely to upset people at a mixed table |
+| G4 | **Length** | It's longer than about 24 characters |
+| G5 | **Base-game duplicate** | It matches a base-game prompt, including obvious variants (singular/plural, small wording changes). Checked against the private list, not scored by a model |
+| G6 | **Pictured on the board** | It's drawn as its own element inside an icon (see below) |
 
 **G5 in detail.** G5 is checked by code against `private/base-game/prompts.csv`, never
 by a model: the base-game list must not go into any LLM request, since requests for our
 prompts are stored in the committed cache. The check is skipped when the list is
 missing. It has two levels:
 
-- **Rejected:** the prompt's normalized key equals a base-game prompt's. The key is
+- **Rejected:** the prompt's normalized form equals a base-game prompt's. That form is
   lowercase, without accents, punctuation, spaces, or a leading "the", "a", or "an"
-  (like `match_key` in `tools/simplay.py`), with each word made singular. So *Bees*,
-  *Lion King*, and *Deja vu* match *Bee*, *The Lion King*, and *Déjà vu*.
-- **Flagged for review:** close but not equal, such as the same key words in another
+  (the normalization `tools/simplay.py` uses to match guesses), with each word made
+  singular.
+- **Flagged for review:** close but not equal, such as the same main words in another
   order or a high string similarity. A person decides, since "small wording changes"
   needs judgment. Flags aren't rejections.
 
@@ -69,19 +69,15 @@ accents.
 pictured prompts trivial. Look at the icon images, not just the labels; the elements
 drawn in each icon are listed in [pictured-elements.md](pictured-elements.md).
 
-- **These count as pictured:** small details and parts of a larger drawing (*Window*:
-  the windows on B14's house; *Anchor*: the emblem on A11's yacht); another form of a
-  pictured thing (*Full moon*: E2's crescent moon); and drawings of a specific thing
-  the icon doesn't name (*Abraham Lincoln* in A2, *Coca-Cola* in B7, *April Fools'
-  Day* from A10's "1 APRIL" page).
-- **These are fine:** compounds built from a pictured element (*Lighthouse* = the A8
-  lightbulb + B14), and things a pictured element only symbolizes (*Halloween*: B10
-  shows a jack-o'-lantern, not Halloween). Score such prompts with the pictured part
-  counted as direct.
+- **These count as pictured:** small details and parts of a larger drawing; another
+  form of a pictured thing (a different shape, phase, or version of it); and drawings
+  of a specific real person, thing, brand, or date that the icon doesn't name.
+- **These are fine:** compounds built from a pictured element plus other parts, and
+  things a pictured element only symbolizes (the drawing stands for it but isn't a
+  picture of it). Score such prompts with the pictured part counted as direct.
 - A broader category that includes a pictured element is fine when players read the
-  picture as its own meaning: *Emoji* stays even though C6 shows a smiley face,
-  because players read it as "happy". Reconsider such a prompt if playtesters name it
-  from a cube placed on the picture.
+  picture as the icon's meaning, not as one member of that category. Reconsider such a
+  prompt if playtesters name it from a cube placed on the picture.
 
 ### Difficulty
 
@@ -90,43 +86,39 @@ the answer is. Find the **best route**: the clue plan a good clue-giver would us
 from a Main Concept to the answer. Routes must work by placing markers on whole
 icons, not on one detail inside an icon's picture; some groups do that, but it isn't
 standard play. Then break the answer into its **parts** (each word a guesser must say,
-for phrases and titles; each key feature, for things) and rate how the route reaches
+for phrases and titles; each main feature, for things) and rate how the route reaches
 each one:
 
-- **Direct:** one obvious icon shows it by its main meaning or an obvious picture
-  (food, vehicle, fire, cold, money).
-- **Built:** it takes a Sub-Concept or two or three icons combined (ice = water + cold
-  + cube; drowning = person + water + death; "bird that doesn't fly").
+- **Direct:** one obvious icon shows it by its main meaning or an obvious picture.
+- **Built:** it takes a Sub-Concept, or two or three icons combined, to show something
+  no single icon shows.
 - **Far:** no combination states it outright. It needs a secondary label, a metaphor,
-  a pun, a chain of ideas, or a final hunt for exact words ("self", "snooze", "check"
-  in *Rain check*).
+  a pun, a chain of ideas, or a final hunt for exact words.
 - **None:** no icons get a guesser there at all. One such part makes the prompt too
   hard.
 
 Sometimes the best route clues what an idiom means instead of its words. Then score
-the meaning as a single part, not each word. In play, *Couch potato* was clued as "a
-lazy person at home watching TV": person (C2/D2) + opposite (E8) of fast (D3) + home
-(B14) + TV (A7). Nobody built "couch" or "potato". That meaning is one built part
-(several icons combined). The guesser's jump from the meaning to the exact phrase is
-scored by D3, exact wording.
+the meaning as a single part, not each word: when no clue-giver would build the words,
+the meaning, shown with several icons combined, is one built part. The guesser's jump
+from the meaning to the exact phrase is scored by D3, exact wording.
 
-| # | Measure | Scale | Anchors from play |
-|---|---|---|---|
-| D1 | **Foothold**: how well the clue-giver can start | 0: no Main Concept fits and no first association comes to mind, or there are fewer than two other features to show · 1: a Main Concept fits, but the first markers point to many things · 2: Main Concept plus one strong feature narrows it to a small family · 3: Main Concept plus one or two icons is enough for most people | 0: Déjà vu, Taco (skipped). 1: Snail (animal + slow → turtle). 2: Penguin. 3: Pizza, Food truck |
-| D2 | **Parts** along the best route | Each part direct, built, far, or none, with its icons. Count built and far parts | Ice = built (water + cold + cube). "Self" = far |
-| D3 | **Exact wording**: can guessers have the right idea and still say something else? | 0: no; once they have the idea, they say the answer (one common name) · 1: yes: a set phrase or title whose exact words must be found, or a thing with a more common name that comes out first | 0: Umbrella, Penguin. 1: Once in a blue moon ("rarely" isn't enough), Couch potato ("lazy person"), Automobile (they say "car") |
-| D4 | **Neighbors**: the 1–3 likeliest wrong answers from the obvious clue | For each, the icon that separates it, or *none*. Count the ones with none | Penguin vs. orca: B11 + E11. Glasses vs. monocle: the number of circles. Umbrella vs. cooler: rain vs. cold, both in E1 |
+| # | Measure | Scale |
+|---|---|---|
+| D1 | **Foothold**: how well the clue-giver can start | 0: no Main Concept fits and no first association comes to mind, or there are fewer than two other features to show · 1: a Main Concept fits, but the first markers point to many things · 2: Main Concept plus one strong feature narrows it to a small family · 3: Main Concept plus one or two icons is enough for most people |
+| D2 | **Parts** along the best route | Each part direct, built, far, or none, with its icons. Count built and far parts |
+| D3 | **Exact wording**: can guessers have the right idea and still say something else? | 0: no; once they have the idea, they say the answer (one common name) · 1: yes: a set phrase or title whose exact words must be found, or a thing with a more common name that comes out first |
+| D4 | **Neighbors**: the 1–3 likeliest wrong answers from the obvious clue | For each, the icon that separates it, or *none*. Count the ones with none |
 
 ### Quality
 
 For ranking prompts at the same level: what makes a prompt fun to clue and guess.
 
-| # | Measure | Scale | Examples |
-|---|---|---|---|
-| Q1 | **Routes**: distinct clue plans that reach the answer, the best route included. Routes are distinct when they rest on a different idea, not different icons for the same idea. Different clue-givers can take different paths | count | Harry Potter: wand, or glasses + lightning scar. Popcorn: cinema, or the popping process |
-| Q2 | **Aha neighbor**: a plausible wrong guess that one more clue turns into the answer | yes/no | orca → Penguin, ice cube → Break the ice, admiral → Lifeguard, tablet → Smartphone |
-| Q3 | **Picture play**: the clue-giver uses an icon's shape or picture cleverly | yes/no | Volcano (cone), Roller coaster (up-down-wavy). The card 2 favorites (Toothbrush, Volcano, Smartphone, Roller coaster, Black Friday) all had this |
-| Q4 | **New angle**: the best route sees the thing from an unexpected side | yes/no | Couch potato (clued as "the opposite of fast") |
+| # | Measure | Scale |
+|---|---|---|
+| Q1 | **Routes**: distinct clue plans that reach the answer, the best route included. Routes are distinct when they rest on a different idea, not different icons for the same idea. Different clue-givers can take different paths | count |
+| Q2 | **Aha neighbor**: a plausible wrong guess that one more clue turns into the answer | yes/no |
+| Q3 | **Picture play**: the clue-giver uses an icon's shape or picture cleverly | yes/no |
+| Q4 | **New angle**: the best route sees the thing from an unexpected side | yes/no |
 
 The table should groan or laugh at the end, not ask what it means; that's G1.
 
@@ -146,7 +138,7 @@ neighbors with no separating icon.
 **Quality** = min(Q1, 3) + Q2 + Q3 + Q4, from 0 to 6. Within a level, prefer higher
 quality.
 
-These weights are a starting guess, set by hand to match the examples below. They
+These weights are a starting guess, set by hand. They
 will be checked against the playtested prompts and refit when there's enough data
 (see [prompt-pipeline.md](prompt-pipeline.md#5-evaluate-and-revise)).
 
@@ -156,36 +148,11 @@ scores everything for the prompts that pass.
 
 ## Levels in practice
 
-| Level | What it usually looks like | Examples |
-|---|---|---|
-| **easy** (Blue) | Every part is direct. A person's first guess from the Main Concept plus the two or three most obvious icons is probably right. One near-miss neighbor is fine | Pizza 0, Penguin 1, Umbrella, Volcano, Toothbrush, Food truck 0 |
-| **medium** (Red) | Exactly one part is built, **or** every part is direct but the obvious icons point first to a common neighbor (smartphone → tablet; lifeguard → navy). Specific characters, places, and titles with one signature feature. Idioms and titles whose words are all direct icons | Lifeguard, Spider-Man, Smartphone, Roller coaster, Under the weather |
-| **hard** (Black) | A built part **and** exact wording (idiom, title, set phrase), **or** two or more built parts, **or** one far part | Break the ice, Snooze button, Selfie 4, Jurassic Park |
-
-Worked scores: Star Wars 1 (foothold 3, both words direct, exact wording 1): easy, and
-it went in one step on a Red slot. Selfie 4 (foothold 2, "self" far): hard. Déjà vu
-(foothold 0): too hard, and it was skipped.
-
-**A full example: *Black sheep*** (an AI-scored illustration; not yet playtested).
-
-- **Gates:** pass. G1: about 5 of 5 know it. G2: lasting idiom. G3: fine. G4: 11
-  characters. G5: not yet checked (needs the private list). G6: no sheep is drawn on
-  the board.
-- **Best route:** Expression (B8) as the Main Concept, then the words: Black (the
-  color) and sheep = animal (A4) + White + wavy (H3, for wool). The meaning, one (F11)
-  set against the group (B1) by opposite (E8), confirms the idiom.
-- **D1 Foothold 2:** Expression + Black + animal narrows it to a small family (black
-  cat, black sheep, black widow).
-- **D2 Parts:** "Black" direct, "sheep" built. 1 built, 0 far.
-- **D3 Exact wording 1:** a set phrase; a guesser with the idea may say "outcast" or
-  "odd one out".
-- **D4 Neighbors:** black cat (separated by H3 wool), odd one out (separated by the
-  animal), black widow (separated by White + wool). 0 with no separating icon.
-- **Difficulty points:** (3 − 2) + 1 + 0 + 1 + 0 = 3, so **medium** (Red).
-- **Q1 Routes 2:** the words (black + sheep) and the meaning (the one who doesn't fit
-  the group). **Q2 Aha neighbor:** yes, black cat → wool → black sheep. **Q3 Picture
-  play:** yes, H3's wavy lines for wool. **Q4 New angle:** no.
-- **Quality:** min(2, 3) + 1 + 1 + 0 = 4 of 6.
+| Level | What it usually looks like |
+|---|---|
+| **easy** (Blue) | Every part is direct. A person's first guess from the Main Concept plus the two or three most obvious icons is probably right. One near-miss neighbor is fine |
+| **medium** (Red) | Exactly one part is built, **or** every part is direct but the obvious icons point first to a common neighbor. Specific characters, places, and titles with one signature feature. Idioms and titles whose words are all direct icons |
+| **hard** (Black) | A built part **and** exact wording (idiom, title, set phrase), **or** two or more built parts, **or** one far part |
 
 **The first-guess test.** As a check on the score, ask what a *person* (not Claude)
 would guess from the Main Concept plus the two or three most obvious icons. If that
@@ -202,15 +169,16 @@ through actual clues, not just naming icons, gives a better estimate.
 
 Lessons from playtesting behind these levels:
 
-- **Direct compounds are easy.** *Food truck* (vehicle + food) went in one step.
-- **Literal idioms and signature titles are not hard.** *Under the weather* (below +
-  weather) was solved from two bare pawns. *Spider-Man* (red + blue + web) and *Harry
-  Potter* (wand) fell as soon as their signature feature was clued.
-- **One easy built noun doesn't make an idiom hard.** *Black sheep*, *Third wheel*, and
-  *Top dog* are medium: once the animal or object is built, the direct word next to it
-  gives the phrase. Hard idioms also need a verb or meaning the icons don't hand over
-  (*Break the ice*, *Hit the hay*). (From the pool re-banding, not yet playtested.)
-- **No route, no solve.** *Selfie* failed in play because no route to "self" landed.
+- **Direct compounds are easy.** When each part is one obvious icon, the first guess
+  is right.
+- **Literal idioms and signature titles are not hard.** An idiom whose words are each a
+  direct icon can be spelled out with two bare pawns, and a character or title falls
+  as soon as its signature feature is clued.
+- **One easy built noun doesn't make an idiom hard.** Once the noun is built, the
+  direct word next to it gives the phrase: medium. Hard idioms also need a verb or
+  meaning the icons don't hand over.
+- **No route, no solve.** A part with no route can't be guessed however well the rest
+  is clued, and a prompt with nothing concrete to point at can't be started.
 - **Neighbors make good difficulty.** The best moments were plausible wrong answers
   that one more clue fixed (Q2).
 - **Hard to show is fine for medium and hard**, as long as there is a route and
@@ -292,3 +260,23 @@ slot.
        [data-and-printing.md](data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv).
 5. **Leave the rest in the pool** (blank `card`). Mark prompts `rejected` only when
    they fail a gate, so they aren't suggested again.
+
+## Rubric examples
+
+A prompt named in the rubric can't be fairly scored by it: the model reads the example
+and its verdict. So the rubric names only prompts reserved for it:
+
+- **Examples:** prompts with status `example` in `data/prompts.csv`, written for the
+  purpose. They never go on cards and are never played; they are original, never
+  base-game prompts or IneG targets. Their `notes` give the route and the rule each
+  one illustrates.
+- **Rejected prompts nobody has played,** for gate failures (G6 especially).
+
+The rubric explains the reasoning behind each example rather than play results, and
+states lessons from play in general terms. `tools/cards.py check` enforces this: an
+example has no card and isn't in any playtest log, and the part of this file that
+rubric requests send (from "Clueability rubric" through "Levels in practice") names
+no other prompt in the CSV. The check matches whole words, so an ordinary word that's
+also a prompt counts too: reword it. Words the rubric uses only as neighbors or
+illustrations (skunk, carousel, killjoy) aren't prompts; drafting one later makes the
+check fail, which is the point.

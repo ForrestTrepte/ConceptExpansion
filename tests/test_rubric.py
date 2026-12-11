@@ -22,31 +22,31 @@ def docs() -> Docs:
 
 
 def rank_reply(**kw: Any) -> dict[str, Any]:
-    """Black sheep, as scored in the guidelines' worked example: 3 points, medium."""
+    """Cash cow, as scored in the guidelines' worked example: 3 points, medium."""
     r: dict[str, Any] = {
         "g1_recognition": 5,
         "g2_durable": True,
         "g3_family_friendly": True,
         "g6_pictured": False,
         "g6_icon": "",
-        "route": {"main_concept": "b8", "supporting": ["Black", "A4", "white", "H3"],
-                  "plan": "Expression, then black + a woolly animal."},
+        "route": {"main_concept": "b8", "supporting": ["c8", "A4", "Black", "white"],
+                  "plan": "Expression, then money + a black-and-white animal."},
         "d1_foothold": 2,
         "d2_parts": [
-            {"part": "black", "rating": "direct", "icons": ["Black"]},
-            {"part": "sheep", "rating": "built", "icons": ["A4", "White", "H3"]},
+            {"part": "cash", "rating": "direct", "icons": ["C8"]},
+            {"part": "cow", "rating": "built", "icons": ["A4", "Black", "White"]},
         ],
         "d3_exact_wording": 1,
         "d4_neighbors": [
-            {"neighbor": "black cat", "separating_icons": ["H3"]},
-            {"neighbor": "odd one out", "separating_icons": ["A4"]},
+            {"neighbor": "fat cat", "separating_icons": ["Black", "White"]},
+            {"neighbor": "golden goose", "separating_icons": ["Yellow"]},
         ],
         "q1_routes": 2,
         "q2_aha_neighbor": True,
-        "q3_picture_play": True,
+        "q3_picture_play": False,
         "q4_new_angle": False,
         "one_icon_gives_away": False,
-        "first_guess": "black cat",
+        "first_guess": "golden goose",
         "level": "medium",
     }
     r.update(kw)
@@ -57,7 +57,7 @@ def screen_reply(**kw: Any) -> dict[str, Any]:
     r: dict[str, Any] = {
         "g1_recognition": 5, "g2_durable": True, "g3_family_friendly": True,
         "g6_pictured": False, "g6_icon": "", "main_concept": "B8", "d1_foothold": 2,
-        "d2_parts": [{"part": "black", "rating": "direct"}, {"part": "sheep", "rating": "built"}],
+        "d2_parts": [{"part": "cash", "rating": "direct"}, {"part": "cow", "rating": "built"}],
         "d3_exact_wording": 1, "one_icon_gives_away": False, "level": "medium",
     }
     r.update(kw)
@@ -68,7 +68,7 @@ def screen_reply(**kw: Any) -> dict[str, Any]:
 
 
 def test_request_has_rules_rubric_board_and_instructions_and_only_the_prompt() -> None:
-    req = rubric.request(docs(), "rank", "Black sheep")
+    req = rubric.request(docs(), "rank", "Cash cow")
     system = req["system"]
     assert len(system) == 4 and all(p.endswith("\n\n") for p in system)
     assert system[0].startswith("# How Concept is played")
@@ -76,17 +76,17 @@ def test_request_has_rules_rubric_board_and_instructions_and_only_the_prompt() -
     assert "## Good prompt types" not in system[1]  # the rubric stops before it
     assert system[2].startswith("# Board reference") and "\nA4: " in system[2]
     assert "d4_neighbors" in system[3]
-    assert req["prompt"] == "Prompt: Black sheep"
+    assert req["prompt"] == "Prompt: Cash cow"
     assert req["model"] == "claude-opus-5-5" and req["effort"] == "high"
-    screen = rubric.request(docs(), "screen", "Black sheep")
+    screen = rubric.request(docs(), "screen", "Cash cow")
     assert screen["model"] == "claude-sonnet-5-5" and screen["effort"] == "low"
     assert screen["system"][:3] == system[:3]  # shared parts are stored once
     assert "d4_neighbors" not in screen["jsonSchema"]["properties"]
 
 
 def test_rejected_reply_is_explained_in_the_next_request() -> None:
-    req = rubric.request(docs(), "rank", "Black sheep", error="route.main_concept: 'Z9' isn't a grid code")
-    assert req["prompt"].startswith("Prompt: Black sheep\n\nYour last reply was rejected: route.main_concept")
+    req = rubric.request(docs(), "rank", "Cash cow", error="route.main_concept: 'Z9' isn't a grid code")
+    assert req["prompt"].startswith("Prompt: Cash cow\n\nYour last reply was rejected: route.main_concept")
 
 
 def test_section_fails_loudly_on_a_renamed_heading() -> None:
@@ -100,10 +100,10 @@ def test_section_fails_loudly_on_a_renamed_heading() -> None:
 def test_parse_normalizes_codes_and_computes_the_worked_example() -> None:
     score = rubric.parse_reply(rank_reply(), "rank")
     assert score["route"]["main_concept"] == "B8"
-    assert score["route"]["supporting"] == ["Black", "A4", "White", "H3"]
-    c = rubric.compute(score, "Black sheep")
+    assert score["route"]["supporting"] == ["C8", "A4", "Black", "White"]
+    c = rubric.compute(score, "Cash cow")
     assert c == {"built": 1, "far": 0, "none": 0, "points": 3, "level": "medium",
-                 "gates_failed": [], "open_neighbors": 0, "quality": 4}
+                 "gates_failed": [], "open_neighbors": 0, "quality": 3}
 
 
 @pytest.mark.parametrize(
@@ -164,7 +164,7 @@ def test_gates_from_the_reply_and_length() -> None:
 
 def test_screen_points_leave_out_neighbors() -> None:
     score = rubric.parse_reply(screen_reply(), "screen")
-    c = rubric.compute(score, "Black sheep")
+    c = rubric.compute(score, "Cash cow")
     assert c["points"] == 3 and c["level"] == "medium" and "quality" not in c
 
 
@@ -197,7 +197,7 @@ def test_score_prompt_retries_invalid_replies_with_the_reason() -> None:
         seen.append((req["prompt"], sample, attempt))
         return replies.pop(0)
 
-    out = asyncio.run(rubric.score_prompt(ask, docs(), "rank", "Black sheep", 2))
+    out = asyncio.run(rubric.score_prompt(ask, docs(), "rank", "Cash cow", 2))
     assert [(s, a) for _, s, a in seen] == [(2, 0), (2, 1)]
     assert "rejected: route.main_concept" in seen[1][0]
     assert out["computed"]["level"] == "medium" and len(out["invalid"]) == 1

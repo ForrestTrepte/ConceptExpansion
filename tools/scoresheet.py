@@ -131,10 +131,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("cards", help="card numbers, e.g. 19-21 or 5,6")
     ap.add_argument("--out", type=Path, help="output PDF (default output/scoresheet-<cards>.pdf)")
+    ap.add_argument("--data", type=Path, default=DEFAULT_DATA)
     args = ap.parse_args(argv)
     numbers = sorted(parse_ranges(args.cards))
     try:
-        rows = rows_for(numbers)
+        rows = rows_for(numbers, args.data)
     except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

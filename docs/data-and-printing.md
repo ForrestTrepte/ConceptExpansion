@@ -19,7 +19,7 @@ and the cards.
 | `category` | Free-form tag (food, animal, expression, title, …), used to balance cards. |
 | `source` | `original` for prompts we wrote. For borrowed prompts, the dataset name or URL. |
 | `license` | `CC-BY-NC-SA-4.0` for originals. For borrowed prompts, the source's license. |
-| `status` | `draft` (not yet reviewed by a person), `approved`, or `rejected`. |
+| `status` | `draft` (not yet reviewed by a person), `approved`, `rejected`, or `example` (reserved for the rubric's examples, never on cards; see [Rubric examples](prompt-guidelines.md#rubric-examples)). |
 | `notes` | Anything useful. Drafts start with `Clue:` and the icons a clue-giver could use. Add playtest feedback here. |
 
 Rules enforced by `check`:
@@ -83,10 +83,38 @@ Reviewed pairs aren't flagged again, and `cards.py check` fails if both prompts 
 `conflict` are on cards. Cards from before the playtest loop (1–18) aren't checked
 until a round selects their prompts again.
 
+## Base-game duplicates (G5)
+
+`cards.py check` (and `pdf`) also checks every prompt that isn't `rejected` against the
+base-game list in `private/base-game/prompts.csv`, as
+[G5 in detail](prompt-guidelines.md#gates) describes. It's code only: the list never
+goes into an LLM request. Without the list (anyone without the private repo), G5 is
+skipped with a note.
+
+- **Match** (an error): the prompt's normalized form equals a base-game prompt's:
+  lowercase, no accents or punctuation, no leading "the", "a", or "an", each word
+  singular.
+- **Near match** (a warning): the same main words in another order, the same main
+  words plus one, or a similar spelling (key similarity 0.85 or more). A person
+  decides, in `private/base-game/g5-reviewed.csv` (columns `prompt`, `base_prompt`,
+  `verdict`, `why`). `cards.py g5` adds each new near match there with a blank
+  verdict; set it to `ok` (not a duplicate, so the warning goes away) or `duplicate`
+  (an error, like a match).
+
+Errors and warnings name prompts by CSV line and card, never by text, since a match
+reveals a base-game prompt and cards may hold prompts the owner hasn't played.
+`cards.py g5` writes both sides of every match and near match to
+`private/base-game/g5-report.md`, which stays in `private/`.
+
+Prompts that fail G5 don't stay in `data/prompts.csv`: delete the row, or, if a
+playtest log, simulation spec, or rubric run uses the prompt, mark it `rejected` with
+the reason in `notes`, so those keep replaying.
+
 ## Commands
 
 ```sh
 uv run python tools/cards.py check                  # validate data/prompts.csv
+uv run python tools/cards.py g5                     # G5 names, to private/base-game/g5-report.md
 uv run python tools/overlap.py --cards 22-24 --against 19-21  # possible overlaps in a round
 uv run python tools/cards.py pdf                    # all draft + approved cards -> output/cards.pdf
 uv run python tools/cards.py pdf --cards 1-9        # just cards 1-9

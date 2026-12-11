@@ -3,6 +3,7 @@
 
 Usage:
     uv run python tools/cards.py check [--data data/prompts.csv]
+    uv run python tools/cards.py g5    [--data data/prompts.csv]
     uv run python tools/cards.py pdf   [--data data/prompts.csv] [--out output/cards.pdf]
                                 [--cards 1-25] [--status draft,approved] [--no-cut-lines]
 
@@ -12,8 +13,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import difflib
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,10 +25,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA = ROOT / "data" / "prompts.csv"
 DEFAULT_OUT = ROOT / "output" / "cards.pdf"
 VERSION_FILE = ROOT / "data" / "VERSION"  # content version, printed after the set mark
+BASE_GAME = ROOT / "private" / "base-game" / "prompts.csv"  # never committed; G5 is skipped without it
+G5_REVIEWED = ROOT / "private" / "base-game" / "g5-reviewed.csv"  # near matches a person decided
+G5_REPORT = ROOT / "private" / "base-game" / "g5-report.md"  # names both sides, so it stays private
 
 COLUMNS = ["card", "difficulty", "prompt", "category", "source", "license", "status", "notes"]
 DIFFICULTIES = ["blue", "red", "black"]  # band order on the card, top to bottom
-STATUSES = {"draft", "approved", "rejected"}
+STATUSES = {"draft", "approved", "rejected", "example"}  # example: reserved for the rubric, never on cards
 MAX_PROMPT_CHARS = 24
 SET_MARK = "NN"  # New Notions
 CARD_WIDTH_MM = 60.5
@@ -61,6 +67,159 @@ def normalize(text: str) -> str:
     t = re.sub(r"^(the|a|an) ", "", t)
     words = [w[:-1] if len(w) > 3 and w.endswith("s") else w for w in t.split()]
     return " ".join(words)
+
+
+# --- G5: base-game duplicates (prompt-guidelines.md, "G5 in detail") ----------------
+# Checked by code only: the base-game list must never go into an LLM request. Errors and
+# warnings name prompts by line and card, never by text, since a match reveals a
+# base-game prompt; `cards.py g5` writes the names to a private report.
+
+G5_STOPWORDS = {"the", "a", "an", "of", "and", "in", "on", "to", "for", "at", "by", "with", "from", "or"}
+G5_SIMILAR = 0.85  # string similarity of keys that is flagged for review
+
+
+def singular(word: str) -> str:
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith(("ss", "us", "is")):
+        return word
+    return word[:-1] if len(word) > 3 and word.endswith("s") else word
+
+
+def g5_words(text: str) -> list[str]:
+    """Lowercase words without accents or punctuation, a leading article dropped, each
+    made singular."""
+    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    words = re.sub(r"[^a-z0-9 ]", " ", t.replace("-", " ")).split()
+    if len(words) > 1 and words[0] in ("the", "a", "an"):
+        words = words[1:]
+    return [singular(w) for w in words]
+
+
+def g5_key(text: str) -> str:
+    """The normalized form G5 rejects on: so "Bees", "Lion King", and "Deja vu" match
+    "Bee", "The Lion King", and "Déjà vu"."""
+    return "".join(g5_words(text))
+
+
+def g5_near(text: str, base: str) -> str | None:
+    """Why `text` is close to the base-game prompt `base` without matching it, or None."""
+    k, kb = g5_key(text), g5_key(base)
+    if k == kb:
+        return None
+    cw = [w for w in g5_words(text) if w not in G5_STOPWORDS]
+    cb = [w for w in g5_words(base) if w not in G5_STOPWORDS]
+    if len(cw) >= 2 and sorted(cw) == sorted(cb):
+        return "same words in another order"
+    if min(len(cw), len(cb)) >= 2 and abs(len(cw) - len(cb)) == 1 and (set(cw) <= set(cb) or set(cb) <= set(cw)):
+        return "the same words plus one"
+    if min(len(k), len(kb)) >= 5 and difflib.SequenceMatcher(None, k, kb).ratio() >= G5_SIMILAR:
+        return "similar spelling"
+    return None
+
+
+@dataclass
+class G5Result:
+    matches: list[Prompt]  # equal keys: rejected by G5
+    near: list[tuple[Prompt, str, str]]  # (prompt, base-game prompt, why): for a person to decide
+
+
+def load_base_game(path: Path = BASE_GAME) -> list[str] | None:
+    if not path.exists():
+        return None
+    with path.open(newline="", encoding="utf-8") as f:
+        return [row["prompt"].strip() for row in csv.DictReader(f) if row["prompt"].strip()]
+
+
+G5_VERDICTS = ("ok", "duplicate")  # ok: not a duplicate; blank: not reviewed yet
+
+
+def load_g5_reviewed(path: Path = G5_REVIEWED) -> dict[tuple[str, str], str]:
+    """(prompt, base-game prompt) -> "ok" or "duplicate"; rows with a blank verdict
+    aren't reviewed yet and are left out."""
+    if not path.exists():
+        return {}
+    with path.open(newline="", encoding="utf-8") as f:
+        out = {}
+        for row in csv.DictReader(f):
+            verdict = (row["verdict"] or "").strip().lower()
+            if verdict and verdict not in G5_VERDICTS:
+                raise ValueError(f"{path.name}: verdict must be ok, duplicate, or blank, got {verdict!r}")
+            if verdict:
+                out[(row["prompt"].strip(), row["base_prompt"].strip())] = verdict
+        return out
+
+
+def add_g5_rows(result: G5Result, path: Path = G5_REVIEWED) -> int:
+    """Add each near match the file doesn't list yet, with a blank verdict for a person
+    to fill in; returns how many were added."""
+    rows: list[dict[str, str]] = []
+    if path.exists():
+        with path.open(newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    listed = {(r["prompt"].strip(), r["base_prompt"].strip()) for r in rows}
+    new = [{"prompt": p.prompt, "base_prompt": b, "verdict": "", "why": why}
+           for p, b, why in result.near if (p.prompt, b) not in listed]
+    if new:
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["prompt", "base_prompt", "verdict", "why"], extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows + new)
+    return len(new)
+
+
+def g5(prompts: list[Prompt], base: list[str]) -> G5Result:
+    """Matches and near matches of every prompt not already rejected."""
+    keys = {g5_key(b) for b in base}
+    result = G5Result([], [])
+    for p in prompts:
+        if p.status == "rejected" or not p.prompt:
+            continue
+        if g5_key(p.prompt) in keys:
+            result.matches.append(p)
+            continue
+        for b in base:
+            if why := g5_near(p.prompt, b):
+                result.near.append((p, b, why))
+    return result
+
+
+def place(p: Prompt) -> str:
+    """Where a prompt is, without its text."""
+    return f"line {p.line} ({f'card {p.card}, {p.difficulty}' if p.card else 'pool'}, {p.status})"
+
+
+def g5_problems(result: G5Result, reviewed: dict[tuple[str, str], str]) -> tuple[list[str], list[str]]:
+    """Errors (matches, and near matches reviewed as duplicates) and warnings (near
+    matches nobody has reviewed), without prompt text."""
+    errors = [f"{place(p)}: matches a base-game prompt (G5)" for p in result.matches]
+    warnings = []
+    for p, b, why in result.near:
+        verdict = reviewed.get((p.prompt, b))
+        if verdict == "duplicate":
+            errors.append(f"{place(p)}: reviewed as a duplicate of a base-game prompt (G5)")
+        elif verdict is None:
+            warnings.append(f"{place(p)}: close to a base-game prompt ({why}); review it (G5)")
+    if errors or warnings:
+        warnings.append(f"G5: names are in {G5_REPORT.relative_to(ROOT)} after `cards.py g5`")
+    return errors, warnings
+
+
+def g5_report(result: G5Result, reviewed: dict[tuple[str, str], str]) -> str:
+    """Markdown naming both sides of every match and near match, for private/ only."""
+    out = ["# G5: base-game duplicates", "", "Private: names base-game prompts. Generated by"
+           " `cards.py g5`, so don't edit it: record decisions on near matches in"
+           " `g5-reviewed.csv`, whose verdict column takes ok (not a duplicate) or duplicate.", "",
+           f"## Matches ({len(result.matches)}): rejected by G5", "",
+           "| Line | Card | Band | Status | Prompt |", "|---|---|---|---|---|"]
+    for p in sorted(result.matches, key=lambda p: (p.card is None, p.card or 0, p.line)):
+        out.append(f"| {p.line} | {p.card or ''} | {p.difficulty} | {p.status} | {p.prompt} |")
+    out += ["", f"## Near matches ({len(result.near)}): a person decides", "",
+            "| Line | Card | Status | Prompt | Base-game prompt | Why | Reviewed |", "|---|---|---|---|---|---|---|"]
+    for p, b, why in result.near:
+        out.append(f"| {p.line} | {p.card or ''} | {p.status} | {p.prompt} | {b} | {why} |"
+                   f" {reviewed.get((p.prompt, b), '')} |")
+    return "\n".join(out) + "\n"
 
 
 def load(path: Path) -> tuple[list[Prompt], list[str]]:
@@ -103,10 +262,11 @@ def check(prompts: list[Prompt]) -> tuple[list[str], list[str]]:
             warnings.append(f"{where}: should start with a capital letter")
         if len(p.prompt) > MAX_PROMPT_CHARS:
             warnings.append(f"{where}: longer than {MAX_PROMPT_CHARS} characters")
-        if p.status == "rejected":
+        if p.status in ("rejected", "example"):
             if p.card is not None:
-                errors.append(f"{where}: rejected prompts must not be assigned to a card")
-            continue
+                errors.append(f"{where}: {p.status} prompts must not be assigned to a card")
+            if p.status == "rejected":
+                continue
         key = normalize(p.prompt)
         if key in seen:
             errors.append(f"{where}: duplicate of line {seen[key].line} ({seen[key].prompt!r})")
@@ -120,6 +280,25 @@ def check(prompts: list[Prompt]) -> tuple[list[str], list[str]]:
             if n != 3:
                 errors.append(f"card {card}: has {n} {d} prompts, needs exactly 3")
     return errors, warnings
+
+
+def rubric_name_errors(prompts: list[Prompt], named: list[str], played: set[str]) -> list[str]:
+    """The rubric may name only reserved examples and rejected prompts nobody has played,
+    and examples are never played (prompt-guidelines.md, "Rubric examples"). `named` is
+    the prompts the rubric text names; `played` holds normalized prompts from the logs."""
+    by_prompt = {p.prompt: p for p in prompts}
+    errors = []
+    for name in named:
+        p = by_prompt[name]
+        if p.status == "example" or (p.status == "rejected" and normalize(name) not in played):
+            continue
+        why = "played" if normalize(name) in played else p.status + (f", card {p.card}" if p.card else "")
+        errors.append(f"line {p.line} ({name!r}, {why}) is named in the rubric; only examples and"
+                      " unplayed rejected prompts may be (reword, or use an example)")
+    for p in prompts:
+        if p.status == "example" and normalize(p.prompt) in played:
+            errors.append(f"line {p.line} ({p.prompt!r}): examples must never be played")
+    return errors
 
 
 def cards_from(prompts: list[Prompt]) -> dict[int, list[Prompt]]:
@@ -260,7 +439,7 @@ def build_pdf(cards: dict[int, list[Prompt]], out: Path, cut_lines: bool, versio
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("check", "pdf"):
+    for name in ("check", "pdf", "g5"):
         sp = sub.add_parser(name)
         sp.add_argument("--data", type=Path, default=DEFAULT_DATA)
         if name == "pdf":
@@ -288,6 +467,37 @@ def main(argv: list[str] | None = None) -> int:
                 errors += overlap.conflicts_on_cards(prompts, overlap.load_reviewed())
             except ValueError as e:
                 errors.append(str(e))
+            import playtest_logs
+            import rubric
+
+            text = rubric.rubric_text((ROOT / rubric.GUIDELINES).read_text(encoding="utf-8"))
+            played = {normalize(g.prompt) for g in playtest_logs.load_logs()}
+            errors += rubric_name_errors(prompts, rubric.named_in(text, [p.prompt for p in prompts]), played)
+        base = load_base_game()
+        if base is None:
+            print(f"note: {BASE_GAME.relative_to(ROOT)} is missing, so G5 is skipped", file=sys.stderr)
+            if args.cmd == "g5":
+                return 1
+        else:
+            try:
+                reviewed = load_g5_reviewed()
+            except ValueError as e:
+                errors.append(str(e))
+                reviewed = {}
+            result = g5(prompts, base)
+            g5_errors, g5_warnings = g5_problems(result, reviewed)
+            errors += g5_errors
+            warnings += g5_warnings
+            if args.cmd == "g5":
+                G5_REPORT.write_text(g5_report(result, reviewed), encoding="utf-8")
+                added = add_g5_rows(result)
+                if added:
+                    print(f"G5: added {added} near matches to {G5_REVIEWED.relative_to(ROOT)};"
+                          " set each verdict to ok or duplicate")
+                open_near = sum(1 for p, b, _ in result.near if (p.prompt, b) not in reviewed)
+                print(f"G5: {len(result.matches)} matches, {len(result.near)} near matches"
+                      f" ({open_near} not reviewed); names in {G5_REPORT.relative_to(ROOT)}")
+                return 0
         for w in warnings:
             print(f"warning: {w}", file=sys.stderr)
     for error in errors:
@@ -297,7 +507,7 @@ def main(argv: list[str] | None = None) -> int:
 
     cards = cards_from(prompts)
     if args.cmd == "check":
-        pool = sum(1 for p in prompts if p.card is None and p.status != "rejected")
+        pool = sum(1 for p in prompts if p.card is None and p.status not in ("rejected", "example"))
         print(f"OK: v{version}, {len(prompts)} prompts, {len(cards)} cards, {pool} unassigned")
         return 0
 

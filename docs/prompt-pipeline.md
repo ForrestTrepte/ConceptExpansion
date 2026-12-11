@@ -124,10 +124,12 @@ time, and the group's difficulty and interest ratings.
   the tabletop games don't show.
 - **Games with model guessers** (`human-clues` logs) aren't evidence of how people
   guess. Use them only to compare clue routes.
-- **Prompts named in the rubric text.** The rubric's examples include played prompts,
-  some with their results, so scoring them mostly tests whether the model read the
-  examples. The evaluation finds them automatically: it searches the rubric text that
-  the run actually sent (at the run's pinned revision) for each scored prompt, as a
+- **Prompts named in the rubric text.** The rubric's examples at `eddb617` and earlier
+  include played prompts, some with their results, so scoring them mostly tests whether
+  the model read the examples. Later versions name only reserved examples (see
+  [Rubric examples](prompt-guidelines.md#rubric-examples)), but the search still runs.
+  The evaluation finds them automatically: it searches the rubric text that the run
+  actually sent (at the run's pinned revision) for each scored prompt, as a
   whole word, ignoring case and accents. They are reported as a sanity check, apart
   from the rest, and the list is printed for review. A common-word prompt may match by
   accident; that only makes the honest set smaller. The board reference isn't
@@ -165,6 +167,37 @@ now:
    base game would then be checked on our own playtests.
 
 Record what changed in prompt-guidelines.md, and re-score the pool.
+
+### Comparing rubric versions
+
+The rubric is changed one step at a time, and each step is tested against the version
+before it (decision of 2026-12-09). A version is a commit of the docs the requests are
+built from, so each one gets its own run files.
+
+1. Commit the change on its own. Its commit is the new version. Give it the next
+   letter, a short name, and a one-line description in `rubric/versions.csv`, which
+   reports use to name each version (a version not listed there is named by its short
+   commit).
+2. Score the `played` and `ineg-sample` sets at that commit, rank phase only. To try
+   a change cheaply first, record one sample per prompt (`--samples 1`); a later run
+   with the default 3 replays that sample and records the other two.
+3. Run `uv run python tools/rubric.py compare <old> <new> ...` (oldest first; the first
+   is the baseline; list every version you want side by side). Add `--samples 1` to compare only each run's first sample, so a
+   1-sample run of a new version meets sample 1 of an older one.
+
+The report goes to `rubric/compare/` and is committed: its IneG section gives
+statistics only, never a target. Only prompts every version scored, and that no
+version's rubric names, are used, so the versions are compared on the same items. For
+each version it gives the points' ρ with play (tabletop: the outcome and the group's
+difficulty rating; IneG: guess and step ratios), the AUC for unsolved prompts, and the
+level bias (mean predicted level minus the group's rating, or the designers' band on
+IneG). Intervals are 95% percentile intervals from 2,000 bootstrap resamples of the
+prompts, the same resamples for every version, so each difference from the baseline is
+paired: above 0 is a real improvement, below 0 a real loss, across 0 within noise.
+Tabletop sets are small (about 30 prompts), so their intervals are wide; IneG (96
+targets) can detect differences of about 0.1.
+
+Set the pass marks before recording a change, and record them in the README.
 
 ## The IneG/concept dataset
 
@@ -384,6 +417,39 @@ chance. Effort: guesses and steps as a ratio to the game's median, restarts, and
 
 No rubric change yet. A 20-target trial before this sample pointed the other way on
 several measures, a reminder of how noisy small sets are.
+
+**2026-12-10, the examples (eddb617 / 3ae4645 / 35a52d0), same sample.** Rank phase,
+3 samples each, compared with `rubric.py compare`
+([report](../rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md)). Points' ρ on the 96 targets
+no version names, (a) current examples / (b) reserved examples / (c) no examples:
+
+- **Guesses +0.28 / +0.19 / +0.21, steps +0.34 / +0.24 / +0.26.** (b) − (a) is −0.10
+  on both, with intervals just below 0; (c) − (a) is −0.07 / −0.08, crossing 0.
+  (c) − (b) is +0.02 / +0.01 on the 100 targets neither names.
+- **Tabletop** (31 prompts): outcome +0.74 / +0.67 / +0.68, rating +0.58 / +0.60 /
+  +0.43; no difference is clear.
+- **Levels** run easy in all three by about the same amount (−0.3 to −0.4 on IneG,
+  −0.7 on tabletop), so examples don't fix that.
+- **One sample misleads:** at 1 sample (b) led (c) on IneG and (a) led by less; with 3
+  samples (b) fell 0.07 and (a) rose 0.03.
+- **Outcome:** (c) is kept by the pass marks (within 0.05 of (b)). (a) did about 0.08
+  better on IneG: about 2–5% likely by chance against (b) and 6–14% against (c), once
+  each prompt's samples are resampled too (the report's bootstrap resamples only
+  prompts, so its intervals are a little narrow). Its lead was almost all within the
+  Blue band (points vs. steps: +0.41 against +0.05 and +0.08).
+- **Sample noise:** one prompt's 3 samples differ by an SD of 0.32 points with (a)'s
+  examples and 0.43–0.50 without, against about 1.4 across prompts (single-sample
+  reliability 0.89 for (a), 0.81 for (b) and (c)). Small per prompt, but a single
+  sample's ρ moved by up to 0.14.
+
+**2026-12-11, variant (d) (1c55f6a), same sample.** (c) plus the play results (a)'s
+examples carried, as general rules with no names
+([report](../rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md)). Points' ρ, a / c / d:
+guesses +0.28 / +0.21 / +0.15, steps +0.34 / +0.26 / +0.22; within Blue +0.41 / +0.08
+/ +0.19, within Black +0.19 / +0.16 / +0.04. Level bias moved toward 0 (−0.17 against
+−0.40): the rules made the model score harder across the board rather than pick out
+which prompts are hard. Not kept. Lessons stated as rules don't carry what (a)'s named
+examples did.
 
 ## Backlog
 
