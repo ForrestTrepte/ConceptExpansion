@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
+
+import pytest
 
 import rubric_compare as rc
 
@@ -58,3 +61,29 @@ def test_section_compares_versions_without_naming_its_items() -> None:
     assert "| ρ step ratio | +1.00" in text and "b − a" in text
     assert "AUC given up at least once" in text and "Level bias" in text
     assert not any(p in text for p in items)  # IneG reports must never name a target
+
+
+def test_versions_are_named_from_the_file(tmp_path: Path) -> None:
+    f = tmp_path / "versions.csv"
+    f.write_text("rev,label,name,description\nabc1234,a,old way,The old way\n"
+                 "def5678,b,new way,The new way\n", encoding="utf-8")
+    listed = rc.load_versions(f)
+    vs = rc.name_versions(["def5678aaaa", "abc1234bbbb", "0123456ccc"], listed)
+    assert [v.head for v in vs] == ["b: new way", "a: old way", "0123456"]
+
+
+def test_versions_file_rejects_a_repeated_label(tmp_path: Path) -> None:
+    f = tmp_path / "versions.csv"
+    f.write_text("rev,label,name,description\nabc1234,a,x,\ndef5678,a,y,\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        rc.load_versions(f)
+
+
+def test_heads_name_columns_and_labels_name_differences() -> None:
+    items = [f"Item{i}" for i in range(12)]
+    f = {p: {m: float(i) for m in rc.MEASURES} for i, p in enumerate(items)}
+    s = rc.Section("Tabletop", [f, f], items, [("outcome", {p: float(i) for i, p in enumerate(items)})],
+                   {p: i > 8 for i, p in enumerate(items)}, {p: 2.0 for p in items}, "rating", 0)
+    text = "\n".join(rc.section_markdown(s, ["c", "d"], boot=100, heads=["c: no examples", "d: rules"]))
+    assert "| Outcome | c: no examples | d: rules | d − c |" in text
+    assert "each version minus c: no examples" in text

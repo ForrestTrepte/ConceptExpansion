@@ -174,12 +174,15 @@ The rubric is changed one step at a time, and each step is tested against the ve
 before it (decision of 2026-12-09). A version is a commit of the docs the requests are
 built from, so each one gets its own run files.
 
-1. Commit the change on its own. Its commit is the new version.
+1. Commit the change on its own. Its commit is the new version. Give it the next
+   letter, a short name, and a one-line description in `rubric/versions.csv`, which
+   reports use to name each version (a version not listed there is named by its short
+   commit).
 2. Score the `played` and `ineg-sample` sets at that commit, rank phase only. To try
    a change cheaply first, record one sample per prompt (`--samples 1`); a later run
    with the default 3 replays that sample and records the other two.
 3. Run `uv run python tools/rubric.py compare <old> <new> ...` (oldest first; the first
-   is the baseline). Add `--samples 1` to compare only each run's first sample, so a
+   is the baseline; list every version you want side by side). Add `--samples 1` to compare only each run's first sample, so a
    1-sample run of a new version meets sample 1 of an older one.
 
 The report goes to `rubric/compare/` and is committed: its IneG section gives
@@ -417,7 +420,7 @@ several measures, a reminder of how noisy small sets are.
 
 **2026-12-10, the examples (eddb617 / 3ae4645 / 35a52d0), same sample.** Rank phase,
 3 samples each, compared with `rubric.py compare`
-([report](../rubric/compare/eddb617-3ae4645-35a52d0.md)). Points' ρ on the 96 targets
+([report](../rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md)). Points' ρ on the 96 targets
 no version names, (a) current examples / (b) reserved examples / (c) no examples:
 
 - **Guesses +0.28 / +0.19 / +0.21, steps +0.34 / +0.24 / +0.26.** (b) − (a) is −0.10
@@ -441,7 +444,7 @@ no version names, (a) current examples / (b) reserved examples / (c) no examples
 
 **2026-12-11, variant (d) (1c55f6a), same sample.** (c) plus the play results (a)'s
 examples carried, as general rules with no names
-([report](../rubric/compare/eddb617-35a52d0-1c55f6a.md)). Points' ρ, a / c / d:
+([report](../rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md)). Points' ρ, a / c / d:
 guesses +0.28 / +0.21 / +0.15, steps +0.34 / +0.26 / +0.22; within Blue +0.41 / +0.08
 / +0.19, within Black +0.19 / +0.16 / +0.04. Level bias moved toward 0 (−0.17 against
 −0.40): the rules made the model score harder across the board rather than pick out

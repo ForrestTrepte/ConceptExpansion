@@ -18,6 +18,7 @@ version can be compared with sample 1 of an older one. See docs/prompt-pipeline.
 
 from __future__ import annotations
 
+import csv
 import json
 import random
 import statistics
@@ -33,7 +34,7 @@ from rubric_eval import auc, features, our_items, spearman
 
 BOOT = 2000
 SEED = 0  # fixed, so a report comes out the same every time
-LETTERS = "abcdefghij"
+VERSIONS = RUBRIC_DIR / "versions.csv"  # rev, label, name, description of each version
 MEASURES = ("points", "level", "model_level", "d1_foothold", "built", "far", "d3_exact_wording")
 HEADLINE = "points"
 BAND_LEVEL = {"Blue": LEVELS.index("easy"), "Red": LEVELS.index("medium"), "Black": LEVELS.index("hard")}
@@ -52,6 +53,40 @@ class Section:
     truth_name: str
     left_out: int  # items scored by every version but named in some rubric
     unsolved_name: str = "unsolved"
+
+
+@dataclass(frozen=True)
+class Version:
+    """How reports name a rubric version: a short label (a letter) and a name, from
+    rubric/versions.csv. A version that isn't listed is labeled by its short rev."""
+    rev: str
+    label: str
+    name: str = ""
+    description: str = ""
+
+    @property
+    def head(self) -> str:
+        return f"{self.label}: {self.name}" if self.name else self.label
+
+
+def load_versions(path: Path = VERSIONS) -> dict[str, Version]:
+    """Listed versions by their 7-character rev."""
+    if not path.exists():
+        return {}
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    out = {r["rev"][:7]: Version(r["rev"][:7], r["label"], r["name"], r["description"]) for r in rows}
+    labels = [v.label for v in out.values()]
+    if len(set(labels)) != len(labels) or len(out) != len(rows):
+        raise ValueError(f"{path}: each rev and label must appear once")
+    return out
+
+
+def name_versions(revs: Sequence[str], listed: dict[str, Version]) -> list[Version]:
+    out = [listed.get(r[:7], Version(r[:7], r[:7])) for r in revs]
+    if len({v.label for v in out}) != len(out):
+        raise ValueError("two versions have the same label")
+    return out
 
 
 def full_rev(rev: str) -> str:
@@ -153,7 +188,11 @@ def verdict(c: tuple[float, float] | None) -> str:
     return "no clear difference"
 
 
-def section_markdown(s: Section, labels: Sequence[str], boot: int = BOOT) -> list[str]:
+def section_markdown(s: Section, labels: Sequence[str], boot: int = BOOT,
+                     heads: Sequence[str] | None = None) -> list[str]:
+    """`labels` name the versions in differences ("b − a"); `heads` (default: the
+    labels) head their columns and rows."""
+    heads = list(heads or labels)
     n = len(s.items)
     unsolved = sum(s.unsolved.get(p, False) for p in s.items)
     out = [f"## {s.title}: {n} prompts, {unsolved} {s.unsolved_name}", ""]
@@ -169,9 +208,9 @@ def section_markdown(s: Section, labels: Sequence[str], boot: int = BOOT) -> lis
     vs = range(len(labels))
 
     # Headline: points against each outcome, per version, and each version minus the first.
-    out += [f"**Points against play.** ρ per version, then each version minus {labels[0]}"
+    out += [f"**Points against play.** ρ per version, then each version minus {heads[0]}"
             " (a positive difference means it tracks play better).", ""]
-    out += ["| Outcome | " + " | ".join(labels) + " | " + " | ".join(f"{labels[v]} − {labels[0]}" for v in vs if v) + " |",
+    out += ["| Outcome | " + " | ".join(heads) + " | " + " | ".join(f"{labels[v]} − {labels[0]}" for v in vs if v) + " |",
             "|---|" + "---|" * (2 * len(labels) - 1)]
     rows: list[tuple[str, list[Stat]]] = []
     for name, outcome in s.outcomes:
@@ -195,18 +234,18 @@ def section_markdown(s: Section, labels: Sequence[str], boot: int = BOOT) -> lis
         res = bootstrap([bias_stat(lv[v], truth) for v in vs], n, idx)
         out += [f"**Level bias** against {s.truth_name}: the mean of predicted level minus it,"
                 " in levels (−1 means a full level too easy).", "",
-                "| | " + " | ".join(labels) + " |", "|---|" + "---|" * len(labels),
+                "| | " + " | ".join(heads) + " |", "|---|" + "---|" * len(labels),
                 "| Bias | " + " | ".join(num(w) + ci(c) for w, c, _ in res) + " |", ""]
         out += ["Predicted levels (count of prompts):", "",
                 "| Version | " + " | ".join(LEVELS) + " |", "|---|" + "---|" * len(LEVELS)]
         for v in vs:
             counts = [sum(1 for x in lv[v] if x == i) for i in range(len(LEVELS))]
-            out.append(f"| {labels[v]} | " + " | ".join(str(c) for c in counts) + " |")
+            out.append(f"| {heads[v]} | " + " | ".join(str(c) for c in counts) + " |")
         out.append("")
 
     # Every measure, point estimates only.
     out += ["**Every measure** (ρ, no intervals). (↓): high values should mean easier.", "",
-            "| Measure | Outcome | " + " | ".join(labels) + " |", "|---|---|" + "---|" * len(labels)]
+            "| Measure | Outcome | " + " | ".join(heads) + " |", "|---|---|" + "---|" * len(labels)]
     for m in MEASURES:
         for name, outcome in s.outcomes:
             ys = [outcome.get(p) for p in s.items]
@@ -251,8 +290,9 @@ def load_run(set_name: str, rev: str) -> dict[str, Any] | None:
 
 
 def report(revs: Sequence[str], samples: int | None) -> str:
+    versions = name_versions(revs, load_versions())
     out = [
-        "# Rubric comparison: " + ", ".join(f"{LETTERS[i]} `{rev[:7]}`" for i, rev in enumerate(revs)),
+        "# Rubric comparison: " + ", ".join(v.head for v in versions),
         "",
         "Generated by `tools/rubric.py compare`; don't edit by hand. Rank phase, "
         + (f"first {samples} sample(s) of each run." if samples else "every sample of each run."),
@@ -263,18 +303,19 @@ def report(revs: Sequence[str], samples: int | None) -> str:
         f" {BOOT:,} resamples of the prompts; every version uses the same resamples, so a"
         " difference whose interval stays above 0 is a real improvement, below 0 a real"
         " loss, and across 0 within noise. Only prompts every version scored and no"
-        " version's rubric names are used.",
+        " version's rubric names are used. Versions are named in `rubric/versions.csv`.",
         "",
     ]
-    for i, rev in enumerate(revs):
-        subject = git("show", "-s", "--format=%cs %s", rev).strip()
-        out.append(f"- **{LETTERS[i]}** `{rev[:7]}`: {subject}")
+    for v, rev in zip(versions, revs):
+        date, subject = git("show", "-s", "--format=%cs%n%s", rev).strip().split("\n", 1)
+        out.append(f"- **{v.head}** (`{rev[:7]}`, {date}): {v.description or subject}")
     out.append("")
-    letters = [LETTERS[i] for i in range(len(revs))]
+    letters = [v.label for v in versions]
+    heads = [v.head for v in versions]
     played = [load_run("played", r) for r in revs]
     found = [r for r in played if r is not None]
     if len(found) == len(revs):
-        out += section_markdown(tabletop_section(found, samples), letters)
+        out += section_markdown(tabletop_section(found, samples), letters, heads=heads)
     else:
         missing = [rev[:7] for rev, r in zip(revs, played) if r is None]
         out += ["## Tabletop", "", f"Not scored yet at {', '.join(missing)} (`played` set).", ""]
@@ -284,7 +325,7 @@ def report(revs: Sequence[str], samples: int | None) -> str:
         ineg = [load_run("ineg-sample", r) for r in revs]
         found = [r for r in ineg if r is not None]
         if len(found) == len(revs):
-            out += section_markdown(ineg_section(found, samples, load_ineg()), letters)
+            out += section_markdown(ineg_section(found, samples, load_ineg()), letters, heads=heads)
         else:
             missing = [rev[:7] for rev, r in zip(revs, ineg) if r is None]
             out += ["## IneG sample", "", f"Not scored yet at {', '.join(missing)} (`ineg-sample` set).", ""]

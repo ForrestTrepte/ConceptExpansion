@@ -378,10 +378,10 @@ Newest at the bottom. Include the date and a one-line reason.
         (a) can't stay live: `cards.py check` fails on it.
      5. **Done 2026-12-10:** (b) and (c) recorded with 1 sample on `played` and
         `ineg-sample` (369 calls, $14.35: played $3.35 / $3.24, IneG $3.82 / $3.94).
-        Reports: [rubric/compare/eddb617-3ae4645-35a52d0-s1.md](rubric/compare/eddb617-3ae4645-35a52d0-s1.md)
-        (31 tabletop prompts, 96 IneG targets that no version names) and
-        [rubric/compare/3ae4645-35a52d0-s1.md](rubric/compare/3ae4645-35a52d0-s1.md)
-        (c against b directly; 43 / 100, since only (b) and (c) need be unnamed).
+        Compared on 31 tabletop prompts and 96 IneG targets that no version names, and
+        c against b directly on 43 / 100 (only (b) and (c) need be unnamed). The 1-sample
+        reports were removed once full scale superseded them; `compare ... --samples 1`
+        rebuilds them from the cache for free.
         Points' ρ, a / b / c:
         - **IneG:** guess ratio +0.25 / +0.26 / +0.23, step ratio +0.30 / +0.31 /
           +0.27. (b) − (a) is +0.02 / +0.01. (c) − (b) is −0.03 / −0.04 on the 96, and
@@ -397,8 +397,8 @@ Newest at the bottom. Include the date and a one-line reason.
      6. **Done 2026-12-10: full scale** (samples 2–3 of (b) and (c) on both sets:
         about 740 calls, $27.48, over two 5-hour windows, since a 30-minute codespace
         idle timeout stopped the first attempt). Report:
-        [rubric/compare/eddb617-3ae4645-35a52d0.md](rubric/compare/eddb617-3ae4645-35a52d0.md)
-        (and [3ae4645-35a52d0.md](rubric/compare/3ae4645-35a52d0.md), c against b).
+        [rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md](rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md) (all four versions)
+        and [3ae4645-35a52d0.md](rubric/compare/3ae4645-35a52d0.md) (c against b).
         Points' ρ, a / b / c, IneG guesses +0.28 / +0.19 / +0.21, steps +0.34 / +0.24 /
         +0.26; tabletop outcome +0.74 / +0.67 / +0.68. (c) − (b) is +0.02 / +0.01, so
         **(c) is kept** by the pass marks and stays live. Details in
@@ -412,9 +412,11 @@ Newest at the bottom. Include the date and a one-line reason.
         examples carried, written as general rules with no names (footholds and
         neighbors of easy-looking things, simple things that are built, short words
         that are far, guessers stopping at the meaning, fast famous titles). 3 samples,
-        568 calls, $20.73. Report:
-        [rubric/compare/eddb617-35a52d0-1c55f6a.md](rubric/compare/eddb617-35a52d0-1c55f6a.md)
-        (the report labels its columns a, b, c by position: there b is (c) and c is (d)).
+        568 calls, $20.73. Reports: all four side by side,
+        [rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md](rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md),
+        and d against c directly, [35a52d0-1c55f6a.md](rubric/compare/35a52d0-1c55f6a.md).
+        Reports name each version from
+        [rubric/versions.csv](rubric/versions.csv) (letter, name, description).
         Points' ρ, a / c / d: IneG guesses +0.28 / +0.21 / +0.15, steps +0.34 / +0.26 /
         +0.22; tabletop outcome +0.74 / +0.68 / +0.48. Within Blue it recovered part of
         (a)'s lead (+0.19) but lost Black (+0.04). Level bias moved toward 0 (IneG −0.17
