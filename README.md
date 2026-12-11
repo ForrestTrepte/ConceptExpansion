@@ -110,6 +110,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run llmemo limits` | How much of the Claude Pro 5-hour and weekly windows $1 of API-equivalent calls uses, and how much is left now, from the ledger | [simulated-playtesting.md](docs/simulated-playtesting.md#backends) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
+| `uv run python tools/cards.py g5` | Lists base-game duplicates and near matches (G5) by name in `private/base-game/g5-report.md` (needs the private list) | [data-and-printing.md](docs/data-and-printing.md#base-game-duplicates-g5) |
 | `uv run python tools/overlap.py --cards <round> --against <earlier>` | Lists pairs in a round's cards that may overlap each other or earlier rounds' prompts (shared word or route) | [data-and-printing.md](docs/data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv) |
 | `uv run python tools/cards.py pdf` | Builds `output/cards.pdf` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 
@@ -445,16 +446,24 @@ Newest at the bottom. Include the date and a one-line reason.
      +0.26 (steps) at 3 samples ((a) had +0.28 / +0.34). A paired
      comparison on the 96-target sample can detect differences of about 0.08–0.1.
      Compare at 3 samples; one sample misled on the examples.
-4. **Build the G5 duplicate check** (moved up by the owner, 2026-12-09: do it right after
-   the examples change in step 3). The base-game list is in
-   `private/base-game/prompts.csv` (all 990 prompts, transcribed 2026-11-27 from photos
-   of the owner's deck; never commit it to this repo). A rough code check on
-   2026-12-09 found at least 14 approved prompts on cards 1–18 that exactly match
-   base-game prompts, so printed cards are affected (names kept out of the repo, since
-   each match reveals a base-game prompt). Build the check as described in
-   [G5 in detail](docs/prompt-guidelines.md#gates): code only, in `cards.py check`,
-   normalized-key matches rejected and near matches flagged for review; then the owner
-   decides what happens to the matched prompts on cards.
+4. **G5 duplicate check: built 2026-12-11; the owner decides what to do with the
+   matches.** `cards.py check` checks every prompt that isn't rejected against
+   `private/base-game/prompts.csv` (990 prompts; never commit it to this repo), and
+   `cards.py g5` writes the names to `private/base-game/g5-report.md`. See
+   [Base-game duplicates (G5)](docs/data-and-printing.md#base-game-duplicates-g5).
+   Errors give only line and card, since a match reveals a base-game prompt and cards
+   1–18 have unplayed prompts. Found: **178 matches** (125 of them single words): 49
+   on cards (40 on cards 1–18, 9 on round 1's cards 19–21), 127 drafts and 2 approved
+   prompts in the pool. Of 8 near matches, the owner reviewed 5 as duplicates (one on
+   card 17, four pool drafts) and 3 as fine, so 183 prompts fail G5, 50 of them on
+   cards. Until
+   the matches are dealt with, `cards.py check` fails, so no PDF can be built.
+   **Owner decisions:**
+   - **How to take matches out of `data/prompts.csv`:** delete the rows, or mark them
+     `rejected`. Either way the commit shows which of our prompts are in the base
+     game (the played ones already show in the logs).
+   - **Cards:** take the 50 off their cards, leaving the cards unbalanced until the
+     next assembly round, or replace them now.
 5. **Proposed (2026-12-01): check simulation against IneG.** Simulated guessers were
    set aside on 44 games with only solved / failed outcomes. IneG has 1,110 rounds with
    every human clue and guess, so the model can be compared step by step: steps to
