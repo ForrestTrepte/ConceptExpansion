@@ -230,6 +230,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-10 | Rubric examples: keep variant (c), no examples (`35a52d0`), as the live rubric. Later rubric changes are measured against it at 3 samples | Full-scale comparison: (c) within 0.05 of (b) on IneG (+0.02 / +0.01) and no worse on tabletop, the approved pass mark; one sample had pointed the other way |
 | 2026-12-11 | Rubric variant (d), play lessons as rules without names (`1c55f6a`), is not kept: (c) stays live | Points' ρ on IneG fell to +0.15 / +0.22 (guesses / steps) against (c)'s +0.21 / +0.26 and (a)'s +0.28 / +0.34; the approved pass mark needed within 0.05 of (a) or 0.05 ahead of (c) |
 | 2026-12-11 | Prompts that fail G5 are removed from `data/prompts.csv`: deleted, or kept as `rejected` when logs, specs, or rubric runs use them. The 50 on cards come off, leaving the cards short until the next assembly round | Owner's call. Deleting keeps the current files free of a list of base-game prompts; the used ones are already named in committed logs, and keeping them keeps replays and outcomes working |
+| 2026-12-11 | The examples change ends with (c), no examples, as the live rubric; the next rubric changes are the formula and level thresholds (tested first on stored replies, free) and the verbs lesson | Owner's call after (d) failed: the only untried source of examples, model-clued games, is weak evidence |
 
 ## Next steps
 
@@ -344,7 +345,7 @@ Newest at the bottom. Include the date and a one-line reason.
    commit of `docs/prompt-guidelines.md`, scored and compared before the next. Variant
    commits must stay reachable (merge PRs with merge commits, not squash), since runs
    replay from them.
-   - **First change, done 2026-12-10: the examples.** The section of the rubric that's sent
+   - **First change, done 2026-12-11: the examples; (c), no examples, stays live.** The section of the rubric that's sent
      (from "Clueability rubric" through "Levels in practice") names about 30 of our
      own prompts, most of them on cards 1–18 (21 of them played), plus paraphrased
      hints ("self", "snooze", "check"). Plan:
@@ -425,24 +426,23 @@ Newest at the bottom. Include the date and a one-line reason.
         against −0.40, tabletop −0.48 against −0.66): the rules made it score harder
         overall, not rank better. **Fails the pass mark** (within 0.05 of (a), or 0.05
         ahead of (c)), so **(c) stays live**; the doc was restored to `35a52d0`.
-        **Open (owner):** what in (a) helps isn't its lessons as rules. What's left is
-        named, played examples with their results, which can't be used without naming
-        played prompts (losing them as tabletop evidence). Options: accept (c) and move
-        on to step 4, or test examples drawn from model-clued games only (they aren't
-        tabletop evidence).
+        What in (a) helps isn't its lessons as rules; what's left is named, played
+        examples with their results, which can't be used without naming played prompts
+        (losing them as tabletop evidence). **Owner, 2026-12-11: accept (c) for now and
+        move on.** Examples from model-clued games (not tabletop evidence) stay an option,
+        under "Rubric experiments" in Future tasks.
    - **Later changes,** one at a time in the same way:
+     - **Next: formula and level thresholds,** first on stored replies, which is free:
+       code turns the model's measures into points and levels, so alternatives can be
+       computed on the 3-sample runs of (c). Candidates: (3 − D1) + built (step 1 (e);
+       chosen after seeing IneG, so the 31 tabletop prompts are the fair test), and
+       thresholds shifted for round 1's levels running about one step easy. If one
+       holds up, rewriting "Scores" makes a new version (the model's own level reads
+       it), recorded at 3 samples (about $21) to confirm.
      - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without
        naming played prompts: nouns can be built from parts, but verbs mostly can't,
        so a verb with no close icon is a far part, and a vague verb ("going") may have
        no route.
-     - **Formula:** the revised points formula, e.g. (3 − D1) + built (step 1 (e)). It's
-       computed by code, so stored replies can be scored with either formula for free.
-     - **Level thresholds:** round 1's levels ran about one step easy.
-     - **Points out of the level examples** (owner, 2026-12-09): drop the numbers after
-       examples in the "Levels in practice" table (e.g. "Doughnut 0"), so it only names
-       examples. Points stay in "Worked scores" and the full example, which can grow if
-       more numbers help. Numbers scattered through the definitions are hard to keep
-       right when scoring changes.
    - **Measuring a change:** on IneG the live version (c) has ρ +0.21 (guesses) and
      +0.26 (steps) at 3 samples ((a) had +0.28 / +0.34). A paired
      comparison on the 96-target sample can detect differences of about 0.08–0.1.
