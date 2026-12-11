@@ -478,6 +478,32 @@ Newest at the bottom. Include the date and a one-line reason.
 ### Future tasks
 
 - **Prompt generation pipeline** (more candidates, testers outside the group): see [docs/prompt-pipeline.md](docs/prompt-pipeline.md#backlog).
+- **Rubric experiments** (owner, 2026-12-11), each measured like the examples change
+  (step 3: `rubric.py compare`, 3 samples, pass marks set first), against (c), the live
+  rubric, with (a)–(d) as reference points (see [rubric/versions.csv](rubric/versions.csv)):
+  - **Other models, alone or combined, on rubrics (a)–(d).** So far every rank-phase
+    run is Opus at high effort. Try Sonnet or Haiku (cheaper; the screen phase on
+    Sonnet predicted nothing, but that was a shorter request), models on OpenRouter,
+    and combinations, such as the mean of two models' points. Run versions are keyed
+    by docs revision, so a model setting must become part of a run's name.
+  - **A mainly examples-based rubric.** Replace most of the spelled-out measures with a
+    varied set of examples with known results, and see whether the model infers the
+    principles better. Hints so far: (a)'s named, played examples beat both reserved
+    examples (b) and their lessons as rules (d), mostly by picking out which
+    easy-looking prompts are hard (Blue band). Pick examples to cover different cases
+    and levels of difficulty and interest. Sources and limits:
+    - Played tabletop prompts: any named in the rubric drop out of tabletop evidence.
+    - Model-clued games: not tabletop evidence, so free to use, but weaker results.
+    - IneG: **not allowed** as examples for scoring our prompts. Base-game prompts
+      can't go into requests stored in the committed cache, and IneG can't be used to
+      score our prompts ([rules](docs/prompt-pipeline.md#the-inegconcept-dataset)). An
+      IneG-examples rubric could only be studied in `private/`, on IneG targets.
+  - **Embedding similarity to the board.** Measures from how close a prompt's
+    embedding is to each icon's meanings and pictured elements: the best match
+    (foothold), how many icons are close, how far the nearest icon is for each word.
+    Calibrate on the 96 IneG targets and the tabletop prompts; it costs no model calls
+    if the embedding model runs locally. Similarity to IneG items themselves is not
+    allowed, only to the board.
 - **Publish the printable PDF for others to download.** Plan: publish it as a GitHub
   Release asset (e.g. `v0.1-playtest`, `v1.0`), ideally built automatically by a
   GitHub Action when a version tag is pushed, rather than committing the PDF to the
