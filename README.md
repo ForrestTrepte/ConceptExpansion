@@ -227,6 +227,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-08 | Round 1, second session verdicts: Batman to Blue; Neil Armstrong and The Matrix to Red; Going viral off its card (too hard); Pet peeve removed (rejected); Albert Einstein stays in Red despite a hard rating; Spill the beans left open. Moves applied with the 2026-12-03 ones as content v0.3 | Owner's call from the 2026-12-07 ratings. Pet peeve was skipped by a player and "peeve" is very hard to narrow in on; Spill the beans was skipped on a whim; Einstein scores medium by the rubric |
 | 2026-12-09 | The rubric is revised one change at a time, each tested before the next. First change: the examples. Three variants are scored on the same prompts: (a) the current examples (`eddb617`), (b) reserved examples written for the purpose, never put on cards, and (c) no examples. Tabletop and IneG results are reported separately, with paired-bootstrap 95% intervals, by a `rubric.py compare` command | The owner wants to see each change's effect. Base-game examples would prime the IneG calibration targets and reopen three decisions. Rejected prompts make thin examples. One shared prompt set keeps the variants directly comparable |
 | 2026-12-10 | Rubric examples: keep variant (c), no examples (`35a52d0`), as the live rubric. Later rubric changes are measured against it at 3 samples | Full-scale comparison: (c) within 0.05 of (b) on IneG (+0.02 / +0.01) and no worse on tabletop, the approved pass mark; one sample had pointed the other way |
+| 2026-12-11 | Rubric variant (d), play lessons as rules without names (`1c55f6a`), is not kept: (c) stays live | Points' ρ on IneG fell to +0.15 / +0.22 (guesses / steps) against (c)'s +0.21 / +0.26 and (a)'s +0.28 / +0.34; the approved pass mark needed within 0.05 of (a) or 0.05 ahead of (c) |
 
 ## Next steps
 
@@ -402,12 +403,29 @@ Newest at the bottom. Include the date and a one-line reason.
         +0.26; tabletop outcome +0.74 / +0.67 / +0.68. (c) − (b) is +0.02 / +0.01, so
         **(c) is kept** by the pass marks and stays live. Details in
         [IneG calibrations](docs/prompt-pipeline.md#ineg-calibrations).
-        **Open (owner):** (a) beat both on IneG by about 0.08 ((b) − (a) −0.10, interval
-        just below 0). Its examples name our prompts, not IneG targets, so something it
-        teaches may help: the worked scores tied to play results, or the paraphrased
-        hints. Options: look into it now (e.g. a variant that adds worked scores on
-        reserved examples), or move on to step 4 and the later changes, measured
-        against (c).
+        (a) beat both on IneG by about 0.08 ((b) − (a) −0.10, interval just below 0;
+        about 2–5% likely by chance once the model's sample noise is counted, and
+        (c) − (a) about 6–14%). The lead was almost all in the Blue band (points vs.
+        steps within Blue: a +0.41, b +0.05, c +0.08), and (a) scored more
+        consistently (one prompt's samples: SD 0.32 points against 0.43–0.50).
+     7. **Done 2026-12-11: variant (d)** (`1c55f6a`): (c) plus the play results (a)'s
+        examples carried, written as general rules with no names (footholds and
+        neighbors of easy-looking things, simple things that are built, short words
+        that are far, guessers stopping at the meaning, fast famous titles). 3 samples,
+        568 calls, $20.73. Report:
+        [rubric/compare/eddb617-35a52d0-1c55f6a.md](rubric/compare/eddb617-35a52d0-1c55f6a.md)
+        (the report labels its columns a, b, c by position: there b is (c) and c is (d)).
+        Points' ρ, a / c / d: IneG guesses +0.28 / +0.21 / +0.15, steps +0.34 / +0.26 /
+        +0.22; tabletop outcome +0.74 / +0.68 / +0.48. Within Blue it recovered part of
+        (a)'s lead (+0.19) but lost Black (+0.04). Level bias moved toward 0 (IneG −0.17
+        against −0.40, tabletop −0.48 against −0.66): the rules made it score harder
+        overall, not rank better. **Fails the pass mark** (within 0.05 of (a), or 0.05
+        ahead of (c)), so **(c) stays live**; the doc was restored to `35a52d0`.
+        **Open (owner):** what in (a) helps isn't its lessons as rules. What's left is
+        named, played examples with their results, which can't be used without naming
+        played prompts (losing them as tabletop evidence). Options: accept (c) and move
+        on to step 4, or test examples drawn from model-clued games only (they aren't
+        tabletop evidence).
    - **Later changes,** one at a time in the same way:
      - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without
        naming played prompts: nouns can be built from parts, but verbs mostly can't,

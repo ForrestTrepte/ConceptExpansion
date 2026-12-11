@@ -1,0 +1,378 @@
+{
+  "contentSha256": "593252bbb6d8ec1390a634e875ec80ea9e4de132f61144b8ea2a94a229d9cb6f",
+  "entryFormat": 2,
+  "entryId": "bf58420124e47ac3d1f7c3fe5f5a7548bee492e8298bd1c9e1adf8c80ab64f12",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Couch potato",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "65aaa8e8c1602a7e33f7bc2110112b7ff1bcfd3ebe21ce9a6769d45d124c4a19"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-1"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "1c55f6a9",
+    "costUsd": 0.0355444,
+    "latencyMs": 11907,
+    "recordedAt": "2026-12-10T20:08:51.062Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-1c55f6a"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 11780,
+      "cacheWriteTokens": 897,
+      "inputTokens": 2,
+      "outputTokens": 1294,
+      "reasoningTokens": 479
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001244,
+        "inputTokens": 1174,
+        "maxOutputTokens": 128000,
+        "outputTokens": 14,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 897,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 897,
+        "cacheReadInputTokens": 11780,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.03542,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1294,
+        "provider": "firstParty",
+        "thinkingTokens": 479,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "d326bd6db5d9482eca150cff0c87e1ad90faf9a5bc4288b5a745bdf67a1f8ee8"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 2,
+      "d2_parts": [
+        {
+          "icons": [
+            "A2",
+            "A7",
+            "C3",
+            "E11",
+            "H14"
+          ],
+          "part": "lazy TV-watching person (meaning)",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "A14",
+            "F4",
+            "Brown"
+          ],
+          "part": "potato",
+          "rating": "built"
+        },
+        {
+          "icons": [
+            "B14",
+            "F6"
+          ],
+          "part": "couch",
+          "rating": "built"
+        }
+      ],
+      "d3_exact_wording": 1,
+      "d4_neighbors": [
+        {
+          "neighbor": "Lazybones",
+          "separating_icons": [
+            "A14",
+            "F4"
+          ]
+        },
+        {
+          "neighbor": "Binge-watcher",
+          "separating_icons": [
+            "A14",
+            "F4",
+            "Brown"
+          ]
+        },
+        {
+          "neighbor": "Slacker",
+          "separating_icons": [
+            "A7"
+          ]
+        }
+      ],
+      "first_guess": "Couch potato",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "medium",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "A2",
+        "plan": "Main Concept human + TV + slow + zero action gives the lazy TV-watcher idea. A red Sub-Concept (food + earth + brown) builds potato, and a yellow one (house/room + fabric) builds couch to pin down the exact words if guessers stall on 'lazy'.",
+        "supporting": [
+          "A7",
+          "C3",
+          "E11",
+          "H14",
+          "A14",
+          "F4",
+          "Brown",
+          "B14",
+          "F6"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 897,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 897,
+      "cache_read_input_tokens": 11780,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 897,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 897,
+          "cache_read_input_tokens": 11780,
+          "input_tokens": 2,
+          "output_tokens": 1294,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1294,
+      "output_tokens_details": {
+        "thinking_tokens": 479
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

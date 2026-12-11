@@ -1,0 +1,361 @@
+{
+  "contentSha256": "1eb0ab7d64268b41efd9b852300e4568071239c6fbcbf639e045b2291e08ed85",
+  "entryFormat": 2,
+  "entryId": "f5ec020b9d17933b8afd22f34f75073bd89f128da20e16791cf7ddba21230b09",
+  "key": {
+    "attempt": 1,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": {
+        "$llmemo.text": "163b74ce01b352ccc230a28c891e5fbe2dadd82ab019bf7e9181f7e8a1df2d9b"
+      },
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "65aaa8e8c1602a7e33f7bc2110112b7ff1bcfd3ebe21ce9a6769d45d124c4a19"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-2"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "1c55f6a9-dirty",
+    "costUsd": 0.0394132,
+    "latencyMs": 15285,
+    "recordedAt": "2026-12-10T23:38:52.503Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-1c55f6a"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 11780,
+      "cacheWriteTokens": 939,
+      "inputTokens": 2,
+      "outputTokens": 1464,
+      "reasoningTokens": 681
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0002572,
+        "inputTokens": 1222,
+        "maxOutputTokens": 128000,
+        "outputTokens": 270,
+        "provider": "firstParty",
+        "thinkingTokens": 257,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 939,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 939,
+        "cacheReadInputTokens": 11780,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.039156,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1464,
+        "provider": "firstParty",
+        "thinkingTokens": 681,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "aed975ab18b6f0c47a4b1a673ea6cb41b7cd1a60cf5272e13bb7cdb9198010c2"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 1,
+      "d2_parts": [
+        {
+          "icons": [
+            "H14",
+            "C7",
+            "F10",
+            "D3",
+            "E9",
+            "D5",
+            "D10"
+          ],
+          "part": "spreading fast online (going viral)",
+          "rating": "built"
+        }
+      ],
+      "d3_exact_wording": 1,
+      "d4_neighbors": [
+        {
+          "neighbor": "Virus",
+          "separating_icons": [
+            "C7",
+            "F10",
+            "H14"
+          ]
+        },
+        {
+          "neighbor": "Trending",
+          "separating_icons": []
+        },
+        {
+          "neighbor": "Internet",
+          "separating_icons": [
+            "D5",
+            "D10"
+          ]
+        }
+      ],
+      "first_guess": "Computer virus",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "hard",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": true,
+      "route": {
+        "main_concept": "H14",
+        "plan": "The Main Concept on Use/Action/Verb with green cubes on Electronic, Network, Fast and Multitude shows something that spreads fast to many people online. A red Sub-Concept on Death/Illness with Medical and Multitude builds 'virus', so the guesser goes from virus plus internet spreading to 'going viral'.",
+        "supporting": [
+          "C7",
+          "F10",
+          "D3",
+          "E9",
+          "D5",
+          "D10",
+          "E9"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 939,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 939,
+      "cache_read_input_tokens": 11780,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 939,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 939,
+          "cache_read_input_tokens": 11780,
+          "input_tokens": 2,
+          "output_tokens": 1464,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1464,
+      "output_tokens_details": {
+        "thinking_tokens": 681
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

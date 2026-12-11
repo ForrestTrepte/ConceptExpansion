@@ -1,0 +1,366 @@
+{
+  "contentSha256": "4495259ae5ad09ca9f89655e7074b039a59a5a729139e432481278e9e0f5458f",
+  "entryFormat": 2,
+  "entryId": "97cb29b8875021c69f78d4954e0c582a214a7ae265d6fdd484a87b513cbe66e5",
+  "key": {
+    "attempt": 1,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": {
+        "$llmemo.text": "e4017661e0a0c262c0e509452584abec682d536dc9ad48dc8e0ae8889bfcb8d1"
+      },
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "65aaa8e8c1602a7e33f7bc2110112b7ff1bcfd3ebe21ce9a6769d45d124c4a19"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-3"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "1c55f6a9",
+    "costUsd": 0.0332731,
+    "latencyMs": 10919,
+    "recordedAt": "2026-12-10T20:12:32.087Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-1c55f6a"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 11780,
+      "cacheWriteTokens": 933,
+      "inputTokens": 2,
+      "outputTokens": 1160,
+      "reasoningTokens": 404
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.00024510000000000005,
+        "inputTokens": 1221,
+        "maxOutputTokens": 128000,
+        "outputTokens": 246,
+        "provider": "firstParty",
+        "thinkingTokens": 229,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 933,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 933,
+        "cacheReadInputTokens": 11780,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.033028,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1160,
+        "provider": "firstParty",
+        "thinkingTokens": 404,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "15560babec3f662335e1947107920a331b42999e1cf5db7271c60ee1a8567ce7"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 2,
+      "d2_parts": [
+        {
+          "icons": [
+            "E5",
+            "H9",
+            "E10"
+          ],
+          "part": "hollow space in rock",
+          "rating": "built"
+        },
+        {
+          "icons": [
+            "B14",
+            "Black",
+            "A4",
+            "B11"
+          ],
+          "part": "dark home (of cavemen and bats)",
+          "rating": "direct"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "Tunnel",
+          "separating_icons": [
+            "B14",
+            "A4"
+          ]
+        },
+        {
+          "neighbor": "Mine",
+          "separating_icons": [
+            "B14"
+          ]
+        },
+        {
+          "neighbor": "Hole",
+          "separating_icons": [
+            "E5"
+          ]
+        }
+      ],
+      "first_guess": "Cave",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "easy",
+      "one_icon_gives_away": false,
+      "q1_routes": 3,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "B14",
+        "plan": "Main Concept on the dwelling icon, with green cubes on stone, hollow, inside, and black: a dark, hollow dwelling in rock. A red Sub-Concept on animal with flying and black adds bats, which confirms cave over a tunnel or mine.",
+        "supporting": [
+          "E5",
+          "H9",
+          "E10",
+          "Black",
+          "A4",
+          "B11"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 933,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 933,
+      "cache_read_input_tokens": 11780,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 933,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 933,
+          "cache_read_input_tokens": 11780,
+          "input_tokens": 2,
+          "output_tokens": 1160,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1160,
+      "output_tokens_details": {
+        "thinking_tokens": 404
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

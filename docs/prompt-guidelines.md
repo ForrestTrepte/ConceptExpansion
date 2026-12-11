@@ -177,34 +177,8 @@ Lessons from playtesting behind these levels:
 - **One easy built noun doesn't make an idiom hard.** Once the noun is built, the
   direct word next to it gives the phrase: medium. Hard idioms also need a verb or
   meaning the icons don't hand over.
-- **Famous titles with direct words go fast.** A well-known title whose words are each
-  a direct icon went in one step even from a Red slot: score it easy.
 - **No route, no solve.** A part with no route can't be guessed however well the rest
   is clued, and a prompt with nothing concrete to point at can't be started.
-
-Lessons from play about things that look easy:
-
-- **Familiar doesn't mean a foothold.** A concrete, everyday thing has foothold 3 only
-  if the Main Concept plus one or two icons picks it out from its siblings. When what
-  sets it apart can't be shown (one dish among many, with no shape or color of its
-  own), its foothold is 0 or 1, and players skipped such a prompt.
-- **A trait points to the most common thing that has it.** Clued by its best-known
-  trait, a thing loses to the more common thing with the same trait: guessers name
-  that first. Then the foothold is at most 1, and that thing is a neighbor in D4.
-- **Common animals and objects have a close neighbor.** Even a well-known animal
-  usually has one that shares its colors or home, and a device has a sibling device.
-  Foothold 2, with that neighbor in D4, is more typical than 3.
-- **Simple things can still be built.** An everyday object that no single icon shows,
-  put together from its material, temperature, and shape, is a built part, not direct.
-- **Short, ordinary words can be far.** A small word with no icon of its own (a
-  pronoun, or a word used in a special sense) is far, even inside a familiar compound.
-  Such prompts were among the hardest in play, and one failed because no route to its
-  small word landed.
-- **Guessers stop at the meaning.** With the right idea, guessers said a plain word
-  for it, or the thing's common name, and stopped. That's D3, even when the idea came
-  quickly.
-- **The favorites used the pictures.** The prompts players enjoyed most were clued
-  with an icon's shape or drawing (Q3).
 - **Neighbors make good difficulty.** The best moments were plausible wrong answers
   that one more clue fixed (Q2).
 - **Hard to show is fine for medium and hard**, as long as there is a route and

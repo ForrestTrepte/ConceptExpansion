@@ -1,0 +1,370 @@
+{
+  "contentSha256": "620890f5d19ebabfaf3c206d35e69c9479cee68677714e599a81779cb2e97a96",
+  "entryFormat": 2,
+  "entryId": "707e5020246bd404ba117bbc2b00d567b8848742f9ca5f1175346f591399d074",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Batman",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "65aaa8e8c1602a7e33f7bc2110112b7ff1bcfd3ebe21ce9a6769d45d124c4a19"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-2"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "1c55f6a9-dirty",
+    "costUsd": 0.032311,
+    "latencyMs": 11969,
+    "recordedAt": "2026-12-10T23:36:34.095Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-1c55f6a"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 12039,
+      "cacheWriteTokens": 634,
+      "inputTokens": 2,
+      "outputTokens": 1235,
+      "reasoningTokens": 421
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001232,
+        "inputTokens": 1172,
+        "maxOutputTokens": 128000,
+        "outputTokens": 12,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 634,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 634,
+        "cacheReadInputTokens": 12039,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0321878,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1235,
+        "provider": "firstParty",
+        "thinkingTokens": 421,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "b8a84e91261d2df56417d5c13da83568c67917a3a281ac59c4eb4f5ddef2baa2"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 3,
+      "d2_parts": [
+        {
+          "icons": [
+            "B2"
+          ],
+          "part": "superhero character",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "A4",
+            "B11",
+            "E2",
+            "Black"
+          ],
+          "part": "bat",
+          "rating": "built"
+        },
+        {
+          "icons": [
+            "D2"
+          ],
+          "part": "man",
+          "rating": "direct"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "Superman",
+          "separating_icons": [
+            "Black",
+            "E2"
+          ]
+        },
+        {
+          "neighbor": "Catwoman",
+          "separating_icons": [
+            "D2",
+            "B11"
+          ]
+        },
+        {
+          "neighbor": "Robin",
+          "separating_icons": [
+            "Black",
+            "E2"
+          ]
+        }
+      ],
+      "first_guess": "Batman",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "easy",
+      "one_icon_gives_away": false,
+      "q1_routes": 3,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "B2",
+        "plan": "The Main Concept goes on the caped superhero (B2), with green cubes on Black and Night (E2): a dark hero of the night. If needed, a red Sub-Concept builds 'bat' as a black flying animal of the night (A4 + B11 + E2 + Black), and a cube on Male (D2) adds 'man'.",
+        "supporting": [
+          "Black",
+          "E2",
+          "A4",
+          "B11",
+          "D2"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 634,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 634,
+      "cache_read_input_tokens": 12039,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 634,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 634,
+          "cache_read_input_tokens": 12039,
+          "input_tokens": 2,
+          "output_tokens": 1235,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1235,
+      "output_tokens_details": {
+        "thinking_tokens": 421
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

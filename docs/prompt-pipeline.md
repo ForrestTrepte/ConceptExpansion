@@ -429,10 +429,24 @@ no version names, (a) current examples / (b) reserved examples / (c) no examples
   −0.7 on tabletop), so examples don't fix that.
 - **One sample misleads:** at 1 sample (b) led (c) on IneG and (a) led by less; with 3
   samples (b) fell 0.07 and (a) rose 0.03.
-- **Outcome:** (c) is kept by the pass marks (within 0.05 of (b)). Open: why (a) did
-  about 0.08 better on IneG. Its examples name our prompts, not IneG targets, so it may
-  be what its examples teach (worked scores against outcomes, the paraphrased hints)
-  rather than priming.
+- **Outcome:** (c) is kept by the pass marks (within 0.05 of (b)). (a) did about 0.08
+  better on IneG: about 2–5% likely by chance against (b) and 6–14% against (c), once
+  each prompt's samples are resampled too (the report's bootstrap resamples only
+  prompts, so its intervals are a little narrow). Its lead was almost all within the
+  Blue band (points vs. steps: +0.41 against +0.05 and +0.08).
+- **Sample noise:** one prompt's 3 samples differ by an SD of 0.32 points with (a)'s
+  examples and 0.43–0.50 without, against about 1.4 across prompts (single-sample
+  reliability 0.89 for (a), 0.81 for (b) and (c)). Small per prompt, but a single
+  sample's ρ moved by up to 0.14.
+
+**2026-12-11, variant (d) (1c55f6a), same sample.** (c) plus the play results (a)'s
+examples carried, as general rules with no names
+([report](../rubric/compare/eddb617-35a52d0-1c55f6a.md)). Points' ρ, a / c / d:
+guesses +0.28 / +0.21 / +0.15, steps +0.34 / +0.26 / +0.22; within Blue +0.41 / +0.08
+/ +0.19, within Black +0.19 / +0.16 / +0.04. Level bias moved toward 0 (−0.17 against
+−0.40): the rules made the model score harder across the board rather than pick out
+which prompts are hard. Not kept. Lessons stated as rules don't carry what (a)'s named
+examples did.
 
 ## Backlog
 

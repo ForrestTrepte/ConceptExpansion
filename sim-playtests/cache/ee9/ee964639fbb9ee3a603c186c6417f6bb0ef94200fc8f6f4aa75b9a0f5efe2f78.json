@@ -1,0 +1,363 @@
+{
+  "contentSha256": "d83a08a81776fcea11fc5f2bf208a2e438d21a0c874ade1ab2916cc26d33421d",
+  "entryFormat": 2,
+  "entryId": "12be3f0eba30cb5cf4d9336ae6161522687212065565176e3258920bd99e2ee9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Burn bridges",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "65aaa8e8c1602a7e33f7bc2110112b7ff1bcfd3ebe21ce9a6769d45d124c4a19"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-2"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "1c55f6a9-dirty",
+    "costUsd": 0.0347174,
+    "latencyMs": 13322,
+    "recordedAt": "2026-12-10T23:37:42.668Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-1c55f6a"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 12042,
+      "cacheWriteTokens": 627,
+      "inputTokens": 2,
+      "outputTokens": 1358,
+      "reasoningTokens": 571
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.000125,
+        "inputTokens": 1175,
+        "maxOutputTokens": 128000,
+        "outputTokens": 15,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 627,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 627,
+        "cacheReadInputTokens": 12042,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0345924,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1358,
+        "provider": "firstParty",
+        "thinkingTokens": 571,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "59895affe0990dae6fbb1b39448c1face83441c5e3114e823e17e54c33dfbe53"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 1,
+      "d2_parts": [
+        {
+          "icons": [
+            "E3"
+          ],
+          "part": "Burn",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "H1",
+            "F3",
+            "A12",
+            "B9"
+          ],
+          "part": "Bridges",
+          "rating": "built"
+        }
+      ],
+      "d3_exact_wording": 1,
+      "d4_neighbors": [
+        {
+          "neighbor": "Play with fire",
+          "separating_icons": [
+            "H1",
+            "F3"
+          ]
+        },
+        {
+          "neighbor": "Bridge over troubled water",
+          "separating_icons": [
+            "E3"
+          ]
+        },
+        {
+          "neighbor": "Cross that bridge when you come to it",
+          "separating_icons": [
+            "E3"
+          ]
+        }
+      ],
+      "first_guess": "Burn bridges",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "medium",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": true,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "B8",
+        "plan": "Main Concept on Expression marks it as a saying. A red Sub-Concept on Fire gives 'burn'. A yellow Sub-Concept builds 'bridge' from Arch, then Water, Road, and Structure: a curved road over water. If guessers stall, a blue group with Cut and Group hints at the meaning, cutting ties with people.",
+        "supporting": [
+          "E3",
+          "H1",
+          "F3",
+          "A12",
+          "B9",
+          "F8",
+          "B1"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 627,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 627,
+      "cache_read_input_tokens": 12042,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 627,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 627,
+          "cache_read_input_tokens": 12042,
+          "input_tokens": 2,
+          "output_tokens": 1358,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1358,
+      "output_tokens_details": {
+        "thinking_tokens": 571
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}
