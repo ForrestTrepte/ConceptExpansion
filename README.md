@@ -231,6 +231,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-11 | Rubric variant (d), play lessons as rules without names (`1c55f6a`), is not kept: (c) stays live | Points' ρ on IneG fell to +0.15 / +0.22 (guesses / steps) against (c)'s +0.21 / +0.26 and (a)'s +0.28 / +0.34; the approved pass mark needed within 0.05 of (a) or 0.05 ahead of (c) |
 | 2026-12-11 | Prompts that fail G5 are removed from `data/prompts.csv`: deleted, or kept as `rejected` when logs, specs, or rubric runs use them. The 50 on cards come off, leaving the cards short until the next assembly round | Owner's call. Deleting keeps the current files free of a list of base-game prompts; the used ones are already named in committed logs, and keeping them keeps replays and outcomes working |
 | 2026-12-11 | The examples change ends with (c), no examples, as the live rubric; the next rubric changes are the formula and level thresholds (tested first on stored replies, free) and the verbs lesson | Owner's call after (d) failed: the only untried source of examples, model-clued games, is weak evidence |
+| 2026-12-12 | Plan order: check simulation against IneG, then the points formula (with simulation as a measure if it passes), then round 2 with verb pairs among the learning picks; the verbs lesson waits for round 2's results | Owner's call. The verbs lesson needs a $21 recording and few played prompts have verbs, so round 2 should supply evidence first; simulation could feed the formula change |
 
 ## Next steps
 
@@ -245,9 +246,25 @@ Before each recording step, show the owner an estimate and wait for approval (se
 CLAUDE.md). A 3-sample run of one rubric version on `played` and `ineg-sample` costs
 about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo limits`.
 
-1. **Test a new points formula and level thresholds, on stored replies (free).** Code
-   turns the model's measures into points and levels, so alternatives can be computed
-   from the 3-sample runs of (c) with no new calls. Candidates:
+1. **Check simulation against IneG.** IneG records every human clue and guess, so
+   model guessers can be compared with people step by step, on far more games than
+   our own. If it holds up, it may reopen the 2026-11-24 decision that simulated
+   guessers don't re-rank prompts.
+   - First, routing: `simplay.py` needs what `rubric.py` has for IneG (the private
+     cache, and specs and runs in `private/`; labels never name targets).
+   - (a) Model guesser on human clues: the sample's 283 rounds with Haiku guessing and
+     a Sonnet judge, about $6–7. Set the pass mark first, e.g. ρ ≥ 0.3 between model
+     and human steps per round. This shows only whether models read clues like people;
+     our unplayed prompts have no human clues, so (a) alone gives no measure for them.
+   - (b) Model clue-giver and guesser on IneG targets, only if (a) passes: roughly
+     $30–60 for 96 targets. Set the pass mark first, against points' ρ under (c)
+     (+0.21 guesses / +0.26 steps). Using it to score prompts would mean simulating
+     the whole pool, roughly $150–300 at that rate on top of the rubric's $55, so
+     weigh that before step 2 relies on it.
+2. **Test a new points formula and level thresholds.** Code turns the model's measures
+   into points and levels, so alternatives can be computed from the 3-sample runs of
+   (c) with no new calls. If step 1's simulation passed, try it as a measure too,
+   alone and combined with points. Candidates:
    - (3 − D1) + built. It was chosen after seeing IneG, so the 31 tabletop prompts are
      the fair test; on round 1 it tied the current formula.
    - Thresholds shifted toward harder levels: round 1's levels ran about one step easy
@@ -260,10 +277,6 @@ about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo 
    level reads that text), name it in [rubric/versions.csv](rubric/versions.csv),
    record it at 3 samples, and compare (see
    [Comparing rubric versions](docs/prompt-pipeline.md#comparing-rubric-versions)).
-2. **Add the verbs lesson to the rubric** (from the round 1 log of 2026-12-07), without
-   naming played prompts: nouns can be built from parts, but verbs mostly can't, so a
-   verb with no close icon is a far part, and a vague verb ("going") may have no route.
-   A new version, recorded and compared like step 1 (about $21).
 3. **Prepare round 2.**
    - Owner: decide Spill the beans (card 19, skipped on a whim in round 1).
    - Track who has seen what: `- Players:` lines in text-playtest logs, `simplay.py
@@ -273,22 +286,22 @@ about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo 
    - Select 27 prompts for 3 new cards, about a third chosen to learn from (see
      [Select a round](docs/prompt-pipeline.md#2-select-a-round)), and run
      `overlap.py --cards <new> --against <earlier>`. G5 is checked by `cards.py check`.
+   - Among the learning picks, include a few prompts whose hardest part is a verb, in
+     pairs: one verb with a close icon, one without. They test the verbs lesson from
+     the round 1 log of 2026-12-07: nouns can be built from parts, but verbs mostly
+     can't, so a verb with no close icon is a far part, and a vague verb ("going") may
+     have no route. Note each one's predicted contrast in the round's notes.
    - Print: `cards.py pdf --cards <round>` on a copy of `data/prompts.csv` holding only
      that round's cards (the other cards are short), plus `scoresheet.py <cards>`.
-4. **Play round 2, then evaluate and revise:** log the games, `rubric.py eval played`,
-   apply the owner's verdicts, and revise the rubric one change at a time. Repeat the
-   loop toward about 25 playtested cards, then 100; refill the cards G5 shortened as
-   part of assembling the deck. After a couple of rounds, publish an alpha on BGG for
-   feedback and outside playtesters.
-5. **Optional: check simulation against IneG** (proposed 2026-12-01). IneG records every
-   human clue and guess, so model guessers can be compared step by step.
-   - First, routing: `simplay.py` needs what `rubric.py` has for IneG (the private cache,
-     and specs and runs in `private/`; labels never name targets).
-   - (a) Model guesser on human clues: the sample's 283 rounds with Haiku guessing and a
-     Sonnet judge, about $6–7. Set the pass mark first, e.g. ρ ≥ 0.3 between model and
-     human steps per round.
-   - (b) Model clue-giver and guesser on IneG targets, only if (a) passes and it adds to
-     the rubric: roughly $30–60 for 96 targets.
+4. **Play round 2:** log the games, run `rubric.py eval played`, and apply the owner's
+   verdicts.
+5. **Revise the rubric from round 2,** one change at a time. Consider the verbs lesson
+   here, with round 2's verb pairs as evidence: it changes the text the model reads, so
+   it needs a recorded version (about $21) compared against the live rubric, with a
+   pass mark on the verb prompts as well as overall, since few prompts have verbs and
+   the overall ρ may not move. Then repeat the loop toward about 25 playtested cards,
+   then 100; refill the cards G5 shortened as part of assembling the deck. After a
+   couple of rounds, publish an alpha on BGG for feedback and outside playtesters.
 
 ### Future tasks
 
