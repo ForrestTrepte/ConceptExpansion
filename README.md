@@ -234,256 +234,67 @@ Newest at the bottom. Include the date and a one-line reason.
 
 ## Next steps
 
-1. **Check the rubric against played prompts.** `tools/rubric.py` (scoring, replay,
-   `eval`) and the outcome tables ([rubric/outcomes.md](rubric/outcomes.md), and the
-   private IneG effort table) are built and tested, with no calls recorded yet. How
-   requests, sets, and scores work is in
-   [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze); which games count, in
-   [Evaluate and revise](docs/prompt-pipeline.md#5-evaluate-and-revise); the IneG method,
-   in [How to calibrate on IneG](docs/prompt-pipeline.md#how-to-calibrate-on-ineg).
-   Remaining order, with an estimate shown and the owner's approval before each
-   recording step:
-   - **(c) Pilot: done 2026-11-30** (`rubric/runs/pilot-*`, `rubric/evals/pilot-*`).
-     20 calls, $1.00 API-equivalent: screen $0.19 (5 calls), rank $0.81 (15). All
-     replies parsed on the first try. The first 3 calls of each phase run in parallel
-     and each pays to write the prompt cache (screen $0.056, rank $0.13); later calls
-     read it (screen $0.009, rank $0.034).
-     **Usage:** the 5-hour window went 11% → 14% across both runs, so about **3% of
-     the 5-hour window per $1** (readings are whole points: roughly 2–4%). The weekly
-     window stayed at 27%, so under about 1% of the week per $1.
-     **First look** (5 prompts, no conclusions): the rank phase rated Lego and Drone
-     easy, but the group rated both medium at the table; the screen rated them medium.
-     Sloth and Rat race (both failed with model clues) came out medium. The model's own
-     level matched the computed one in 14 of 15 samples. `first_guess` was sometimes a
-     sentence, so its instruction was tightened and checked by code, and the rank pilot
-     re-recorded. A first version with "It may be the answer itself" and the example
-     "Turtle" gave Rat race as its own first guess in all 3 samples, so both were
-     removed and the rank pilot re-recorded again ($0.79): first guesses for Rat race
-     are now Horse race, Horse race, Rat race, and for Sloth Sloth, Sloth, Turtle (one
-     Sloth sample now easy). Each run moved the 5-hour window by 2 points, which fits
-     about 3% per $1.
-   - **(d) Played set: done 2026-11-30** (`rubric/runs/played-*`,
-     [rubric/evals/played-eddb617.md](rubric/evals/played-eddb617.md)). 190 new calls,
-     $5.56 (screen $0.41, rank $5.15); 2 retries, no failures. **Usage, better than the
-     pilot's:** the 5-hour window went 24% → 44%, about **3.6% per $1**; the weekly
-     window 29% → 31%, about **0.4% per $1**. Findings:
-     - **Too few honest tabletop prompts.** 12 of the 16 tabletop games are named in the
-       rubric, leaving 4 (Drone, Lego, Statue of Liberty, Elvis Presley). Nothing can be
-       concluded from them, except that the rank phase rated Statue of Liberty (failed)
-       easy and Elvis Presley (failed) medium.
-     - **Model-clued games (27 not named): little signal.** Rank level ρ +0.12, AUC
-       0.52; screen level ρ +0.20, AUC 0.61. These failures may be the clues' fault.
-     - **Named prompts: strong signal** (rank points AUC 0.88), as expected: the model
-       read the examples. They're not evidence.
-     - **The model's own level** differs from the computed one for 13 of 52 prompts
-       (rank) and did slightly better on model-clued games (ρ +0.29, AUC 0.64). Keep it.
-     - So the played set can't calibrate the rubric; IneG (step e) is the real test, and
-       later rounds of tabletop play will add honest prompts.
-   - **(e) Done 2026-11-30:** `ineg-trial` (20 targets, $2.31), then the full
-     `ineg-sample` (100 targets; 325 new calls, $9.65; the 5-hour window went 56% →
-     90%, about 3.5% per $1, and the week 33% → 37%). Findings are in
-     [IneG calibrations](docs/prompt-pipeline.md#ineg-calibrations): the rank phase
-     predicts effort modestly (points ρ +0.28 with guesses, +0.34 with steps) and better
-     than the designers' band; the screen predicts nothing; foothold (D1) is the
-     strongest measure and built parts help, while far parts, exact wording, neighbors,
-     and recognition add little. A simpler score, (3 − D1) + built, did better on the
-     same data (+0.34 / +0.43), but was chosen after seeing it.
-     **Next decision (owner):** check a revised formula on targets not used to choose it
-     before changing the rubric. Weights are computed by code, so any formula can be
-     tested on stored replies for free; only new targets cost calls. Options: score a
-     second sample of about 100 targets with the same rubric (about $9.50, about 34% of
-     a 5-hour window), or all remaining 433 (rank only, 3 samples: about $47, about 165%
-     of a 5-hour window and 19% of the week, over several windows). Either way, drop the
-     screen phase for IneG. Owner, 2026-12-01: finish the round 1 playtest (next step 2)
-     before resuming this. Round 1 is played and scored (2026-12-09, step 2): on its 31
-     honest tabletop prompts both formulas did about equally well, and the rubric's
-     levels ran about one step easy. Owner, 2026-12-09: no second IneG sample for now;
-     revise the rubric one change at a time instead (step 3), the formula after the
-     examples.
-   - **(f)** Revise the rubric (next step 3), record the findings under "IneG
-     calibrations" in the pipeline doc, and only then score the pool.
-2. **Round 1 playtest (cards 19–21, v0.2): played.** Logged in
-   [playtests/2026-11-30-tabletop.md](playtests/2026-11-30-tabletop.md) (#1–#5 of each
-   card, and Pet peeve skipped) and
-   [playtests/2026-12-07-tabletop.md](playtests/2026-12-07-tabletop.md) (the other 11).
-   Of 27 prompts, 24 were solved, Going viral was given up (too hard), and Pet peeve and
-   Spill the beans were skipped. Round observations are at the end of the second log.
-   - **Done 2026-12-08:** the owner's 2026-12-03 moves are applied (Ice cream, Robot,
-     and Time flies off their cards to the pool; Tent to Red), and `data/VERSION` is
-     0.3. Cards 19–21 are now unbalanced, like cards 1–18. `overlap.py --cards 19-21`
-     flags nothing new.
-   - **Done 2026-12-08, the 2026-12-07 verdicts** (see Decisions): Batman to Blue,
-     Neil Armstrong and The Matrix to Red, Going viral off card 21 to the pool, Pet
-     peeve off card 20 and rejected, Albert Einstein kept in Red. Spill the beans stays
-     on card 19 with its verdict open. Still in v0.3, since nothing was printed between
-     the two sets of moves.
-   - **Done 2026-12-09: round 1 scored.** The `played` set is built from the logs, so
-     rescoring it (`score played --phase rank --rev eddb617`) recorded only round 1's 27
-     prompts: 82 calls, $3.22 (about $0.04 per call). Report:
-     [rubric/evals/played-eddb617.md](rubric/evals/played-eddb617.md). Tabletop prompts
-     the rubric doesn't name are now 31 (5 unsolved). Findings:
-     - **The rank phase predicts tabletop play:** points ρ +0.74 with the outcome
-       (AUC 0.81) and +0.58 with the group's difficulty rating; level +0.63 / +0.57.
-       Foothold (D1, ρ −0.63) and built parts (+0.62) carry it, as on IneG. Quality
-       measures (Q1–Q4) predict nothing, including interest.
-     - **Levels run about one step too easy.** Of 18 prompts predicted easy, 10 were
-       rated medium or hard and Statue of Liberty failed. Both skips were predicted
-       hard or too hard.
-     - **The revised formula, (3 − D1) + built, on these held-out prompts:** ρ +0.68
-       with outcome (AUC 0.82), +0.65 with difficulty, against the current formula's
-       +0.74 / +0.58. A tie at n = 31, so this doesn't settle step 1 (e).
-     - Caveats: one group, 31 prompts, and the outcome mostly separates solved in one
-       step from solved in more.
-   - Still to do for later rounds: track who has seen what (`- Players:` lines in
-     text-playtest logs, `simplay.py play` writing one, a per-player listing), and score
-     the pool before selecting. From round 2 on, the selecting session runs `overlap.py`
-     with `--against` the earlier rounds' cards (see
-     [prompt-pipeline.md](docs/prompt-pipeline.md#2-select-a-round)). To print a round
-     while other cards are unbalanced, run `cards.py pdf --cards <round>` on a copy of
-     `data/prompts.csv` holding only that round's cards.
-3. **Revise the rubric one change at a time** (decision 2026-12-09). Each change is a
-   commit of `docs/prompt-guidelines.md`, scored and compared before the next. Variant
-   commits must stay reachable (merge PRs with merge commits, not squash), since runs
-   replay from them.
-   - **First change, done 2026-12-11: the examples; (c), no examples, stays live.** The section of the rubric that's sent
-     (from "Clueability rubric" through "Levels in practice") names about 30 of our
-     own prompts, most of them on cards 1–18 (21 of them played), plus paraphrased
-     hints ("self", "snooze", "check"). Plan:
-     1. **Done 2026-12-09 (owner approved):** 24 reserved examples, 16 new and 8
-        unplayed pool drafts, with status `example` in `data/prompts.csv`; each one's
-        `notes` give its route and the rule it illustrates. The policy is in
-        [Rubric examples](docs/prompt-guidelines.md#rubric-examples). None is played,
-        on a card, or a base-game prompt (checked by code).
-     2. **Done 2026-12-09:** variant (b) committed as `3ae4645` (its rubric version):
-        every example replaced, reasoning instead of play results, no paraphrased
-        hints, and ordinary words that are also prompts reworded ("key", "up").
-        `cards.py check` now fails if the sent rubric names any CSV prompt other than
-        examples and unplayed rejected ones (the current rubric (a) fails with 41
-        errors), or if an example is on a card or played.
-     3. **Done 2026-12-10 (owner approved):** variant (c) committed as `35a52d0` (its
-        rubric version; the live rubric is now (c) until the comparison picks one). Every
-        example column, named example, worked score, and the full example are gone;
-        rules that only had an example now say it in general terms. Descriptions of
-        kinds (G2's "memes, single-season hits") stay, since they define a criterion.
-        The sent rubric is about 1,850 words against (b)'s 2,460.
-     4. **Done 2026-12-10:** `rubric.py compare` (see
-        [Comparing rubric versions](docs/prompt-pipeline.md#comparing-rubric-versions))
-        and `score --samples N`. On sample 1 of (a): 31 tabletop prompts (points ρ
-        +0.75 with the outcome, level bias −0.62) and 96 IneG targets.
-        **Pass marks (owner approved 2026-12-10),** on points' ρ; IneG (step and guess
-        ratios) is the main evidence, tabletop supports:
-        - Keep (c) if it's within 0.05 of (b) on both IneG outcomes and not clearly worse
-          on tabletop (its interval not entirely below 0).
-        - Otherwise keep (b) if it's within 0.10 of (a) on both IneG outcomes.
-        - Otherwise stop and look at why particular examples matter.
-        - Run full scale (3 samples) before deciding if the decision rests on a
-          difference smaller than 0.1. Level bias is reported but decides nothing here.
-        (a) can't stay live: `cards.py check` fails on it.
-     5. **Done 2026-12-10:** (b) and (c) recorded with 1 sample on `played` and
-        `ineg-sample` (369 calls, $14.35: played $3.35 / $3.24, IneG $3.82 / $3.94).
-        Compared on 31 tabletop prompts and 96 IneG targets that no version names, and
-        c against b directly on 43 / 100 (only (b) and (c) need be unnamed). The 1-sample
-        reports were removed once full scale superseded them; `compare ... --samples 1`
-        rebuilds them from the cache for free.
-        Points' ρ, a / b / c:
-        - **IneG:** guess ratio +0.25 / +0.26 / +0.23, step ratio +0.30 / +0.31 /
-          +0.27. (b) − (a) is +0.02 / +0.01. (c) − (b) is −0.03 / −0.04 on the 96, and
-          −0.04 / −0.06 on the 100. No interval excludes 0.
-        - **Tabletop:** outcome +0.75 / +0.66 / +0.55, rating +0.64 / +0.52 / +0.34.
-          (b) − (a) on outcome is −0.09 [−0.22, −0.00], just below 0; (c) − (a) on
-          rating is −0.30 [−0.57, −0.06]. (c) − (b) crosses 0 on every outcome.
-        - Level bias is unchanged (about −0.6 tabletop, −0.3 IneG).
-        - **Against the pass marks:** (c) is right at the 0.05 mark (inside it on the
-          96, outside on step ratio on the 100); (b) passes its 0.10 mark easily. The
-          choice between (b) and (c) rests on differences under 0.1, so the marks call
-          for full scale before deciding.
-     6. **Done 2026-12-10: full scale** (samples 2–3 of (b) and (c) on both sets:
-        about 740 calls, $27.48, over two 5-hour windows, since a 30-minute codespace
-        idle timeout stopped the first attempt). Report:
-        [rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md](rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md) (all four versions)
-        and [3ae4645-35a52d0.md](rubric/compare/3ae4645-35a52d0.md) (c against b).
-        Points' ρ, a / b / c, IneG guesses +0.28 / +0.19 / +0.21, steps +0.34 / +0.24 /
-        +0.26; tabletop outcome +0.74 / +0.67 / +0.68. (c) − (b) is +0.02 / +0.01, so
-        **(c) is kept** by the pass marks and stays live. Details in
-        [IneG calibrations](docs/prompt-pipeline.md#ineg-calibrations).
-        (a) beat both on IneG by about 0.08 ((b) − (a) −0.10, interval just below 0;
-        about 2–5% likely by chance once the model's sample noise is counted, and
-        (c) − (a) about 6–14%). The lead was almost all in the Blue band (points vs.
-        steps within Blue: a +0.41, b +0.05, c +0.08), and (a) scored more
-        consistently (one prompt's samples: SD 0.32 points against 0.43–0.50).
-     7. **Done 2026-12-11: variant (d)** (`1c55f6a`): (c) plus the play results (a)'s
-        examples carried, written as general rules with no names (footholds and
-        neighbors of easy-looking things, simple things that are built, short words
-        that are far, guessers stopping at the meaning, fast famous titles). 3 samples,
-        568 calls, $20.73. Reports: all four side by side,
-        [rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md](rubric/compare/eddb617-3ae4645-35a52d0-1c55f6a.md),
-        and d against c directly, [35a52d0-1c55f6a.md](rubric/compare/35a52d0-1c55f6a.md).
-        Reports name each version from
-        [rubric/versions.csv](rubric/versions.csv) (letter, name, description).
-        Points' ρ, a / c / d: IneG guesses +0.28 / +0.21 / +0.15, steps +0.34 / +0.26 /
-        +0.22; tabletop outcome +0.74 / +0.68 / +0.48. Within Blue it recovered part of
-        (a)'s lead (+0.19) but lost Black (+0.04). Level bias moved toward 0 (IneG −0.17
-        against −0.40, tabletop −0.48 against −0.66): the rules made it score harder
-        overall, not rank better. **Fails the pass mark** (within 0.05 of (a), or 0.05
-        ahead of (c)), so **(c) stays live**; the doc was restored to `35a52d0`.
-        What in (a) helps isn't its lessons as rules; what's left is named, played
-        examples with their results, which can't be used without naming played prompts
-        (losing them as tabletop evidence). **Owner, 2026-12-11: accept (c) for now and
-        move on.** Examples from model-clued games (not tabletop evidence) stay an option,
-        under "Rubric experiments" in Future tasks.
-   - **Later changes,** one at a time in the same way:
-     - **Next: formula and level thresholds,** first on stored replies, which is free:
-       code turns the model's measures into points and levels, so alternatives can be
-       computed on the 3-sample runs of (c). Candidates: (3 − D1) + built (step 1 (e);
-       chosen after seeing IneG, so the 31 tabletop prompts are the fair test), and
-       thresholds shifted for round 1's levels running about one step easy. If one
-       holds up, rewriting "Scores" makes a new version (the model's own level reads
-       it), recorded at 3 samples (about $21) to confirm.
-     - **Verbs:** add the owner's lesson from round 1 (log of 2026-12-07), without
-       naming played prompts: nouns can be built from parts, but verbs mostly can't,
-       so a verb with no close icon is a far part, and a vague verb ("going") may have
-       no route.
-   - **Measuring a change:** on IneG the live version (c) has ρ +0.21 (guesses) and
-     +0.26 (steps) at 3 samples ((a) had +0.28 / +0.34). A paired
-     comparison on the 96-target sample can detect differences of about 0.08–0.1.
-     Compare at 3 samples; one sample misled on the examples.
-4. **G5 duplicate check: done 2026-12-11.** `cards.py check` checks every prompt that
-   isn't rejected against `private/base-game/prompts.csv` (990 prompts; never commit it
-   to this repo), and `cards.py g5` writes the names to `private/base-game/g5-report.md`
-   and adds new near matches to `private/base-game/g5-reviewed.csv` for a verdict. See
-   [Base-game duplicates (G5)](docs/data-and-printing.md#base-game-duplicates-g5).
-   183 prompts failed (178 matches, 125 of them single words, plus 5 near matches the
-   owner reviewed as duplicates; 3 near matches are fine). Per the owner, they're out
-   of `data/prompts.csv`: 154 rows deleted, and 29 that logs, specs, or rubric runs use
-   kept as `rejected`, so replays and the outcome table keep working. **50 came off
-   cards** (40 from cards 1–18, 9 from round 1's cards 19–21, 1 more on card 17), so
-   most cards are now short and must be refilled at the next assembly round. Still
-   content v0.3: nothing has been printed since v0.3.
-5. **Proposed (2026-12-01): check simulation against IneG.** Simulated guessers were
-   set aside on 44 games with only solved / failed outcomes. IneG has 1,110 rounds with
-   every human clue and guess, so the model can be compared step by step: steps to
-   solve, and overlap between its guesses and people's at each step.
-   - **(a) Model guesser on human clues** (`human-clues` mode on IneG rounds): does it
-     read human clues like people? Start with the IneG sample's 283 rounds (Haiku
-     guesser, Sonnet judge: about $6–7, about 25% of a 5-hour window; all 1,110 rounds
-     about $25). Set the pass mark before running, e.g. ρ ≥ 0.3 between model and human
-     steps per round.
-   - **(b) Model clue-giver and guesser** (`model-clues` on IneG targets), compared
-     with human effort per target: the version that could help screen our pool, which
-     has no human clues. Only if (a) passes, and only if it adds to the rubric's
-     ρ ≈ 0.3. Roughly $30–60 for 96 targets.
-   - **Engineering first:** `simplay.py` needs the routing `rubric.py` has for IneG: the
-     private cache, and specs and runs in `private/`, since specs name prompts; labels
-     and tags must never name targets.
-6. **Repeat the loop** (score, select 27, playtest, evaluate, revise) toward about 25
-   playtest-tested cards, then 100. After a couple of rounds, publish an alpha on BGG
-   for feedback and outside playtesters.
+**Where things stand (2026-12-12).** Round 1 (cards 19–21) is played and scored. The
+live rubric is variant (c), no examples (`35a52d0`); the examples change is finished
+(results in [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
+[rubric/compare/](rubric/compare/)). The G5 check removed 183 base-game duplicates, 50
+of them from cards, so most cards are short. The pool holds 491 unassigned prompts.
+Content version 0.3, not printed.
+
+Before each recording step, show the owner an estimate and wait for approval (see
+CLAUDE.md). A 3-sample run of one rubric version on `played` and `ineg-sample` costs
+about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo limits`.
+
+1. **Test a new points formula and level thresholds, on stored replies (free).** Code
+   turns the model's measures into points and levels, so alternatives can be computed
+   from the 3-sample runs of (c) with no new calls. Candidates:
+   - (3 − D1) + built. It was chosen after seeing IneG, so the 31 tabletop prompts are
+     the fair test; on round 1 it tied the current formula.
+   - Thresholds shifted toward harder levels: round 1's levels ran about one step easy
+     ([Tabletop calibrations](docs/prompt-pipeline.md#tabletop-calibrations)).
+
+   Set the pass marks first, against (c): points' ρ on IneG +0.21 (guesses) / +0.26
+   (steps), tabletop +0.68 with the outcome; a paired comparison detects about
+   0.08–0.1. If an alternative holds up, rewrite "Scores" in
+   [prompt-guidelines.md](docs/prompt-guidelines.md) as a new version (the model's own
+   level reads that text), name it in [rubric/versions.csv](rubric/versions.csv),
+   record it at 3 samples, and compare (see
+   [Comparing rubric versions](docs/prompt-pipeline.md#comparing-rubric-versions)).
+2. **Add the verbs lesson to the rubric** (from the round 1 log of 2026-12-07), without
+   naming played prompts: nouns can be built from parts, but verbs mostly can't, so a
+   verb with no close icon is a far part, and a vague verb ("going") may have no route.
+   A new version, recorded and compared like step 1 (about $21).
+3. **Prepare round 2.**
+   - Owner: decide Spill the beans (card 19, skipped on a whim in round 1).
+   - Track who has seen what: `- Players:` lines in text-playtest logs, `simplay.py
+     play` writing one, and a per-player listing.
+   - Score the pool with the live rubric, rank phase, 3 samples: about 1,470 calls,
+     about $55, about two 5-hour windows and a quarter of the week.
+   - Select 27 prompts for 3 new cards, about a third chosen to learn from (see
+     [Select a round](docs/prompt-pipeline.md#2-select-a-round)), and run
+     `overlap.py --cards <new> --against <earlier>`. G5 is checked by `cards.py check`.
+   - Print: `cards.py pdf --cards <round>` on a copy of `data/prompts.csv` holding only
+     that round's cards (the other cards are short), plus `scoresheet.py <cards>`.
+4. **Play round 2, then evaluate and revise:** log the games, `rubric.py eval played`,
+   apply the owner's verdicts, and revise the rubric one change at a time. Repeat the
+   loop toward about 25 playtested cards, then 100; refill the cards G5 shortened as
+   part of assembling the deck. After a couple of rounds, publish an alpha on BGG for
+   feedback and outside playtesters.
+5. **Optional: check simulation against IneG** (proposed 2026-12-01). IneG records every
+   human clue and guess, so model guessers can be compared step by step.
+   - First, routing: `simplay.py` needs what `rubric.py` has for IneG (the private cache,
+     and specs and runs in `private/`; labels never name targets).
+   - (a) Model guesser on human clues: the sample's 283 rounds with Haiku guessing and a
+     Sonnet judge, about $6–7. Set the pass mark first, e.g. ρ ≥ 0.3 between model and
+     human steps per round.
+   - (b) Model clue-giver and guesser on IneG targets, only if (a) passes and it adds to
+     the rubric: roughly $30–60 for 96 targets.
 
 ### Future tasks
 
 - **Prompt generation pipeline** (more candidates, testers outside the group): see [docs/prompt-pipeline.md](docs/prompt-pipeline.md#backlog).
 - **Rubric experiments** (owner, 2026-12-11), each measured like the examples change
-  (step 3: `rubric.py compare`, 3 samples, pass marks set first), against (c), the live
+  (`rubric.py compare`, 3 samples, pass marks set first; see [Comparing rubric versions](docs/prompt-pipeline.md#comparing-rubric-versions)), against (c), the live
   rubric, with (a)–(d) as reference points (see [rubric/versions.csv](rubric/versions.csv)):
   - **Other models, alone or combined, on rubrics (a)–(d).** So far every rank-phase
     run is Opus at high effort. Try Sonnet or Haiku (cheaper; the screen phase on

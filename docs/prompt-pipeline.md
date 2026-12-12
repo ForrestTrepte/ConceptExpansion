@@ -168,6 +168,29 @@ now:
 
 Record what changed in prompt-guidelines.md, and re-score the pool.
 
+### Tabletop calibrations
+
+**2026-11-30, rubric at eddb617, pilot and played set.** Of 16 tabletop games, 12 were
+of prompts the rubric names, leaving too few to judge
+([report](../rubric/evals/played-eddb617.md)). On 27 unnamed model-clued games, the rank
+phase showed little signal (level ρ +0.12, AUC 0.52); those failures may be the clues'
+fault. The model's own level differed from the computed one for 13 of 52 prompts and
+did slightly better on model-clued games, so both are kept.
+
+**2026-12-09, round 1 (cards 19–21) added, eddb617, rank phase.** 31 tabletop prompts the
+rubric doesn't name, 5 unsolved:
+
+- **The rank phase predicts tabletop play:** points ρ +0.74 with the outcome (AUC 0.81)
+  and +0.58 with the group's difficulty rating. Foothold (D1, −0.63) and built parts
+  (+0.62) carry it, as on IneG. The quality measures (Q1–Q4) predict nothing, interest
+  included.
+- **Levels run about one step too easy:** of 18 prompts predicted easy, 10 were rated
+  medium or hard and one failed. Both skips were predicted hard or too hard.
+- **The simpler formula (3 − D1) + built**, chosen on IneG, tied here: +0.68 with the
+  outcome, +0.65 with the rating.
+- Caveats: one group, 31 prompts, and the outcome mostly separates solved in one step
+  from solved in more.
+
 ### Comparing rubric versions
 
 The rubric is changed one step at a time, and each step is tested against the version

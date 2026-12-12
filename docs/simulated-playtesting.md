@@ -176,6 +176,15 @@ aliases such as `sonnet`).
   - **Usage limit:** when the limit refuses a call, llmemo raises `UsageLimitReached`
     (never cached). `simplay.py run` stops, writes nothing for that spec, and prints when
     the limit resets. Rerun the same command after that; calls already recorded replay.
+  - **Long recordings in a Codespace:** a 3-sample rubric run of both sets takes about
+    30 minutes, and a Codespace stops after its idle timeout (30 minutes by default),
+    which counts only the user's typing, not output. Consider raising the timeout (GitHub
+    Settings → Codespaces → Default idle timeout; it applies to
+    codespaces created afterward) or type in the terminal during the run. On
+    2026-12-10 a `rubric.py` run that hit the usage limit seemed not to exit before the
+    codespace stopped; if a stopped run hangs, check for calls still in flight.
+    If a codespace does shut down during a run, completed calls are cached, and the
+    run can be resumed after restarting the codespace.
   - **Usage readings:** when a run records, `simplay.py` and `rubric.py` write two
     `subscription-usage` rows to the ledger (llmemo's `ClaudeCli.record_usage`, a tiny
     Haiku probe of about $0.0002): one just before the run's first backend call and one
