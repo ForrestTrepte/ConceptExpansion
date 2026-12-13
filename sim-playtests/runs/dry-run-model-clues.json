@@ -11,13 +11,15 @@
       "model": "claude-haiku-5-5",
       "effort": "low",
       "backend": "claude-cli",
-      "max_tokens": null
+      "max_tokens": null,
+      "timeout_s": null
     },
     "clue_giver": {
       "model": "claude-sonnet-5-5",
       "effort": "medium",
       "backend": "claude-cli",
-      "max_tokens": null
+      "max_tokens": null,
+      "timeout_s": null
     },
     "trials": 1,
     "max_rounds": 8,
@@ -26,7 +28,10 @@
     "reference": "tables",
     "extra_rounds": 2,
     "concurrency": 15,
-    "spend_limit_usd": 3.0
+    "spend_limit_usd": 3.0,
+    "prompt_set": "",
+    "skip": true,
+    "private": false
   },
   "games": [
     {
@@ -65,6 +70,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "clue-giver": {
+            "calls": 1,
+            "cost_usd": 0.038142
+          },
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.001865
+          }
+        },
         "calls": 2,
         "cost_usd": 0.040007,
         "latency_s": 9.3,
@@ -114,6 +129,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "clue-giver": {
+            "calls": 1,
+            "cost_usd": 0.038628
+          },
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000602
+          }
+        },
         "calls": 2,
         "cost_usd": 0.03923,
         "latency_s": 9.8,
@@ -163,6 +188,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "clue-giver": {
+            "calls": 1,
+            "cost_usd": 0.039912
+          },
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000714
+          }
+        },
         "calls": 2,
         "cost_usd": 0.040626,
         "latency_s": 11.4,

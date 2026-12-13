@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""Simulated games on IneG targets, against people's effort and the rubric's points.
+
+    uv run python tools/sim_ineg.py report screen   # every private run whose spec ID starts with "screen"
+    uv run python tools/sim_ineg.py report screen --figure docs/images/screen-rho-cost.svg
+
+`simplay.py` adds `people_section` to the Markdown of every IneG run. `report` writes a
+table across runs to `private/ineg-concept/sim/reports/<prefix>.md`. Both name targets,
+so they stay in `private/`. `report` also writes a scatterplot of ρ against cost per
+game (`<prefix>-rho-cost.svg`, next to the report); it has only model names and
+aggregates, so `--figure` can copy it into the docs. See docs/simulated-playtesting.md ("Checking against IneG").
+
+Measures, per target, all oriented so that higher means harder:
+
+- steps, markers placed, guesses (to and including the correct one, counting its
+  position in the step), and markers + guesses, each as the mean over the target's
+  games of the game's rank among all games in the run, with unsolved games tied below
+  every solved one;
+- the share of games unsolved, and low confidence (5 minus the clue-giver's rating).
+
+People's effort uses the same counts, each as a ratio to the BGA game's median
+(`outcomes.py`). Each measure is compared with each by Spearman's ρ, and combined with
+the live rubric's points (mean rank of the two) to see what it adds to them.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import math
+import statistics
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+from outcomes import TargetEffort
+from rubric_compare import bootstrap, draws, rho_stat
+from rubric_eval import ranks
+
+ROOT = Path(__file__).resolve().parent.parent
+PRIVATE_SIM = ROOT / "private" / "ineg-concept" / "sim"
+LIVE_RUBRIC = "35a52d0"  # rubric (c), no examples
+RUBRIC_SAMPLES = 3
+
+RANKED = ("steps", "markers", "guesses", "markers + guesses")
+SIM_MEASURES = (*RANKED, "unsolved", "low confidence")
+HUMAN_MEASURES = {
+    "step ratio": "step_ratios",
+    "guess ratio": "guess_ratios",
+    "marker ratio": "clue_ratios",
+    "markers + guesses ratio": "effort_ratios",
+}
+POINTS = "rubric points"
+HEADLINE = ("markers + guesses", "markers + guesses ratio")
+
+Scores = dict[str, dict[str, float]]  # target -> measure -> value
+
+
+def placed(line: str) -> bool:
+    """Whether a clue line places a marker (a pawn or cube), not a removal."""
+    return line.split("[")[0].strip().startswith(("+", "?", "!"))
+
+
+def game_values(game: dict[str, Any]) -> dict[str, float | None]:
+    """One game's counts until solved; None for an unsolved game."""
+    turns = game["turns"]
+    if game["outcome"] != "solved":
+        return dict.fromkeys(RANKED)
+    last = turns[-1]
+    guesses = sum(len(t["guesses"]) for t in turns[:-1]) + last["guesses"].index(last["correct_guess"]) + 1
+    markers = sum(placed(line) for t in turns for line in t["lines"])
+    return {"steps": float(len(turns)), "markers": float(markers), "guesses": float(guesses),
+            "markers + guesses": float(markers + guesses)}
+
+
+def target_scores(games: Sequence[dict[str, Any]]) -> Scores:
+    """Each simulated measure per target. Games that ended in an error are left out."""
+    valid = [g for g in games if g["outcome"] != "error"]
+    values = [game_values(g) for g in valid]
+    out: Scores = {}
+    for m in RANKED:
+        r = ranks([float("inf") if v[m] is None else float(v[m] or 0) for v in values])
+        by: dict[str, list[float]] = {}
+        for g, x in zip(valid, r):
+            by.setdefault(g["prompt"], []).append(x)
+        for p, xs in by.items():
+            out.setdefault(p, {})[m] = statistics.mean(xs)
+    for p in out:
+        mine = [g for g in valid if g["prompt"] == p]
+        out[p]["unsolved"] = statistics.mean(float(g["outcome"] != "solved") for g in mine)
+        conf = [g["confidence"] for g in mine if g["confidence"] is not None]
+        if conf:
+            out[p]["low confidence"] = 5.0 - statistics.mean(conf)
+    return out
+
+
+def human_scores(targets: dict[str, TargetEffort], prompts: Sequence[str]) -> Scores:
+    return {p: {name: statistics.mean(getattr(targets[p], attr)) for name, attr in HUMAN_MEASURES.items()}
+            for p in prompts if p in targets}
+
+
+def load_points() -> dict[str, float]:
+    """Points per IneG target from the live rubric's 3-sample run on `ineg-sample`."""
+    from rubric_compare import load_run, truncated_feats
+
+    run = load_run("ineg-sample", LIVE_RUBRIC)
+    if run is None:
+        raise SystemExit(f"no rubric run ineg-sample-rank-{LIVE_RUBRIC}; replay it with rubric.py all")
+    return {p: f["points"] for p, f in truncated_feats(run, RUBRIC_SAMPLES).items()}
+
+
+def mean_rank(a: Sequence[float], b: Sequence[float]) -> list[float]:
+    return [(x + y) / 2 for x, y in zip(ranks(a), ranks(b))]
+
+
+def cell(value: float | None, ci: tuple[float, float] | None) -> str:
+    if value is None:
+        return "–"
+    return f"{value:+.2f}" + (f" [{ci[0]:+.2f}, {ci[1]:+.2f}]" if ci else "")
+
+
+def people_section(run: dict[str, Any], targets: dict[str, TargetEffort] | None = None,
+                   points: dict[str, float] | None = None) -> list[str]:
+    """The run's measures against people's effort, alone and combined with points."""
+    if targets is None:
+        from outcomes import load_ineg
+
+        targets = load_ineg()
+    if points is None:
+        points = load_points()
+    sim = target_scores(run["games"])
+    prompts = sorted(p for p in sim if p in targets and p in points
+                     and all(m in sim[p] for m in SIM_MEASURES))
+    out = ["## Against people (IneG)", ""]
+    if len(prompts) < 4:
+        return out + [f"Too few targets with every measure ({len(prompts)}).", ""]
+    human = human_scores(targets, prompts)
+    idx = draws(len(prompts))
+    names = list(HUMAN_MEASURES)
+    out += [
+        f"{len(prompts)} targets. Spearman ρ with people's effort, 95% bootstrap intervals"
+        " over targets. Every measure is oriented so that higher means harder. With few"
+        " targets the intervals are wide: a screen, not a verdict.",
+        "",
+        "| Measure | " + " | ".join(names) + " |",
+        "|---|" + "---|" * len(names),
+    ]
+    for m in (*SIM_MEASURES, POINTS):
+        xs = [points[p] if m == POINTS else sim[p][m] for p in prompts]
+        row = []
+        for h in names:
+            ys = [human[p][h] for p in prompts]
+            [(v, ci, _)] = bootstrap([rho_stat(xs, ys)], len(prompts), idx)
+            row.append(cell(v, ci))
+        out.append(f"| {m} | " + " | ".join(row) + " |")
+    out += [
+        "",
+        "**Combined with points** (mean rank of the measure and points): ρ, then the change"
+        " from points alone with its paired interval.",
+        "",
+        "| Measure | " + " | ".join(names) + " |",
+        "|---|" + "---|" * len(names),
+    ]
+    pts = [points[p] for p in prompts]
+    for m in SIM_MEASURES:
+        both = mean_rank([sim[p][m] for p in prompts], pts)
+        row = []
+        for h in names:
+            ys = [human[p][h] for p in prompts]
+            (v0, _, _), (v1, _, dci) = bootstrap([rho_stat(pts, ys), rho_stat(both, ys)], len(prompts), idx)
+            d = None if v0 is None or v1 is None else v1 - v0
+            row.append(f"{cell(v1, None)}, Δ {cell(d, dci)}")
+        out.append(f"| {m} | " + " | ".join(row) + " |")
+    return out + [""]
+
+
+def run_stats(run: dict[str, Any], targets: dict[str, TargetEffort],
+              points: dict[str, float]) -> dict[str, Any]:
+    """One run's outcomes, reply problems, cost, and headline ρ with its interval."""
+    spec, games = run["spec"], run["games"]
+    solved = [g for g in games if g["outcome"] == "solved"]
+    cg = [g["usage"].get("by_role", {}).get("clue-giver") for g in games]
+    cg_calls = sum(r["calls"] for r in cg if r)
+    sim = target_scores(games)
+    prompts = sorted(p for p in sim if p in targets and p in points and HEADLINE[0] in sim[p])
+    rho, ci = None, None
+    if len(prompts) >= 4:
+        human = human_scores(targets, prompts)
+        xs = [sim[p][HEADLINE[0]] for p in prompts]
+        ys = [human[p][HEADLINE[1]] for p in prompts]
+        [(rho, ci, _)] = bootstrap([rho_stat(xs, ys)], len(prompts), draws(len(prompts)))
+    return {
+        "id": spec["id"],
+        "clue_giver": spec["clue_giver"],
+        "guesser": spec["guesser"],
+        "games": len(games),
+        "solved": len(solved),
+        "at_step_1": sum(g["solved_at"] == 1 for g in solved),
+        "mean_steps": statistics.mean(g["solved_at"] for g in solved) if solved else None,
+        "gave_up": sum(g["outcome"] == "gave_up" for g in games),
+        "errors": sum(g["outcome"] == "error" for g in games),
+        "invalid": sum(len(g["invalid"]) for g in games),
+        "cost_per_game": (statistics.mean(g["usage"].get("cost_usd", 0.0) for g in games)
+                          if games else 0.0),
+        "cg_per_call": sum(r["cost_usd"] for r in cg if r) / cg_calls if cg_calls else 0.0,
+        "rho": rho,
+        "ci": ci,
+    }
+
+
+def screen_row(stats: dict[str, Any]) -> str:
+    """One run's row in the report table."""
+    n = stats["games"]
+
+    def pct(k: int) -> str:
+        return f"{100 * k / n:.0f}%" if n else "–"
+
+    cgm, gm = stats["clue_giver"], stats["guesser"]
+    cells = [
+        stats["id"], f"{cgm['model']} ({cgm['effort'] or 'default'})", gm["model"], str(n),
+        pct(stats["solved"]), pct(stats["at_step_1"]),
+        f"{stats['mean_steps']:.1f}" if stats["mean_steps"] is not None else "–",
+        pct(stats["gave_up"]), str(stats["errors"]), str(stats["invalid"]),
+        f"{stats['cost_per_game']:.4f}", f"{stats['cg_per_call']:.4f}",
+        cell(stats["rho"], stats["ci"]),
+    ]
+    return "| " + " | ".join(cells) + " |"
+
+
+# Short names for the plot; other models show the last part of their ID.
+MODEL_NAMES = {
+    "claude-fable-5-2": "Fable", "claude-opus-5-5": "Opus", "claude-sonnet-5-5": "Sonnet",
+    "claude-haiku-5-5": "Haiku", "openai/gpt-6.3-astra": "Astra", "openai/gpt-6.2-sol": "Sol",
+    "openai/gpt-6.1-terra": "Terra", "openai/gpt-6-luna": "Luna",
+    "deepseek/deepseek-v4-pro": "DeepSeek V4 Pro", "deepseek/deepseek-v4-flash": "DeepSeek V4 Flash",
+}
+# Categorical series colors (light, dark), in fixed order; checked for color-vision
+# deficiencies with the dataviz validator. Shapes repeat the identity for print and CVD.
+SERIES = [("#257de0", "#338ced"), ("#f47230", "#e76624"), ("#00b894", "#00a888"),
+          ("#6a4ce2", "#9887ef")]
+
+
+def model_name(model: str) -> str:
+    return MODEL_NAMES.get(model, model.rsplit("/", 1)[-1])
+
+
+def _marker(i: int, x: float, y: float, extra: str = "") -> str:
+    """Series i's marker centered on (x, y): circle, square, diamond, or triangle."""
+    cls = f's{i} ring'
+    if i == 0:
+        return f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="5" stroke-width="2">{extra}</circle>'
+    if i == 1:
+        return (f'<rect class="{cls}" x="{x - 5:.1f}" y="{y - 5:.1f}" width="10" height="10"'
+                f' rx="1.5" stroke-width="2">{extra}</rect>')
+    pts = ([(x, y - 6.5), (x + 6.5, y), (x, y + 6.5), (x - 6.5, y)] if i == 2
+           else [(x, y - 6), (x + 6, y + 5), (x - 6, y + 5)])
+    coords = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+    return f'<polygon class="{cls}" points="{coords}" stroke-width="2">{extra}</polygon>'
+
+
+def scatter_svg(stats: Sequence[dict[str, Any]], title: str, note: str = "") -> str:
+    """ρ against cost per game, one point per run, colored and shaped by guesser and
+    labeled with the clue-giver. Model names and aggregates only, no targets."""
+    rows = [s for s in stats if s["rho"] is not None and s["cost_per_game"] > 0]
+    # A guesser's color and shape follow the model, in MODEL_NAMES order, not the runs'.
+    order = list(MODEL_NAMES.values())
+    guessers = sorted({model_name(s["guesser"]["model"]) for s in rows},
+                      key=lambda n: (order.index(n) if n in order else len(order), n))
+    if len(guessers) > len(SERIES):
+        raise ValueError(f"more than {len(SERIES)} guessers: {guessers}")
+    W, H, L, R, T, B = 720, 460, 64, 24, 64, 56
+    costs = [s["cost_per_game"] for s in rows] or [0.01]
+    x0 = math.floor(math.log10(min(costs)) * 2) / 2
+    x1 = max(math.ceil(math.log10(max(costs)) * 2) / 2, x0 + 1)  # at least a decade
+    y0 = min(0.0, math.floor(min((s["rho"] for s in rows), default=0.0) * 10) / 10)
+    y1 = max(0.5, math.ceil(max((s["rho"] for s in rows), default=0.0) * 10) / 10)
+
+    def sx(v: float) -> float:
+        return L + (math.log10(v) - x0) / (x1 - x0) * (W - L - R)
+
+    def sy(v: float) -> float:
+        return H - B - (v - y0) / (y1 - y0) * (H - T - B)
+
+    light = "".join(f".s{i}{{fill:{c[0]}}}" for i, c in enumerate(SERIES))
+    dark = "".join(f".s{i}{{fill:{c[1]}}}" for i, c in enumerate(SERIES))
+    halfwidths = [ci[1] - ci[0] for s in rows if (ci := s["ci"])]
+    width = f"about ±{statistics.median(halfwidths) / 2:.1f}" if halfwidths else "wide"
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"'
+        ' font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">',
+        "<style>",
+        ".bg{fill:#ffffff}.t1{fill:#191919}.t2{fill:#666666}.grid{stroke:#e6e6e6}"
+        f".axis{{stroke:#bdbdbd}}.ring{{stroke:#ffffff}}{light}",
+        "@media (prefers-color-scheme: dark){.bg{fill:#191919}.t1{fill:#efefef}"
+        f".t2{{fill:#9c9c9c}}.grid{{stroke:#2e2e2e}}.axis{{stroke:#555555}}.ring{{stroke:#191919}}{dark}}}",
+        "</style>",
+        f'<rect class="bg" width="{W}" height="{H}"/>',
+        f'<text class="t1" x="{L}" y="24" font-size="15" font-weight="600">{html.escape(title)}</text>',
+        f'<text class="t2" x="{L}" y="42" font-size="12">{html.escape(note)}95% intervals'
+        f" are {width}, so most gaps between points are noise.</text>",
+    ]
+    for k in range(round(y0 * 10), round(y1 * 10) + 1):
+        v, y = k / 10, sy(k / 10)
+        out.append(f'<line class="{"axis" if k == 0 else "grid"}" x1="{L}" x2="{W - R}"'
+                   f' y1="{y:.1f}" y2="{y:.1f}" stroke-width="1"/>')
+        out.append(f'<text class="t2" x="{L - 8}" y="{y + 4:.1f}" font-size="11"'
+                   f' text-anchor="end">{v:+.1f}</text>')
+    for e in range(math.floor(x0), math.ceil(x1) + 1):
+        for m in (1, 2, 5):
+            v = m * 10.0**e
+            if x0 <= math.log10(v) <= x1 + 1e-9:
+                x = sx(v)
+                out.append(f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" y1="{T}" y2="{H - B}"'
+                           ' stroke-width="1"/>')
+                out.append(f'<text class="t2" x="{x:.1f}" y="{H - B + 18}" font-size="11"'
+                           f' text-anchor="middle">${v:.{max(2, -e)}f}</text>')
+    out.append(f'<text class="t2" x="{(L + W - R) / 2:.0f}" y="{H - 14}" font-size="12"'
+               ' text-anchor="middle">Cost per game, API-equivalent USD (log scale)</text>')
+    out.append(f'<text class="t2" font-size="12" text-anchor="middle" transform="translate(16'
+               f' {(T + H - B) / 2:.0f}) rotate(-90)">ρ, {HEADLINE[0]}</text>')
+    entries = [f"{g} guesser" for g in guessers]
+    widths = [24 + 6.8 * len(e) for e in entries]  # marker, gap, text at 12px
+    x = W - R - sum(widths) + 6
+    for i, (entry, w) in enumerate(zip(entries, widths)):
+        out.append(_marker(i, x, 56))
+        out.append(f'<text class="t1" x="{x + 10:.0f}" y="60" font-size="12">{html.escape(entry)}</text>')
+        x += w
+
+    pts = [(sx(s["cost_per_game"]), sy(s["rho"])) for s in rows]
+    boxes = [(px - 7, py - 7, px + 7, py + 7) for px, py in pts]
+
+    def free(b: tuple[float, float, float, float]) -> bool:
+        if b[0] < L or b[2] > W - R or b[1] < T or b[3] > H - B:
+            return False
+        return all(b[2] <= o[0] or b[0] >= o[2] or b[3] <= o[1] or b[1] >= o[3] for o in boxes)
+
+    labels = []
+    for s, (px, py) in sorted(zip(rows, pts), key=lambda z: -z[0]["rho"]):
+        name = model_name(s["clue_giver"]["model"])
+        w = 6.3 * len(name)
+        for dx, dy, anchor in [(9, 4, "start"), (-9, 4, "end"), (0, -10, "middle"),
+                               (0, 18, "middle"), (9, -6, "start"), (9, 14, "start"),
+                               (-9, -6, "end"), (-9, 14, "end")]:
+            left = px + dx - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
+            b = (left, py + dy - 10, left + w, py + dy + 2)
+            if free(b):
+                boxes.append(b)
+                labels.append(f'<text class="t1" x="{px + dx:.1f}" y="{py + dy:.1f}"'
+                              f' font-size="11" text-anchor="{anchor}">{html.escape(name)}</text>')
+                break
+    for s, (px, py) in zip(rows, pts):
+        cg, g = model_name(s["clue_giver"]["model"]), model_name(s["guesser"]["model"])
+        tip = (f"<title>{html.escape(cg)} + {html.escape(g)}: ρ {s['rho']:+.2f},"
+               f" ${s['cost_per_game']:.3f} per game</title>")
+        out.append(_marker(guessers.index(g), px, py, tip))
+    out += labels
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def report(prefix: str, runs_dir: Path = PRIVATE_SIM / "runs",
+           targets: dict[str, TargetEffort] | None = None,
+           points: dict[str, float] | None = None) -> tuple[str, str]:
+    """The report's Markdown and its scatterplot (SVG) for runs whose spec IDs start with
+    `prefix`. The Markdown links the plot as `<prefix>-rho-cost.svg`."""
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(runs_dir.glob(f"{prefix}*.json"))]
+    runs = [r for r in runs if r["spec"].get("prompt_set")]
+    if not runs:
+        raise SystemExit(f"no IneG runs starting with {prefix!r} in {runs_dir}")
+    if targets is None:
+        from outcomes import load_ineg
+
+        targets = load_ineg()
+    if points is None:
+        points = load_points()
+    stats = [run_stats(r, targets, points) for r in runs]
+    n_targets = sorted({len({g["prompt"] for g in r["games"]}) for r in runs})
+    trials = sorted({r["spec"].get("trials", 1) for r in runs})
+    svg = scatter_svg(stats, f"ρ with people's effort against cost per game: {prefix}* runs",
+                      f"{'/'.join(map(str, n_targets))} targets,"
+                      f" {'/'.join(map(str, trials))} trial{'s' if trials != [1] else ''}. ")
+    out = [
+        f"# Simulated IneG runs: {prefix}*",
+        "",
+        "Generated by `tools/sim_ineg.py report`; contains IneG targets in the run files it"
+        " reads, so it stays in `private/`. Cost is API-equivalent USD, both backends.",
+        f"ρ: {HEADLINE[0]} against people's {HEADLINE[1]}, 95% bootstrap interval. Each"
+        " run's Markdown has every measure, alone and combined with points.",
+        "",
+        "| Spec | Clue-giver | Guesser | Games | Solved | At step 1 | Mean steps (solved) |"
+        " Gave up | Errors | Invalid replies | $/game | Clue-giver $/call | ρ |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    out += [screen_row(s) for s in stats]
+    out += ["", f"![ρ against cost per game]({prefix}-rho-cost.svg)"]
+    return "\n".join(out) + "\n", svg
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p_rep = sub.add_parser("report", help="a table and scatterplot across private IneG runs")
+    p_rep.add_argument("prefix", help="spec IDs starting with this")
+    p_rep.add_argument("--figure", type=Path, metavar="PATH",
+                       help="also write the scatterplot here (no targets in it, so it can"
+                       " go in docs/)")
+    args = parser.parse_args(argv)
+    text, svg = report(args.prefix)
+    reports = PRIVATE_SIM / "reports"
+    reports.mkdir(parents=True, exist_ok=True)
+    for path, content in [(reports / f"{args.prefix}.md", text),
+                          (reports / f"{args.prefix}-rho-cost.svg", svg)]:
+        path.write_text(content, encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)}")
+    if args.figure:
+        args.figure.parent.mkdir(parents=True, exist_ok=True)
+        args.figure.write_text(svg, encoding="utf-8")
+        print(f"wrote {args.figure}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

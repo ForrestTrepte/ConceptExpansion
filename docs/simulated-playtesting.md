@@ -161,6 +161,216 @@ useful guesser solves much more of what people solved than of what they failed:
   to re-rank prompts. Human play (`simplay.py play`, tabletop sessions) is the
   evidence to use.
 
+## Checking against IneG (plan, 2026-12-13)
+
+README Next step 1. The screen is recorded (results below); the later stages aren't.
+Pass marks are set by the owner before the confirmation run.
+
+**The question.** Does anything a simulated game measures (model clue-giver against
+model guesser, the `model-clues` mode) rise with how hard people found the same
+targets, and does it **add to the rubric's points**? The model doesn't need to play like
+people, only to rank targets the way people's effort does. If it adds, step 2 (new
+points formula and thresholds) tries simulation and points together. IneG rules:
+[prompt-pipeline.md](prompt-pipeline.md#the-inegconcept-dataset).
+
+**Why IneG.** The comparisons above had one human game per prompt, mostly the owner's.
+`ineg-sample` has 96 targets (a third per band) with 2–7 rounds each, about 283
+rounds in 90 BGA games, and the rubric's (c) points already exist for them.
+
+**Measures: exploratory first, then confirmed.** Per target, averaged over trials, each
+compared by Spearman ρ with people's step, guess, and marker ratios (each as a ratio to
+the BGA game's median, averaged over the target's rounds), alone and combined with the
+(c) points:
+
+- **Steps to solve.** A step is one turn: the clue-giver places a batch of markers
+  (usually 1–5), then the guesser gives up to 3 guesses. An IneG step is the same unit:
+  the clues placed until a guesser spoke up, then the guesses made.
+- **Markers placed** (pawns and cubes) until solved.
+- **Guesses to solve:** every guess in earlier steps plus the correct guess's position
+  in its step (guessers list their best first). People's guesses are counted the same
+  way, up to and including the correct one.
+- **Markers + guesses** (the owner's leading candidate).
+- **Solve rate**, and the clue-giver's **confidence** (1–5, free with the first call).
+- Unsolved games (out of rounds, gave up, passed) rank below every solved game.
+
+Free extra: whether the clue-giver's first Main Concept is one people chose for `?g`
+(the route check in prompt-pipeline.md).
+
+With about 18 measure pairs tried on 96 targets, the best will look better than it is.
+So the 96-target run picks a measure, and a **confirmation run** on fresh targets
+(about 200 more were played at least twice) tests it before step 2 relies on it. That
+run also needs rubric (c) points for them, about $0.11 a target (Opus, 3 samples).
+
+**Proposed pass mark** (for the confirmation run, on the chosen measure): within 0.05
+of points' ρ alone, **or** the combination (mean rank of simulation and points) beats
+points alone by ≥ 0.08, with a paired bootstrap over targets. The second matters more,
+since the rubric scores the pool anyway. Combinations tuned on IneG targets are also
+checked on the tabletop prompts, which needs model-clues games on our played prompts
+(public cache, cheap).
+
+**Setup.** The `model-clues` prompts and the `list` board reference, with two changes
+for these runs:
+
+- **No skipping** (owner, 2026-12-13): the clue-giver still rates its confidence, but
+  must clue. A skip gives no markers, guesses, or steps to measure, and confidence
+  carries the same signal. Give-ups stay; they count as unsolved, as people's give-ups
+  do in IneG.
+- **Clue-givers on OpenRouter** too. Their requests carry IneG targets; the owner
+  approved sending them there (2026-12-13), with no provider restriction.
+
+Judge unchanged (Sonnet, low). `max_rounds` 8, 3 guesses a step.
+
+| Clue-giver | Backend and ID | Effort |
+|---|---|---|
+| Fable 5.2 | Claude CLI, `claude-fable-5-2` | medium |
+| Opus 5.5 | Claude CLI, `claude-opus-5-5` | high |
+| Sonnet 5.5 | Claude CLI, `claude-sonnet-5-5` | high |
+| Astra | OpenRouter, `openai/gpt-6.3-astra` | medium |
+| Sol | OpenRouter, `openai/gpt-6.2-sol` | high |
+| Terra | OpenRouter, `openai/gpt-6.1-terra` | high |
+| DeepSeek V4 Pro | OpenRouter, `deepseek/deepseek-v4-pro` | high |
+| DeepSeek V4 Flash | OpenRouter, `deepseek/deepseek-v4-flash` | high |
+
+Guessers: Haiku 5.5 at low effort (Claude) and DeepSeek V4 Flash (OpenRouter; it solved
+about half the games in the earlier calibration). Two families, so a clue-giver that
+does well with both is good on its own, and one that does well only with its own
+family's guesser shows the shared-reading effect.
+
+**Stages.** Each with an estimate approved first, as CLAUDE.md requires.
+
+1. **Screen:** every clue-giver against both guessers, `ineg-trial` (20 targets,
+   7/7/6 per band), 1 trial: 320 games. The first clue-giver call is the same request
+   for both guessers, so it replays. Estimated ~$17.50 Pro (about 61% of a 5-hour
+   window, 8% of the week, at the 2026-12-12 rates) and ~$10–35 OpenRouter (Astra over
+   half; less at medium effort). With 20 targets it can't rank setups by ρ; it screens
+   on valid replies, cost per game, spread of outcomes (not nearly all solved at step 1,
+   not nearly all failed), and gives measured per-call costs.
+2. **Trial agreement:** trials 2 and 3 for the 2–3 best setups on the same targets
+   (trial 1 replays), about $1–3 each. Decides 3 trials on 96 targets or 1 trial on
+   more: targets limit ρ's precision, and averaging trials removes noise that weakens it.
+3. **96-target run:** 3–4 setups at most, since 96 targets detect only differences of
+   about 0.08–0.1. Per setup at 1 trial, roughly: Fable ~$20, Opus ~$10, Sonnet ~$5
+   (Pro); Astra ~$19–65, Sol ~$5–16, Terra ~$2.50–8, DeepSeek Pro ~$1.50–4, DeepSeek
+   Flash < $0.50 (OpenRouter); plus ~$1.30 Pro for the judge each. The screen replaces
+   the OpenRouter ranges with measured costs.
+4. **Confirmation run** on fresh targets, with the measure and setup chosen in 3.
+5. **Before step 2 relies on it:** scoring the pool (491 prompts) by simulation costs
+   about $30 (cheap clue-giver) to $300 (Fable) at 3 trials, on top of the rubric's
+   $55. Confidence alone costs one call per prompt, a cheap substitute if it carries
+   the signal.
+
+**Screen results (2026-12-13).** 16 pairings: every clue-giver in the table above
+except Fable, plus Luna (`openai/gpt-6-luna`, OpenRouter)
+and Haiku 5.5 as cheap clue-givers, both at high effort; 20 targets, 1 trial. Headline ρ: markers + guesses against people's
+markers + guesses ratio. Δ: how much the mean rank of that measure and the (c) points
+beats points alone. Points alone have ρ ≈ 0.00 on these 20 targets (about +0.26 on the
+96), so Δ here is mostly simulation's own signal.
+
+| Clue-giver | Guesser | Solved | At step 1 | ρ | Δ | $/game |
+|---|---|---|---|---|---|---|
+| DeepSeek V4 Pro | Haiku | 90% | 50% | +0.47 [-0.04, +0.84] | +0.24 | 0.013 |
+| Terra | Haiku | 80% | 60% | +0.46 [+0.04, +0.75] | +0.28 | 0.021 |
+| DeepSeek V4 Flash | DeepSeek V4 Flash | 70% | 40% | +0.45 [-0.01, +0.82] | +0.22 | 0.014 |
+| Sol | Haiku | 90% | 75% | +0.43 [-0.02, +0.74] | +0.30 | 0.015 |
+| Terra | DeepSeek V4 Flash | 75% | 35% | +0.43 [-0.02, +0.77] | +0.23 | 0.021 |
+| Opus | DeepSeek V4 Flash | 80% | 45% | +0.43 [+0.01, +0.75] | +0.23 | 0.088 |
+| Astra | DeepSeek V4 Flash | 70% | 40% | +0.42 [-0.02, +0.76] | +0.25 | 0.035 |
+| Sonnet | DeepSeek V4 Flash | 70% | 40% | +0.41 [-0.05, +0.72] | +0.19 | 0.057 |
+| Astra | Haiku | 90% | 65% | +0.40 [-0.01, +0.73] | +0.23 | 0.021 |
+| DeepSeek V4 Flash | Haiku | 90% | 60% | +0.39 [-0.07, +0.75] | +0.19 | 0.009 |
+| Haiku | DeepSeek V4 Flash | 55% | 35% | +0.39 [-0.04, +0.72] | +0.20 | 0.024 |
+| Sol | DeepSeek V4 Flash | 85% | 40% | +0.34 [-0.14, +0.69] | +0.20 | 0.035 |
+| Sonnet | Haiku | 85% | 60% | +0.33 [-0.13, +0.68] | +0.16 | 0.047 |
+| Luna | Haiku | 80% | 45% | +0.22 [-0.31, +0.67] | +0.15 | 0.015 |
+| DeepSeek V4 Pro | DeepSeek V4 Flash | 75% | 40% | +0.20 [-0.28, +0.60] | +0.14 | 0.016 |
+| Haiku | Haiku | 80% | 50% | +0.18 [-0.35, +0.59] | +0.01 | 0.018 |
+| Luna | DeepSeek V4 Flash | 65% | 25% | +0.16 [-0.32, +0.61] | +0.11 | 0.019 |
+| Opus | Haiku | 90% | 60% | +0.10 [-0.31, +0.46] | +0.05 | 0.073 |
+
+![Scatterplot of the screen setups: ρ against cost per game, Haiku guesser as blue circles and DeepSeek V4 Flash guesser as orange squares. The cheap DeepSeek and OpenAI clue-givers reach ρ +0.4 to +0.47 for $0.01–0.02 a game; Opus and Sonnet cost 3–6 times as much for no more ρ; Luna, Haiku, and DeepSeek V4 Pro with the DeepSeek guesser cluster near +0.2, and Opus with the Haiku guesser is lowest at +0.10.](images/screen-rho-cost.svg)
+
+- Every setup is positive. The brackets are 95% bootstrap intervals over targets; only
+  Terra + Haiku and Opus + DeepSeek V4 Flash stay above zero, the next nine reach only
+  just below it (−0.01 to −0.07), and the other seven reach −0.13 to −0.35. Every interval is
+  about 0.8 wide, so with 20 targets the differences between setups are mostly noise.
+- **Claude clue-givers did worse with the Claude guesser:** Opus +0.10 with Haiku
+  against +0.43 with the DeepSeek V4 Flash guesser, Sonnet +0.33 against +0.41, Haiku +0.18 against +0.39.
+  That fits the earlier finding that Claude guessers read Claude clues people couldn't
+  (same-family reading), though 20 targets can't confirm it. The other families showed
+  no such pattern.
+- The cheapest clue-givers (Luna, Haiku) are among the weakest; DeepSeek V4 Flash is as
+  cheap and isn't.
+- Steps alone does about as well as markers + guesses.
+- Confidence carries little: Sol and Astra rated every game 5, Terra and Luna nearly
+  every one, Opus and Haiku nearly always 4; it ran positive for Sonnet and DeepSeek V4 Pro
+  and negative for DeepSeek V4 Flash.
+- Solved at step 1: 25–75% per setup, so the ceiling isn't a problem. Haiku clue-giving
+  for the DeepSeek V4 Flash guesser gave up on 2 games, the only give-ups.
+- Reply problems: DeepSeek clue-givers (V4 Pro and Flash) sometimes put the verdict into the markers list,
+  and the DeepSeek V4 Flash guesser sometimes returns a bare list; retries fix most (DeepSeek
+  V4 Flash clue-giving for the DeepSeek V4 Flash guesser still lost 2 games). Terra, Sol, and Astra with the Haiku guesser
+  had no invalid replies. Parsers weren't loosened, so recorded games keep replaying.
+- Measured clue-giver cost per call: DeepSeek V4 Flash $0.0004, Luna $0.0005, V4 Pro
+  $0.0008, Haiku $0.0014, Terra $0.003, Sol $0.004, Astra $0.006–0.007 (at medium
+  effort its replies are under 100 tokens), Sonnet $0.012, Opus $0.027. The judge (about $0.0044 a call) is most of a cheap setup's
+  cost.
+- **Fable isn't covered by the Pro plan.** Every Fable call through `claude -p` failed
+  at once with HTTP 429 ("out of usage credits"), with the 5-hour window nearly empty:
+  Fable needs paid usage credits. The 60 failures are saved in the private cache, so
+  `screen-fable-*` replay as all errors. Fable can still run on OpenRouter
+  (`anthropic/claude-fable-5.2`, $8/$40), a new request, for about $5–8.
+- **OpenRouter reserves credit for `max_tokens`** at the output price on every request,
+  and with no `max_tokens` it reserves for the model's maximum reply. On a small balance
+  that fails with HTTP 402, which llmemo saves as a failure. Every OpenRouter clue-giver
+  spec now sets `max_tokens` (Sol 16000, Astra 4000; Sol's longest reply was about 2,000
+  tokens).
+
+**How it's set up** (built 2026-12-13):
+
+- **Spec settings** (`tools/simplay.py`): `prompt_set = "ineg-trial"` (or
+  `ineg-sample`, `ineg`) plays an IneG set instead of `prompts`; `skip = false` drops
+  the skip option from the clue-giver's reply format and the sentence allowing it from
+  its instructions (the confidence rating stays); `[clue_giver]` can use
+  `backend = "openrouter"`, with `timeout_s` for the whole-call limit (default 60 s;
+  the screen specs use 300 s for reasoning clue-givers).
+- **Private routing, like `rubric.py`.** IneG specs live in
+  `private/ineg-concept/sim/specs/`; `simplay.py` finds a spec in either folder, and a
+  private spec uses `private/ineg-concept/cache/` and writes its runs to
+  `private/ineg-concept/sim/runs/`. A spec with `prompt_set` must be private. Spec
+  IDs, labels, and tags reach the committed ledger, so they never name a target.
+  `simplay.py all` replays private runs too when `private/` is there.
+- **Specs:** `screen-<clue-giver>-<guesser>` for the 16 screen pairings
+  (clue-givers `fable`, `opus`, `sonnet`, `astra`, `sol`, `terra`, `dspro`, `dsflash`;
+  guessers `haiku`, `dsflash`), identical except for the models.
+- **Usage per role:** each game's usage now has calls and cost per role, so a run
+  gives per-call costs by model and role for later estimates.
+- **Report** (`tools/sim_ineg.py`): every IneG run's Markdown gets an "Against
+  people" section: each measure's ρ with each of people's effort ratios, alone and
+  combined with the (c) points, with bootstrap intervals over targets.
+  `uv run python tools/sim_ineg.py report screen` writes a table across the runs
+  (`private/ineg-concept/sim/reports/screen.md`): solve rates, solved at step 1, give-ups,
+  errors, invalid replies, cost per game and per clue-giver call, and the headline ρ
+  (markers + guesses against people's markers + guesses ratio). It also draws a
+  scatterplot of that ρ against cost per game (`<prefix>-rho-cost.svg`, next to the
+  report), with only model names and aggregates in it, so `--figure
+  docs/images/<prefix>-rho-cost.svg` copies it into the docs. Committed findings are
+  aggregates only, in [prompt-pipeline.md](prompt-pipeline.md#ineg-calibrations) and
+  here.
+- **People's effort** (`tools/outcomes.py`) now also has the marker ratio and the
+  markers + guesses ratio per target, next to the guess and step ratios.
+- **To record the screen** (after the estimate is approved), each spec in turn:
+  `LLMEMO_MODE=record uv run python tools/simplay.py run screen-opus-haiku …`.
+  Run each clue-giver's `haiku` spec before its `dsflash` one, so the shared first
+  clue-giver call replays. Then commit and push `private/` and commit `llm-spend/`.
+
+**Not planned: model guesser on people's clues.** Replaying IneG rounds' human clues
+to a model guesser would show whether models *read* clues like people, but that isn't
+needed to score prompts, and our unplayed prompts have no human clues. It's worth
+running only if the full run fails and we want to know whether the guesser or the
+clue-giver is to blame. If so, ask the guesser at each logged step separately, with
+people's earlier guesses as history: a solved log stops at the step people solved it,
+so replaying a whole round would correlate model and human steps by construction.
+
 ## Backends
 
 Both are llmemo's built-in backends. Requests need full model IDs (llmemo rejects

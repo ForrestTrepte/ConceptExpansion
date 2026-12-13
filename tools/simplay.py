@@ -11,6 +11,8 @@ the cache entries used) and `<id>.md` (the games in playtest notation).
 
 Modes:
 - `model-clues`: the clue-giver model clues the prompt, and the guesser model guesses.
+  A spec can instead name an IneG set (`prompt_set = "ineg-trial"`); such specs live in
+  `private/ineg-concept/sim/specs/`, and their cache and runs stay in `private/` too.
 - `human-clues`: clue sequences from playtest logs with human guessers (`playtests/`,
   read by `tools/playtest_logs.py`) go to the guesser model, to compare it with them.
 
@@ -24,6 +26,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import csv
+import functools
 import json
 import re
 import statistics
@@ -47,6 +50,12 @@ SIM = ROOT / "sim-playtests"
 CACHE_DIR = SIM / "cache"
 SPECS_DIR = SIM / "specs"
 RUNS_DIR = SIM / "runs"
+# IneG targets never go in committed files: their specs, runs, and cache stay here.
+PRIVATE = ROOT / "private" / "ineg-concept"
+PRIVATE_CACHE_DIR = PRIVATE / "cache"
+PRIVATE_SPECS_DIR = PRIVATE / "sim" / "specs"
+PRIVATE_RUNS_DIR = PRIVATE / "sim" / "runs"
+INEG_SETS = ("ineg-trial", "ineg-sample", "ineg")
 PROMPTS_CSV = ROOT / "data" / "prompts.csv"
 TEXTS = Path(__file__).resolve().parent / "sim_prompts"
 DOCS = ROOT / "docs"
@@ -64,6 +73,7 @@ class Role:
     # or "openrouter" (guesser only), with an OpenRouter model ID
     backend: str = "claude-cli"
     max_tokens: int | None = None  # openrouter only; leave room for reasoning models
+    timeout_s: int | None = None  # openrouter only: whole-call limit (default 60 s)
 
 
 # Fixed for every run, so changing the clue-giver or guesser can't change the scoring.
@@ -150,11 +160,38 @@ class Spec:
     extra_rounds: int = 2
     concurrency: int = 3
     spend_limit_usd: float = 0.0
+    # model-clues: an IneG set to play instead of `prompts` (private specs only)
+    prompt_set: str = ""
+    skip: bool = True  # whether the clue-giver may skip a prompt
+    private: bool = False  # set by load_spec: the spec is in PRIVATE_SPECS_DIR
+
+    @property
+    def cache_dir(self) -> Path:
+        return PRIVATE_CACHE_DIR if self.private else CACHE_DIR
+
+    @property
+    def runs_dir(self) -> Path:
+        return PRIVATE_RUNS_DIR if self.private else RUNS_DIR
 
 
-def load_spec(spec_id: str, specs_dir: Path = SPECS_DIR) -> Spec:
+def find_spec(spec_id: str) -> tuple[Path, bool]:
+    """The spec's folder, and whether it is the private one."""
+    found = [(d, d == PRIVATE_SPECS_DIR) for d in (SPECS_DIR, PRIVATE_SPECS_DIR)
+             if (d / f"{spec_id}.toml").exists()]
+    if not found:
+        raise ValueError(f"no spec {spec_id!r} in {SPECS_DIR} or {PRIVATE_SPECS_DIR}")
+    if len(found) > 1:
+        raise ValueError(f"spec {spec_id!r} is in both spec folders; rename one")
+    return found[0]
+
+
+def load_spec(spec_id: str, specs_dir: Path | None = None, *, private: bool | None = None) -> Spec:
+    """A spec by ID, from `specs_dir`, or else from whichever spec folder holds it."""
+    if specs_dir is None:
+        specs_dir, found_private = find_spec(spec_id)
+        private = found_private if private is None else private
     data = tomllib.loads((specs_dir / f"{spec_id}.toml").read_text())
-    known = {f for f in Spec.__dataclass_fields__} - {"id"}
+    known = {f for f in Spec.__dataclass_fields__} - {"id", "private"}
     unknown = set(data) - known
     if unknown:
         raise ValueError(f"spec {spec_id}: unknown settings {sorted(unknown)}")
@@ -179,20 +216,27 @@ def load_spec(spec_id: str, specs_dir: Path = SPECS_DIR) -> Spec:
         if r is not None and r.effort == "none" and r.backend != "openrouter":
             raise ValueError(
                 f"spec {spec_id}: [{name}] effort none is for OpenRouter models")
-    if clue_giver is not None and clue_giver.backend != "claude-cli":
-        raise ValueError(
-            f"spec {spec_id}: only the guesser can use OpenRouter")
     if mode == "model-clues" and clue_giver is None:
         raise ValueError(
             f"spec {spec_id}: a model-clues spec needs [clue_giver]")
+    prompt_set = data.get("prompt_set", "")
+    if prompt_set:
+        if prompt_set not in INEG_SETS:
+            raise ValueError(f"spec {spec_id}: prompt_set must be one of {', '.join(INEG_SETS)}")
+        if mode != "model-clues" or data.get("prompts"):
+            raise ValueError(f"spec {spec_id}: prompt_set is for model-clues specs without prompts")
+        if not private:
+            raise ValueError(f"spec {spec_id}: an IneG spec belongs in"
+                             f" {PRIVATE_SPECS_DIR.relative_to(ROOT)}/ (its targets are private)")
     rest = {k: v for k, v in data.items() if k not in (
         "mode", "prompts", "guesser", "clue_giver")}
     return Spec(
         id=spec_id,
         mode=mode,
-        prompts=tuple(data["prompts"]),
+        prompts=tuple(data.get("prompts", ())),
         guesser=guesser,
         clue_giver=clue_giver,
+        private=bool(private),
         **rest,
     )
 
@@ -342,14 +386,15 @@ def openrouter_request(
     role: Role, parts: Sequence[str], prompt: str, schema: dict[str, Any]
 ) -> dict[str, Any]:
     """The same system text and prompt as a Claude request, as an OpenRouter chat
-    request with a JSON-schema reply. `maxItems` is dropped from the schema (strict mode
-    doesn't support it everywhere); replies with too many guesses are rejected and retried
-    like any invalid reply."""
+    request with a JSON-schema reply. `maxItems`, `minimum`, and `maximum` are dropped
+    from the schema (strict mode doesn't support them everywhere); replies outside them
+    are rejected and retried like any invalid reply."""
     from llmemo import OpenRouter
 
     loose = json.loads(json.dumps(schema))
     for prop in loose["properties"].values():
-        prop.pop("maxItems", None)
+        for key in ("maxItems", "minimum", "maximum"):
+            prop.pop(key, None)
     body: dict[str, Any] = {
         "model": role.model,
         "messages": [
@@ -391,6 +436,24 @@ def structured(reply: object) -> object:
     return value
 
 
+# The sentence allowing a skip, matched across line breaks.
+_SKIP_SENTENCE = re.compile(r"Skip\s+if\s+you\s+can't\s+see\s+how\s+to\s+start,\s+as\s+a\s+human"
+                            r"\s+player\s+would\.\s+")
+
+
+def clue_giver_text(skip: bool) -> str:
+    """The clue-giver's instructions. With skipping off, the sentence allowing a skip is
+    left out (the confidence rating stays); the text is unchanged otherwise, so runs
+    recorded with skipping keep replaying."""
+    role = text("clue-giver")
+    if skip:
+        return role
+    if not _SKIP_SENTENCE.search(role) or "**Skipping and giving up:**" not in role:
+        raise ValueError("clue-giver.md changed: update clue_giver_text")
+    return _SKIP_SENTENCE.sub("", role).replace(
+        "**Skipping and giving up:**", "**Confidence and giving up:**")
+
+
 def clue_giver_request(
     spec: Spec, answer: str, turns: Sequence[Turn], *, error: str = ""
 ) -> dict[str, Any]:
@@ -401,9 +464,12 @@ def clue_giver_request(
     if not turns:
         prompt += (
             "This is the start of the game. Rate your confidence, then give your first"
-            " markers, or skip."
+            + (" markers, or skip." if spec.skip else " markers.")
         )
         schema = FIRST_SCHEMA
+        if not spec.skip:
+            schema = json.loads(json.dumps(FIRST_SCHEMA))
+            schema["properties"]["action"]["enum"] = ["clue"]
     else:
         prompt += (
             "The game so far:\n\n"
@@ -415,10 +481,13 @@ def clue_giver_request(
         schema = NEXT_SCHEMA
     if error:
         prompt += f"\n\nYour last reply was rejected: {error}. Reply again."
+    parts = system(clue_giver_text(spec.skip), spec.reference)
+    if spec.clue_giver.backend == "openrouter":
+        return openrouter_request(spec.clue_giver, parts, prompt, schema)
     return ClaudeCli.request(
         spec.clue_giver.model,
         prompt,
-        system=system(text("clue-giver"), spec.reference),
+        system=parts,
         json_schema=schema,
         effort=spec.clue_giver.effort,
     )
@@ -592,8 +661,10 @@ async def play_model_clues(
         r = _obj(reply)
         conf, action, plan, lines = r.get("confidence"), r.get(
             "action"), r.get("plan"), r.get("lines")
-        if not isinstance(conf, int) or action not in ("clue", "skip"):
+        if not isinstance(conf, int) or not 1 <= conf <= 5 or action not in ("clue", "skip"):
             raise Invalid("confidence must be 1-5 and action clue or skip")
+        if action == "skip" and not spec.skip:
+            raise Invalid("skipping is off: give your first markers")
         if not isinstance(plan, str) or not isinstance(lines, list):
             raise Invalid("plan must be a string and lines a list")
         trial_board = board.copy()
@@ -730,7 +801,12 @@ def in_daemon_thread(fn: Callable[[Any], Any], arg: Any) -> asyncio.Future[Any]:
     return future
 
 
-def _add_usage(u: dict[str, Any], meta: dict[str, Any]) -> None:
+def _add_usage(u: dict[str, Any], meta: dict[str, Any], role: str = "") -> None:
+    if role:  # calls and cost per role, for estimates by model and role
+        r = u.setdefault("by_role", {}).setdefault(role, {"calls": 0, "cost_usd": 0.0})
+        r["calls"] += 1
+        if isinstance(meta.get("costUsd"), (int, float)):
+            r["cost_usd"] = round(r["cost_usd"] + meta["costUsd"], 6)
     u["calls"] = u.get("calls", 0) + 1
     if isinstance(meta.get("costUsd"), (int, float)):
         u["cost_usd"] = round(u.get("cost_usd", 0.0) + meta["costUsd"], 6)
@@ -792,8 +868,10 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
     claude = ClaudeCli()
     ledger = Ledger(ROOT / "llm-spend")
     probe = UsageProbe(claude, ledger, f"simplay {spec.id}")
+    if spec.private and not PRIVATE.exists():
+        raise SystemExit(f"{spec.id}: needs {PRIVATE.relative_to(ROOT)}/ (see docs/prompt-pipeline.md)")
     cache = Cache(
-        CACHE_DIR,
+        spec.cache_dir,
         mode="replay",  # LLMEMO_MODE=record overrides this for one command
         failures="replay",  # a call with no reply is saved, so replays repeat it exactly
         spend_limit=spec.spend_limit_usd,
@@ -807,18 +885,19 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
         log_calls="misses",
     )
     probe.spend_limit = cache.spend_limit
-    openrouter = OpenRouter(timeout_s=OPENROUTER_TIMEOUT_S)
+    limits = {"guesser": spec.guesser.timeout_s or OPENROUTER_TIMEOUT_S,
+              "clue-giver": (spec.clue_giver and spec.clue_giver.timeout_s) or OPENROUTER_TIMEOUT_S}
+    openrouter = OpenRouter(timeout_s=max(limits.values()))
 
-    async def openrouter_call(request: Any) -> Any:
+    async def openrouter_call(request: Any, limit: int) -> Any:
         """OpenRouter with a hard limit on the whole call. The HTTP timeout only limits
         each wait for data, and some providers trickle a reply for many minutes. A call
         over the limit counts as a failed attempt (saved, so replays repeat it); its
         thread is left to finish in the background."""
         try:
-            return await asyncio.wait_for(in_daemon_thread(openrouter, request), OPENROUTER_TIMEOUT_S)
+            return await asyncio.wait_for(in_daemon_thread(openrouter, request), limit)
         except TimeoutError:
-            raise BackendError(
-                "timeout", f"no reply within {OPENROUTER_TIMEOUT_S} s") from None
+            raise BackendError("timeout", f"no reply within {limit} s") from None
 
     sem = asyncio.Semaphore(spec.concurrency)
 
@@ -827,12 +906,14 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
             # The judge's verdict depends only on the answer and guesses, so it is shared
             # by every trial.
             variant = None if role == "judge" else f"trial-{trial}"
-            backend = openrouter_call if request.get(
-                "backend") == "openrouter" else claude.acall
+            backend: Callable[[Any], Awaitable[Any]] = claude.acall
+            if request.get("backend") == "openrouter":
+                backend = functools.partial(
+                    openrouter_call, limit=limits.get(role, OPENROUTER_TIMEOUT_S))
             result = await cache.acall(
                 request, backend, label=role, variant=variant, attempt=attempt
             )
-            _add_usage(usage, result.meta)
+            _add_usage(usage, result.meta, role)
             return structured(result.reply)
 
         return ask
@@ -840,8 +921,13 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
     # Human-clues prompts are named as they were played, so they're checked against the
     # logs; model-clues prompts against the CSV, to catch typos.
     humans = human_guessed() if spec.mode == "human-clues" else {}
-    deck = deck_prompts()
-    for p in spec.prompts:
+    prompts = spec.prompts
+    if spec.prompt_set:  # IneG targets, named as in the logs; never checked against the CSV
+        from rubric import set_prompts
+
+        prompts = tuple(set_prompts(spec.prompt_set))
+    deck = deck_prompts() if not spec.prompt_set else set(prompts)
+    for p in prompts:
         if spec.mode == "human-clues" and p not in humans:
             raise ValueError(
                 f"{spec.id}: no game with human guessers for {p!r} in playtests/")
@@ -862,7 +948,7 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
 
     # Every logged game of a human-clues prompt is played.
     jobs: list[tuple[str, LogGame | None]] = [
-        (p, h) for p in spec.prompts for h in (humans[p] if humans else [None])
+        (p, h) for p in prompts for h in (humans[p] if humans else [None])
     ]
     try:
         games = await asyncio.gather(
@@ -978,12 +1064,18 @@ def markdown(run: dict[str, Any]) -> str:
         f"- Mode: {spec['mode']} · {roles}",
         f"- Trials: {spec['trials']} · max rounds {spec['max_rounds']} · max guesses"
         f" {spec['max_guesses']} · guesser prompt {spec.get('guesser_prompt', 'guesser')}"
-        f" · reference {spec.get('reference', 'tables')}",
+        f" · reference {spec.get('reference', 'tables')}"
+        + ("" if spec.get("skip", True) else " · skipping off")
+        + (f" · IneG set {spec['prompt_set']}" if spec.get("prompt_set") else ""),
         "",
     ]
     human = spec["mode"] == "human-clues"
     if human:
         out += agreement(run["games"])
+    if spec.get("prompt_set"):
+        from sim_ineg import people_section
+
+        out += people_section(run)
     out += ["## Summary", ""]
     if human:
         out += [
@@ -1048,7 +1140,9 @@ def markdown(run: dict[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
-def write_run(run: dict[str, Any], runs_dir: Path = RUNS_DIR) -> None:
+def write_run(run: dict[str, Any], runs_dir: Path | None = None) -> None:
+    if runs_dir is None:
+        runs_dir = PRIVATE_RUNS_DIR if run["spec"].get("private") else RUNS_DIR
     runs_dir.mkdir(parents=True, exist_ok=True)
     spec_id = run["spec"]["id"]
     (runs_dir / f"{spec_id}.json").write_text(json.dumps(run,
@@ -1075,14 +1169,20 @@ def cmd_run(spec_ids: Sequence[str]) -> int:
                 f"Limit resets at: {when}. Rerun the same command after that.")
             return 2
         write_run(run)
-        print(f"{spec_id}: {call_summary(totals)}; wrote {RUNS_DIR.relative_to(ROOT)}/{spec_id}.json and .md")
+        where = (PRIVATE_RUNS_DIR if run["spec"].get("private") else RUNS_DIR).relative_to(ROOT)
+        print(f"{spec_id}: {call_summary(totals)}; wrote {where}/{spec_id}.json and .md")
     return 0
 
 
 def cmd_all() -> int:
-    """Replay every spec that has a recorded run. Specs never recorded are listed."""
-    specs = sorted(p.stem for p in SPECS_DIR.glob("*.toml"))
-    recorded = [s for s in specs if (RUNS_DIR / f"{s}.json").exists()]
+    """Replay every spec that has a recorded run, the private ones too when `private/`
+    is there. Specs never recorded are listed."""
+    pairs = [(p.stem, RUNS_DIR) for p in SPECS_DIR.glob("*.toml")]
+    if PRIVATE.exists():
+        pairs += [(p.stem, PRIVATE_RUNS_DIR) for p in PRIVATE_SPECS_DIR.glob("*.toml")]
+    pairs.sort()
+    specs = [s for s, _ in pairs]
+    recorded = [s for s, d in pairs if (d / f"{s}.json").exists()]
     for s in specs:
         if s not in recorded:
             print(f"{s}: not recorded yet, skipped")
@@ -1092,27 +1192,36 @@ def cmd_all() -> int:
     return cmd_run(recorded)
 
 
+def request_parts(req: dict[str, Any]) -> tuple[list[str], str, object]:
+    """System parts, prompt, and reply schema of a Claude CLI or OpenRouter request."""
+    if req.get("backend") == "openrouter":
+        system_msg, user = req["body"]["messages"]
+        schema = req["body"]["response_format"]["json_schema"]["schema"]
+        return [system_msg["content"]], user["content"], schema
+    return list(req["system"]), req["prompt"], req["jsonSchema"]
+
+
 def cmd_preview(spec_id: str, prompt: str) -> int:
     spec = load_spec(spec_id)
     turns = [Turn(["?g A1", "+ C4"], "?g A1 | C4")]
     if spec.clue_giver:
-        req = clue_giver_request(spec, prompt, [])
+        parts, first_prompt, schema = request_parts(clue_giver_request(spec, prompt, []))
         print("=== clue-giver: first request (system parts are separated by ---) ===")
-        print("\n---\n".join(req["system"]))
+        print("\n---\n".join(parts))
         print("=== prompt ===")
-        print(req["prompt"])
+        print(first_prompt)
         print("=== schema ===")
-        print(json.dumps(req["jsonSchema"], indent=2))
+        print(json.dumps(schema, indent=2))
     req = judge_request(prompt, ["Pizza pie", "Pie"])
     print("\n=== judge: system ===")
     print(req["system"])
     print("=== prompt ===")
     print(req["prompt"])
-    req = guesser_request(spec, turns)
+    parts, guess_prompt, _ = request_parts(guesser_request(spec, turns))
     print("\n=== guesser: prompt after an example step (system: rules, board, then this) ===")
-    print(req["system"][-1])
+    print(parts[-1][-1500:])
     print("=== prompt ===")
-    print(req["prompt"])
+    print(guess_prompt)
     return 0
 
 

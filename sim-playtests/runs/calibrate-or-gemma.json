@@ -52,7 +52,8 @@
       "model": "google/gemma-4-26b-a4b-it",
       "effort": "none",
       "backend": "openrouter",
-      "max_tokens": 4000
+      "max_tokens": 4000,
+      "timeout_s": null
     },
     "clue_giver": null,
     "trials": 3,
@@ -62,7 +63,10 @@
     "reference": "tables",
     "extra_rounds": 2,
     "concurrency": 15,
-    "spend_limit_usd": 4.0
+    "spend_limit_usd": 4.0,
+    "prompt_set": "",
+    "skip": true,
+    "private": false
   },
   "games": [
     {
@@ -130,6 +134,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.001107
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013755
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014862,
         "latency_s": 45.4,
@@ -207,6 +221,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.001421
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013751
+          }
+        },
         "calls": 6,
         "cost_usd": 0.015172,
         "latency_s": 37.4,
@@ -254,6 +278,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000661
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000661,
         "latency_s": 0.9,
@@ -331,6 +361,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.001369
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013456
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014825,
         "latency_s": 46.0,
@@ -408,6 +448,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000779
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013788
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014567,
         "latency_s": 50.2,
@@ -455,6 +505,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000508
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000508,
         "latency_s": 0.5,
@@ -503,6 +559,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000455
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000455,
         "latency_s": 0.9,
@@ -551,6 +613,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.00039
+          }
+        },
         "calls": 1,
         "cost_usd": 0.00039,
         "latency_s": 0.7,
@@ -599,6 +667,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000221
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000221,
         "latency_s": 1.0,
@@ -675,6 +749,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.001041
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013545
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014586,
         "latency_s": 48.8,
@@ -751,6 +835,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000993
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013518
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014511,
         "latency_s": 39.5,
@@ -827,6 +921,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.001693
+          },
+          "judge": {
+            "calls": 2,
+            "cost_usd": 0.0088
+          }
+        },
         "calls": 5,
         "cost_usd": 0.010493,
         "latency_s": 28.2,
@@ -958,6 +1062,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001957
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.026996
+          }
+        },
         "calls": 12,
         "cost_usd": 0.028953,
         "latency_s": 87.7,
@@ -1089,6 +1203,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001807
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.026798
+          }
+        },
         "calls": 12,
         "cost_usd": 0.028605,
         "latency_s": 86.8,
@@ -1220,6 +1344,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.002286
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.026889
+          }
+        },
         "calls": 12,
         "cost_usd": 0.029175,
         "latency_s": 79.9,
@@ -1286,6 +1420,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000905
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004632
+          }
+        },
         "calls": 3,
         "cost_usd": 0.005537,
         "latency_s": 14.7,
@@ -1370,6 +1514,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000797
+          },
+          "judge": {
+            "calls": 2,
+            "cost_usd": 0.009248
+          }
+        },
         "calls": 5,
         "cost_usd": 0.010045,
         "latency_s": 33.0,
@@ -1436,6 +1590,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000779
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004551
+          }
+        },
         "calls": 3,
         "cost_usd": 0.00533,
         "latency_s": 18.0,
@@ -1517,6 +1681,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.001168
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013432
+          }
+        },
         "calls": 6,
         "cost_usd": 0.0146,
         "latency_s": 46.7,
@@ -1735,6 +1909,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 11,
+            "cost_usd": 0.00349
+          },
+          "judge": {
+            "calls": 11,
+            "cost_usd": 0.04966
+          }
+        },
         "calls": 22,
         "cost_usd": 0.05315,
         "latency_s": 161.7,
@@ -1953,6 +2137,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 11,
+            "cost_usd": 0.0035
+          },
+          "judge": {
+            "calls": 11,
+            "cost_usd": 0.050199
+          }
+        },
         "calls": 22,
         "cost_usd": 0.053699,
         "latency_s": 150.1,
@@ -2001,6 +2195,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.00039
+          }
+        },
         "calls": 1,
         "cost_usd": 0.00039,
         "latency_s": 0.7,
@@ -2049,6 +2249,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000256
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000256,
         "latency_s": 0.8,
@@ -2097,6 +2303,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.00025
+          }
+        },
         "calls": 1,
         "cost_usd": 0.00025,
         "latency_s": 0.7,
@@ -2244,6 +2456,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 7,
+            "cost_usd": 0.001749
+          },
+          "judge": {
+            "calls": 7,
+            "cost_usd": 0.031667
+          }
+        },
         "calls": 14,
         "cost_usd": 0.033416,
         "latency_s": 100.5,
@@ -2391,6 +2613,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 7,
+            "cost_usd": 0.00204
+          },
+          "judge": {
+            "calls": 7,
+            "cost_usd": 0.031402
+          }
+        },
         "calls": 14,
         "cost_usd": 0.033442,
         "latency_s": 97.0,
@@ -2538,6 +2770,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 7,
+            "cost_usd": 0.002553
+          },
+          "judge": {
+            "calls": 7,
+            "cost_usd": 0.031593
+          }
+        },
         "calls": 14,
         "cost_usd": 0.034146,
         "latency_s": 97.3,
@@ -2584,6 +2826,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000391
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000391,
         "latency_s": 0.7,
@@ -2645,6 +2893,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.00048
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004494
+          }
+        },
         "calls": 3,
         "cost_usd": 0.004974,
         "latency_s": 15.8,
@@ -2691,6 +2949,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000656
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000656,
         "latency_s": 1.2,
@@ -2752,6 +3016,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000673
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.00463
+          }
+        },
         "calls": 3,
         "cost_usd": 0.005303,
         "latency_s": 13.5,
@@ -2828,6 +3102,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000751
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013813
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014564,
         "latency_s": 45.3,
@@ -2904,6 +3188,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.00099
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013481
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014471,
         "latency_s": 42.7,
@@ -3036,6 +3330,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.00152
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.027131
+          }
+        },
         "calls": 12,
         "cost_usd": 0.028651,
         "latency_s": 88.8,
@@ -3169,6 +3473,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001548
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.02741
+          }
+        },
         "calls": 12,
         "cost_usd": 0.028958,
         "latency_s": 82.1,
@@ -3234,6 +3548,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000519
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004564
+          }
+        },
         "calls": 3,
         "cost_usd": 0.005083,
         "latency_s": 14.7,
@@ -3345,6 +3669,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001235
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022737
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023971,
         "latency_s": 57.5,
@@ -3456,6 +3790,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001486
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022723
+          }
+        },
         "calls": 10,
         "cost_usd": 0.024209,
         "latency_s": 69.5,
@@ -3567,6 +3911,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001225
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022431
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023656,
         "latency_s": 66.9,
@@ -3614,6 +3968,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000657
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000657,
         "latency_s": 0.7,
@@ -3676,6 +4036,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000451
+          },
+          "judge": {
+            "calls": 2,
+            "cost_usd": 0.010238
+          }
+        },
         "calls": 4,
         "cost_usd": 0.010689,
         "latency_s": 27.1,
@@ -3723,6 +4093,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000255
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000255,
         "latency_s": 0.6,
@@ -3853,6 +4229,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001606
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.026982
+          }
+        },
         "calls": 12,
         "cost_usd": 0.028588,
         "latency_s": 88.2,
@@ -3935,6 +4321,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000794
+          },
+          "judge": {
+            "calls": 2,
+            "cost_usd": 0.009205
+          }
+        },
         "calls": 5,
         "cost_usd": 0.009998,
         "latency_s": 27.8,
@@ -4065,6 +4461,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001879
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.027245
+          }
+        },
         "calls": 12,
         "cost_usd": 0.029124,
         "latency_s": 91.1,
@@ -4114,6 +4520,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000226
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000226,
         "latency_s": 1.1,
@@ -4163,6 +4575,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000218
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000218,
         "latency_s": 0.6,
@@ -4212,6 +4630,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000256
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000256,
         "latency_s": 0.6,
@@ -4289,6 +4713,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000745
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013514
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014259,
         "latency_s": 44.1,
@@ -4366,6 +4800,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000886
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013351
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014237,
         "latency_s": 41.7,
@@ -4443,6 +4887,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.00148
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013319
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014799,
         "latency_s": 41.3,
@@ -4569,6 +5023,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001422
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.02219
+          }
+        },
         "calls": 11,
         "cost_usd": 0.023612,
         "latency_s": 74.3,
@@ -4695,6 +5159,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001635
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.026968
+          }
+        },
         "calls": 12,
         "cost_usd": 0.028603,
         "latency_s": 92.2,
@@ -4805,6 +5279,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001258
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.017729
+          }
+        },
         "calls": 9,
         "cost_usd": 0.018988,
         "latency_s": 57.6,
@@ -4851,6 +5335,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000227
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000227,
         "latency_s": 1.9,
@@ -4897,6 +5387,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000223
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000223,
         "latency_s": 0.6,
@@ -4943,6 +5439,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000265
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000265,
         "latency_s": 2.2,
@@ -5054,6 +5556,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001489
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022369
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023858,
         "latency_s": 76.2,
@@ -5165,6 +5677,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001357
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022451
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023808,
         "latency_s": 75.1,
@@ -5276,6 +5798,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001264
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022402
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023667,
         "latency_s": 74.6,
@@ -5396,6 +5928,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001265
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.0226
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023865,
         "latency_s": 77.1,
@@ -5516,6 +6058,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001566
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022614
+          }
+        },
         "calls": 10,
         "cost_usd": 0.02418,
         "latency_s": 80.5,
@@ -5636,6 +6188,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001297
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022572
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023869,
         "latency_s": 72.8,
@@ -5717,6 +6279,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000997
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013739
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014736,
         "latency_s": 45.9,
@@ -5798,6 +6370,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000666
+          },
+          "judge": {
+            "calls": 2,
+            "cost_usd": 0.008971
+          }
+        },
         "calls": 5,
         "cost_usd": 0.009637,
         "latency_s": 18.9,
@@ -5879,6 +6461,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000725
+          },
+          "judge": {
+            "calls": 2,
+            "cost_usd": 0.009032
+          }
+        },
         "calls": 5,
         "cost_usd": 0.009757,
         "latency_s": 19.8,
@@ -5975,6 +6567,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.000842
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018041
+          }
+        },
         "calls": 8,
         "cost_usd": 0.018883,
         "latency_s": 61.9,
@@ -6071,6 +6673,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001477
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.017897
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019374,
         "latency_s": 60.7,
@@ -6167,6 +6779,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.000846
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018074
+          }
+        },
         "calls": 8,
         "cost_usd": 0.01892,
         "latency_s": 60.4,
@@ -6265,6 +6887,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001022
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018088
+          }
+        },
         "calls": 8,
         "cost_usd": 0.01911,
         "latency_s": 54.1,
@@ -6363,6 +6995,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001067
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018178
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019245,
         "latency_s": 60.8,
@@ -6461,6 +7103,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001095
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018209
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019304,
         "latency_s": 57.1,
@@ -6511,6 +7163,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.00052
+          }
+        },
         "calls": 1,
         "cost_usd": 0.00052,
         "latency_s": 2.9,
@@ -6561,6 +7219,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000227
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000227,
         "latency_s": 0.7,
@@ -6611,6 +7275,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000261
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000261,
         "latency_s": 0.5,
@@ -6661,6 +7331,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000253
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000253,
         "latency_s": 1.1,
@@ -6726,6 +7402,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000483
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004513
+          }
+        },
         "calls": 3,
         "cost_usd": 0.004996,
         "latency_s": 15.2,
@@ -6791,6 +7477,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000454
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004599
+          }
+        },
         "calls": 3,
         "cost_usd": 0.005053,
         "latency_s": 16.3,
@@ -6840,6 +7536,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000262
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000262,
         "latency_s": 0.5,
@@ -6955,6 +7657,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001178
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018153
+          }
+        },
         "calls": 9,
         "cost_usd": 0.019331,
         "latency_s": 56.5,
@@ -7004,6 +7716,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000266
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000266,
         "latency_s": 0.5,
@@ -7143,6 +7861,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001554
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.027292
+          }
+        },
         "calls": 12,
         "cost_usd": 0.028846,
         "latency_s": 88.7,
@@ -7282,6 +8010,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.00168
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.027271
+          }
+        },
         "calls": 12,
         "cost_usd": 0.028951,
         "latency_s": 87.5,
@@ -7421,6 +8159,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 6,
+            "cost_usd": 0.001888
+          },
+          "judge": {
+            "calls": 6,
+            "cost_usd": 0.027407
+          }
+        },
         "calls": 12,
         "cost_usd": 0.029296,
         "latency_s": 86.0,
@@ -7522,6 +8270,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.00105
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.01804
+          }
+        },
         "calls": 8,
         "cost_usd": 0.01909,
         "latency_s": 58.9,
@@ -7623,6 +8381,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001293
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018347
+          }
+        },
         "calls": 8,
         "cost_usd": 0.01964,
         "latency_s": 56.4,
@@ -7724,6 +8492,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001008
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.017735
+          }
+        },
         "calls": 8,
         "cost_usd": 0.018742,
         "latency_s": 59.8,
@@ -7824,6 +8602,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.000931
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018115
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019046,
         "latency_s": 58.8,
@@ -7924,6 +8712,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001091
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.017796
+          }
+        },
         "calls": 8,
         "cost_usd": 0.018887,
         "latency_s": 60.0,
@@ -8024,6 +8822,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001117
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.0177
+          }
+        },
         "calls": 8,
         "cost_usd": 0.018817,
         "latency_s": 56.8,
@@ -8105,6 +8913,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000767
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013696
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014463,
         "latency_s": 46.0,
@@ -8186,6 +9004,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000903
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013558
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014461,
         "latency_s": 44.4,
@@ -8267,6 +9095,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000722
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013526
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014248,
         "latency_s": 44.5,
@@ -8347,6 +9185,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000753
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013776
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014529,
         "latency_s": 45.1,
@@ -8427,6 +9275,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000721
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013464
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014186,
         "latency_s": 44.5,
@@ -8507,6 +9365,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000803
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013553
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014356,
         "latency_s": 43.5,
@@ -8608,6 +9476,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.0011
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.017908
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019008,
         "latency_s": 60.2,
@@ -8709,6 +9587,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001064
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018287
+          }
+        },
         "calls": 8,
         "cost_usd": 0.01935,
         "latency_s": 55.6,
@@ -8810,6 +9698,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001018
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018009
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019027,
         "latency_s": 56.4,
@@ -8859,6 +9757,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000256
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000256,
         "latency_s": 0.8,
@@ -8979,6 +9883,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001559
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018123
+          }
+        },
         "calls": 9,
         "cost_usd": 0.019682,
         "latency_s": 59.1,
@@ -9049,6 +9963,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000459
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004572
+          }
+        },
         "calls": 3,
         "cost_usd": 0.005031,
         "latency_s": 15.5,
@@ -9149,6 +10073,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.000961
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.017877
+          }
+        },
         "calls": 8,
         "cost_usd": 0.018838,
         "latency_s": 55.9,
@@ -9249,6 +10183,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.000888
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018164
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019052,
         "latency_s": 55.7,
@@ -9349,6 +10293,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001043
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018202
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019245,
         "latency_s": 57.3,
@@ -9448,6 +10402,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001079
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.017908
+          }
+        },
         "calls": 8,
         "cost_usd": 0.018987,
         "latency_s": 54.4,
@@ -9547,6 +10511,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001078
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018017
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019095,
         "latency_s": 60.5,
@@ -9646,6 +10620,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001003
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018225
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019228,
         "latency_s": 57.8,
@@ -9715,6 +10699,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000491
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004546
+          }
+        },
         "calls": 3,
         "cost_usd": 0.005037,
         "latency_s": 14.0,
@@ -9764,6 +10758,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000259
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000259,
         "latency_s": 0.6,
@@ -9833,6 +10833,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000486
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004554
+          }
+        },
         "calls": 3,
         "cost_usd": 0.00504,
         "latency_s": 8.0,
@@ -9952,6 +10962,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001371
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022322
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023693,
         "latency_s": 70.6,
@@ -10071,6 +11091,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001287
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022316
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023603,
         "latency_s": 70.8,
@@ -10190,6 +11220,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001357
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022444
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023801,
         "latency_s": 70.3,
@@ -10239,6 +11279,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000263
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000263,
         "latency_s": 0.5,
@@ -10308,6 +11354,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000689
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004534
+          }
+        },
         "calls": 3,
         "cost_usd": 0.005223,
         "latency_s": 13.8,
@@ -10377,6 +11433,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 2,
+            "cost_usd": 0.000522
+          },
+          "judge": {
+            "calls": 1,
+            "cost_usd": 0.004534
+          }
+        },
         "calls": 3,
         "cost_usd": 0.005056,
         "latency_s": 15.1,
@@ -10425,6 +11491,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000225
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000225,
         "latency_s": 0.7,
@@ -10473,6 +11545,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000263
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000263,
         "latency_s": 0.5,
@@ -10521,6 +11599,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000221
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000221,
         "latency_s": 0.7,
@@ -10635,6 +11719,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001243
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022538
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023781,
         "latency_s": 62.6,
@@ -10749,6 +11843,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001318
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022457
+          }
+        },
         "calls": 10,
         "cost_usd": 0.023775,
         "latency_s": 61.3,
@@ -10863,6 +11967,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 5,
+            "cost_usd": 0.001245
+          },
+          "judge": {
+            "calls": 5,
+            "cost_usd": 0.022505
+          }
+        },
         "calls": 10,
         "cost_usd": 0.02375,
         "latency_s": 63.1,
@@ -10963,6 +12077,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001045
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.018507
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019552,
         "latency_s": 50.1,
@@ -11063,6 +12187,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001008
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.017884
+          }
+        },
         "calls": 8,
         "cost_usd": 0.018892,
         "latency_s": 52.2,
@@ -11163,6 +12297,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 4,
+            "cost_usd": 0.001206
+          },
+          "judge": {
+            "calls": 4,
+            "cost_usd": 0.01831
+          }
+        },
         "calls": 8,
         "cost_usd": 0.019516,
         "latency_s": 49.8,
@@ -11242,6 +12386,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000626
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013702
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014327,
         "latency_s": 43.5,
@@ -11321,6 +12475,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.0008
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013621
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014422,
         "latency_s": 40.6,
@@ -11400,6 +12564,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.000801
+          },
+          "judge": {
+            "calls": 3,
+            "cost_usd": 0.013571
+          }
+        },
         "calls": 6,
         "cost_usd": 0.014372,
         "latency_s": 39.3,
@@ -11614,6 +12788,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 10,
+            "cost_usd": 0.002767
+          },
+          "judge": {
+            "calls": 10,
+            "cost_usd": 0.045268
+          }
+        },
         "calls": 20,
         "cost_usd": 0.048035,
         "latency_s": 63.4,
@@ -11828,6 +13012,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 10,
+            "cost_usd": 0.003003
+          },
+          "judge": {
+            "calls": 10,
+            "cost_usd": 0.044861
+          }
+        },
         "calls": 20,
         "cost_usd": 0.047865,
         "latency_s": 57.3,
@@ -12042,6 +13236,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 10,
+            "cost_usd": 0.003103
+          },
+          "judge": {
+            "calls": 10,
+            "cost_usd": 0.045055
+          }
+        },
         "calls": 20,
         "cost_usd": 0.048158,
         "latency_s": 57.7,

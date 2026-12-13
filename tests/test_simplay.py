@@ -220,7 +220,8 @@ def test_system_parts_are_separated() -> None:
 
 
 def test_specs_load() -> None:
-    for path in simplay.SPECS_DIR.glob("*.toml"):
+    paths = [*simplay.SPECS_DIR.glob("*.toml"), *simplay.PRIVATE_SPECS_DIR.glob("*.toml")]
+    for path in paths:
         s = simplay.load_spec(path.stem)
         assert s.spend_limit_usd > 0
 
@@ -299,14 +300,84 @@ def test_structured_reply_from_either_backend() -> None:
     assert simplay.structured("nope") is None
 
 
-def test_only_the_guesser_uses_openrouter(tmp_path: Path) -> None:
+def test_openrouter_clue_giver(tmp_path: Path) -> None:
     (tmp_path / "x.toml").write_text(
         'mode = "model-clues"\nprompts = []\nspend_limit_usd = 1.0\n'
-        '[clue_giver]\nmodel = "openai/gpt-6-luna"\nbackend = "openrouter"\n'
-        '[guesser]\nmodel = "openai/gpt-6-luna"\nbackend = "openrouter"\n'
+        '[clue_giver]\nmodel = "openai/gpt-6.2-sol"\nbackend = "openrouter"\neffort = "high"\ntimeout_s = 300\n'
+        '[guesser]\nmodel = "claude-haiku-5-5"\n'
     )
-    with pytest.raises(ValueError, match="only the guesser"):
+    s = simplay.load_spec("x", tmp_path)
+    assert s.clue_giver is not None and s.clue_giver.timeout_s == 300
+    req = simplay.clue_giver_request(s, "Pizza", [])
+    assert req["backend"] == "openrouter"
+    body = req["body"]
+    assert body["model"] == "openai/gpt-6.2-sol" and body["reasoning"] == {"effort": "high"}
+    claude = simplay.clue_giver_request(spec(), "Pizza", [])
+    assert body["messages"][0]["content"] == "".join(claude["system"])
+    assert body["messages"][1]["content"] == claude["prompt"]
+    confidence = body["response_format"]["json_schema"]["schema"]["properties"]["confidence"]
+    assert "minimum" not in confidence and "maximum" not in confidence
+    # Out-of-range confidence, no longer stopped by the schema, is rejected and retried.
+    script = Script(clue_giver=[first(["?g A14"], confidence=7), first(["?g A14"])],
+                    guesser=[guess("Pizza")])
+    game = run_full(script)
+    assert game.outcome == "solved" and "confidence must be 1-5" in game.invalid[0]["error"]
+
+
+def test_skipping_off() -> None:
+    off = simplay.clue_giver_request(spec(skip=False), "Pizza", [])
+    on = simplay.clue_giver_request(spec(), "Pizza", [])
+    assert "Skip if" in on["system"][-1]  # recorded runs unchanged
+    assert "Skip" not in off["system"][-1] and "rate your confidence" in off["system"][-1]
+    assert on["prompt"].endswith("markers, or skip.") and off["prompt"].endswith("first markers.")
+    assert off["jsonSchema"]["properties"]["action"]["enum"] == ["clue"]
+    script = Script(clue_giver=[first([], action="skip", confidence=1), first(["?g A14"], confidence=1)],
+                    guesser=[guess("Pizza")])
+    game = run_full(script, skip=False)
+    assert game.outcome == "solved" and game.confidence == 1
+    assert "skipping is off" in game.invalid[0]["error"]
+
+
+def test_ineg_specs_are_private(tmp_path: Path) -> None:
+    body = ('mode = "model-clues"\nprompt_set = "ineg-trial"\nspend_limit_usd = 1.0\nskip = false\n'
+            '[clue_giver]\nmodel = "claude-opus-5-5"\n[guesser]\nmodel = "claude-haiku-5-5"\n')
+    (tmp_path / "x.toml").write_text(body)
+    with pytest.raises(ValueError, match="private"):
         simplay.load_spec("x", tmp_path)
+    s = simplay.load_spec("x", tmp_path, private=True)
+    assert s.private and not s.skip and s.prompts == ()
+    assert s.cache_dir == simplay.PRIVATE_CACHE_DIR and s.runs_dir == simplay.PRIVATE_RUNS_DIR
+    (tmp_path / "y.toml").write_text(body.replace('skip = false\n', 'prompts = ["Pizza"]\n'))
+    with pytest.raises(ValueError, match="without prompts"):
+        simplay.load_spec("y", tmp_path, private=True)
+    (tmp_path / "z.toml").write_text(body.replace("ineg-trial", "played"))
+    with pytest.raises(ValueError, match="prompt_set must be"):
+        simplay.load_spec("z", tmp_path, private=True)
+
+
+def test_specs_are_found_in_either_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    public, private = tmp_path / "public", tmp_path / "private"
+    public.mkdir()
+    private.mkdir()
+    monkeypatch.setattr(simplay, "SPECS_DIR", public)
+    monkeypatch.setattr(simplay, "PRIVATE_SPECS_DIR", private)
+    body = 'mode = "model-clues"\nprompts = []\nspend_limit_usd = 1.0\n[clue_giver]\nmodel = "m"\n[guesser]\nmodel = "m"\n'
+    (public / "a.toml").write_text(body)
+    (private / "b.toml").write_text(body)
+    assert not simplay.load_spec("a").private and simplay.load_spec("b").private
+    (private / "a.toml").write_text(body)
+    with pytest.raises(ValueError, match="both"):
+        simplay.load_spec("a")
+    with pytest.raises(ValueError, match="no spec"):
+        simplay.load_spec("c")
+
+
+def test_usage_by_role() -> None:
+    u: dict[str, Any] = {}
+    simplay._add_usage(u, {"costUsd": 0.02}, "clue-giver")
+    simplay._add_usage(u, {"costUsd": 0.001}, "guesser")
+    simplay._add_usage(u, {"costUsd": 0.03}, "clue-giver")
+    assert u["calls"] == 3 and u["by_role"]["clue-giver"] == {"calls": 2, "cost_usd": 0.05}
 
 
 def test_openrouter_reasoning_off() -> None:

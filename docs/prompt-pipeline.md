@@ -243,6 +243,8 @@ the owner licenses it commercially later.
 - Download it into `private/ineg-concept/` (gitignored). Note the dataset commit used.
 - Analyze it to check and calibrate the clueability rubric: test which measures
   predict found / not found, steps, and clue counts, and fit or adjust weights.
+- Send IneG targets to model APIs (Claude, and OpenRouter's providers) to score them
+  or play simulated games on them (owner, 2026-12-13).
 - Commit the rubric and a short summary of the findings in our own words, at the
   level of measures and weights, with no prompts or per-round results.
 
@@ -473,6 +475,13 @@ guesses +0.28 / +0.21 / +0.15, steps +0.34 / +0.26 / +0.22; within Blue +0.41 / 
 −0.40): the rules made the model score harder across the board rather than pick out
 which prompts are hard. Not kept. Lessons stated as rules don't carry what (a)'s named
 examples did.
+
+**2026-12-13, simulation screen on `ineg-trial` (20 targets).** Model clue-givers
+against model guessers, 16 pairings, 1 trial
+([results](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)). Markers +
+guesses against people's markers + guesses ratio: ρ +0.10 to +0.47, every pairing
+positive; points alone about 0.00 on these targets. Too few targets to rank setups; the
+96-target run is the real test. Nothing in the rubric changed.
 
 ## Backlog
 

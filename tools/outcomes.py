@@ -201,6 +201,8 @@ class TargetEffort:
     rounds: list[RoundEffort] = field(default_factory=list)
     guess_ratios: list[float] = field(default_factory=list)  # to the game's median
     step_ratios: list[float] = field(default_factory=list)
+    clue_ratios: list[float] = field(default_factory=list)  # markers placed
+    effort_ratios: list[float] = field(default_factory=list)  # markers placed + guesses
 
     def mean(self, name: str) -> float:
         return statistics.mean(float(getattr(r, name)) for r in self.rounds)
@@ -220,6 +222,8 @@ class TargetEffort:
             "guess_ratio": f"{statistics.mean(self.guess_ratios):.2f}",
             "steps": f"{self.mean('steps'):.1f}",
             "step_ratio": f"{statistics.mean(self.step_ratios):.2f}",
+            "clue_ratio": f"{statistics.mean(self.clue_ratios):.2f}",
+            "effort_ratio": f"{statistics.mean(self.effort_ratios):.2f}",
             "clues": f"{self.mean('clues'):.1f}",
             "restarts": f"{self.mean('restarts'):.2f}",
             "yes": f"{self.mean('yes'):.2f}",
@@ -229,20 +233,25 @@ class TargetEffort:
 
 
 def ineg_effort(games: Iterable[LogGame]) -> dict[str, TargetEffort]:
-    """Effort per target, with guesses and steps also as a ratio to the median of their
-    game (BGA games differ in how many guessers and how much they guess)."""
+    """Effort per target, with guesses, steps, markers placed, and markers + guesses also
+    as a ratio to the median of their game (BGA games differ in how many guessers and
+    how much they guess)."""
     rounds = [round_effort(g) for g in games if g.kind == "ineg"]
     by_game: dict[str, list[RoundEffort]] = {}
     for r in rounds:
         by_game.setdefault(r.game, []).append(r)
     med_g = {k: max(statistics.median(r.guesses for r in v), 1) for k, v in by_game.items()}
     med_s = {k: max(statistics.median(r.steps for r in v), 1) for k, v in by_game.items()}
+    med_c = {k: max(statistics.median(r.clues for r in v), 1) for k, v in by_game.items()}
+    med_e = {k: max(statistics.median(r.clues + r.guesses for r in v), 1) for k, v in by_game.items()}
     out: dict[str, TargetEffort] = {}
     for r in rounds:
         t = out.setdefault(r.prompt, TargetEffort(r.prompt, r.band))
         t.rounds.append(r)
         t.guess_ratios.append(r.guesses / med_g[r.game])
         t.step_ratios.append(r.steps / med_s[r.game])
+        t.clue_ratios.append(r.clues / med_c[r.game])
+        t.effort_ratios.append((r.clues + r.guesses) / med_e[r.game])
     return out
 
 
