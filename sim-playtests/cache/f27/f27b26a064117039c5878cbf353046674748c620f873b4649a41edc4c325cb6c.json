@@ -1,0 +1,150 @@
+{
+  "contentSha256": "7518f06b26e349811cce26f9e080ebea720310752e19ce8fb0570772c64fa514",
+  "entryFormat": 2,
+  "entryId": "a77b9985997c27bb54bfc22ef7f97e05dcb446eead4962eb19074bdbc22b2c74",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "d8143f253b133314d665c7bedb6e6ceadce0a4fad0dc4a0b505ee5898ecee6be"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0017221,
+    "latencyMs": 4584,
+    "recordedAt": "2026-12-14T07:20:22.646Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3732,
+      "cacheWriteTokens": 30,
+      "inputTokens": 3765,
+      "outputTokens": 299,
+      "reasoningTokens": 238
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a stone monument on a mountain, with four political leaders' faces.\",\"lines\":[\"?g B9\",\"+ E5\",\"+ G10\",\"!r D9\",\"+ C11 x4\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "77b18944891f39e4c07655d1eaf48c5c8e2b09b412b22899f86926eae0b2bf2f"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0865368ca23965af016b1f98b2b2c887d18935e2be94aa1443",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232818,
+    "id": "gen-1797232818-lP8mHNeVZ5cdYDaSJQOD",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 299,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 238
+      },
+      "cost": 0.0017221,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001495,
+        "upstream_inference_cost": 0.0017221,
+        "upstream_inference_prompt_cost": 0.0002271
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 30,
+        "cached_tokens": 3732,
+        "video_tokens": 0
+      },
+      "total_tokens": 4064
+    }
+  }
+}

@@ -437,6 +437,7 @@ SET_NOTES = {
     "played": "every prompt with human guessers in `playtests/`",
     "ineg-trial": "20 IneG targets (7/7/6 per band), a subset of `ineg-sample`",
     "ineg-sample": "100 IneG targets played at least twice (33/33/34 per band)",
+    "ineg-confirm": "the next 100 IneG targets after `ineg-sample` (33/33/34 per band), none shared with it",
     "ineg": "all 533 IneG targets",
     "pool": "every prompt in `data/prompts.csv` that isn't rejected or a rubric example",
 }

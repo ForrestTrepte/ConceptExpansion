@@ -1,0 +1,159 @@
+{
+  "contentSha256": "ea8fd96545798c02f64699473f0361c96bfdbb1a475452c7bfd33d7283ddf25e",
+  "entryFormat": 2,
+  "entryId": "3dde80ad4087b16ab8f4e98f99836be9d413cb6b0d06e743fcce7ba9bee8fbe9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "806722d0ce0b5cb41d1022501b32a9d2b6d802a504abce1185aced8bdb4321d3"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.003128,
+    "latencyMs": 9715,
+    "recordedAt": "2026-12-14T07:29:50.586Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 126,
+      "inputTokens": 3879,
+      "outputTokens": 556,
+      "reasoningTokens": 492
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"yes\",\"yes_to\":\"Corn\",\"action\":\"clue\",\"plan\":\"Corn is a common taco-shell ingredient. Add meat and the colors of the Mexican flag.\",\"lines\":[\"+g A4\",\"!y A9\",\"+ Green\",\"+ White\",\"+ Red\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "9f85c0fc1830d37c0ca75f3b30d71d8426255e3f9ef6171b43711edeaf659b9e"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0e94cea199eae1eb016b1f9ae570e487d1835a7cd43bfbebc6",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233380,
+    "id": "gen-1797233380-5CYlwxpM0Zv9QT5QxLBk",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 556,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 492
+      },
+      "cost": 0.003128,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00278,
+        "upstream_inference_cost": 0.003128,
+        "upstream_inference_prompt_cost": 0.000348
+      },
+      "is_byok": false,
+      "prompt_tokens": 3879,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 126,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4435
+    }
+  }
+}

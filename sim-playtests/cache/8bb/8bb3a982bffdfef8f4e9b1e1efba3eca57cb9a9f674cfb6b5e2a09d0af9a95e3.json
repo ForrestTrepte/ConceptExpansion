@@ -1,0 +1,160 @@
+{
+  "contentSha256": "b48065d16f8510eb57e5b407814b6b4e9474c8f15693929b432b43c3d081f939",
+  "entryFormat": 2,
+  "entryId": "32b959724136d0f4dcd4ecae90fc4e13b51233df7add9c271edb2fce59cacd8d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "e941f2800b4a28d6f4d4e1c9c611e46a0db80043ef652b36bdba7720a614c1af"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0014261,
+    "latencyMs": 5453,
+    "recordedAt": "2026-12-14T07:18:19.199Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3762,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3765,
+      "outputTokens": 247,
+      "reasoningTokens": 186
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Suggest a mechanical object that carries people upward on their feet, typically found in a building.\",\"lines\":[\"?g A1\",\"+ D7\",\"+ G12\",\"+ D12\",\"!r B9\"]}",
+          "reasoning": {
+            "$llmemo.text": "f4f49d510bea348248b372ae6638fdd8da038248bef7df2254a21ab55808d640"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "f4f49d510bea348248b372ae6638fdd8da038248bef7df2254a21ab55808d640"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "4842c1efa2fd54c79c90518c9a40059079a668ff5e108ec13b1c14ee9565bed1"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_01549fb7026c7894016b1f983678a487d1ad053b8ad4ed0d01",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232693,
+    "id": "gen-1797232693-jyHrDXgMWT1m9Nqen9HD",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 247,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 186
+      },
+      "cost": 0.0014261,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001235,
+        "upstream_inference_cost": 0.0014261,
+        "upstream_inference_prompt_cost": 0.0001911
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3762,
+        "video_tokens": 0
+      },
+      "total_tokens": 4012
+    }
+  }
+}

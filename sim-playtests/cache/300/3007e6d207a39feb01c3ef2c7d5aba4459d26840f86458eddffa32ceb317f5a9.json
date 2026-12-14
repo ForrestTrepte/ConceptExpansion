@@ -1,0 +1,150 @@
+{
+  "contentSha256": "a528bb033e8dd519eec5e2f503a6e82150e368bb9582a1d25c17bf883df3f39a",
+  "entryFormat": 2,
+  "entryId": "fc3aff05ce6babc5d3a4e12f14fb845eccc607725eedad82ff7c010d35405c08",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "ef13a8ba99148f48d3eff5c2d23c859f0d53190fb2babd7b0a6517b08e5835c4"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00149105,
+    "latencyMs": 5132,
+    "recordedAt": "2026-12-14T07:14:45.045Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3761,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3764,
+      "outputTokens": 260,
+      "reasoningTokens": 193
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue the expression through a slow person watching television at home. Add a food sub-concept for potato if needed.\",\"lines\":[\"?g B8\",\"!r A2\",\"+ A7\",\"+ B14\",\"+ C3\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "2f3301b37f69dbfb86d9651d49632faf07b4b17b0e51a7ecb9ac8129b13305ed"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_09dc3d66793692b7016b1f9760ab0087d197bbbf2bf53cae6f",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232479,
+    "id": "gen-1797232479-U5Wcn3WkQWEScWMevhkr",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 260,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 193
+      },
+      "cost": 0.00149105,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.0013,
+        "upstream_inference_cost": 0.00149105,
+        "upstream_inference_prompt_cost": 0.00019105
+      },
+      "is_byok": false,
+      "prompt_tokens": 3764,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3761,
+        "video_tokens": 0
+      },
+      "total_tokens": 4024
+    }
+  }
+}

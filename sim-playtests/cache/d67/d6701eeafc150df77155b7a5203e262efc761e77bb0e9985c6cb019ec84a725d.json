@@ -1,0 +1,160 @@
+{
+  "contentSha256": "5053615f19072b872b840906e67d4a2387b5690bedf552cc378ee1b243983d35",
+  "entryFormat": 2,
+  "entryId": "a7a23704cc78c376c7ae232db5cb58815e5a2ff4046bec47e2fc75ce8f98228c",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "720d4ed33e10337ef1bfb2324cb256e39110711367c2559a8121e4b787ad00f3"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.001166,
+    "latencyMs": 5771,
+    "recordedAt": "2026-12-14T07:19:37.254Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3760,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3763,
+      "outputTokens": 195,
+      "reasoningTokens": 141
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a plastic construction toy made from rectangular pieces.\",\"lines\":[\"?g A13\",\"+ E7\",\"+ F9\",\"+ G6\",\"!r B9\"]}",
+          "reasoning": {
+            "$llmemo.text": "1e849d8942d0746e8dadae9d1e258ef0af8b2ce47ca8b7eaee487c67262726b2"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "1e849d8942d0746e8dadae9d1e258ef0af8b2ce47ca8b7eaee487c67262726b2"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "4e25237495be9def835b46f3f23588153cbd930e33f7285642a4968ca73c09a4"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0b420dbfa78e4acb016b1f98844ef887d1ad2de1e3a2f16b81",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232771,
+    "id": "gen-1797232771-dRHUbzFMKAf0RSJOSlAj",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 195,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 141
+      },
+      "cost": 0.001166,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.000975,
+        "upstream_inference_cost": 0.001166,
+        "upstream_inference_prompt_cost": 0.000191
+      },
+      "is_byok": false,
+      "prompt_tokens": 3763,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3760,
+        "video_tokens": 0
+      },
+      "total_tokens": 3958
+    }
+  }
+}

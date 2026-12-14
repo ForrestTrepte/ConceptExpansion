@@ -1,0 +1,150 @@
+{
+  "contentSha256": "0dae281c9f922b2ebbfcd0d919763992113a7fb36a3607508693524c7f671997",
+  "entryFormat": 2,
+  "entryId": "8e793ab1365046c4d2313bb78d30b00e8edfd9430ab48187b12e97cc54268df9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "4884b229c66789bd74fb5224e9048c0fa4314358d655e4ae3126b316384c96c4"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0016421,
+    "latencyMs": 4959,
+    "recordedAt": "2026-12-14T07:11:51.875Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3732,
+      "cacheWriteTokens": 30,
+      "inputTokens": 3765,
+      "outputTokens": 283,
+      "reasoningTokens": 219
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":4,\"action\":\"clue\",\"plan\":\"Clue the phrase through biting and a metal weapon; add a small-size marker if needed.\",\"lines\":[\"?g B8\",\"!r D14\",\"+ D4\",\"!y D4\",\"+ E6\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "d4acf813815480f051b1edc6fcce72e1d9a0c9fd99f84b9347d9c1047c3d96da"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_05b1c44b75c0f976016b1f96b398b487d1a799908266dedacc",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232306,
+    "id": "gen-1797232306-bYBNcWNfWkCiz2GXMejf",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 283,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 219
+      },
+      "cost": 0.0016421,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001415,
+        "upstream_inference_cost": 0.0016421,
+        "upstream_inference_prompt_cost": 0.0002271
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 30,
+        "cached_tokens": 3732,
+        "video_tokens": 0
+      },
+      "total_tokens": 4048
+    }
+  }
+}

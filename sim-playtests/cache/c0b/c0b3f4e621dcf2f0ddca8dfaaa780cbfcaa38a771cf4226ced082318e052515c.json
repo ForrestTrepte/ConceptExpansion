@@ -1,0 +1,160 @@
+{
+  "contentSha256": "5a5ba64e4d33f4db35b1fabddc1cee7dbdd275b0c12062c7a4d61bdccff5e861",
+  "entryFormat": 2,
+  "entryId": "ea4be07a37846034a5e6c9b94f90ab1b49bf9f4e554d0d28fbe3da60de6799c9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "dbe76c1b7c5022ff740be84b7399c0aef837d8c567658d2202119a29c90422cf"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00083605,
+    "latencyMs": 3709,
+    "recordedAt": "2026-12-14T07:28:16.804Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3761,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3764,
+      "outputTokens": 129,
+      "reasoningTokens": 79
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a movie set in space involving conflict and stars.\",\"lines\":[\"?g A6\",\"+ E2\",\"+ D4\",\"+ H5\"]}",
+          "reasoning": {
+            "$llmemo.text": "26da4914b5690b1a2c283d294b890ba7143e45ed471bec40a47a5e9a761bb798"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "26da4914b5690b1a2c283d294b890ba7143e45ed471bec40a47a5e9a761bb798"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "72338eb1463735bd5ac266baeaac893ec350994e8c393147dab7ea1ccca893e3"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_06dd9fdbef92f68a016b1f9a8db26487d1a0d40537ead8ccee",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233293,
+    "id": "gen-1797233293-fDp9m3EC76EIJrdyTPzW",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 129,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 79
+      },
+      "cost": 0.00083605,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.000645,
+        "upstream_inference_cost": 0.00083605,
+        "upstream_inference_prompt_cost": 0.00019105
+      },
+      "is_byok": false,
+      "prompt_tokens": 3764,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3761,
+        "video_tokens": 0
+      },
+      "total_tokens": 3893
+    }
+  }
+}

@@ -78,7 +78,8 @@ most samples failed.
 
 **Sets.** `played` (prompts with human guessers), `pilot` (5 of them, none named in the
 rubric), `ineg-sample` (33/33/34 IneG targets per band, from those played at least
-twice, in a fixed hash order), `ineg-trial` (its first 7/7/6, so a subset), `ineg` (all 533), and `pool` (every prompt in
+twice, in a fixed hash order), `ineg-trial` (its first 7/7/6, so a subset), `ineg-confirm`
+(the next 33/33/34 in that order, none shared with the sample, for confirming a finding), `ineg` (all 533), and `pool` (every prompt in
 `data/prompts.csv` that isn't rejected). Our runs go to `rubric/runs/` (committed);
 IneG runs, effort tables, and evaluations go to `private/ineg-concept/rubric/`.
 
@@ -498,6 +499,16 @@ guesses ratio, where (c) points have +0.31; combined with points it gains +0.11 
 +0.21]. DeepSeek V4 Flash with Haiku: +0.30, gain +0.04 (interval spans zero). The best
 of many measure pairs, so a confirmation run on fresh targets comes next. Nothing in
 the rubric changed.
+
+**2026-12-14, simulation confirmation on `ineg-confirm` (100 fresh targets) and our 43
+tabletop prompts: fails.** The official test, markers with Terra + Haiku combined with
+(c) points
+([results](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)): on IneG,
+markers ρ +0.23 against points' +0.36, and combining them changes ρ by −0.03 [−0.14,
++0.07]; on tabletop, +0.00 [−0.13, +0.13]. No simulated measure adds to points on the
+fresh targets. Simulation isn't used to score prompts; the points alone stay. On these
+fresh targets (c) points reach +0.36 against people's markers + guesses ratio, +0.34
+against the guess ratio, and +0.29 against the step ratio.
 
 ## Backlog
 

@@ -73,6 +73,32 @@ def test_people_section() -> None:
     assert any(line.startswith("| markers + guesses | +1.00") for line in lines)
     assert any(line.startswith("| rubric points | -1.00") for line in lines)
     assert "**Combined with points**" in md
+    # markers follow people exactly; points run backwards, so combining them gains.
+    assert "**Official test:** markers combined with points, against markers + guesses ratio" in md
+
+
+def test_official_verdicts() -> None:
+    assert sim_ineg.official_ineg_verdict(0.12, (0.01, 0.21)) == "pass"
+    assert sim_ineg.official_ineg_verdict(0.06, (-0.04, 0.16)) == "promising"
+    assert sim_ineg.official_ineg_verdict(0.03, (-0.07, 0.13)) == "fail"
+    assert sim_ineg.official_tabletop_verdict(0.0, (-0.1, 0.1)) == "pass"
+    assert sim_ineg.official_tabletop_verdict(-0.02, None) == "fail"
+    assert sim_ineg.official_ineg_verdict(None, None) == "no result"
+
+
+def test_tabletop_section() -> None:
+    run = fake_run()
+    run["spec"] = {"id": "tabletop-a", "against_tabletop": True}
+    items = {p: {"effort": float(i), **({"difficulty": float(i)} if i % 2 else {})}
+             for i, p in enumerate(PROMPTS)}
+    points = {p: 1.0 + i for i, p in enumerate(PROMPTS)}
+    lines = sim_ineg.tabletop_section(run, items, points)
+    md = "\n".join(lines)
+    assert lines[0] == "## Against tabletop play"
+    assert "against outcome" in md and "6 prompts" in md
+    assert any(line.startswith("| markers | +1.00") for line in lines)
+    # the difficulty rating column uses only the 3 prompts with a rating
+    assert "| outcome | difficulty rating |" in md
 
 
 def test_report(tmp_path: Path) -> None:
@@ -82,7 +108,7 @@ def test_report(tmp_path: Path) -> None:
     md, svg = sim_ineg.report("screen", tmp_path, targets, {p: 1.0 for p in PROMPTS})
     row = next(line for line in md.splitlines() if line.startswith("| screen-a"))
     assert "| m (high) | g | 6 | 100% | 17% | 3.5 | 0% | 0 | 0 | 0 | 0.0100 | 0.0050 | +1.00" in row
-    assert row.endswith("| – | – |")  # one trial: no agreement
+    assert row.endswith("| – | – | – (no result) |")  # one trial: no agreement; constant points
     assert "other" not in md
     assert "](screen-rho-cost.svg)" in md
     assert "6 targets, 1 trial. 95% intervals" in svg

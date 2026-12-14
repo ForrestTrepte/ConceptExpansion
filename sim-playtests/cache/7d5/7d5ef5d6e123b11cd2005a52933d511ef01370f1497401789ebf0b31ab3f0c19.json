@@ -1,0 +1,150 @@
+{
+  "contentSha256": "536763a16909965c9bafb2e05a56aa3942b5b0d86f1e69e52f18e6039c8a4e63",
+  "entryFormat": 2,
+  "entryId": "c148c19c3f129acb3bc1c32eba595ed35dc51d8efe4a43b250c9b1c976083f96",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "a1b53ad74368e9bd5181306a2212ea6ef89eb04c2c440f0e99a0a6666a6d9737"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0010961,
+    "latencyMs": 3626,
+    "recordedAt": "2026-12-14T07:18:56.019Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3762,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3765,
+      "outputTokens": 181,
+      "reasoningTokens": 129
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Indicate a flying object associated with hot air and a rounded shape.\",\"lines\":[\"?g B11\",\"+ F1\",\"+ E4\",\"+ H7\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "737ffd87284321b75f967c7385a7a8d2e32a71582bbb93a4761cb50becd1af2e"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_01a189c1892de17a016b1f985d299887d1b0cfb3abf893b725",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232732,
+    "id": "gen-1797232732-778kBsaA1al7Du0VR4hl",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 181,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 129
+      },
+      "cost": 0.0010961,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.000905,
+        "upstream_inference_cost": 0.0010961,
+        "upstream_inference_prompt_cost": 0.0001911
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3762,
+        "video_tokens": 0
+      },
+      "total_tokens": 3946
+    }
+  }
+}

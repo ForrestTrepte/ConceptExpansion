@@ -55,7 +55,7 @@ PRIVATE = ROOT / "private" / "ineg-concept"
 PRIVATE_CACHE_DIR = PRIVATE / "cache"
 PRIVATE_SPECS_DIR = PRIVATE / "sim" / "specs"
 PRIVATE_RUNS_DIR = PRIVATE / "sim" / "runs"
-INEG_SETS = ("ineg-trial", "ineg-sample", "ineg")
+INEG_SETS = ("ineg-trial", "ineg-sample", "ineg-confirm", "ineg")
 PROMPTS_CSV = ROOT / "data" / "prompts.csv"
 TEXTS = Path(__file__).resolve().parent / "sim_prompts"
 DOCS = ROOT / "docs"
@@ -169,6 +169,9 @@ class Spec:
     # Accept replies with known slips (see `lenient_lines`, `parse_guesses`) instead of
     # asking again; each accepted slip is a reply warning.
     lenient: bool = False
+    # model-clues on our prompts: add a section comparing the run with tabletop play
+    # (`sim_ineg.tabletop_section`); every prompt needs a tabletop game.
+    against_tabletop: bool = False
     private: bool = False  # set by load_spec: the spec is in PRIVATE_SPECS_DIR
 
     @property
@@ -234,6 +237,8 @@ def load_spec(spec_id: str, specs_dir: Path | None = None, *, private: bool | No
         if not private:
             raise ValueError(f"spec {spec_id}: an IneG spec belongs in"
                              f" {PRIVATE_SPECS_DIR.relative_to(ROOT)}/ (its targets are private)")
+    if data.get("against_tabletop") and (mode != "model-clues" or prompt_set):
+        raise ValueError(f"spec {spec_id}: against_tabletop is for model-clues specs on our prompts")
     rest = {k: v for k, v in data.items() if k not in (
         "mode", "prompts", "guesser", "clue_giver")}
     return Spec(
@@ -1013,6 +1018,13 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
         if spec.mode == "model-clues" and p not in deck:
             raise ValueError(
                 f"{spec.id}: {p!r} isn't a prompt in data/prompts.csv")
+    if spec.against_tabletop:
+        from outcomes import our_outcomes
+
+        tabletop = {g.prompt for g in our_outcomes() if g.kind == "tabletop"}
+        missing = [p for p in prompts if p not in tabletop]
+        if missing:
+            raise ValueError(f"{spec.id}: no tabletop game for {missing}")
 
     async def one(prompt: str, human: LogGame | None, trial: int) -> Game:
         async with sem:
@@ -1038,7 +1050,7 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
     # Settings and fields added later are left out when unused, so the files of runs
     # recorded before them stay the same.
     spec_d = {k: v for k, v in asdict(spec).items()
-              if not (k in ("notation_reminder", "lenient") and v is False)}
+              if not (k in ("notation_reminder", "lenient", "against_tabletop") and v is False)}
     games_d = [{k: v for k, v in asdict(g).items() if not (k == "warnings" and not v)}
                for g in games]
     run = {
@@ -1163,6 +1175,10 @@ def markdown(run: dict[str, Any]) -> str:
         from sim_ineg import people_section
 
         out += people_section(run)
+    if spec.get("against_tabletop"):
+        from sim_ineg import tabletop_section
+
+        out += tabletop_section(run)
     out += ["## Summary", ""]
     if human:
         out += [

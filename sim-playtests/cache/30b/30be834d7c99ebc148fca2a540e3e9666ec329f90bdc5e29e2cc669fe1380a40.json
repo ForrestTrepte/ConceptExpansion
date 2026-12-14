@@ -1,0 +1,160 @@
+{
+  "contentSha256": "50d5a3ce8b14127ba792f10ddc48235003e2222811f22c83fd48cf7c36750578",
+  "entryFormat": 2,
+  "entryId": "34ed89583f414973564e0c73d143694645840760ba923a4ad250d9d333b8b1f6",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "a1b53ad74368e9bd5181306a2212ea6ef89eb04c2c440f0e99a0a6666a6d9737"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0009121,
+    "latencyMs": 4293,
+    "recordedAt": "2026-12-14T07:18:40.908Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3732,
+      "cacheWriteTokens": 30,
+      "inputTokens": 3765,
+      "outputTokens": 137,
+      "reasoningTokens": 85
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Start with a flying object associated with hot air and a spherical shape.\",\"lines\":[\"?g B11\",\"+ E4\",\"+ F1\",\"+ H7\"]}",
+          "reasoning": {
+            "$llmemo.text": "556fd049e0bfda6bc14a008367b9565043aaaebf5dbfdd5abb7ef7eaf7b28f29"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "556fd049e0bfda6bc14a008367b9565043aaaebf5dbfdd5abb7ef7eaf7b28f29"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "9b396027a95ddd468201e856381dc194215d567d7d8517e1812f113df9c9e371"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_09de65a507135390016b1f984d4c0c87d189e4c5eee2bca0c2",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232716,
+    "id": "gen-1797232716-4MeY9HWb2e1BTpnImMbs",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 137,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 85
+      },
+      "cost": 0.0009121,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.000685,
+        "upstream_inference_cost": 0.0009121,
+        "upstream_inference_prompt_cost": 0.0002271
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 30,
+        "cached_tokens": 3732,
+        "video_tokens": 0
+      },
+      "total_tokens": 3902
+    }
+  }
+}

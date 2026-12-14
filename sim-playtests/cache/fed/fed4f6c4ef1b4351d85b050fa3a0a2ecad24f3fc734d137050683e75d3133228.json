@@ -1,0 +1,150 @@
+{
+  "contentSha256": "3ca0b415f93be51215e7a31f294eb7cad0ec2cf82612c203649ed44160dfd8e6",
+  "entryFormat": 2,
+  "entryId": "bc1246934bc8b6bdd61f790750b97f2120a6f503cb1757f50021894f1e4b3aca",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "3e9470d6f8fdb3955d173f3eff4e4761571a48e64be4dac66acf3644da68576d"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0011046,
+    "latencyMs": 3733,
+    "recordedAt": "2026-12-14T07:11:32.441Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3732,
+      "cacheWriteTokens": 28,
+      "inputTokens": 3763,
+      "outputTokens": 176,
+      "reasoningTokens": 118
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a black-clad fictional hero associated with night and a flying animal.\",\"lines\":[\"?g B2\",\"+ Black\",\"+ E2\",\"!r A4\",\"+ B11\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "0d22a104779d0eb1f2415bd6d588f082e4589bc4083a07d3d975e7b65061b456"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_058e70ddf968175e016b1f96a1608087d1b0cbd8cd07f6acf1",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232288,
+    "id": "gen-1797232288-3tIz1BLLbbLDKLgYjpcd",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 176,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 118
+      },
+      "cost": 0.0011046,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00088,
+        "upstream_inference_cost": 0.0011046,
+        "upstream_inference_prompt_cost": 0.0002246
+      },
+      "is_byok": false,
+      "prompt_tokens": 3763,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 28,
+        "cached_tokens": 3732,
+        "video_tokens": 0
+      },
+      "total_tokens": 3939
+    }
+  }
+}

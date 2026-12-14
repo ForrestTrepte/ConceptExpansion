@@ -1,0 +1,178 @@
+{
+  "contentSha256": "df44ae7fe88f6bfc77708c9cacc673d024598e253eacd95f6523249cfa4b6180",
+  "entryFormat": 2,
+  "entryId": "198033396f25e4ee01f598b57ab53189fa1818e64f51a4fd8092ef1772136a37",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "fea092725913c0e20653f8a0dc5b03793d52c6ebd4291d70d5434f255fb99fce"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00599425,
+    "latencyMs": 17584,
+    "recordedAt": "2026-12-14T07:32:52.694Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 983,
+      "inputTokens": 4736,
+      "outputTokens": 915,
+      "reasoningTokens": 839
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"yes\",\"yes_to\":\"Time flies like an arrow, fruit flies like a banana\",\"action\":\"clue\",\"plan\":\"Shift the acknowledgment toward “flies” and reinforce the Three Little Pigs story with the wolf blowing down houses.\",\"lines\":[\"+y Pink\",\"+b E4\",\"+ F5\",\"+ B4\"]}",
+          "reasoning": {
+            "$llmemo.text": "d04ba6088d576f4b1d5410ff22cac2a4e5550ac4572f6a5e32cdb9e0c0158f9c"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "d04ba6088d576f4b1d5410ff22cac2a4e5550ac4572f6a5e32cdb9e0c0158f9c"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "57fdae30a1da0654b891e015528d2333bc8257382b9f8bd72bd6231220e663a7"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0d0c6258fb79eb54016b1f9b93afc887d180875324548fed55",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "data": {
+                "$llmemo.text": "e597c1a032eb79461f3cf6fd2473342e3106b9b26b88e6045e3d72cfa283581b"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0d0c6258fb79eb54016b1f9b9ef4d887d1b07e1a3f69b87304",
+              "index": 2,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233555,
+    "id": "gen-1797233555-AbeNv675ktnwpsjQsX8e",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 915,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 839
+      },
+      "cost": 0.00599425,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.004575,
+        "upstream_inference_cost": 0.00599425,
+        "upstream_inference_prompt_cost": 0.00141925
+      },
+      "is_byok": false,
+      "prompt_tokens": 4736,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 983,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 5651
+    }
+  }
+}

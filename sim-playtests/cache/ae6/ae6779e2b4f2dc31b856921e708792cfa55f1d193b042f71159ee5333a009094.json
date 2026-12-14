@@ -1,0 +1,169 @@
+{
+  "contentSha256": "ec837cf598d1e23186d7d817eacebb44997a598e900231f25801a9b06ee21f55",
+  "entryFormat": 2,
+  "entryId": "0c5464ebd55edc26a518e6e0292c7f6d5d8256da8aef4bfdcd9b9d39b68fed9c",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "2289db86b64ba1b8812c1a20d07aa199fd51d4145fda6ab753c7aff215551481"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00184675,
+    "latencyMs": 7613,
+    "recordedAt": "2026-12-14T07:21:08.996Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 141,
+      "inputTokens": 3894,
+      "outputTokens": 296,
+      "reasoningTokens": 233
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Add the needle’s eye and a mass of yellow plants. Next, clue searching within the mass.\",\"lines\":[\"+r H9\",\"!y B4\",\"+ Yellow\",\"+ E9\"]}",
+          "reasoning": {
+            "$llmemo.text": "2458194ec67f07814545ecc88457cb9624ea10295932d4cfc85fdfe83e8c1786"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "2458194ec67f07814545ecc88457cb9624ea10295932d4cfc85fdfe83e8c1786"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "62f2224e65adef9cda19516c772723c34e186089b2a66af4cb3c636c91c7aa62"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_07082a340c3e344c016b1f98de166c87d1893252185ad1f751",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232861,
+    "id": "gen-1797232861-KTyBWZrSeZ71x9xU1TdE",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 296,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 233
+      },
+      "cost": 0.00184675,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00148,
+        "upstream_inference_cost": 0.00184675,
+        "upstream_inference_prompt_cost": 0.00036675
+      },
+      "is_byok": false,
+      "prompt_tokens": 3894,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 141,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4190
+    }
+  }
+}

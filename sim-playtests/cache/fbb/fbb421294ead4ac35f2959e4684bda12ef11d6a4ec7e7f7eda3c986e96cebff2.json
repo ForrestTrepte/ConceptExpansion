@@ -1,0 +1,159 @@
+{
+  "contentSha256": "02b49bcc4aaa7f097624c4505734e51934d71224a14cf9063c3a8c7fdef7db44",
+  "entryFormat": 2,
+  "entryId": "fa6033e1c98190ba011bf23bbb3c6d729051051596317b4d4871c8f88ac1dff6",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "cf199e26e7f53e1902edbbff62041ee8c0facde10fce4aaaad440fdecdfc7eea"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00266675,
+    "latencyMs": 8916,
+    "recordedAt": "2026-12-14T07:15:51.450Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 145,
+      "inputTokens": 3898,
+      "outputTokens": 459,
+      "reasoningTokens": 392
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Replace the family icon with a person, then introduce the potato as a brown food from the ground.\",\"lines\":[\"-!r\",\"!r A2\",\"!y A14\",\"+ F4\",\"+ Brown\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "bf081fa72ac5f498be48bdf7feb557d3b9225d65c5f68aea22b5a7630a8be0f0"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_08f95b718195a11b016b1f979f43cc87d18d45a861aefcc9ed",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232542,
+    "id": "gen-1797232542-1pqVkFXTvzeAB48zkWSC",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 459,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 392
+      },
+      "cost": 0.00266675,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.002295,
+        "upstream_inference_cost": 0.00266675,
+        "upstream_inference_prompt_cost": 0.00037175
+      },
+      "is_byok": false,
+      "prompt_tokens": 3898,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 145,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4357
+    }
+  }
+}

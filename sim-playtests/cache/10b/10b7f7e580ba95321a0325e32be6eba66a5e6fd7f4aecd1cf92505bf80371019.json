@@ -1,0 +1,159 @@
+{
+  "contentSha256": "b6e8c53fb7fad12803c362cff7f9ab04f548f0524cb869507fce826ad967ccd4",
+  "entryFormat": 2,
+  "entryId": "b24e1489fbca3fabedf2576e2aee2165d278c21366da098ec9b495e40b16a87b",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "afc8e0188a05c145d294ec26f9a5b380d766304e223422b5e0a6c323522f5419"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00170175,
+    "latencyMs": 4873,
+    "recordedAt": "2026-12-14T07:12:08.956Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 141,
+      "inputTokens": 3894,
+      "outputTokens": 267,
+      "reasoningTokens": 203
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Clarify biting as eating or attacking with the mouth, and describe the bullet as a small metal cylinder.\",\"lines\":[\"+r A14\",\"+ D4\",\"+y H10\",\"+ H8\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "31ee6b7f46181d9414b2d89b5ebf64374fe1f32de60f33f372cb630469cc5514"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0054550ce75783b7016b1f96c4b31087d18a88916ade2dc1c6",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232324,
+    "id": "gen-1797232324-JxErflCqgm6yRpS2Rfbm",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 267,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 203
+      },
+      "cost": 0.00170175,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001335,
+        "upstream_inference_cost": 0.00170175,
+        "upstream_inference_prompt_cost": 0.00036675
+      },
+      "is_byok": false,
+      "prompt_tokens": 3894,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 141,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4161
+    }
+  }
+}

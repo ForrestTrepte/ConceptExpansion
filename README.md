@@ -236,10 +236,13 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-13 | Simulation is checked against IneG with model clue-givers and model guessers, judged above all by what a measure adds to the rubric's points. Measures (steps, markers, guesses, markers + guesses, solve rate, confidence) are explored on a 20-target screen and 96 targets, then the chosen one is confirmed on fresh targets. A model guesser on people's clues isn't planned | Scoring our prompts needs both roles, and the model only has to rank targets like people's effort, not play like people; many measures on 96 targets would find one by chance |
 | 2026-12-13 | In the IneG simulation runs the clue-giver can't skip (it still rates its confidence), clue-givers may run on OpenRouter, and IneG targets may be sent there with no provider restriction. Screen: Fable and Astra at medium effort; Opus, Sonnet, Sol, Terra, DeepSeek V4 Pro and Flash at high; guessers Haiku and DeepSeek V4 Flash | Owner's calls. A skip leaves nothing to measure; two guesser families show whether a clue-giver only works with its own family |
 | 2026-12-14 | The 96-target simulation run uses 3 trials and two setups: DeepSeek V4 Flash + Haiku and Terra + Haiku, with the notation reminder and lenient parsing | Owner's call after trial agreement: single trials swing by up to 0.33 and the 3-trial mean repeats at about 0.8; these two had the best ρ, and the cheapest and the cleanest replies |
+| 2026-12-14 | Simulation's official measure is markers (Terra clue-giver, Haiku guesser, 3 trials), combined with the (c) points by mean rank. It is confirmed twice before scoring the pool: on IneG (`ineg-confirm`, 100 fresh targets) it passes if its gain over points alone against people's markers + guesses ratio has a paired 95% interval above zero, and is promising if the gain is at least +0.05; on our 43 tabletop prompts it passes if it does no worse than points alone against the outcome. Markers + guesses and markers + confidence are reported beside it | Owner's call after the 96-target run, where markers led (Δ +0.12 [+0.03, +0.23]); a measure picked as the best of many needs fresh targets, and the confirmation costs only about $2.80 beyond the Pro plan |
+| 2026-12-14 | Simulation isn't used to score prompts; the 2026-11-24 decision stands. Step 1 (check simulation against IneG) is finished | The confirmation failed its pass mark: on 100 fresh IneG targets markers combined with points changed ρ by −0.03 [−0.14, +0.07] (markers +0.23, points +0.36), and no simulated measure added to points; on 43 tabletop prompts it was +0.00 |
 
 ## Next steps
 
-**Where things stand (2026-12-14).** Round 1 (cards 19–21) is played and scored. The
+**Where things stand (2026-12-14).** Simulation was checked against IneG and isn't
+used (step 1). Round 1 (cards 19–21) is played and scored. The
 live rubric is variant (c), no examples (`35a52d0`); the examples change is finished
 (results in [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
 [rubric/compare/](rubric/compare/)). The G5 check removed 183 base-game duplicates, 50
@@ -250,62 +253,19 @@ Before each recording step, show the owner an estimate and wait for approval (se
 CLAUDE.md). A 3-sample run of one rubric version on `played` and `ineg-sample` costs
 about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo limits`.
 
-1. **Check simulation against IneG.** Run model clue-givers against model guessers on
-   IneG targets and test whether something the games measure (steps, markers, guesses,
-   markers + guesses, solve rate, confidence) ranks targets like people's effort, and
-   above all whether it adds to the rubric's points. If it does, step 2 tries
-   simulation and points together, and the 2026-11-24 decision that simulated guessers
-   don't re-rank prompts may reopen. Plan, models, and estimates:
+1. **Check simulation against IneG: done (2026-12-14), not adopted.** Model clue-givers
+   and guessers were screened on 20 IneG targets, checked for trial agreement, run on
+   100 targets, and the best measure (markers, Terra + Haiku, 3 trials) was confirmed
+   on 100 fresh targets (`ineg-confirm`) and our 43 tabletop prompts. It failed: on the
+   fresh targets it added nothing to the rubric's points (Δ −0.03 [−0.14, +0.07]).
+   Results in
    [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
-   - Owner, still open: the pass mark, set before the confirmation run. Model IDs are
-     the defaults in the plan (owner, 2026-12-13).
-   - Code: done (2026-12-13): private routing, clue-givers on OpenRouter, `skip =
-     false`, the 16 `screen-*` specs in `private/ineg-concept/sim/specs/`, and the
-     report (`tools/sim_ineg.py report screen`).
-   - Screen recorded 2026-12-13: 16 pairings, every planned clue-giver except Fable
-     (the Pro plan doesn't cover it: every `claude -p` call failed with "out of usage
-     credits", saved as failures; it could run on OpenRouter for about $5–8) plus Luna
-     and Haiku as cheap clue-givers (owner, 2026-12-13);
-     results in
-     [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
-     Every setup's ρ is +0.10 to +0.47 on 20 targets, too few to rank setups; points
-     alone are about 0.00 there. Claude clue-givers did worse with the Haiku guesser
-     than with the DeepSeek V4 Flash guesser (same-family reading?). Give every OpenRouter clue-giver spec a
-     `max_tokens` (OpenRouter reserves credit for it).
-   - Before trial agreement (owner, 2026-12-13): the clue-giver prompt change "lines
-     hold notation only" and lenient parsing with reply warnings, as spec settings
-     (`notation_reminder`, `lenient`) so the screen runs stay as recorded. Built
-     2026-12-13; every new spec sets both.
-   - Trial agreement recorded 2026-12-13 (owner's picks; specs `trial-*`, 3 trials on
-     `ineg-trial`): ρ of the 3-trial means +0.25 to +0.38, below every pairing's screen
-     ρ; single trials swing by up to 0.33, trials agree at about +0.6 (3-trial mean
-     about 0.8). Best: DeepSeek V4 Flash + Haiku and Terra + Haiku (+0.38, +0.37).
-     Reminder and lenient parsing cut invalid replies to 1–7 per 60 games with Haiku.
-     Results in [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
-   - 96-target run recorded 2026-12-14 (specs `sample-*`, 3 trials on `ineg-sample`,
-     100 targets in the report). Terra + Haiku: markers + guesses ρ +0.41 against
-     people's markers + guesses ratio, where (c) points have +0.31; combined with
-     points, Δ +0.11 [+0.01, +0.21]. Markers alone: ρ +0.44, Δ +0.12 [+0.03, +0.23].
-     DeepSeek V4 Flash + Haiku: +0.30, Δ +0.04 (spans zero). Trial agreement +0.70 /
-     +0.63. Terra + Haiku cost $0.015 a game. Results in
-     [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
-   - Next, owner: choose the setup (suggested: Terra + Haiku) and **one** measure
-     (markers + guesses, the planned headline; markers, slightly ahead here; or markers +
-     Terra's confidence, +0.49 but found after the fact), and set
-     the pass mark (e.g. Δ with points above 0 with its paired interval, on the same
-     people's ratio).
-   - Then the **confirmation run** on fresh targets. Code: an `ineg-confirm` set, the
-     next targets after `ineg-sample` in the same hash order among those played at least
-     twice (81 Blue, 84 Red, 39 Black are left; 33/33/34 fits). It needs (c) points for
-     those targets too: a rank-phase run of the live rubric at 3 samples, about 300 Opus
-     calls (about $11 Pro, from the $21 for `played` + `ineg-sample`), plus the
-     simulation, about $4.50 (about $2.60 Pro, $1.90 OpenRouter) for 100 targets × 3
-     trials with Terra + Haiku. If it passes, the 2026-11-24 decision (simulated
-     guessers don't re-rank prompts) reopens, and step 2 tries simulation with points.
+   Left over: the code and specs replay; `ineg-confirm` now has (c) points, so a later
+   rubric change can be checked on 200 IneG targets instead of 100.
 2. **Test a new points formula and level thresholds.** Code turns the model's measures
    into points and levels, so alternatives can be computed from the 3-sample runs of
-   (c) with no new calls. If step 1's simulation passed, try it as a measure too,
-   alone and combined with points. Candidates:
+   (c) with no new calls (step 1's simulation failed, so points stay the only
+   measure). Candidates:
    - (3 − D1) + built. It was chosen after seeing IneG, so the 31 tabletop prompts are
      the fair test; on round 1 it tied the current formula.
    - Thresholds shifted toward harder levels: round 1's levels ran about one step easy

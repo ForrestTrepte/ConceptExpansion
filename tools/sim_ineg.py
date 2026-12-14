@@ -31,7 +31,7 @@ import json
 import math
 import statistics
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -52,8 +52,13 @@ HUMAN_MEASURES = {
     "marker ratio": "clue_ratios",
     "markers + guesses ratio": "effort_ratios",
 }
+TABLETOP_MEASURES = ("outcome", "difficulty rating")
 POINTS = "rubric points"
 HEADLINE = ("markers + guesses", "markers + guesses ratio")
+# The official test (owner, 2026-12-14): markers combined with points, against people's
+# markers + guesses ratio (IneG) or the outcome (tabletop).
+OFFICIAL_INEG = ("markers", "markers + guesses ratio")
+OFFICIAL_TABLETOP = ("markers", "outcome")
 
 Scores = dict[str, dict[str, float]]  # target -> measure -> value
 
@@ -101,13 +106,19 @@ def human_scores(targets: dict[str, TargetEffort], prompts: Sequence[str]) -> Sc
             for p in prompts if p in targets}
 
 
-def load_points() -> dict[str, float]:
-    """Points per IneG target from the live rubric's 3-sample run on `ineg-sample`."""
+def points_set(prompt_set: str) -> str:
+    """The rubric run whose points cover an IneG set (`ineg-trial` is part of the sample)."""
+    return "ineg-confirm" if prompt_set == "ineg-confirm" else "ineg-sample"
+
+
+def load_points(set_name: str = "ineg-sample") -> dict[str, float]:
+    """Points per prompt from the live rubric's 3-sample rank run on a set (an IneG set,
+    or `played` for our tabletop prompts)."""
     from rubric_compare import load_run, truncated_feats
 
-    run = load_run("ineg-sample", LIVE_RUBRIC)
+    run = load_run(set_name, LIVE_RUBRIC)
     if run is None:
-        raise SystemExit(f"no rubric run ineg-sample-rank-{LIVE_RUBRIC}; replay it with rubric.py all")
+        raise SystemExit(f"no rubric run {set_name}-rank-{LIVE_RUBRIC}; record or replay it with rubric.py")
     return {p: f["points"] for p, f in truncated_feats(run, RUBRIC_SAMPLES).items()}
 
 
@@ -129,30 +140,99 @@ def people_section(run: dict[str, Any], targets: dict[str, TargetEffort] | None 
 
         targets = load_ineg()
     if points is None:
-        points = load_points()
+        points = load_points(points_set(run["spec"].get("prompt_set", "")))
     sim = target_scores(run["games"])
     prompts = sorted(p for p in sim if p in targets and p in points
                      and all(m in sim[p] for m in SIM_MEASURES))
     out = ["## Against people (IneG)", ""]
     if len(prompts) < 4:
         return out + [f"Too few targets with every measure ({len(prompts)}).", ""]
-    human = human_scores(targets, prompts)
-    idx = draws(len(prompts))
-    names = list(HUMAN_MEASURES)
-    out += [
-        f"{len(prompts)} targets. Spearman ρ with people's effort, 95% bootstrap intervals"
-        " over targets. Every measure is oriented so that higher means harder. With few"
-        " targets the intervals are wide: a screen, not a verdict.",
+    return out + against(sim, human_scores(targets, prompts), list(HUMAN_MEASURES), points,
+                         prompts, "targets", OFFICIAL_INEG, official_ineg_verdict)
+
+
+def tabletop_section(run: dict[str, Any], items: dict[str, dict[str, float]] | None = None,
+                     points: dict[str, float] | None = None) -> list[str]:
+    """The run's measures against our tabletop games (the outcome, solved in one step <
+    solved < failed < skipped, and the group's difficulty rating), alone and combined
+    with the live rubric's points on `played`."""
+    if items is None:
+        from outcomes import our_outcomes
+        from rubric_eval import our_items
+
+        items = dict(our_items([g for g in our_outcomes() if g.kind == "tabletop"]))
+    if points is None:
+        points = load_points("played")
+    sim = target_scores(run["games"])
+    prompts = sorted(p for p in sim if p in items and p in points
+                     and all(m in sim[p] for m in SIM_MEASURES))
+    out = ["## Against tabletop play", ""]
+    if len(prompts) < 4:
+        return out + [f"Too few prompts with every measure ({len(prompts)}).", ""]
+    human = {p: {"outcome": float(items[p]["effort"]),
+                 **({"difficulty rating": float(items[p]["difficulty"])} if "difficulty" in items[p] else {})}
+             for p in prompts}
+    return out + against(sim, human, list(TABLETOP_MEASURES), points, prompts, "prompts",
+                         OFFICIAL_TABLETOP, official_tabletop_verdict)
+
+
+def official_ineg_verdict(d: float | None, ci: tuple[float, float] | None) -> str:
+    """Pass mark (owner, 2026-12-14): the paired interval above zero; a gain of at least
+    +0.05 whose interval reaches zero is promising."""
+    if d is None:
+        return "no result"
+    if ci is not None and ci[0] > 0:
+        return "pass"
+    return "promising" if d >= 0.05 else "fail"
+
+
+def official_tabletop_verdict(d: float | None, ci: tuple[float, float] | None) -> str:
+    """Pass mark (owner, 2026-12-14): no worse than points alone (a gain of at least 0)."""
+    if d is None:
+        return "no result"
+    return "pass" if d >= 0 else "fail"
+
+
+Verdict = Callable[[float | None, tuple[float, float] | None], str]
+
+
+def against(sim: Scores, human: Scores, names: Sequence[str], points: dict[str, float],
+            prompts: Sequence[str], unit: str, official: tuple[str, str], verdict: Verdict
+            ) -> list[str]:
+    """Each measure's ρ with each of people's measures, alone and combined with points,
+    with bootstrap intervals over `prompts`, led by the official test: `official`'s
+    measure combined with points, against its people's measure. A people's measure a
+    prompt lacks leaves that prompt out of its column."""
+    def column(h: str) -> tuple[list[str], list[float]]:
+        ps = [p for p in prompts if h in human[p]]
+        return ps, [human[p][h] for p in ps]
+
+    def gain(m: str, h: str) -> tuple[float | None, float | None, tuple[float, float] | None]:
+        ps, ys = column(h)
+        pts = [points[p] for p in ps]
+        both = mean_rank([sim[p][m] for p in ps], pts)
+        (v0, _, _), (v1, _, dci) = bootstrap([rho_stat(pts, ys), rho_stat(both, ys)], len(ps), draws(len(ps)))
+        return v1, None if v0 is None or v1 is None else v1 - v0, dci
+
+    m0, h0 = official
+    _, d0, ci0 = gain(m0, h0)
+    out = [
+        f"**Official test:** {m0} combined with points, against {h0}: Δ {cell(d0, ci0)}"
+        f" over points alone, **{verdict(d0, ci0)}**.",
+        "",
+        f"{len(prompts)} {unit}. Spearman ρ, 95% bootstrap intervals over {unit}. Every"
+        " measure is oriented so that higher means harder. With few"
+        f" {unit} the intervals are wide.",
         "",
         "| Measure | " + " | ".join(names) + " |",
         "|---|" + "---|" * len(names),
     ]
     for m in (*SIM_MEASURES, POINTS):
-        xs = [points[p] if m == POINTS else sim[p][m] for p in prompts]
         row = []
         for h in names:
-            ys = [human[p][h] for p in prompts]
-            [(v, ci, _)] = bootstrap([rho_stat(xs, ys)], len(prompts), idx)
+            ps, ys = column(h)
+            xs = [points[p] if m == POINTS else sim[p][m] for p in ps]
+            [(v, ci, _)] = bootstrap([rho_stat(xs, ys)], len(ps), draws(len(ps)))
             row.append(cell(v, ci))
         out.append(f"| {m} | " + " | ".join(row) + " |")
     out += [
@@ -163,14 +243,10 @@ def people_section(run: dict[str, Any], targets: dict[str, TargetEffort] | None 
         "| Measure | " + " | ".join(names) + " |",
         "|---|" + "---|" * len(names),
     ]
-    pts = [points[p] for p in prompts]
     for m in SIM_MEASURES:
-        both = mean_rank([sim[p][m] for p in prompts], pts)
         row = []
         for h in names:
-            ys = [human[p][h] for p in prompts]
-            (v0, _, _), (v1, _, dci) = bootstrap([rho_stat(pts, ys), rho_stat(both, ys)], len(prompts), idx)
-            d = None if v0 is None or v1 is None else v1 - v0
+            v1, d, dci = gain(m, h)
             row.append(f"{cell(v1, None)}, Δ {cell(d, dci)}")
         out.append(f"| {m} | " + " | ".join(row) + " |")
     return out + [""]
@@ -214,6 +290,16 @@ def run_stats(run: dict[str, Any], targets: dict[str, TargetEffort],
         xs = [sim[p][HEADLINE[0]] for p in prompts]
         ys = [human[p][HEADLINE[1]] for p in prompts]
         [(rho, ci, _)] = bootstrap([rho_stat(xs, ys)], len(prompts), draws(len(prompts)))
+    official, official_ci = None, None
+    ps = sorted(p for p in sim if p in targets and p in points and OFFICIAL_INEG[0] in sim[p])
+    if len(ps) >= 4:
+        human_o = human_scores(targets, ps)
+        ys = [human_o[p][OFFICIAL_INEG[1]] for p in ps]
+        pts = [points[p] for p in ps]
+        both = mean_rank([sim[p][OFFICIAL_INEG[0]] for p in ps], pts)
+        (v0, _, _), (v1, _, official_ci) = bootstrap(
+            [rho_stat(pts, ys), rho_stat(both, ys)], len(ps), draws(len(ps)))
+        official = None if v0 is None or v1 is None else v1 - v0
     return {
         "id": spec["id"],
         "clue_giver": spec["clue_giver"],
@@ -233,6 +319,8 @@ def run_stats(run: dict[str, Any], targets: dict[str, TargetEffort],
         "ci": ci,
         "trial_rhos": (agreement := trial_agreement(games, targets))[0],
         "trial_agreement": agreement[1],
+        "official": official,
+        "official_ci": official_ci,
     }
 
 
@@ -254,6 +342,8 @@ def screen_row(stats: dict[str, Any]) -> str:
         cell(stats["rho"], stats["ci"]),
         " ".join("–" if r is None else f"{r:+.2f}" for r in stats["trial_rhos"]) or "–",
         "–" if stats["trial_agreement"] is None else f"{stats['trial_agreement']:+.2f}",
+        cell(stats.get("official"), stats.get("official_ci"))
+        + f" ({official_ineg_verdict(stats.get('official'), stats.get('official_ci'))})",
     ]
     return "| " + " | ".join(cells) + " |"
 
@@ -442,9 +532,17 @@ def report(prefix: str, runs_dir: Path = PRIVATE_SIM / "runs",
         from outcomes import load_ineg
 
         targets = load_ineg()
-    if points is None:
-        points = load_points()
-    stats = [run_stats(r, targets, points) for r in runs]
+    loaded: dict[str, dict[str, float]] = {}
+
+    def run_points(run: dict[str, Any]) -> dict[str, float]:
+        if points is not None:
+            return points
+        name = points_set(run["spec"].get("prompt_set", ""))
+        if name not in loaded:
+            loaded[name] = load_points(name)
+        return loaded[name]
+
+    stats = [run_stats(r, targets, run_points(r)) for r in runs]
     n_targets = sorted({len({g["prompt"] for g in r["games"]}) for r in runs})
     trials = sorted({r["spec"].get("trials", 1) for r in runs})
     svg = scatter_svg(stats, f"ρ with people's effort against cost per game: {prefix}* runs",
@@ -461,12 +559,15 @@ def report(prefix: str, runs_dir: Path = PRIVATE_SIM / "runs",
         " were rejected and asked again; reply warnings are slips a lenient spec accepted."
         " With several trials, ρ uses each target's mean over them; ρ per trial is each"
         " trial alone, and trial agreement the mean ρ between two trials' scores (how well"
-        " one trial's ranking repeats).",
+        " one trial's ranking repeats). Official: the official test (owner, 2026-12-14),"
+        f" {OFFICIAL_INEG[0]} combined with points against people's {OFFICIAL_INEG[1]}: the"
+        " gain over points alone with its paired interval; pass if the interval is above"
+        " zero, promising if the gain is at least +0.05.",
         "",
         "| Spec | Clue-giver | Guesser | Games | Solved | At step 1 | Mean steps (solved) |"
         " Gave up | Errors | Invalid replies | Reply warnings | $/game | Clue-giver $/call | ρ |"
-        " ρ per trial | Trial agreement |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        " ρ per trial | Trial agreement | Official Δ |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     out += [screen_row(s) for s in stats]
     out += ["", f"![ρ against cost per game]({prefix}-rho-cost.svg)"]

@@ -1,0 +1,150 @@
+{
+  "contentSha256": "068e5cda6ee47ee3dc889d94d9623c455f2c3a4602bc339db716c71a4134a0a2",
+  "entryFormat": 2,
+  "entryId": "604657e437960611fb6fe884b496a6c6f8f6b07d1e4e256222921fea7bb49486",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "2a3810772a7fa5c28ef7b3dd5cfd8f375bfcd2b7a505a0f99aa28f68a4def52e"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0012512,
+    "latencyMs": 3157,
+    "recordedAt": "2026-12-14T07:23:21.211Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3764,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3767,
+      "outputTokens": 212,
+      "reasoningTokens": 156
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue the phrase as one occurrence and a blue moon.\",\"lines\":[\"?g B8\",\"!r F11\",\"+ D8\",\"!y E2\",\"+ Blue\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "def775b809dc58c23320af6747223f37fe59879d28d825c8b0d5a449d3d82736"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0dba2ceb9e07e8c3016b1f9966bc7887d181cb4ccb48b9eafe",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232998,
+    "id": "gen-1797232998-caOgodBLw8K6rJ1N8Dp1",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 212,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 156
+      },
+      "cost": 0.0012512,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00106,
+        "upstream_inference_cost": 0.0012512,
+        "upstream_inference_prompt_cost": 0.0001912
+      },
+      "is_byok": false,
+      "prompt_tokens": 3767,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3764,
+        "video_tokens": 0
+      },
+      "total_tokens": 3979
+    }
+  }
+}

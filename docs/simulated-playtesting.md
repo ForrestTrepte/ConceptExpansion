@@ -254,6 +254,21 @@ family's guesser shows the shared-reading effect.
    Flash < $0.50 (OpenRouter); plus ~$1.30 Pro for the judge each. The screen replaces
    the OpenRouter ranges with measured costs.
 4. **Confirmation run** on fresh targets, with the measure and setup chosen in 3.
+   Chosen 2026-12-14 (owner): **markers** with Terra + Haiku at 3 trials, combined with
+   the (c) points by mean rank. Two checks, pass marks set before either is recorded:
+   - **IneG** (`ineg-confirm`: the next 33/33/34 targets after `ineg-sample` in the
+     same hash order, none shared): the gain over points alone, against people's
+     markers + guesses ratio, has a paired 95% interval above zero (**pass**); a gain of
+     at least +0.05 whose interval reaches zero is **promising**; anything less fails.
+     The targets need (c) points first:
+     `rubric.py score ineg-confirm --phase rank --rev 35a52d0` (about 320 Opus calls,
+     $12).
+   - **Tabletop** (spec `tabletop-terra-haiku`, our 43 tabletop-played prompts): no
+     worse than points alone against the outcome (a gain of at least 0). Points already
+     reach about +0.57 there, and 43 prompts can't show a gain reliably, so this checks
+     that markers doesn't hurt on our own prompts.
+
+   Markers + guesses and markers + confidence are reported beside it, not tested.
 5. **Before step 2 relies on it:** scoring the pool (491 prompts) by simulation costs
    about $30 (cheap clue-giver) to $300 (Fable) at 3 trials, on top of the rubric's
    $55. Confidence alone costs one call per prompt, a cheap substitute if it carries
@@ -415,6 +430,50 @@ alone, with its paired 95% interval.
   trial games included, about $0.015 and $0.011 a game. Scoring 491 pool prompts this
   way at 3 trials would cost about $22 with Terra + Haiku.
 
+**Confirmation (2026-12-14): fails.** The official test (markers with Terra + Haiku,
+combined with the (c) points) on fresh targets and on our tabletop prompts, with the
+pass marks set beforehand (plan step 4).
+
+| Check | Markers ρ | Points ρ | Δ markers + points over points | Verdict |
+|---|---|---|---|---|
+| IneG, `ineg-confirm` (100 fresh targets, against people's markers + guesses ratio) | +0.23 [+0.01, +0.43] | +0.36 [+0.16, +0.53] | −0.03 [−0.14, +0.07] | **fail** |
+| Tabletop (43 prompts, against the outcome) | +0.43 [+0.15, +0.68] | +0.57 [+0.30, +0.78] | +0.00 [−0.13, +0.13] | pass (no worse) |
+
+- **The 96-target gain didn't hold up.** On fresh targets markers ranks targets less
+  well than points do and adds nothing to them. The +0.12 on `ineg-sample` was the best
+  of many tries, and it shrank to below zero, as such results tend to.
+- **No other measure adds either.** Every simulated measure's Δ with points on
+  `ineg-confirm` is −0.06 to +0.01, and every interval includes zero. Markers +
+  guesses: ρ +0.24, Δ −0.03. Confidence: ρ +0.15, Δ −0.04.
+- **Tabletop:** markers does no harm but adds nothing (Δ +0.00). Guesses looked better
+  there (Δ +0.06 with the outcome, +0.10 with the rating), but that's another
+  after-the-fact pick on 43 prompts, so it doesn't count. Every measure, against the
+  outcome (solved in one step < solved < failed < skipped) and the group's difficulty
+  rating, with 95% intervals for ρ alone and the gain combined with points:
+
+  | Measure | ρ, outcome | ρ, rating | Δ with points, outcome | Δ with points, rating |
+  |---|---|---|---|---|
+  | steps | +0.48 [+0.22, +0.70] | +0.60 [+0.36, +0.76] | +0.02 [−0.09, +0.13] | +0.01 [−0.08, +0.08] |
+  | **markers** (official) | +0.43 [+0.15, +0.68] | +0.58 [+0.33, +0.76] | +0.00 [−0.13, +0.13] | +0.05 [−0.06, +0.18] |
+  | guesses | +0.55 [+0.29, +0.75] | +0.68 [+0.47, +0.82] | +0.06 [−0.05, +0.20] | +0.10 [−0.02, +0.26] |
+  | markers + guesses | +0.47 [+0.18, +0.71] | +0.62 [+0.38, +0.78] | +0.03 [−0.09, +0.17] | +0.09 [−0.04, +0.24] |
+  | unsolved | +0.34 [+0.09, +0.56] | +0.44 [+0.22, +0.63] | −0.01 [−0.03, +0.00] | −0.01 [−0.04, +0.01] |
+  | low confidence | +0.47 [+0.23, +0.66] | +0.56 [+0.34, +0.71] | +0.01 [−0.01, +0.04] | +0.01 [−0.00, +0.04] |
+  | rubric points | +0.57 [+0.30, +0.78] | +0.54 [+0.27, +0.75] | – | – |
+
+  Unlike on IneG, every simulated measure tracks our games: markers ρ +0.43 with the
+  outcome and +0.58 with the rating, near points (+0.57, +0.54). They just overlap
+  with points, so combining gains little. The run: 129 games (43 prompts × 3 trials),
+  87% solved, 81% of those at step 1, no invalid replies or lost games, $0.014 a game.
+  Full tables: `sim-playtests/runs/tabletop-terra-haiku.md`.
+- **The runs themselves were clean:** trial agreement +0.72, 2 invalid replies and no
+  lost games in 300 IneG games. Simulation is consistent; it just doesn't rank prompts
+  like people beyond what the rubric already does.
+- **Conclusion:** simulation isn't used to score prompts. The 2026-11-24 decision
+  (simulated guessers don't re-rank prompts) stands. Cost of the confirmation: $1.85
+  (tabletop), $11.37 (rubric points on `ineg-confirm`), $4.33 (simulation),
+  API-equivalent; $2.48 of it was OpenRouter credit.
+
 **How it's set up** (built 2026-12-13):
 
 - **Spec settings** (`tools/simplay.py`): `prompt_set = "ineg-trial"` (or
@@ -445,12 +504,23 @@ alone, with its paired 95% interval.
   (clue-givers `fable`, `opus`, `sonnet`, `astra`, `sol`, `terra`, `dspro`, `dsflash`;
   guessers `haiku`, `dsflash`), identical except for the models. `trial-<clue-giver>-<guesser>`
   for trial agreement: the same settings with 3 trials, `notation_reminder`, and
-  `lenient`.
+  `lenient`. `sample-*` (the 96-target run) and `confirm-terra-haiku` are the same
+  settings on `ineg-sample` and `ineg-confirm`. The public `tabletop-terra-haiku`
+  (in `sim-playtests/specs/`) plays our tabletop prompts with them.
+- **Against tabletop play** (built 2026-12-14): a model-clues spec on our prompts with
+  `against_tabletop = true` (every prompt needs a tabletop game) adds a section to its
+  run's Markdown: each measure's ρ with the outcome (solved in one step < solved <
+  failed < skipped) and the group's difficulty rating, alone and combined with the (c)
+  points on `played`.
 - **Usage per role:** each game's usage now has calls and cost per role, so a run
   gives per-call costs by model and role for later estimates.
 - **Report** (`tools/sim_ineg.py`): every IneG run's Markdown gets an "Against
   people" section: each measure's ρ with each of people's effort ratios, alone and
-  combined with the (c) points, with bootstrap intervals over targets.
+  combined with the (c) points (from the rubric run on `ineg-sample`, or on
+  `ineg-confirm` for that set), with bootstrap intervals over targets. Both sections
+  start with the **official test** line: markers combined with points against the
+  people's measure named in the pass mark, its gain with the paired interval, and the
+  verdict; the report has it as an "Official Δ" column.
   `uv run python tools/sim_ineg.py report screen` writes a table across the runs
   (`private/ineg-concept/sim/reports/screen.md`): solve rates, solved at step 1, give-ups,
   errors, invalid replies, reply warnings, cost per game and per clue-giver call, and

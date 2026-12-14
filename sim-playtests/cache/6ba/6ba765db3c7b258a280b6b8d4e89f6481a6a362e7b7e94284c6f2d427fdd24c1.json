@@ -1,0 +1,159 @@
+{
+  "contentSha256": "f9e28a7fa21c103201ad5a0b7f77fe1f9bfdfbbc92198643ce6bab61b3eb27fb",
+  "entryFormat": 2,
+  "entryId": "6389d7bc125459809db4d93a43ee10888d1489e80b4e9daa40337f8efbeebbcd",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "5f209df16271a60332f880d7b95d64247698360bc2744432a92afa5fb6d4b58c"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.002298,
+    "latencyMs": 8530,
+    "recordedAt": "2026-12-14T07:28:57.259Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 130,
+      "inputTokens": 3883,
+      "outputTokens": 389,
+      "reasoningTokens": 323
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"yes\",\"yes_to\":\"Empire State Building\",\"action\":\"clue\",\"plan\":\"Use the New York landmark association, then emphasize the female figure, crown, and raised torch.\",\"lines\":[\"+g C2\",\"+ D9\",\"+r D11\",\"+ G12\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "e095482f2ca9fe2cca014107f26baf9af5c8eefc1b8d6077a705a9772b1ebffa"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0d0045b938e84ae0016b1f9ab189a887d1a922bfdce4b2faf7",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233328,
+    "id": "gen-1797233328-h9LUL3rSPdQEjYbRTYsd",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 389,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 323
+      },
+      "cost": 0.002298,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001945,
+        "upstream_inference_cost": 0.002298,
+        "upstream_inference_prompt_cost": 0.000353
+      },
+      "is_byok": false,
+      "prompt_tokens": 3883,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 130,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4272
+    }
+  }
+}

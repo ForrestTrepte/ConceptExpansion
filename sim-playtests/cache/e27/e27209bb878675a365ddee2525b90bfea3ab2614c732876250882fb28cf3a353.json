@@ -1,0 +1,160 @@
+{
+  "contentSha256": "d816023478848f244429e337be3b8dfbd1f93daa2175f9b7eb24ce93e4ef290a",
+  "entryFormat": 2,
+  "entryId": "4191589c15deb8f4cc09b5306506245d9953c1b60fb6e4ac767e6541c9845ef3",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "a2b27c6f23e00a1b742eff5a3a8d908392f88bb4fa83ab1cf84842522a51aac6"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0020171,
+    "latencyMs": 8903,
+    "recordedAt": "2026-12-14T07:20:03.324Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3732,
+      "cacheWriteTokens": 30,
+      "inputTokens": 3765,
+      "outputTokens": 358,
+      "reasoningTokens": 302
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":4,\"action\":\"clue\",\"plan\":\"Clue an unhappy state of mind connected to halfway through life.\",\"lines\":[\"?g A8\",\"+ D6\",\"!r C5\",\"+ F8\",\"+ D8\"]}",
+          "reasoning": {
+            "$llmemo.text": "185b4209d9c4e33ef8258b6058ef1a03c8292f301c7cdffc2e548163f6ac3660"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "185b4209d9c4e33ef8258b6058ef1a03c8292f301c7cdffc2e548163f6ac3660"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "fe518454540e7b7654f455e74c34d3cfd702096aa914440674014a6409f2e280"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0d3fe3f1db52aefe016b1f989b23f887d18733843c5f1c7c29",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232794,
+    "id": "gen-1797232794-3CkpSpGhRdUZBcqj3G8C",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 358,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 302
+      },
+      "cost": 0.0020171,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00179,
+        "upstream_inference_cost": 0.0020171,
+        "upstream_inference_prompt_cost": 0.0002271
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 30,
+        "cached_tokens": 3732,
+        "video_tokens": 0
+      },
+      "total_tokens": 4123
+    }
+  }
+}
