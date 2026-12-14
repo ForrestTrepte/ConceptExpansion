@@ -1,0 +1,150 @@
+{
+  "contentSha256": "0021f660d371954f69eac380e638508657390ffdb4c67c289f67fc6e69e62a0e",
+  "entryFormat": 2,
+  "entryId": "ff2e382730042c6c8d18ad6f79f68586be254b1c8f08a60ec771afebff56d095",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "e152deb2f5abad92ac849f908727ca39368c152dd329ebb4a47ffac1ef46bd6d"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.001356,
+    "latencyMs": 4015,
+    "recordedAt": "2026-12-14T07:19:56.863Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3760,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3763,
+      "outputTokens": 233,
+      "reasoningTokens": 179
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Start with a tall building that gives light at night near water.\",\"lines\":[\"?g B9\",\"+ G10\",\"+ F1\",\"+ E2\",\"+ F3\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "b6225311d2b2fbde18e32df5042c17cca7f91e5b644f6410a3a99ef8b9d1af4a"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0aef26ba5520b9fb016b1f9899a47c87d1b4e5f875121a0ff8",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232792,
+    "id": "gen-1797232792-VRviL9LxmJ7riPjePKuL",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 233,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 179
+      },
+      "cost": 0.001356,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001165,
+        "upstream_inference_cost": 0.001356,
+        "upstream_inference_prompt_cost": 0.000191
+      },
+      "is_byok": false,
+      "prompt_tokens": 3763,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3760,
+        "video_tokens": 0
+      },
+      "total_tokens": 3996
+    }
+  }
+}

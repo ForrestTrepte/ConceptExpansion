@@ -1,0 +1,150 @@
+{
+  "contentSha256": "2bd0444de3691c8dd7df2ea10d863114ede54cbc699be4e3355238234b48d5d6",
+  "entryFormat": 2,
+  "entryId": "2a1589c74fd13d95fc7bf5b4ad48fcac0527d2cde50fdfa4351c9a3fab60ffb9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "b679103cf4f3fca0d217e2a17a398978ccbb8089f994785721141a0306e04526"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0015111,
+    "latencyMs": 5139,
+    "recordedAt": "2026-12-14T07:23:35.772Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3762,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3765,
+      "outputTokens": 264,
+      "reasoningTokens": 204
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":4,\"action\":\"clue\",\"plan\":\"Clue the phrase through its two components: a domestic animal and irritation.\",\"lines\":[\"?g B8\",\"!r A4\",\"+ B14\",\"!y F2\",\"+ D6\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "b4810eb2b313d38b4a32dea666323410edbc49fc66fa4456b8ec1bf803f4ca76"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_02bd47a220db89b1016b1f9973ac7087d1996ef825601258a6",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233010,
+    "id": "gen-1797233010-ODWLsm46C39BVQVcnKGv",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 264,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 204
+      },
+      "cost": 0.0015111,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00132,
+        "upstream_inference_cost": 0.0015111,
+        "upstream_inference_prompt_cost": 0.0001911
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3762,
+        "video_tokens": 0
+      },
+      "total_tokens": 4029
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "contentSha256": "3df35e225d70ad8838accc2202392179c17ecdb77bcd190782b18dab8518ba6c",
+  "entryFormat": 2,
+  "entryId": "87e1e1bd7d16a69cfdf641c1dc872a96dcf39ca34a043bc2c437af4ba5cf3bf6",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "guesser",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "low",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "guesses": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "type": "array"
+          }
+        },
+        "required": [
+          "guesses"
+        ],
+        "type": "object"
+      },
+      "model": "claude-haiku-5-5",
+      "prompt": {
+        "$llmemo.text": "3506e2f2446689a96c31a4bb6de988c050f8defa87ca83ba78faa8b307e17909"
+      },
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "ff8c30cdc3a4c276fdbe1c1b17ba825aa854e03c63ea67ed02a7b17a2bafa4b8"
+        }
+      ]
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00098492,
+    "latencyMs": 6051,
+    "recordedAt": "2026-12-14T07:14:37.965Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-haiku-5-5",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 5892,
+      "cacheWriteTokens": 1940,
+      "inputTokens": 2,
+      "outputTokens": 617,
+      "reasoningTokens": 535
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 1940,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 1940,
+        "cacheReadInputTokens": 5892,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.00098492,
+        "inputTokens": 2200,
+        "maxOutputTokens": 128000,
+        "outputTokens": 636,
+        "provider": "firstParty",
+        "thinkingTokens": 535,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": "{\"guesses\":[\"Mouth off\",\"Biting sarcasm\",\"Keep a civil tongue\"]}",
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "guesses": [
+        "Mouth off",
+        "Biting sarcasm",
+        "Keep a civil tongue"
+      ]
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1940,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 1940,
+      "cache_read_input_tokens": 5892,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1940,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 1940,
+          "cache_read_input_tokens": 5892,
+          "input_tokens": 2,
+          "output_tokens": 617,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 617,
+      "output_tokens_details": {
+        "thinking_tokens": 535
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "contentSha256": "21e6392cf01ca7913f2fb9b7c4fe57014ddd9d5d3456a7827d2dc2a8a49877e9",
+  "entryFormat": 2,
+  "entryId": "80d4764b541f4891b2c3c51e82c6be71ffc571e492873ba5970aea70fb675341",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "efef594f21ddf29b5105d6e2d3b72e94a8d32ead1f7112f9ebd807817f4f1b21"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.000951,
+    "latencyMs": 2708,
+    "recordedAt": "2026-12-14T07:17:16.211Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3760,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3763,
+      "outputTokens": 152,
+      "reasoningTokens": 107
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a medical occupation focused on the mouth.\",\"lines\":[\"?g A3\",\"+ D10\",\"+ D14\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "08e9cc760f33afed3dce4e21a8a78aa2b312482f8bda00e070c0c1cca0ec8ab7"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0910b45869249875016b1f97fa1cc087d1a23bfd62dede1f21",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232633,
+    "id": "gen-1797232633-K72oSeKbfv05zsXI3zOP",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 152,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 107
+      },
+      "cost": 0.000951,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00076,
+        "upstream_inference_cost": 0.000951,
+        "upstream_inference_prompt_cost": 0.000191
+      },
+      "is_byok": false,
+      "prompt_tokens": 3763,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3760,
+        "video_tokens": 0
+      },
+      "total_tokens": 3915
+    }
+  }
+}

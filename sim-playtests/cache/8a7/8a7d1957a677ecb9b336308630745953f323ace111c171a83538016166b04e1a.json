@@ -1,0 +1,160 @@
+{
+  "contentSha256": "aad5cb99179b5334ce555c447d12cbcb066aeca18eb56847e9f0b50b65bdfc6b",
+  "entryFormat": 2,
+  "entryId": "55cd529c2138fcaa03022c8caea89839cc6674bd1bb64e60675bea509731403d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "01662d76afedfaf91b6e857d6eea2a66c43f7f1d08213a904ed4d2947efe5449"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00077105,
+    "latencyMs": 3468,
+    "recordedAt": "2026-12-14T07:26:35.264Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3761,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3764,
+      "outputTokens": 116,
+      "reasoningTokens": 67
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue an animal that is slow and associated with a spiral shell.\",\"lines\":[\"?g A4\",\"+ C3\",\"+ G3\"]}",
+          "reasoning": {
+            "$llmemo.text": "4f5f37bce9b4126eea9e0a8acae95295309126f2863c99a0ab777c5a18959323"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "4f5f37bce9b4126eea9e0a8acae95295309126f2863c99a0ab777c5a18959323"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "7c54d8301308a08632522dba2fc18ef147ad17cf5bc62eafa2dd3da486fd6c76"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0ed323473772c2f8016b1f9a28920087d18968795802010bf5",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233191,
+    "id": "gen-1797233191-XOFEUw6gdC20qXCWaAAQ",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 116,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 67
+      },
+      "cost": 0.00077105,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00058,
+        "upstream_inference_cost": 0.00077105,
+        "upstream_inference_prompt_cost": 0.00019105
+      },
+      "is_byok": false,
+      "prompt_tokens": 3764,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3761,
+        "video_tokens": 0
+      },
+      "total_tokens": 3880
+    }
+  }
+}

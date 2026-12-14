@@ -1,0 +1,150 @@
+{
+  "contentSha256": "3439b6d5172e6908ef8a88b69ed3658267f89f61ce8eda1c3134d4de30102bd8",
+  "entryFormat": 2,
+  "entryId": "de24417c12778a37d50aa22804b318e681bc05dfe3d5f85afb7bff9b042e300f",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "d667f91f1a476106326977a8e9c8b0912d2d697a04f03a0a69625ba2a9b0f12c"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0014711,
+    "latencyMs": 5261,
+    "recordedAt": "2026-12-14T07:28:52.595Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3762,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3765,
+      "outputTokens": 256,
+      "reasoningTokens": 200
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a large green sculpture of a woman associated with a city.\",\"lines\":[\"?g B6\",\"+ C2\",\"+ Green\",\"+ G10\",\"!r B9\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "503c4cd564325521e09ed6d5eb97490c0fe7f3a0a00adc7a9d34c0785dbb9b94"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_00b833970c63c7ae016b1f9ab0794487d1905a71bef4594e4a",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233327,
+    "id": "gen-1797233327-5DOx5qORjvDVzY71ejTB",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 256,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 200
+      },
+      "cost": 0.0014711,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00128,
+        "upstream_inference_cost": 0.0014711,
+        "upstream_inference_prompt_cost": 0.0001911
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3762,
+        "video_tokens": 0
+      },
+      "total_tokens": 4021
+    }
+  }
+}

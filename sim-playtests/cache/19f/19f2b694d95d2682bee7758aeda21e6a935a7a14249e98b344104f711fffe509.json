@@ -1,0 +1,159 @@
+{
+  "contentSha256": "d8e8fce5996ad9fea16bcb650f638f2475668b35cc0a2a797200a09e4a74c91b",
+  "entryFormat": 2,
+  "entryId": "b3cc1a7c899579bb905a7fca9ac8659db7f30128e52e2935f8d8787eed7790d6",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "1a10624c98cb965f4e0591d537338be54c33d302fcc9f076fc55113c090f1114"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.001478,
+    "latencyMs": 4928,
+    "recordedAt": "2026-12-14T07:19:36.941Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 126,
+      "inputTokens": 3879,
+      "outputTokens": 226,
+      "reasoningTokens": 164
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"yes\",\"yes_to\":\"Koala\",\"action\":\"clue\",\"plan\":\"Koala is a fellow Australian marsupial; emphasize the kangaroo’s long legs and speed.\",\"lines\":[\"+g D12\",\"+ G11\",\"+ D3\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "e98471ec2527c94c19a251e04e6365e155ed6a3d1271f1a45f1450342c54d409"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0d5423182225f315016b1f9884b20c87d1b45a5e4c7b1dfdcd",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232772,
+    "id": "gen-1797232772-pnVWJa7f6Dzve8ZPZnoP",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 226,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 164
+      },
+      "cost": 0.001478,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00113,
+        "upstream_inference_cost": 0.001478,
+        "upstream_inference_prompt_cost": 0.000348
+      },
+      "is_byok": false,
+      "prompt_tokens": 3879,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 126,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4105
+    }
+  }
+}

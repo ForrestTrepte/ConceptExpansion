@@ -1,0 +1,150 @@
+{
+  "contentSha256": "080e60589f5674bc27a3d1ddd83f9df6ce3bfbb93b643292a7857b515314ac39",
+  "entryFormat": 2,
+  "entryId": "695630493e18a4daa3a58bd294c97cd5ed781274ad4f651d1573cb5058e94d37",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "e31ab04824ab3ce0e22a41d9dcbb390b5dce6ab55426c69e3394bf83957502af"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0008246,
+    "latencyMs": 3253,
+    "recordedAt": "2026-12-14T07:29:28.673Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3732,
+      "cacheWriteTokens": 28,
+      "inputTokens": 3763,
+      "outputTokens": 120,
+      "reasoningTokens": 70
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a fabric dwelling with a triangular shape in nature.\",\"lines\":[\"?g B14\",\"+ F6\",\"+ G5\",\"+ B4\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "83e73ded6f7f7f84e8ae5438164bb9dc39a12ac5edacf1f9860b6339d54ca63a"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0efe7b46f4a0b1fc016b1f9ad7231087d1aa9a234bf1e7a96d",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233365,
+    "id": "gen-1797233365-lY1aFTgSD1XzUKkUzwwo",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 120,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 70
+      },
+      "cost": 0.0008246,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.0006,
+        "upstream_inference_cost": 0.0008246,
+        "upstream_inference_prompt_cost": 0.0002246
+      },
+      "is_byok": false,
+      "prompt_tokens": 3763,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 28,
+        "cached_tokens": 3732,
+        "video_tokens": 0
+      },
+      "total_tokens": 3883
+    }
+  }
+}

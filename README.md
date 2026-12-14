@@ -96,7 +96,8 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run mypy` | Type-checks `tools/` and `tests/` in strict mode | |
 | `uv run pytest` | Runs the tests. LLM calls replay from the cache | [simulated-playtesting.md](docs/simulated-playtesting.md) |
 | `uv run python tools/simplay.py run <spec>` | Plays a simulated-playtest spec from `sim-playtests/specs/`, replaying from the cache | [simulated-playtesting.md](docs/simulated-playtesting.md#storing-results) |
-| `uv run python tools/simplay.py all` | Replays every recorded simulated run and rewrites its results | [simulated-playtesting.md](docs/simulated-playtesting.md#storing-results) |
+| `uv run python tools/simplay.py all` | Replays every recorded simulated run and rewrites its results (private IneG runs too, when `private/` is there) | [simulated-playtesting.md](docs/simulated-playtesting.md#storing-results) |
+| `uv run python tools/sim_ineg.py report <prefix> [--figure <svg>] [--linear-cost]` | Compares private simulated IneG runs whose spec IDs start with `<prefix>`: outcomes, cost, and ρ with people's effort; writes `private/ineg-concept/sim/reports/<prefix>.md` and a scatterplot of ρ against cost, which `--figure` also copies into the docs | [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13) |
 | `LLMEMO_MODE=record uv run python tools/simplay.py play play` | Interactive game: you guess against the clue-giver model on an unplayed draft prompt; the game is logged in `playtests/` (live calls) | [playtesting.md](docs/playtesting.md#playing-against-the-clue-giver-model) |
 | `uv run python tools/playtest_logs.py check` | Checks that the playtest logs in `playtests/` follow the format simulated playtests read | [playtesting.md](docs/playtesting.md#recording-results) |
 | `uv run python tools/ineg_logs.py` | Converts the IneG/concept rounds in `private/` into playtest logs in `private/ineg-concept/logs/` (needs the dataset) | [prompt-pipeline.md](docs/prompt-pipeline.md#converted-logs) |
@@ -232,10 +233,16 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-11 | Prompts that fail G5 are removed from `data/prompts.csv`: deleted, or kept as `rejected` when logs, specs, or rubric runs use them. The 50 on cards come off, leaving the cards short until the next assembly round | Owner's call. Deleting keeps the current files free of a list of base-game prompts; the used ones are already named in committed logs, and keeping them keeps replays and outcomes working |
 | 2026-12-11 | The examples change ends with (c), no examples, as the live rubric; the next rubric changes are the formula and level thresholds (tested first on stored replies, free) and the verbs lesson | Owner's call after (d) failed: the only untried source of examples, model-clued games, is weak evidence |
 | 2026-12-12 | Plan order: check simulation against IneG, then the points formula (with simulation as a measure if it passes), then round 2 with verb pairs among the learning picks; the verbs lesson waits for round 2's results | Owner's call. The verbs lesson needs a $21 recording and few played prompts have verbs, so round 2 should supply evidence first; simulation could feed the formula change |
+| 2026-12-13 | Simulation is checked against IneG with model clue-givers and model guessers, judged above all by what a measure adds to the rubric's points. Measures (steps, markers, guesses, markers + guesses, solve rate, confidence) are explored on a 20-target screen and 96 targets, then the chosen one is confirmed on fresh targets. A model guesser on people's clues isn't planned | Scoring our prompts needs both roles, and the model only has to rank targets like people's effort, not play like people; many measures on 96 targets would find one by chance |
+| 2026-12-13 | In the IneG simulation runs the clue-giver can't skip (it still rates its confidence), clue-givers may run on OpenRouter, and IneG targets may be sent there with no provider restriction. Screen: Fable and Astra at medium effort; Opus, Sonnet, Sol, Terra, DeepSeek V4 Pro and Flash at high; guessers Haiku and DeepSeek V4 Flash | Owner's calls. A skip leaves nothing to measure; two guesser families show whether a clue-giver only works with its own family |
+| 2026-12-14 | The 96-target simulation run uses 3 trials and two setups: DeepSeek V4 Flash + Haiku and Terra + Haiku, with the notation reminder and lenient parsing | Owner's call after trial agreement: single trials swing by up to 0.33 and the 3-trial mean repeats at about 0.8; these two had the best ρ, and the cheapest and the cleanest replies |
+| 2026-12-14 | Simulation's official measure is markers (Terra clue-giver, Haiku guesser, 3 trials), combined with the (c) points by mean rank. It is confirmed twice before scoring the pool: on IneG (`ineg-confirm`, 100 fresh targets) it passes if its gain over points alone against people's markers + guesses ratio has a paired 95% interval above zero, and is promising if the gain is at least +0.05; on our 43 tabletop prompts it passes if it does no worse than points alone against the outcome. Markers + guesses and markers + confidence are reported beside it | Owner's call after the 96-target run, where markers led (Δ +0.12 [+0.03, +0.23]); a measure picked as the best of many needs fresh targets, and the confirmation costs only about $2.80 beyond the Pro plan |
+| 2026-12-14 | Simulation isn't used to score prompts; the 2026-11-24 decision stands. Step 1 (check simulation against IneG) is finished | The confirmation failed its pass mark: on 100 fresh IneG targets markers combined with points changed ρ by −0.03 [−0.14, +0.07] (markers +0.23, points +0.36), and no simulated measure added to points; on 43 tabletop prompts it was +0.00 |
 
 ## Next steps
 
-**Where things stand (2026-12-12).** Round 1 (cards 19–21) is played and scored. The
+**Where things stand (2026-12-14).** Simulation was checked against IneG and isn't
+used (step 1). Round 1 (cards 19–21) is played and scored. The
 live rubric is variant (c), no examples (`35a52d0`); the examples change is finished
 (results in [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
 [rubric/compare/](rubric/compare/)). The G5 check removed 183 base-game duplicates, 50
@@ -246,25 +253,19 @@ Before each recording step, show the owner an estimate and wait for approval (se
 CLAUDE.md). A 3-sample run of one rubric version on `played` and `ineg-sample` costs
 about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo limits`.
 
-1. **Check simulation against IneG.** IneG records every human clue and guess, so
-   model guessers can be compared with people step by step, on far more games than
-   our own. If it holds up, it may reopen the 2026-11-24 decision that simulated
-   guessers don't re-rank prompts.
-   - First, routing: `simplay.py` needs what `rubric.py` has for IneG (the private
-     cache, and specs and runs in `private/`; labels never name targets).
-   - (a) Model guesser on human clues: the sample's 283 rounds with Haiku guessing and
-     a Sonnet judge, about $6–7. Set the pass mark first, e.g. ρ ≥ 0.3 between model
-     and human steps per round. This shows only whether models read clues like people;
-     our unplayed prompts have no human clues, so (a) alone gives no measure for them.
-   - (b) Model clue-giver and guesser on IneG targets, only if (a) passes: roughly
-     $30–60 for 96 targets. Set the pass mark first, against points' ρ under (c)
-     (+0.21 guesses / +0.26 steps). Using it to score prompts would mean simulating
-     the whole pool, roughly $150–300 at that rate on top of the rubric's $55, so
-     weigh that before step 2 relies on it.
+1. **Check simulation against IneG: done (2026-12-14), not adopted.** Model clue-givers
+   and guessers were screened on 20 IneG targets, checked for trial agreement, run on
+   100 targets, and the best measure (markers, Terra + Haiku, 3 trials) was confirmed
+   on 100 fresh targets (`ineg-confirm`) and our 43 tabletop prompts. It failed: on the
+   fresh targets it added nothing to the rubric's points (Δ −0.03 [−0.14, +0.07]).
+   Results in
+   [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
+   Left over: the code and specs replay; `ineg-confirm` now has (c) points, so a later
+   rubric change can be checked on 200 IneG targets instead of 100.
 2. **Test a new points formula and level thresholds.** Code turns the model's measures
    into points and levels, so alternatives can be computed from the 3-sample runs of
-   (c) with no new calls. If step 1's simulation passed, try it as a measure too,
-   alone and combined with points. Candidates:
+   (c) with no new calls (step 1's simulation failed, so points stay the only
+   measure). Candidates:
    - (3 − D1) + built. It was chosen after seeing IneG, so the 31 tabletop prompts are
      the fair test; on round 1 it tied the current formula.
    - Thresholds shifted toward harder levels: round 1's levels ran about one step easy

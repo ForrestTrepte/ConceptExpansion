@@ -1,0 +1,178 @@
+{
+  "contentSha256": "d33111184cfbc08d6d19bbc7e345a3e7a0331e475759174fac06ee5463f097f2",
+  "entryFormat": 2,
+  "entryId": "8b061a0e54f19ff8da971633c3c2fdc9abf97cde8a7cc5c1ab54342eaad0ab65",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "0b98bd1f72d90793dbae471361a5465199f45328b0f33c590e3cf1aec0370a31"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.005903,
+    "latencyMs": 19669,
+    "recordedAt": "2026-12-14T07:18:09.829Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 870,
+      "inputTokens": 4623,
+      "outputTokens": 925,
+      "reasoningTokens": 842
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Make the phrase explicit again, emphasize the couch as furniture for a body, and sharpen the fries clue for potato.\",\"lines\":[\"-?g\",\"?g B8\",\"- C3\",\"- B14\",\"- H6\",\"+r C12\",\"+ A7\",\"+y H11\"]}",
+          "reasoning": {
+            "$llmemo.text": "d5bfd343c2ff34356c24f0e6c8c0e58c62520bad284ad1665d71b3f0f75c502a"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "d5bfd343c2ff34356c24f0e6c8c0e58c62520bad284ad1665d71b3f0f75c502a"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "a961950e454551c95eab07b4018e02fc854393677b1f5d5fed7a345f2a67ff1c"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0eae0f2cc0792399016b1f981f07ac87d19c988b8eb44e74a2",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "data": {
+                "$llmemo.text": "d9007130f85ae675cb5911e05b91c888161bf5aae3b294e87d072f4f7779626b"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0eae0f2cc0792399016b1f982b36a487d19c2f7b6fed5d34a1",
+              "index": 2,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232670,
+    "id": "gen-1797232670-qri2ANM7Vv1pAd3H7opQ",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 925,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 842
+      },
+      "cost": 0.005903,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.004625,
+        "upstream_inference_cost": 0.005903,
+        "upstream_inference_prompt_cost": 0.001278
+      },
+      "is_byok": false,
+      "prompt_tokens": 4623,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 870,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 5548
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "contentSha256": "034de7105db50a31200e3dfda79b1ef89d87d1899cda9a581a68b449b4e7b576",
+  "entryFormat": 2,
+  "entryId": "0b284e52a302b4a16c88f4a72eee60410e20d68fc0d18b63b69402b29e00dab1",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "a384a70e9718d7632baea19be32a1e30d40e28562414f4613a740e6901bf5faa"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0013911,
+    "latencyMs": 4843,
+    "recordedAt": "2026-12-14T07:24:08.987Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3762,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3765,
+      "outputTokens": 240,
+      "reasoningTokens": 180
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue the expression through a sliced celebratory food, then suggest ease if needed.\",\"lines\":[\"?g B8\",\"!r A14\",\"+ B10\",\"+ E3\",\"+ F8\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "e9034e90a0e8a6640fddf784403cdbc41a6ecc49aa22af687c71d6bbd31e278b"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_09a18e903bff0d67016b1f9994d16087d187f8b7c88a280cfb",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233044,
+    "id": "gen-1797233044-RG7cEVK5yoH0XnzmUsso",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 240,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 180
+      },
+      "cost": 0.0013911,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.0012,
+        "upstream_inference_cost": 0.0013911,
+        "upstream_inference_prompt_cost": 0.0001911
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3762,
+        "video_tokens": 0
+      },
+      "total_tokens": 4005
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "contentSha256": "51783f5739716def0c85a1e1de7f95ab18542e2b6e44284f11efd0da5150081c",
+  "entryFormat": 2,
+  "entryId": "463c547300fcf992acb61fa6d97578fe3980109a6d6165f3146522dba0bad7a3",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "81fe684b0fb50ab0f01d9f6a237aa0b78467a7cd5f59970ff2c28d8424b27bc8"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.004558,
+    "latencyMs": 15625,
+    "recordedAt": "2026-12-14T07:22:06.763Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 370,
+      "inputTokens": 4123,
+      "outputTokens": 781,
+      "reasoningTokens": 715
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Clarify the yellow plant material as animal feed, and reinforce that the metal object is a straight tool.\",\"lines\":[\"+y A14\",\"+ A4\",\"+ Brown\",\"+r G1\",\"+ B12\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "7bbb6d8985c6c2122c8d127f179efe27befc044ed9556e1590f7e4dafc9abb9a"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_03dcd48b4b3a1a2a016b1f990fcf3487d1aa5f157c2f0f6a3c",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "data": {
+                "$llmemo.text": "65032beab38eb3d891497adae81d2caedc5c1cea28129872e330049883ecc5cb"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_03dcd48b4b3a1a2a016b1f991af17087d1ad73fea15326e58f",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232911,
+    "id": "gen-1797232911-mGPdwSHWrZeZngxcE2bA",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 781,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 715
+      },
+      "cost": 0.004558,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.003905,
+        "upstream_inference_cost": 0.004558,
+        "upstream_inference_prompt_cost": 0.000653
+      },
+      "is_byok": false,
+      "prompt_tokens": 4123,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 370,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4904
+    }
+  }
+}

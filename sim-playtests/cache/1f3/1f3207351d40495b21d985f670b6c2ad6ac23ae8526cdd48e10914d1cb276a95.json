@@ -1,0 +1,160 @@
+{
+  "contentSha256": "fc73893217b4cce056c454327bc9c14db81142f286231d3da0cfb66b1441f76f",
+  "entryFormat": 2,
+  "entryId": "524c043e0236026d32596ca27e86712bc790e38ec598898cc0c0d88605767f8d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "e8514ef4c45c5ee1b25f9f57d88b378c131dc817315b27a59fa39d7b009b15d1"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00106105,
+    "latencyMs": 4299,
+    "recordedAt": "2026-12-14T07:25:57.434Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3761,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3764,
+      "outputTokens": 174,
+      "reasoningTokens": 121
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a small white and yellow food associated with movies.\",\"lines\":[\"?g A14\",\"+ H10\",\"+ White\",\"+ Yellow\",\"!r A6\"]}",
+          "reasoning": {
+            "$llmemo.text": "1df909eaa44c1f09f46f3bf5c827a668ce97082a12790f3971b3dc4b42d83c2b"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "1df909eaa44c1f09f46f3bf5c827a668ce97082a12790f3971b3dc4b42d83c2b"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "07535b743618f3d17ecace0a6db5cf8bf576b8f2cd936de978a43110d85ccfb7"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_093b7384eb4bd585016b1f9a01c93487d19510e159d3607213",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233153,
+    "id": "gen-1797233153-qhJFotPZEL8YjyIVzY7n",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 174,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 121
+      },
+      "cost": 0.00106105,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00087,
+        "upstream_inference_cost": 0.00106105,
+        "upstream_inference_prompt_cost": 0.00019105
+      },
+      "is_byok": false,
+      "prompt_tokens": 3764,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3761,
+        "video_tokens": 0
+      },
+      "total_tokens": 3938
+    }
+  }
+}

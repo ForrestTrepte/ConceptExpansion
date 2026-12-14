@@ -1,0 +1,186 @@
+{
+  "contentSha256": "e85097b29365cf5b4eee70184114ccc4c40597482d458c2ecf8aa931567fc382",
+  "entryFormat": 2,
+  "entryId": "d11b8e366605f334599e44ee9afab419b447b9d132756efd615e56b6f9b54eda",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "d73eb67cbec50aad2cec08cf6d28c2cbdb32890430f481bd7745fc437a22e717"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00505425,
+    "latencyMs": 12813,
+    "recordedAt": "2026-12-14T07:29:14.108Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 1003,
+      "inputTokens": 4756,
+      "outputTokens": 722,
+      "reasoningTokens": 641
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Remove the misleading inside-information group and clarify the beanstalk association with a fictional story about a boy and a tall plant.\",\"lines\":[\"-b all\",\"-k all\",\"!k A5\",\"+ B2\",\"+ C1\",\"+ D2\",\"+ B4\",\"+ G10\"]}",
+          "reasoning": {
+            "$llmemo.text": "3c0a54412f2fe3305da3187fd888a78a146415aea9c26eb4a27da8b60914c4b8"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "3c0a54412f2fe3305da3187fd888a78a146415aea9c26eb4a27da8b60914c4b8"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "481807779439b2c6fa9b073d9a922ac49dada3c4dacacba18981c4024426c91c"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0916661b22c37d8d016b1f9abdf88887d19415054c3abb77ec",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "format": "openai-responses-v1",
+              "index": 2,
+              "summary": {
+                "$llmemo.text": "9e7a65f02421fed500447bfb1b23a40f03a9e60b1f8aeb13436ba754d680d152"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "e1cd55e6e951e9f09d2c31f8b99f065f3ca616f679d2b07411e45b4237ad3400"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0916661b22c37d8d016b1f9ac8845887d1ae94fd22bbda0d2b",
+              "index": 3,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233341,
+    "id": "gen-1797233341-RMdqZaFNR119De9U6FB4",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 722,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 641
+      },
+      "cost": 0.00505425,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00361,
+        "upstream_inference_cost": 0.00505425,
+        "upstream_inference_prompt_cost": 0.00144425
+      },
+      "is_byok": false,
+      "prompt_tokens": 4756,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 1003,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 5478
+    }
+  }
+}

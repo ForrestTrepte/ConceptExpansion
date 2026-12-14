@@ -1,0 +1,150 @@
+{
+  "contentSha256": "c83642f1736ca6e46a0b284109a70808950c1f99e12643138840b450d7689e9b",
+  "entryFormat": 2,
+  "entryId": "35a5d68668a8224fb74a988dc111bfd9f495ce7912b868125cd8877bbbe8ec67",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "e941f2800b4a28d6f4d4e1c9c611e46a0db80043ef652b36bdba7720a614c1af"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0016721,
+    "latencyMs": 5132,
+    "recordedAt": "2026-12-14T07:18:12.836Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3732,
+      "cacheWriteTokens": 30,
+      "inputTokens": 3765,
+      "outputTokens": 289,
+      "reasoningTokens": 234
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Suggest a mechanical object in a building associated with feet and going up.\",\"lines\":[\"?g A1\",\"+ D7\",\"+ D12\",\"+ G12\",\"+ B9\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "83e2a0fc845df61e8cd2bf14581624bf40a65ed241b11bf08fd3c7f7745aa8df"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0e2e4fed0216719c016b1f9830507087d1876d305466d89eb7",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232687,
+    "id": "gen-1797232687-aXyZYB6mNE3pO6MQDG1k",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 289,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 234
+      },
+      "cost": 0.0016721,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001445,
+        "upstream_inference_cost": 0.0016721,
+        "upstream_inference_prompt_cost": 0.0002271
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 30,
+        "cached_tokens": 3732,
+        "video_tokens": 0
+      },
+      "total_tokens": 4054
+    }
+  }
+}

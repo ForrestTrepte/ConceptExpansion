@@ -1,0 +1,159 @@
+{
+  "contentSha256": "b745004616f28ae73b2844495aff18d3f8f35f7723e5a95869c1c181966d9a1c",
+  "entryFormat": 2,
+  "entryId": "cde7ddab9e647382b3da769a3f4bfe0ed90fc81a33f2f9d42eaaf7c7f0b4699d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "229bdce4b75409cb9acf79f46f339404b0327124354d02f656957ef04bb8e256"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.002338,
+    "latencyMs": 7909,
+    "recordedAt": "2026-12-14T07:14:42.963Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 134,
+      "inputTokens": 3887,
+      "outputTokens": 396,
+      "reasoningTokens": 328
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"yes\",\"yes_to\":\"Crossfire\",\"action\":\"clue\",\"plan\":\"Crossfire combines fire and crossing, but remove the cross marker to steer toward a constructed crossing over water.\",\"lines\":[\"+r H14\",\"-y G2\",\"+ B12\",\"+ G12\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "9f3505805d9632f618a7365fbe4362ca86a7ceebe75c478608e87f4278113873"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_07681e1fdd7e2e16016b1f975beb1887d18d953cf71d9d2a63",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232475,
+    "id": "gen-1797232475-ZkGjsdAbhM7yMjFurS84",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 396,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 328
+      },
+      "cost": 0.002338,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00198,
+        "upstream_inference_cost": 0.002338,
+        "upstream_inference_prompt_cost": 0.000358
+      },
+      "is_byok": false,
+      "prompt_tokens": 3887,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 134,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4283
+    }
+  }
+}

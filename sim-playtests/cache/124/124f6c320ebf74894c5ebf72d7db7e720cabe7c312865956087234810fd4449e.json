@@ -1,0 +1,160 @@
+{
+  "contentSha256": "e53799dbe19a0255def6345979dbcefff5d410f0d280dc9de5ed8d2c769de45a",
+  "entryFormat": 2,
+  "entryId": "03cee40c10d37f83fd30bcbfdbbe223f255d9971fd81fa49e687674c183eba57",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "e941f2800b4a28d6f4d4e1c9c611e46a0db80043ef652b36bdba7720a614c1af"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0017761,
+    "latencyMs": 6254,
+    "recordedAt": "2026-12-14T07:18:17.386Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3762,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3765,
+      "outputTokens": 317,
+      "reasoningTokens": 254
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":4,\"action\":\"clue\",\"plan\":\"Clue a mechanical object that moves diagonally up and down. If they guess elevator, steer toward stairs.\",\"lines\":[\"?g A1\",\"+ D7\",\"+ G12\",\"+ H12\",\"+ G1\"]}",
+          "reasoning": {
+            "$llmemo.text": "5fe17998128836896fa8f907bd31c67e2312a867208a76554cd5d9b7eee6e8d2"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "5fe17998128836896fa8f907bd31c67e2312a867208a76554cd5d9b7eee6e8d2"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "a8e400ac3654f9403a28173a98c2957ededcf9cbd03dd09cbac5efdd499a123b"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_08849d0ec8c00b40016b1f9833bb4c87d1851ee846a6ff1ec6",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232691,
+    "id": "gen-1797232691-sp350VoSxRXcoU09oI4L",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 317,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 254
+      },
+      "cost": 0.0017761,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001585,
+        "upstream_inference_cost": 0.0017761,
+        "upstream_inference_prompt_cost": 0.0001911
+      },
+      "is_byok": false,
+      "prompt_tokens": 3765,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3762,
+        "video_tokens": 0
+      },
+      "total_tokens": 4082
+    }
+  }
+}

@@ -11,7 +11,8 @@
       "model": "claude-haiku-5-5",
       "effort": "low",
       "backend": "claude-cli",
-      "max_tokens": null
+      "max_tokens": null,
+      "timeout_s": null
     },
     "clue_giver": null,
     "trials": 1,
@@ -21,7 +22,10 @@
     "reference": "tables",
     "extra_rounds": 2,
     "concurrency": 15,
-    "spend_limit_usd": 1.0
+    "spend_limit_usd": 1.0,
+    "prompt_set": "",
+    "skip": true,
+    "private": false
   },
   "games": [
     {
@@ -59,6 +63,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000374
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000374,
         "latency_s": 3.3,
@@ -141,6 +151,16 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 3,
+            "cost_usd": 0.002577
+          },
+          "judge": {
+            "calls": 2,
+            "cost_usd": 0.009001
+          }
+        },
         "calls": 5,
         "cost_usd": 0.011578,
         "latency_s": 17.9,
@@ -187,6 +207,12 @@
       "invalid": [],
       "error": "",
       "usage": {
+        "by_role": {
+          "guesser": {
+            "calls": 1,
+            "cost_usd": 0.000676
+          }
+        },
         "calls": 1,
         "cost_usd": 0.000676,
         "latency_s": 4.2,

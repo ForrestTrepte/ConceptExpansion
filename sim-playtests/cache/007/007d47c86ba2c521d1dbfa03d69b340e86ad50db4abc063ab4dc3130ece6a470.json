@@ -1,0 +1,168 @@
+{
+  "contentSha256": "ad9369f1b320ab53f08f237dfec5bb5270f72356136911f352f4197c4f003b0a",
+  "entryFormat": 2,
+  "entryId": "c218e5c67ea1a05f3b880703a6c9403fabea9a0e7f0c835c2103e062eceeb400",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "113d23bfaa2d969b7a86e0b387d8a90966403df6fa749661cbaf7a061dc278b4"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00574675,
+    "latencyMs": 14338,
+    "recordedAt": "2026-12-14T07:16:22.800Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 765,
+      "inputTokens": 4518,
+      "outputTokens": 920,
+      "reasoningTokens": 848
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Make the crossing a road over water between two pieces of land, while removing the misleading injury cues.\",\"lines\":[\"-!y\",\"!y A12\",\"-r C12\",\"- D10\",\"+y F4 x2\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "752083557b1a01d4524938da1a0cda435b2af8ca40af2dc2a25bf872dfe8ecba"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_056b53f4e5643a7f016b1f97b91b0487d19ba4b26bdd45a5f3",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "data": {
+                "$llmemo.text": "cfe2812a54de7777205017beaafd923f4703f0b262531536225206a619909973"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_056b53f4e5643a7f016b1f97c0f6cc87d1a732bf2f65123163",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232568,
+    "id": "gen-1797232568-eAHcbGIZ0Tp4dHn04Wf3",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 920,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 848
+      },
+      "cost": 0.00574675,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.0046,
+        "upstream_inference_cost": 0.00574675,
+        "upstream_inference_prompt_cost": 0.00114675
+      },
+      "is_byok": false,
+      "prompt_tokens": 4518,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 765,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 5438
+    }
+  }
+}

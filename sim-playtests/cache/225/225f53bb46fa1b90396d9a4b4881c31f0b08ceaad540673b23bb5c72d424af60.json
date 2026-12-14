@@ -1,0 +1,159 @@
+{
+  "contentSha256": "682afb490f0774a7a744131c53086a5b64318e41e199329949902b7c1a3dbc35",
+  "entryFormat": 2,
+  "entryId": "865e24fde97c6eae24c844273fad62581b04967ecf6298976ba545ccaf09edf7",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "1365c79744815b37d15b1dc4afb24d01d3da318678efc829d8aaf1e9bfead1c2"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-1"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0021505,
+    "latencyMs": 7070,
+    "recordedAt": "2026-12-14T07:12:13.157Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 136,
+      "inputTokens": 3889,
+      "outputTokens": 358,
+      "reasoningTokens": 298
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"yes\",\"yes_to\":\"Burnout\",\"action\":\"clue\",\"plan\":\"Burnout contains the first word. Strengthen the bridge clue with construction and an arch.\",\"lines\":[\"+y B12\",\"+ H1\",\"+ G11\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "9c0d9bea6047655f29d7008737bc61a48fd171a14db40764a5680e91b450d224"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0cf56609d8adbdcc016b1f96c6b24087d18a3b32e90070afa4",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232326,
+    "id": "gen-1797232326-NjZRrtBSdaejEHosHvjo",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 358,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 298
+      },
+      "cost": 0.0021505,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00179,
+        "upstream_inference_cost": 0.0021505,
+        "upstream_inference_prompt_cost": 0.0003605
+      },
+      "is_byok": false,
+      "prompt_tokens": 3889,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 136,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4247
+    }
+  }
+}

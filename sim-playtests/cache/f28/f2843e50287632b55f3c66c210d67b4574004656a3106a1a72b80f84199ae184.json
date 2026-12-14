@@ -1,0 +1,169 @@
+{
+  "contentSha256": "c83eb6ae79ed6e2a14bb332aa2f4551365aecb71fa5640657b4dc0fd8fdb76cb",
+  "entryFormat": 2,
+  "entryId": "16d5e9d249a48722092e55145826a64e406918434c29732a0d14845a98885f4f",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "547540154116edd7b69fbd6f2c9af8082c8580c67417337a81a418a04aeab662"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.002568,
+    "latencyMs": 7592,
+    "recordedAt": "2026-12-14T07:30:27.550Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 350,
+      "inputTokens": 4103,
+      "outputTokens": 388,
+      "reasoningTokens": 316
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"yes\",\"yes_to\":\"Tortilla soup\",\"action\":\"clue\",\"plan\":\"Tortilla soup is a related Mexican dish. Remove the liquid clue and emphasize the flat, round tortilla.\",\"lines\":[\"-b all\",\"!b A14\",\"+ H4\",\"+ H6\",\"+ Yellow\"]}",
+          "reasoning": {
+            "$llmemo.text": "e4cea5177d8063504e8fd321b707e05e1ff4ea11f2d82175fe9b58930f60db89"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "e4cea5177d8063504e8fd321b707e05e1ff4ea11f2d82175fe9b58930f60db89"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "9941224f62fb4c428bcf9d712b1e5f62508badbc9dc338b78f9380455043c11c"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0378fb3928634e00016b1f9b0c9f1c87d1a074131951b93fe2",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233419,
+    "id": "gen-1797233419-QhqOL9b94k8F9XISCE8z",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 388,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 316
+      },
+      "cost": 0.002568,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00194,
+        "upstream_inference_cost": 0.002568,
+        "upstream_inference_prompt_cost": 0.000628
+      },
+      "is_byok": false,
+      "prompt_tokens": 4103,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 350,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4491
+    }
+  }
+}

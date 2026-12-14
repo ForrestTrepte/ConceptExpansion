@@ -102,5 +102,12 @@ def test_ineg_effort_per_round_and_target(tmp_path: Path) -> None:
     # The game's median guesses is (5 + 1) / 2 = 3.
     assert targets["Food truck"].guess_ratios == [5 / 3]
     assert targets["Bee"].row()["guess_ratio"] == "0.33"
+    bee = outcomes.round_effort(games[1])
+    # Markers and markers + guesses, each against the game's median.
+    med_c = max((truck.clues + bee.clues) / 2, 1)
+    med_e = max((truck.clues + truck.guesses + bee.clues + bee.guesses) / 2, 1)
+    assert targets["Food truck"].clue_ratios == [truck.clues / med_c]
+    assert targets["Food truck"].effort_ratios == [(truck.clues + truck.guesses) / med_e]
+    assert set(targets["Bee"].row()) >= {"clue_ratio", "effort_ratio"}
     outcomes.write_ineg_effort(targets, tmp_path / "out")
     assert "| Red | 1 | 1 |" in (tmp_path / "out" / "effort.md").read_text()

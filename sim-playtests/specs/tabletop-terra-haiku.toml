@@ -1,0 +1,38 @@
+# Tabletop check (owner, 2026-12-14): Terra + Haiku, the setup chosen on IneG, on the
+# 43 prompts with tabletop games, 3 trials, the same settings as the private
+# sample-terra-haiku spec. The run's Markdown compares the simulated measures with the
+# group's results and the live rubric's points on `played` (`against_tabletop`).
+# Official test: markers combined with points, no worse than points alone against the
+# outcome. OpenRouter calls spend the owner's OpenRouter credit; the judge stays on Claude.
+mode = "model-clues"
+prompts = [
+    "Albert Einstein", "Back to the Future", "Batman", "Bicycle", "Bite the bullet",
+    "Burn bridges", "Couch potato", "Dentist", "Drone", "Déjà vu", "Elvis Presley",
+    "Emoji", "Escalator", "Going viral", "Hot air balloon", "Ice cream", "Igloo",
+    "Kangaroo", "Lego", "Light bulb", "Lighthouse", "Midlife crisis", "Mount Rushmore",
+    "Needle in a haystack", "Neil Armstrong", "Octopus", "Once in a blue moon",
+    "Pet peeve", "Piece of cake", "Popcorn", "Rain check", "Robot", "Snail",
+    "Spill the beans", "Star Wars", "Statue of Liberty", "Taco", "Tent", "The Matrix",
+    "Time flies", "Tornado", "Vending machine", "When pigs fly",
+]
+trials = 3
+reference = "list"
+skip = false
+notation_reminder = true
+lenient = true
+against_tabletop = true
+max_rounds = 8
+max_guesses = 3
+concurrency = 4
+spend_limit_usd = 3.0
+
+[clue_giver]
+model = "openai/gpt-6.1-terra"
+effort = "high"
+backend = "openrouter"
+timeout_s = 300  # reasoning clue-givers can take minutes
+max_tokens = 16000  # OpenRouter reserves credit for max_tokens
+
+[guesser]
+model = "claude-haiku-5-5"
+effort = "low"

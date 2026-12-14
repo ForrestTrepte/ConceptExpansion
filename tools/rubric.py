@@ -9,7 +9,8 @@
 
 Sets: `played` (prompts with human guessers in playtests/), `pilot` (5 of them),
 `ineg-trial` (20 IneG/concept targets, the first of `ineg-sample`), `ineg-sample`
-(about 100 targets, a third per band), `ineg` (all of them),
+(about 100 targets, a third per band), `ineg-confirm` (the next 100 in the same order,
+fresh targets for confirming a finding), `ineg` (all of them),
 and `pool` (every prompt in data/prompts.csv that isn't rejected).
 
 Phases: `screen` (Sonnet, low effort, 1 sample: gates, D1, D2 ratings, D3) and `rank`
@@ -67,7 +68,7 @@ INEG_CACHE_DIR = PRIVATE / "cache"
 MAX_ATTEMPTS = 3
 MAX_LENGTH = 24  # G4
 MAX_GUESS = 40  # first_guess: one guess, not a sentence
-SETS = ("played", "pilot", "ineg-trial", "ineg-sample", "ineg", "pool")
+SETS = ("played", "pilot", "ineg-trial", "ineg-sample", "ineg-confirm", "ineg", "pool")
 # The pilot: played prompts of different kinds and results that the rubric doesn't name.
 PILOT = ("Lego", "Drone", "Hospital", "Sloth", "Rat race")
 INEG_SAMPLE_PER_BAND = {"Blue": 33, "Red": 33, "Black": 34}
@@ -410,15 +411,20 @@ def is_ineg(set_name: str) -> bool:
     return set_name.startswith("ineg")
 
 
-def ineg_sample(targets: dict[str, Any], per_band: dict[str, int] = INEG_SAMPLE_PER_BAND) -> list[str]:
+def ineg_sample(targets: dict[str, Any], per_band: dict[str, int] = INEG_SAMPLE_PER_BAND,
+                skip: dict[str, int] | None = None) -> list[str]:
     """A fixed sample, a third per band, from targets played at least twice (their
     effort averages over more rounds), in an order set by a hash of the prompt. A
-    smaller `per_band` gives a subset of a larger one."""
+    smaller `per_band` gives a subset of a larger one; `skip` starts each band after
+    that many, so `ineg-confirm` (skipping `ineg-sample`) shares no target with it."""
     out = []
     for band, n in per_band.items():
         pool = [p for p, t in targets.items() if t.band == band and len(t.rounds) >= 2]
         pool.sort(key=lambda p: hashlib.sha256(p.encode()).hexdigest())
-        out += sorted(pool[:n])
+        start = (skip or {}).get(band, 0)
+        if start + n > len(pool):
+            raise ValueError(f"only {len(pool)} {band} targets played twice; need {start + n}")
+        out += sorted(pool[start:start + n])
     return out
 
 
@@ -433,12 +439,14 @@ def set_prompts(set_name: str) -> list[str]:
         if missing:
             raise ValueError(f"pilot prompts not played: {missing}")
         return list(PILOT)
-    if set_name in ("ineg", "ineg-sample", "ineg-trial"):
+    if set_name in ("ineg", "ineg-sample", "ineg-trial", "ineg-confirm"):
         from outcomes import load_ineg
 
         targets = load_ineg()
         if set_name == "ineg":
             return sorted(targets)
+        if set_name == "ineg-confirm":
+            return ineg_sample(targets, INEG_SAMPLE_PER_BAND, skip=INEG_SAMPLE_PER_BAND)
         return ineg_sample(targets, INEG_TRIAL_PER_BAND if set_name == "ineg-trial" else INEG_SAMPLE_PER_BAND)
     if set_name == "pool":
         with PROMPTS_CSV.open(newline="", encoding="utf-8") as f:

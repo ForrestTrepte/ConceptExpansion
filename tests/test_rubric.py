@@ -216,12 +216,17 @@ def test_ineg_sample_is_a_fixed_third_per_band_of_repeat_targets() -> None:
         def __init__(self, band: str, n: int) -> None:
             self.band, self.rounds = band, [None] * n
 
-    targets: dict[str, Any] = {f"{b}{i}": T(b, 1 + i % 2) for b in ("Blue", "Red", "Black") for i in range(100)}
+    targets: dict[str, Any] = {f"{b}{i}": T(b, 1 + i % 2) for b in ("Blue", "Red", "Black") for i in range(150)}
     sample = rubric.ineg_sample(targets)
     assert len(sample) == 100 and sample == rubric.ineg_sample(dict(reversed(targets.items())))
     assert all(len(targets[p].rounds) >= 2 for p in sample)
     trial = rubric.ineg_sample(targets, rubric.INEG_TRIAL_PER_BAND)
     assert len(trial) == 20 and set(trial) <= set(sample)
+    # 75 repeat targets per band: the confirmation set is the next 33/33/34, none shared.
+    confirm = rubric.ineg_sample(targets, skip=rubric.INEG_SAMPLE_PER_BAND)
+    assert len(confirm) == 100 and not set(confirm) & set(sample)
+    with pytest.raises(ValueError, match="only 75 Blue"):
+        rubric.ineg_sample(targets, skip={"Blue": 50, "Red": 0, "Black": 0})
 
 
 # Evaluation ---------------------------------------------------------------------------

@@ -1,0 +1,150 @@
+{
+  "contentSha256": "1f093ce74e53f0b2762427239c8af8f71aceb91b2d9d2fe232e04365d204d077",
+  "entryFormat": 2,
+  "entryId": "157c2e6259fe632260f916fe9949d26aaf6438b2749d7b63178b7b527a78f6f4",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "583f891fbe5882b9301cf09f9460317df063dfedb2c7fc927bddd03204be0e04"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00586925,
+    "latencyMs": 4712,
+    "recordedAt": "2026-12-14T07:11:22.584Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 3761,
+      "inputTokens": 3764,
+      "outputTokens": 233,
+      "reasoningTokens": 175
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue a historical male scientist with white hair; use time and relativity if needed.\",\"lines\":[\"?g A2\",\"+ C10\",\"+ D2\",\"+ H3\",\"+ White\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "f4e866fe495156ca716ae30600869ae3fa522964cc726cc2a1aba49be8d862f0"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_020bdb10e5907f4a016b1f9696a71087d184d7b85f23a1cd1d",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232277,
+    "id": "gen-1797232277-szfn6dqc1d7txWY4BOaX",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 233,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 175
+      },
+      "cost": 0.00586925,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001165,
+        "upstream_inference_cost": 0.00586925,
+        "upstream_inference_prompt_cost": 0.00470425
+      },
+      "is_byok": false,
+      "prompt_tokens": 3764,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 3761,
+        "cached_tokens": 0,
+        "video_tokens": 0
+      },
+      "total_tokens": 3997
+    }
+  }
+}

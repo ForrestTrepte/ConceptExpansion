@@ -1,0 +1,160 @@
+{
+  "contentSha256": "4dd337fde9d2d995475c6898653e86bb0fd2572fdb38ead7cd48de0ea807a4ac",
+  "entryFormat": 2,
+  "entryId": "208464e9c148e5b5279f61b38800a6dfc2217bbd63818dc47f51d86bcc2df8f4",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "bb0a3daacf0068a84e6cc520fddcabcbe35f3ff742fd56240592581abfbe5753"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue"
+                  ],
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "integer"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "confidence",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.001726,
+    "latencyMs": 7336,
+    "recordedAt": "2026-12-14T07:29:29.861Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3760,
+      "cacheWriteTokens": 0,
+      "inputTokens": 3763,
+      "outputTokens": 307,
+      "reasoningTokens": 249
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"confidence\":5,\"action\":\"clue\",\"plan\":\"Clue the curved yellow shell and green vegetable filling; add other fillings if needed.\",\"lines\":[\"?g A14\",\"+ H1\",\"+ Yellow\",\"!r B4\",\"+ Green\"]}",
+          "reasoning": {
+            "$llmemo.text": "b0d6875762e83f0b3bcf42ac4a46f3726152e5089020c7a74da4a997da58e12d"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "b0d6875762e83f0b3bcf42ac4a46f3726152e5089020c7a74da4a997da58e12d"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "d58953736e0553efa5ef1fb95dee9a8581a7aebc02feeb2c98ababd378538ed4"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0cfebe2f45a3c56e016b1f9ad34a0c87d1af76655b945b72cc",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233362,
+    "id": "gen-1797233362-oRwaa0XoyI07uu5kvyAN",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 307,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 249
+      },
+      "cost": 0.001726,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001535,
+        "upstream_inference_cost": 0.001726,
+        "upstream_inference_prompt_cost": 0.000191
+      },
+      "is_byok": false,
+      "prompt_tokens": 3763,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 3760,
+        "video_tokens": 0
+      },
+      "total_tokens": 4070
+    }
+  }
+}

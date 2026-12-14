@@ -1,0 +1,176 @@
+{
+  "contentSha256": "b1db4e8ea9ddf0c6ecd6339a7cd2684676c905fa847d83c95c2c1e9838e541c4",
+  "entryFormat": 2,
+  "entryId": "af7687aeaffa387e754cd8c80aacc86a0c3ac78ed83a69156075aaa4312b9ea9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "876e22e8531d7448c1291b1794d1efa0c777869497943575560c4fd9ff36704c"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-2"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00452925,
+    "latencyMs": 12003,
+    "recordedAt": "2026-12-14T07:14:31.789Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 887,
+      "inputTokens": 4640,
+      "outputTokens": 646,
+      "reasoningTokens": 581
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"yes\",\"yes_to\":\"Bite your lip\",\"action\":\"clue\",\"plan\":\"Steer from biting a body part toward biting the projectile; suggest enduring something unpleasant.\",\"lines\":[\"-b all\",\"!k D5\",\"+ C4\",\"+ D8\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "d5350762baf877ababb1319168c07064319175c0037b84ceff46e188f34cdcec"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0de607e2df84e17b016b1f974c72f487d19efaaee1e2c72006",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "format": "openai-responses-v1",
+              "index": 1,
+              "summary": {
+                "$llmemo.text": "b58e879538afeced5527c082f9bb04ae6c9e44b73bfb3040f7fa0709b6d56734"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "8329c556bfad9715bae8abf0595d56d2a679f79c5ed7cb51d70c8f1a889fc808"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0de607e2df84e17b016b1f9755c7f087d1b198f5f703642487",
+              "index": 2,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232459,
+    "id": "gen-1797232459-I7EjlYivB6ZK5p1jNNPG",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 646,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 581
+      },
+      "cost": 0.00452925,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00323,
+        "upstream_inference_cost": 0.00452925,
+        "upstream_inference_prompt_cost": 0.00129925
+      },
+      "is_byok": false,
+      "prompt_tokens": 4640,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 887,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 5286
+    }
+  }
+}

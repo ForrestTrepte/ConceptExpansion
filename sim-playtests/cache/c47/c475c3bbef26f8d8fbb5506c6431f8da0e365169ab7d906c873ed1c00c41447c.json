@@ -1,0 +1,159 @@
+{
+  "contentSha256": "ac110b2a70832b4326c778ee7f067b7de39d41c04df497f0753291fa684fc7f5",
+  "entryFormat": 2,
+  "entryId": "5efe075d434a41c8cb47e7305e7a4e3b4e835ce931fd5321a548665a544819cb",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "150e716353ecabac9e88e4aa9fe979ff77e81f2f1475f7e3a87cc7d6570ec2ca"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0019605,
+    "latencyMs": 5830,
+    "recordedAt": "2026-12-14T07:20:19.409Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 124,
+      "inputTokens": 3877,
+      "outputTokens": 323,
+      "reasoningTokens": 262
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Remove the broken-heart association and suggest a person at the midpoint of aging.\",\"lines\":[\"-r all\",\"!r A2\",\"+ D8\",\"+ F8\",\"+ D1\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "bc927daa21f061e9c9446d1f17236339f63f0183ad3f9ee75319091c209f0b1d"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_09db26937c21d7f7016b1f98ae703887d1940e118ca8a5e8ce",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232813,
+    "id": "gen-1797232813-Ofi1ebSUnU8RkmDCkIOA",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 323,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 262
+      },
+      "cost": 0.0019605,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.001615,
+        "upstream_inference_cost": 0.0019605,
+        "upstream_inference_prompt_cost": 0.0003455
+      },
+      "is_byok": false,
+      "prompt_tokens": 3877,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 124,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4200
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "contentSha256": "21da070c685a751532be0431ea2adba6b119e457feaa972757557a30db673cae",
+  "entryFormat": 2,
+  "entryId": "2fbc3d846e974434591fc8bf26c1ed02607f7f54a14b737a221e3cb99aecaad7",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "982769333ed941121ebcdb6d090567fe838a61b59aaaeea48e290ddd4e000fbb"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.0033455,
+    "latencyMs": 12030,
+    "recordedAt": "2026-12-14T07:16:10.780Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 252,
+      "inputTokens": 4005,
+      "outputTokens": 568,
+      "reasoningTokens": 500
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Replace the person with a fabric household object associated with television, pointing toward a couch alongside the potato clue.\",\"lines\":[\"-!r\",\"!r A1\",\"- C3\",\"+ F6\",\"+ G11\"]}",
+          "reasoning": {
+            "$llmemo.text": "de916577d64993ab3fbeee2794c011e91f143cc19b4645636dae08afd717e88b"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "de916577d64993ab3fbeee2794c011e91f143cc19b4645636dae08afd717e88b"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "9a909819c28a636b26771764805ace20aaafd86d8396eee3cf0507cf66cc725d"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0e023394be446e68016b1f97b0922887d1b7524d0963756daa",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797232558,
+    "id": "gen-1797232558-OD6lWO4ApNMb2X07YCka",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 568,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 500
+      },
+      "cost": 0.0033455,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00284,
+        "upstream_inference_cost": 0.0033455,
+        "upstream_inference_prompt_cost": 0.0005055
+      },
+      "is_byok": false,
+      "prompt_tokens": 4005,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 252,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4573
+    }
+  }
+}

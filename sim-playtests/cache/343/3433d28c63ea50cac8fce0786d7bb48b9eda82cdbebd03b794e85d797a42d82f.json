@@ -1,0 +1,159 @@
+{
+  "contentSha256": "1e8778a1d0ab3b1c60f711ce68fa04d4fbe90e29766e835a1d8e5c7e5013bad5",
+  "entryFormat": 2,
+  "entryId": "3e681362a814fab17353660bb376c4335806b69292634a10e6144c021925465c",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "5659517f6f58c1eba829ab035731a13fba6d6cac817e642861e94d74c6b7e27c"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.002933,
+    "latencyMs": 8149,
+    "recordedAt": "2026-12-14T07:25:06.072Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 590,
+      "inputTokens": 4343,
+      "outputTokens": 401,
+      "reasoningTokens": 337
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"With speech no longer the main concept, revisit noisy eating as an example of a recurring annoyance.\",\"lines\":[\"!b C13\",\"+ A14\",\"+ D14\",\"+ G14\",\"+ F2\"]}",
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "7a2dd646ab60373e13658dbe26973e53f206c143fb940bdbff218a8a0ab7f22b"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_09490cc0e6f35477016b1f99cacc3087d19997ab39ee847d0a",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233097,
+    "id": "gen-1797233097-yIABarVh7wTnL80qnGNr",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 401,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 337
+      },
+      "cost": 0.002933,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.002005,
+        "upstream_inference_cost": 0.002933,
+        "upstream_inference_prompt_cost": 0.000928
+      },
+      "is_byok": false,
+      "prompt_tokens": 4343,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 590,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 4744
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "contentSha256": "57e43a941dfa709ae2b6627826555c76b43e2241aa2acf74f52524aec8239e25",
+  "entryFormat": 2,
+  "entryId": "005125d583899e34889b663e67993bf8449142bacf877332434bf5c2745143dc",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "clue-giver",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 16000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "026067f3b1c23c53aa91af95413a9f9443c1c96791f69d1a6153bd6edeec9ac4"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "ef90e7765c550773f7a63f6fc62a0d567b429589b911db915b3764e0892ae0fa"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.1-terra",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "clue",
+                    "give_up"
+                  ],
+                  "type": "string"
+                },
+                "lines": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "yes",
+                    "no"
+                  ],
+                  "type": "string"
+                },
+                "yes_to": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "verdict",
+                "yes_to",
+                "action",
+                "plan",
+                "lines"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "trial-3"
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "3eb42188-dirty",
+    "costUsd": 0.00452175,
+    "latencyMs": 13206,
+    "recordedAt": "2026-12-14T07:28:23.385Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.1-terra",
+    "tags": {
+      "run": "tabletop-terra-haiku"
+    },
+    "usage": {
+      "cacheReadTokens": 3750,
+      "cacheWriteTokens": 689,
+      "inputTokens": 4442,
+      "outputTokens": 694,
+      "reasoningTokens": 635
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"verdict\":\"no\",\"yes_to\":\"\",\"action\":\"clue\",\"plan\":\"Emphasize rainy weather and add a separate clue for checking or marking something.\",\"lines\":[\"+r Grey\",\"!b H14\",\"+ C14\",\"+ G2\"]}",
+          "reasoning": {
+            "$llmemo.text": "8e18759efc05d385a0e4c9b70d3d22639afd8c2d553b31178152af555048caa4"
+          },
+          "reasoning_details": [
+            {
+              "format": "openai-responses-v1",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "8e18759efc05d385a0e4c9b70d3d22639afd8c2d553b31178152af555048caa4"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "4f11326f4f8d7d23777224eaf1d523eeed3461148d02e41aa7d4684b23d15ba5"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0e6f860c8d3c1552016b1f9a8b01ec87d1b4d2d04a22a99ac7",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "format": "openai-responses-v1",
+              "index": 2,
+              "summary": {
+                "$llmemo.text": "27993bb26acd28ecca77dd0be6fae4fc4a8c613692d8d766b708fd97d4247685"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "911b9cb0e39600bfcbddf08f3401083c4d13754a7216fadfb3a65226e02497c2"
+              },
+              "format": "openai-responses-v1",
+              "id": "rs_0e6f860c8d3c1552016b1f9a93e6c887d186591104b9b9726b",
+              "index": 3,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797233290,
+    "id": "gen-1797233290-xwTcEThAADzma8lP1vhK",
+    "model": "openai/gpt-6.1-terra",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 694,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 635
+      },
+      "cost": 0.00452175,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0.00347,
+        "upstream_inference_cost": 0.00452175,
+        "upstream_inference_prompt_cost": 0.00105175
+      },
+      "is_byok": false,
+      "prompt_tokens": 4442,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 689,
+        "cached_tokens": 3750,
+        "video_tokens": 0
+      },
+      "total_tokens": 5136
+    }
+  }
+}

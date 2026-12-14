@@ -78,7 +78,8 @@ most samples failed.
 
 **Sets.** `played` (prompts with human guessers), `pilot` (5 of them, none named in the
 rubric), `ineg-sample` (33/33/34 IneG targets per band, from those played at least
-twice, in a fixed hash order), `ineg-trial` (its first 7/7/6, so a subset), `ineg` (all 533), and `pool` (every prompt in
+twice, in a fixed hash order), `ineg-trial` (its first 7/7/6, so a subset), `ineg-confirm`
+(the next 33/33/34 in that order, none shared with the sample, for confirming a finding), `ineg` (all 533), and `pool` (every prompt in
 `data/prompts.csv` that isn't rejected). Our runs go to `rubric/runs/` (committed);
 IneG runs, effort tables, and evaluations go to `private/ineg-concept/rubric/`.
 
@@ -243,6 +244,8 @@ the owner licenses it commercially later.
 - Download it into `private/ineg-concept/` (gitignored). Note the dataset commit used.
 - Analyze it to check and calibrate the clueability rubric: test which measures
   predict found / not found, steps, and clue counts, and fit or adjust weights.
+- Send IneG targets to model APIs (Claude, and OpenRouter's providers) to score them
+  or play simulated games on them (owner, 2026-12-13).
 - Commit the rubric and a short summary of the findings in our own words, at the
   level of measures and weights, with no prompts or per-round results.
 
@@ -473,6 +476,39 @@ guesses +0.28 / +0.21 / +0.15, steps +0.34 / +0.26 / +0.22; within Blue +0.41 / 
 −0.40): the rules made the model score harder across the board rather than pick out
 which prompts are hard. Not kept. Lessons stated as rules don't carry what (a)'s named
 examples did.
+
+**2026-12-13, simulation screen on `ineg-trial` (20 targets).** Model clue-givers
+against model guessers, 16 pairings, 1 trial
+([results](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)). Markers +
+guesses against people's markers + guesses ratio: ρ +0.10 to +0.47, every pairing
+positive; points alone about 0.00 on these targets. Too few targets to rank setups; the
+96-target run is the real test. Nothing in the rubric changed.
+
+**2026-12-13, simulation trial agreement on `ineg-trial`.** Six of the screen's
+pairings, 3 trials each, with the notation reminder and lenient parsing
+([results](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)). ρ of the
+3-trial means +0.25 to +0.38, below each pairing's screen ρ; single trials swing by up
+to 0.33. Trials agree with each other at about +0.6, twice their ρ with people, so
+averaging trials helps, but simulated effort tracks people's only moderately. Nothing
+in the rubric changed.
+
+**2026-12-14, simulation 96-target run on `ineg-sample`.** Two setups, 3 trials
+([results](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)). Terra
+clue-giver with the Haiku guesser: markers + guesses ρ +0.41 against people's markers +
+guesses ratio, where (c) points have +0.31; combined with points it gains +0.11 [+0.01,
++0.21]. DeepSeek V4 Flash with Haiku: +0.30, gain +0.04 (interval spans zero). The best
+of many measure pairs, so a confirmation run on fresh targets comes next. Nothing in
+the rubric changed.
+
+**2026-12-14, simulation confirmation on `ineg-confirm` (100 fresh targets) and our 43
+tabletop prompts: fails.** The official test, markers with Terra + Haiku combined with
+(c) points
+([results](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)): on IneG,
+markers ρ +0.23 against points' +0.36, and combining them changes ρ by −0.03 [−0.14,
++0.07]; on tabletop, +0.00 [−0.13, +0.13]. No simulated measure adds to points on the
+fresh targets. Simulation isn't used to score prompts; the points alone stay. On these
+fresh targets (c) points reach +0.36 against people's markers + guesses ratio, +0.34
+against the guess ratio, and +0.29 against the step ratio.
 
 ## Backlog
 
