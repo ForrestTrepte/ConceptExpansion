@@ -5,6 +5,7 @@
     uv run python tools/rubric.py score played --phase rank   # score a set (replays from the cache)
     uv run python tools/rubric.py all                         # replay every run, rewrite outcomes
     uv run python tools/rubric.py eval played                 # check the scores against play
+    uv run python tools/rubric.py formulas 35a52d0            # other points formulas, level cuts
     uv run python tools/rubric.py outcomes                    # write the outcome tables
 
 Sets: `played` (prompts with human guessers in playtests/), `pilot` (5 of them),
@@ -323,12 +324,17 @@ def parse_reply(reply: object, phase: str) -> dict[str, Any]:
     return out
 
 
-def level_of(points: int, *, too_easy: bool, too_hard: bool) -> str:
+CUTS = (2, 4)  # the fewest points for medium and for hard
+TOO_HARD_POINTS = 6
+
+
+def level_of(points: float, *, too_easy: bool, too_hard: bool,
+             cuts: tuple[int, int] = CUTS) -> str:
     if too_easy:
         return "too easy"
-    if too_hard or points >= 6:
+    if too_hard or points >= TOO_HARD_POINTS:
         return "too hard"
-    return "hard" if points >= 4 else "medium" if points >= 2 else "easy"
+    return "hard" if points >= cuts[1] else "medium" if points >= cuts[0] else "easy"
 
 
 def compute(score: dict[str, Any], prompt: str) -> dict[str, Any]:
@@ -735,6 +741,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     p = sub.add_parser("compare", help="compare rubric versions on the same prompts")
     p.add_argument("revs", nargs="+", help="docs revisions, oldest first; the first is the baseline")
     p.add_argument("--samples", type=int, help="use only each run's first N samples")
+    p = sub.add_parser("formulas", help="compare points formulas and level cuts on stored replies (no calls)")
+    p.add_argument("rev", help="the docs revision of the runs")
     p = sub.add_parser("eval", help="check a set's scores against play")
     p.add_argument("set", choices=SETS)
     p.add_argument("--rev", help="the docs revision of the runs (default: the latest run)")
@@ -749,6 +757,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from rubric_compare import cmd_compare
 
         return cmd_compare(args.revs, args.samples)
+    if args.cmd == "formulas":
+        from rubric_formulas import cmd_formulas
+
+        return cmd_formulas(args.rev)
     if args.cmd == "all":
         return cmd_all()
     if args.cmd == "eval":
