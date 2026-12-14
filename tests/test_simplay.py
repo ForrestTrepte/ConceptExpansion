@@ -464,3 +464,54 @@ def test_usage_probe_reads_before_the_first_backend_call_and_at_the_end() -> Non
     probe.before_record(None)
     probe.end()
     assert calls == ["simplay x start", "simplay x end"]
+
+
+def test_notation_reminder() -> None:
+    plain = simplay.clue_giver_request(spec(), "Pizza", [])
+    reminded = simplay.clue_giver_request(spec(notation_reminder=True), "Pizza", [])
+    assert "Lines hold notation only" not in plain["system"][-1]  # recorded runs unchanged
+    text = reminded["system"][-1]
+    assert simplay.NOTATION_REMINDER in text
+    assert text.index("Never use words to hint.") < text.index("Lines hold notation only")
+    # with skipping off too
+    both = simplay.clue_giver_text(skip=False, reminder=True)
+    assert "Lines hold notation only" in both and "Skip if" not in both
+
+
+def test_lenient_lines() -> None:
+    board = Board()
+    board.apply_all(["?g A14", "!k B5", "+ C3"])
+    lines, warnings = simplay.lenient_lines(
+        ["No", "Yes: Lego", "-!k all", "-?g A14", "-!k C3", "+r D4", "notes"], board)
+    assert lines == ["-k all", "-?g", "-!k C3", "+r D4", "notes"]  # wrong pawn code kept
+    assert len(warnings) == 4
+    assert "verdict as a line" in warnings[0] and "code on a pawn removal" in warnings[3]
+
+
+def test_lenient_game_counts_warnings_instead_of_retrying() -> None:
+    def script() -> Script:
+        return Script(
+            clue_giver=[first(["?g A14"]), nxt("no", ["No", "-!g all", "?g B5"])],
+            guesser=[["Lego", "Drone"], guess("Pizza")],
+            judge=[judged(False, False)],
+        )
+
+    strict = run_full(script())  # the bare list is rejected; the retry gets "Pizza"
+    assert len(strict.invalid) == 1 and not strict.warnings and strict.solved_at == 1
+    lenient = run_full(script(), lenient=True)
+    assert lenient.outcome == "solved" and lenient.solved_at == 2
+    assert not lenient.invalid
+    assert [w["role"] for w in lenient.warnings] == ["guesser", "clue-giver", "clue-giver"]
+
+
+def test_new_settings_left_out_of_old_runs(tmp_path: Path) -> None:
+    body = ('mode = "model-clues"\nprompts = ["Pizza"]\nspend_limit_usd = 1.0\n'
+            '[clue_giver]\nmodel = "claude-opus-5-5"\n[guesser]\nmodel = "claude-haiku-5-5"\n')
+    (tmp_path / "old.toml").write_text(body)
+    (tmp_path / "new.toml").write_text("lenient = true\nnotation_reminder = true\n" + body)
+    old, new = simplay.load_spec("old", tmp_path), simplay.load_spec("new", tmp_path)
+    assert not old.lenient and not old.notation_reminder
+    assert new.lenient and new.notation_reminder
+    old_d = {k: v for k, v in asdict(old).items()
+             if not (k in ("notation_reminder", "lenient") and v is False)}
+    assert "lenient" not in old_d and "notation_reminder" not in old_d

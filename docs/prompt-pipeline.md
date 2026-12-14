@@ -483,6 +483,14 @@ guesses against people's markers + guesses ratio: ρ +0.10 to +0.47, every pairi
 positive; points alone about 0.00 on these targets. Too few targets to rank setups; the
 96-target run is the real test. Nothing in the rubric changed.
 
+**2026-12-13, simulation trial agreement on `ineg-trial`.** Six of the screen's
+pairings, 3 trials each, with the notation reminder and lenient parsing
+([results](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)). ρ of the
+3-trial means +0.25 to +0.38, below each pairing's screen ρ; single trials swing by up
+to 0.33. Trials agree with each other at about +0.6, twice their ρ with people, so
+averaging trials helps, but simulated effort tracks people's only moderately. Nothing
+in the rubric changed.
+
 ## Backlog
 
 - **More candidates.** There are about 630 unplayed drafts, enough for many rounds. If

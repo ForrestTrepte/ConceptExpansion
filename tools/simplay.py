@@ -42,7 +42,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from llmemo import BackendError, Totals, UsageLimitReached
-from notation import Board, NotationError
+from notation import Board, NotationError, normalize_code
 from playtest_logs import LogGame, human_guessed
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -163,6 +163,12 @@ class Spec:
     # model-clues: an IneG set to play instead of `prompts` (private specs only)
     prompt_set: str = ""
     skip: bool = True  # whether the clue-giver may skip a prompt
+    # Add NOTATION_REMINDER to the clue-giver's instructions (a new request, so specs
+    # recorded without it keep replaying).
+    notation_reminder: bool = False
+    # Accept replies with known slips (see `lenient_lines`, `parse_guesses`) instead of
+    # asking again; each accepted slip is a reply warning.
+    lenient: bool = False
     private: bool = False  # set by load_spec: the spec is in PRIVATE_SPECS_DIR
 
     @property
@@ -441,11 +447,26 @@ _SKIP_SENTENCE = re.compile(r"Skip\s+if\s+you\s+can't\s+see\s+how\s+to\s+start,\
                             r"\s+player\s+would\.\s+")
 
 
-def clue_giver_text(skip: bool) -> str:
+# Added after the "Codes only" point when a spec sets notation_reminder. DeepSeek
+# clue-givers often repeated their verdict as a line, or wrote a removal in a form the
+# notation doesn't have (screen, 2026-12-13).
+_CODES_ONLY_END = "  Never use words to hint.\n"
+NOTATION_REMINDER = (
+    "- **Lines hold notation only.** Your Yes or No goes in `verdict` (and the guess in\n"
+    "  `yes_to`), never in `lines`. To remove a pawn, write `-?g` or `-!r` with no code; to\n"
+    "  clear a whole group, `-r all` with no pawn sign.\n"
+)
+
+
+def clue_giver_text(skip: bool, reminder: bool = False) -> str:
     """The clue-giver's instructions. With skipping off, the sentence allowing a skip is
-    left out (the confidence rating stays); the text is unchanged otherwise, so runs
-    recorded with skipping keep replaying."""
+    left out (the confidence rating stays); with `reminder`, NOTATION_REMINDER is added.
+    The text is unchanged otherwise, so runs recorded without these keep replaying."""
     role = text("clue-giver")
+    if reminder:
+        if role.count(_CODES_ONLY_END) != 1:
+            raise ValueError("clue-giver.md changed: update NOTATION_REMINDER's place")
+        role = role.replace(_CODES_ONLY_END, _CODES_ONLY_END + NOTATION_REMINDER)
     if skip:
         return role
     if not _SKIP_SENTENCE.search(role) or "**Skipping and giving up:**" not in role:
@@ -481,7 +502,7 @@ def clue_giver_request(
         schema = NEXT_SCHEMA
     if error:
         prompt += f"\n\nYour last reply was rejected: {error}. Reply again."
-    parts = system(clue_giver_text(spec.skip), spec.reference)
+    parts = system(clue_giver_text(spec.skip, spec.notation_reminder), spec.reference)
     if spec.clue_giver.backend == "openrouter":
         return openrouter_request(spec.clue_giver, parts, prompt, schema)
     return ClaudeCli.request(
@@ -535,6 +556,8 @@ class Game:
     confidence: int | None = None
     turns: list[Turn] = field(default_factory=list)
     invalid: list[dict[str, str]] = field(default_factory=list)
+    # Slips a lenient spec accepted instead of asking again: role and what was fixed.
+    warnings: list[dict[str, str]] = field(default_factory=list)
     error: str = ""
     usage: dict[str, Any] = field(default_factory=dict)
 
@@ -545,8 +568,13 @@ def _obj(reply: object) -> dict[str, Any]:
     return reply
 
 
-def parse_guesses(reply: object, max_guesses: int) -> tuple[list[str], bool]:
-    """The guesses, and whether the guesser passed (an empty list)."""
+def parse_guesses(reply: object, max_guesses: int,
+                  warnings: list[str] | None = None) -> tuple[list[str], bool]:
+    """The guesses, and whether the guesser passed (an empty list). If `warnings` is
+    given (a lenient spec), a bare list of guesses is accepted and noted there."""
+    if warnings is not None and isinstance(reply, list):
+        warnings.append("guesses as a bare list")
+        reply = {"guesses": reply}
     raw = _obj(reply).get("guesses")
     if not isinstance(raw, list):
         raise Invalid("guesses must be a list")
@@ -560,6 +588,40 @@ def parse_guesses(reply: object, max_guesses: int) -> tuple[list[str], bool]:
     if len(guesses) > max_guesses:
         raise Invalid(f"at most {max_guesses} guesses")
     return guesses, not guesses
+
+
+_VERDICT_LINE = re.compile(r"^\s*(yes|no)\b", re.IGNORECASE)
+_PAWN_CLEAR = re.compile(r"^\s*-\s*[?!]([a-z])\s+all\s*$", re.IGNORECASE)
+_PAWN_AT = re.compile(r"^\s*-\s*([?!])([a-z])\s+(\S+)\s*$", re.IGNORECASE)
+
+
+def lenient_lines(lines: Sequence[str], board: Board) -> tuple[list[str], list[str]]:
+    """Clue-giver lines with known slips fixed, and a warning for each: a verdict
+    repeated as a line ("No", "Yes: house") is dropped; `-!k all` becomes `-k all`; and
+    `-!y C3` becomes `-!y` when that pawn is on C3. Anything else is left for the board
+    to accept or reject."""
+    out: list[str] = []
+    warnings: list[str] = []
+    for line in lines:
+        if _VERDICT_LINE.match(line):
+            warnings.append(f"verdict as a line: {line!r}")
+            continue
+        if m := _PAWN_CLEAR.match(line):
+            out.append(f"-{m[1].lower()} all")
+            warnings.append(f"pawn sign on a group clear: {line!r}")
+            continue
+        if (m := _PAWN_AT.match(line)) and m[3].lower() != "all":
+            group = board.groups.get(m[2].lower())
+            try:
+                code = normalize_code(m[3])
+            except NotationError:
+                code = None
+            if group is not None and code is not None and group.pawn == code:
+                out.append(f"-{m[1]}{m[2].lower()}")
+                warnings.append(f"code on a pawn removal: {line!r}")
+                continue
+        out.append(line)
+    return out, warnings
 
 
 def parse_verdict(r: dict[str, Any], guesses: Sequence[str]) -> tuple[str, str]:
@@ -606,15 +668,26 @@ async def ask_valid(
         f"{role}: no valid reply after {MAX_ATTEMPTS} tries ({error})")
 
 
+def warn(game: Game, role: str, warnings: Sequence[str]) -> None:
+    game.warnings += [{"role": role, "warning": w} for w in warnings]
+
+
 async def guess_turn(ask: Ask, spec: Spec, game: Game) -> None:
     turn = game.turns[-1]
-    turn.guesses, turn.passed = await ask_valid(
+
+    def parse(r: object) -> tuple[list[str], bool, list[str]]:
+        warnings: list[str] | None = [] if spec.lenient else None
+        guesses, passed = parse_guesses(r, spec.max_guesses, warnings)
+        return guesses, passed, warnings or []
+
+    turn.guesses, turn.passed, warnings = await ask_valid(
         ask,
         "guesser",
         lambda _err: guesser_request(spec, game.turns),
-        lambda r: parse_guesses(r, spec.max_guesses),
+        parse,
         game,
     )
+    warn(game, "guesser", warnings)
 
 
 def parse_judge(reply: object, guesses: Sequence[str]) -> list[bool]:
@@ -657,7 +730,11 @@ async def play_model_clues(
     game = game or Game(answer, "model-clues", trial)
     board = Board()
 
-    def first(reply: object) -> tuple[int, str, str, list[str], Board]:
+    def fixed(lines: list[object], on: Board) -> tuple[list[str], list[str]]:
+        raw = [str(x) for x in lines]
+        return lenient_lines(raw, on) if spec.lenient else (raw, [])
+
+    def first(reply: object) -> tuple[int, str, str, list[str], Board, list[str]]:
         r = _obj(reply)
         conf, action, plan, lines = r.get("confidence"), r.get(
             "action"), r.get("plan"), r.get("lines")
@@ -668,20 +745,21 @@ async def play_model_clues(
         if not isinstance(plan, str) or not isinstance(lines, list):
             raise Invalid("plan must be a string and lines a list")
         trial_board = board.copy()
-        std = trial_board.apply_all(
-            [str(x) for x in lines]) if action == "clue" else []
+        raw, warnings = fixed(lines, trial_board)
+        std = trial_board.apply_all(raw) if action == "clue" else []
         if action == "clue" and not std:
             raise Invalid("place at least one marker, or skip")
-        return conf, action, plan, std, trial_board
+        return conf, action, plan, std, trial_board, warnings
 
     try:
-        conf, action, plan, lines, board = await ask_valid(
+        conf, action, plan, lines, board, warnings = await ask_valid(
             ask,
             "clue-giver",
             lambda err: clue_giver_request(spec, answer, [], error=err),
             first,
             game,
         )
+        warn(game, "clue-giver", warnings)
         game.confidence = conf
         if action == "skip":
             game.outcome = "skipped"
@@ -701,7 +779,7 @@ async def play_model_clues(
                 return game
             guesses = turn.guesses
 
-            def respond(reply: object) -> tuple[str, str, str, str, list[str], Board]:
+            def respond(reply: object) -> tuple[str, str, str, str, list[str], Board, list[str]]:
                 r = _obj(reply)
                 verdict, yes_to = parse_verdict(r, guesses)
                 action, plan, lines = r.get(
@@ -710,11 +788,11 @@ async def play_model_clues(
                     raise Invalid(
                         "action must be clue or give_up, plan a string, lines a list")
                 trial_board = board.copy()
-                std = trial_board.apply_all(
-                    [str(x) for x in lines]) if action == "clue" else []
-                return verdict, yes_to, action, plan, std, trial_board
+                raw, warnings = fixed(lines, trial_board)
+                std = trial_board.apply_all(raw) if action == "clue" else []
+                return verdict, yes_to, action, plan, std, trial_board, warnings
 
-            verdict, yes_to, action, plan, lines, board = await ask_valid(
+            verdict, yes_to, action, plan, lines, board, warnings = await ask_valid(
                 ask,
                 "clue-giver",
                 lambda err: clue_giver_request(
@@ -722,6 +800,7 @@ async def play_model_clues(
                 respond,
                 game,
             )
+            warn(game, "clue-giver", warnings)
             turn.verdict, turn.yes_to = verdict, yes_to
             if action == "give_up":
                 game.outcome = "gave_up"
@@ -956,9 +1035,15 @@ async def run_spec(spec: Spec) -> tuple[dict[str, Any], Totals]:
         )
     finally:
         probe.end()
+    # Settings and fields added later are left out when unused, so the files of runs
+    # recorded before them stay the same.
+    spec_d = {k: v for k, v in asdict(spec).items()
+              if not (k in ("notation_reminder", "lenient") and v is False)}
+    games_d = [{k: v for k, v in asdict(g).items() if not (k == "warnings" and not v)}
+               for g in games]
     run = {
-        "spec": asdict(spec),
-        "games": [asdict(g) for g in games],
+        "spec": spec_d,
+        "games": games_d,
         "entries": sorted(entries),
     }
     return run, cache.stats.total
@@ -1066,6 +1151,8 @@ def markdown(run: dict[str, Any]) -> str:
         f" {spec['max_guesses']} · guesser prompt {spec.get('guesser_prompt', 'guesser')}"
         f" · reference {spec.get('reference', 'tables')}"
         + ("" if spec.get("skip", True) else " · skipping off")
+        + (" · notation reminder" if spec.get("notation_reminder") else "")
+        + (" · lenient" if spec.get("lenient") else "")
         + (f" · IneG set {spec['prompt_set']}" if spec.get("prompt_set") else ""),
         "",
     ]
@@ -1137,6 +1224,8 @@ def markdown(run: dict[str, Any]) -> str:
             out.append(f"  Guesses: {reply} → {verdict}")
         if g["invalid"]:
             out.append(f"- Invalid replies retried: {len(g['invalid'])}")
+        if g.get("warnings"):
+            out.append(f"- Reply warnings (accepted slips): {len(g['warnings'])}")
     return "\n".join(out) + "\n"
 
 

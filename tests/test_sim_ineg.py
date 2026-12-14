@@ -81,7 +81,8 @@ def test_report(tmp_path: Path) -> None:
     targets = {p: effort(p, float(i)) for i, p in enumerate(PROMPTS)}
     md, svg = sim_ineg.report("screen", tmp_path, targets, {p: 1.0 for p in PROMPTS})
     row = next(line for line in md.splitlines() if line.startswith("| screen-a"))
-    assert "| m (high) | g | 6 | 100% | 17% | 3.5 | 0% | 0 | 0 | 0.0100 | 0.0050 | +1.00" in row
+    assert "| m (high) | g | 6 | 100% | 17% | 3.5 | 0% | 0 | 0 | 0 | 0.0100 | 0.0050 | +1.00" in row
+    assert row.endswith("| – | – |")  # one trial: no agreement
     assert "other" not in md
     assert "](screen-rho-cost.svg)" in md
     assert "6 targets, 1 trial. 95% intervals" in svg
@@ -107,3 +108,18 @@ def test_scatter_svg() -> None:
     assert ">Terra</text>" in svg and "new-model" not in svg
     assert "95% intervals are about ±0.4" in svg
     assert "$0.01<" in svg and "$0.10<" in svg
+    linear = sim_ineg.scatter_svg([stats("claude-opus-5-5", "claude-haiku-5-5", 0.07, 0.10),
+                                   stats("openai/gpt-6.1-terra", "claude-haiku-5-5", 0.021, 0.46)],
+                                  "Linear", log_cost=False)
+    assert ">$0.00<" in linear and ">$0.07<" in linear and "log scale" not in linear
+
+
+def test_trial_agreement() -> None:
+    one, two = fake_run(), fake_run()
+    for g in two["games"]:
+        g["trial"] = 2
+    games = one["games"] + two["games"]
+    targets = {p: effort(p, float(i)) for i, p in enumerate(PROMPTS)}
+    rhos, agreement = sim_ineg.trial_agreement(games, targets)
+    assert rhos == [1.0, 1.0] and agreement == 1.0  # identical trials agree fully
+    assert sim_ineg.trial_agreement(one["games"], targets) == ([], None)

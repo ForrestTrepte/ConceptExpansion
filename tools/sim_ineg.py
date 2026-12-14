@@ -37,7 +37,7 @@ from typing import Any
 
 from outcomes import TargetEffort
 from rubric_compare import bootstrap, draws, rho_stat
-from rubric_eval import ranks
+from rubric_eval import ranks, spearman
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIVATE_SIM = ROOT / "private" / "ineg-concept" / "sim"
@@ -176,6 +176,29 @@ def people_section(run: dict[str, Any], targets: dict[str, TargetEffort] | None 
     return out + [""]
 
 
+def trial_agreement(games: Sequence[dict[str, Any]], targets: dict[str, TargetEffort]
+                    ) -> tuple[list[float | None], float | None]:
+    """With more than one trial: the headline ρ of each trial on its own, and the mean
+    ρ between two trials' headline scores over the targets both have (how well a single
+    trial's ranking repeats). With one trial, ([], None)."""
+    trials = sorted({g.get("trial", 1) for g in games})
+    if len(trials) < 2:
+        return [], None
+    per = [target_scores([g for g in games if g.get("trial", 1) == k]) for k in trials]
+    common = sorted(set.intersection(*({p for p in s if HEADLINE[0] in s[p]} for s in per))
+                    & set(targets))
+    if len(common) < 4:
+        return [None] * len(trials), None
+    human = human_scores(targets, common)
+    ys = [human[p][HEADLINE[1]] for p in common]
+    rhos = [spearman([s[p][HEADLINE[0]] for p in common], ys) for s in per]
+    pairs = [spearman([per[i][p][HEADLINE[0]] for p in common],
+                      [per[j][p][HEADLINE[0]] for p in common])
+             for i in range(len(per)) for j in range(i + 1, len(per))]
+    found = [x for x in pairs if x is not None]
+    return rhos, statistics.mean(found) if found else None
+
+
 def run_stats(run: dict[str, Any], targets: dict[str, TargetEffort],
               points: dict[str, float]) -> dict[str, Any]:
     """One run's outcomes, reply problems, cost, and headline ρ with its interval."""
@@ -202,11 +225,14 @@ def run_stats(run: dict[str, Any], targets: dict[str, TargetEffort],
         "gave_up": sum(g["outcome"] == "gave_up" for g in games),
         "errors": sum(g["outcome"] == "error" for g in games),
         "invalid": sum(len(g["invalid"]) for g in games),
+        "warnings": sum(len(g.get("warnings", [])) for g in games),
         "cost_per_game": (statistics.mean(g["usage"].get("cost_usd", 0.0) for g in games)
                           if games else 0.0),
         "cg_per_call": sum(r["cost_usd"] for r in cg if r) / cg_calls if cg_calls else 0.0,
         "rho": rho,
         "ci": ci,
+        "trial_rhos": (agreement := trial_agreement(games, targets))[0],
+        "trial_agreement": agreement[1],
     }
 
 
@@ -223,8 +249,11 @@ def screen_row(stats: dict[str, Any]) -> str:
         pct(stats["solved"]), pct(stats["at_step_1"]),
         f"{stats['mean_steps']:.1f}" if stats["mean_steps"] is not None else "–",
         pct(stats["gave_up"]), str(stats["errors"]), str(stats["invalid"]),
+        str(stats["warnings"]),
         f"{stats['cost_per_game']:.4f}", f"{stats['cg_per_call']:.4f}",
         cell(stats["rho"], stats["ci"]),
+        " ".join("–" if r is None else f"{r:+.2f}" for r in stats["trial_rhos"]) or "–",
+        "–" if stats["trial_agreement"] is None else f"{stats['trial_agreement']:+.2f}",
     ]
     return "| " + " | ".join(cells) + " |"
 
@@ -260,9 +289,11 @@ def _marker(i: int, x: float, y: float, extra: str = "") -> str:
     return f'<polygon class="{cls}" points="{coords}" stroke-width="2">{extra}</polygon>'
 
 
-def scatter_svg(stats: Sequence[dict[str, Any]], title: str, note: str = "") -> str:
-    """ρ against cost per game, one point per run, colored and shaped by guesser and
-    labeled with the clue-giver. Model names and aggregates only, no targets."""
+def scatter_svg(stats: Sequence[dict[str, Any]], title: str, note: str = "",
+                log_cost: bool = True) -> str:
+    """ρ against cost per game (log or linear scale), one point per run, colored and
+    shaped by guesser and labeled with the clue-giver. Model names and aggregates only,
+    no targets."""
     rows = [s for s in stats if s["rho"] is not None and s["cost_per_game"] > 0]
     # A guesser's color and shape follow the model, in MODEL_NAMES order, not the runs'.
     order = list(MODEL_NAMES.values())
@@ -272,13 +303,27 @@ def scatter_svg(stats: Sequence[dict[str, Any]], title: str, note: str = "") -> 
         raise ValueError(f"more than {len(SERIES)} guessers: {guessers}")
     W, H, L, R, T, B = 720, 460, 64, 24, 64, 56
     costs = [s["cost_per_game"] for s in rows] or [0.01]
-    x0 = math.floor(math.log10(min(costs)) * 2) / 2
-    x1 = max(math.ceil(math.log10(max(costs)) * 2) / 2, x0 + 1)  # at least a decade
+    ticks: list[tuple[float, str]] = []  # (cost, label)
+    if log_cost:
+        x0 = math.floor(math.log10(min(costs)) * 2) / 2
+        x1 = max(math.ceil(math.log10(max(costs)) * 2) / 2, x0 + 1)  # at least a decade
+        for e in range(math.floor(x0), math.ceil(x1) + 1):
+            for m in (1, 2, 5):
+                v = m * 10.0**e
+                if x0 <= math.log10(v) <= x1 + 1e-9:
+                    ticks.append((v, f"${v:.{max(2, -e)}f}"))
+    else:  # from $0, in steps of 1, 2, or 5 times a power of ten, at most 8 of them
+        e = math.floor(math.log10(max(costs) / 8))
+        step = next(m * 10.0**e for m in (1, 2, 5, 10) if max(costs) / (m * 10.0**e) <= 8)
+        n = math.ceil(max(costs) / step - 1e-9)
+        x0, x1 = 0.0, n * step
+        ticks = [(k * step, f"${k * step:.{max(2, -math.floor(math.log10(step)))}f}")
+                 for k in range(n + 1)]
     y0 = min(0.0, math.floor(min((s["rho"] for s in rows), default=0.0) * 10) / 10)
     y1 = max(0.5, math.ceil(max((s["rho"] for s in rows), default=0.0) * 10) / 10)
 
     def sx(v: float) -> float:
-        return L + (math.log10(v) - x0) / (x1 - x0) * (W - L - R)
+        return L + ((math.log10(v) if log_cost else v) - x0) / (x1 - x0) * (W - L - R)
 
     def sy(v: float) -> float:
         return H - B - (v - y0) / (y1 - y0) * (H - T - B)
@@ -292,9 +337,10 @@ def scatter_svg(stats: Sequence[dict[str, Any]], title: str, note: str = "") -> 
         ' font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">',
         "<style>",
         ".bg{fill:#ffffff}.t1{fill:#191919}.t2{fill:#666666}.grid{stroke:#e6e6e6}"
-        f".axis{{stroke:#bdbdbd}}.ring{{stroke:#ffffff}}{light}",
+        f".axis{{stroke:#bdbdbd}}.lead{{stroke:#999999}}.ring{{stroke:#ffffff}}{light}",
         "@media (prefers-color-scheme: dark){.bg{fill:#191919}.t1{fill:#efefef}"
-        f".t2{{fill:#9c9c9c}}.grid{{stroke:#2e2e2e}}.axis{{stroke:#555555}}.ring{{stroke:#191919}}{dark}}}",
+        f".t2{{fill:#9c9c9c}}.grid{{stroke:#2e2e2e}}.axis{{stroke:#555555}}.lead{{stroke:#777777}}"
+        f".ring{{stroke:#191919}}{dark}}}",
         "</style>",
         f'<rect class="bg" width="{W}" height="{H}"/>',
         f'<text class="t1" x="{L}" y="24" font-size="15" font-weight="600">{html.escape(title)}</text>',
@@ -307,17 +353,15 @@ def scatter_svg(stats: Sequence[dict[str, Any]], title: str, note: str = "") -> 
                    f' y1="{y:.1f}" y2="{y:.1f}" stroke-width="1"/>')
         out.append(f'<text class="t2" x="{L - 8}" y="{y + 4:.1f}" font-size="11"'
                    f' text-anchor="end">{v:+.1f}</text>')
-    for e in range(math.floor(x0), math.ceil(x1) + 1):
-        for m in (1, 2, 5):
-            v = m * 10.0**e
-            if x0 <= math.log10(v) <= x1 + 1e-9:
-                x = sx(v)
-                out.append(f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" y1="{T}" y2="{H - B}"'
-                           ' stroke-width="1"/>')
-                out.append(f'<text class="t2" x="{x:.1f}" y="{H - B + 18}" font-size="11"'
-                           f' text-anchor="middle">${v:.{max(2, -e)}f}</text>')
+    for v, label in ticks:
+        x = L if v == 0 else sx(v)
+        out.append(f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" y1="{T}" y2="{H - B}"'
+                   ' stroke-width="1"/>')
+        out.append(f'<text class="t2" x="{x:.1f}" y="{H - B + 18}" font-size="11"'
+                   f' text-anchor="middle">{label}</text>')
+    scale = " (log scale)" if log_cost else ""
     out.append(f'<text class="t2" x="{(L + W - R) / 2:.0f}" y="{H - 14}" font-size="12"'
-               ' text-anchor="middle">Cost per game, API-equivalent USD (log scale)</text>')
+               f' text-anchor="middle">Cost per game, API-equivalent USD{scale}</text>')
     out.append(f'<text class="t2" font-size="12" text-anchor="middle" transform="translate(16'
                f' {(T + H - B) / 2:.0f}) rotate(-90)">ρ, {HEADLINE[0]}</text>')
     entries = [f"{g} guesser" for g in guessers]
@@ -336,33 +380,58 @@ def scatter_svg(stats: Sequence[dict[str, Any]], title: str, note: str = "") -> 
             return False
         return all(b[2] <= o[0] or b[0] >= o[2] or b[3] <= o[1] or b[1] >= o[3] for o in boxes)
 
-    labels = []
+    labels: list[str] = []
+    leaders: list[str] = []
     for s, (px, py) in sorted(zip(rows, pts), key=lambda z: -z[0]["rho"]):
         name = model_name(s["clue_giver"]["model"])
         w = 6.3 * len(name)
-        for dx, dy, anchor in [(9, 4, "start"), (-9, 4, "end"), (0, -10, "middle"),
-                               (0, 18, "middle"), (9, -6, "start"), (9, 14, "start"),
-                               (-9, -6, "end"), (-9, 14, "end")]:
+        # The nearest free spot next to the point; else a free spot further out, joined to
+        # the point by a thin leader line; else (crowded) the spot covering least of the rest.
+        near = [(9, 4, "start"), (-9, 4, "end"), (0, -10, "middle"), (0, 18, "middle"),
+                (9, -6, "start"), (9, 14, "start"), (-9, -6, "end"), (-9, 14, "end")]
+        far = [spot for d in (26, 40, 56) for spot in [
+            (d, 4, "start"), (-d, 4, "end"), (0, -d, "middle"), (0, d + 8, "middle"),
+            (d, -d, "start"), (d, d + 8, "start"), (-d, -d, "end"), (-d, d + 8, "end")]]
+
+        def box(spot: tuple[int, int, str]) -> tuple[float, float, float, float]:
+            dx, dy, anchor = spot
             left = px + dx - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
-            b = (left, py + dy - 10, left + w, py + dy + 2)
-            if free(b):
-                boxes.append(b)
-                labels.append(f'<text class="t1" x="{px + dx:.1f}" y="{py + dy:.1f}"'
-                              f' font-size="11" text-anchor="{anchor}">{html.escape(name)}</text>')
-                break
+            return (left, py + dy - 10, left + w, py + dy + 2)
+
+        def overlap(b: tuple[float, float, float, float]) -> float:
+            inside = (min(b[2], W - R) - max(b[0], L)) * (min(b[3], H - B) - max(b[1], T))
+            return (b[2] - b[0]) * (b[3] - b[1]) - max(inside, 0.0) + sum(
+                max(0.0, min(b[2], o[2]) - max(b[0], o[0]))
+                * max(0.0, min(b[3], o[3]) - max(b[1], o[1])) for o in boxes)
+
+        spot = next((s for s in near + far if free(box(s))), None)
+        if spot is None:
+            spot = min(near + far, key=lambda s: overlap(box(s)))
+        dx, dy, anchor = spot
+        b = box(spot)
+        if spot not in near:  # leader from the marker's edge to the label's nearest edge
+            tx, ty = min(max(px, b[0]), b[2]), min(max(py, b[1] - 1), b[3] + 1)
+            dist = math.hypot(tx - px, ty - py)
+            if dist > 9:
+                sx0, sy0 = px + (tx - px) * 8 / dist, py + (ty - py) * 8 / dist
+                leaders.append(f'<line class="lead" x1="{sx0:.1f}" y1="{sy0:.1f}"'
+                               f' x2="{tx:.1f}" y2="{ty:.1f}" stroke-width="1"/>')
+        boxes.append(b)
+        labels.append(f'<text class="t1" x="{px + dx:.1f}" y="{py + dy:.1f}"'
+                      f' font-size="11" text-anchor="{anchor}">{html.escape(name)}</text>')
     for s, (px, py) in zip(rows, pts):
         cg, g = model_name(s["clue_giver"]["model"]), model_name(s["guesser"]["model"])
         tip = (f"<title>{html.escape(cg)} + {html.escape(g)}: ρ {s['rho']:+.2f},"
                f" ${s['cost_per_game']:.3f} per game</title>")
         out.append(_marker(guessers.index(g), px, py, tip))
-    out += labels
+    out += leaders + labels
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
 
 def report(prefix: str, runs_dir: Path = PRIVATE_SIM / "runs",
            targets: dict[str, TargetEffort] | None = None,
-           points: dict[str, float] | None = None) -> tuple[str, str]:
+           points: dict[str, float] | None = None, log_cost: bool = True) -> tuple[str, str]:
     """The report's Markdown and its scatterplot (SVG) for runs whose spec IDs start with
     `prefix`. The Markdown links the plot as `<prefix>-rho-cost.svg`."""
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(runs_dir.glob(f"{prefix}*.json"))]
@@ -380,18 +449,24 @@ def report(prefix: str, runs_dir: Path = PRIVATE_SIM / "runs",
     trials = sorted({r["spec"].get("trials", 1) for r in runs})
     svg = scatter_svg(stats, f"ρ with people's effort against cost per game: {prefix}* runs",
                       f"{'/'.join(map(str, n_targets))} targets,"
-                      f" {'/'.join(map(str, trials))} trial{'s' if trials != [1] else ''}. ")
+                      f" {'/'.join(map(str, trials))} trial{'s' if trials != [1] else ''}. ",
+                      log_cost)
     out = [
         f"# Simulated IneG runs: {prefix}*",
         "",
         "Generated by `tools/sim_ineg.py report`; contains IneG targets in the run files it"
         " reads, so it stays in `private/`. Cost is API-equivalent USD, both backends.",
         f"ρ: {HEADLINE[0]} against people's {HEADLINE[1]}, 95% bootstrap interval. Each"
-        " run's Markdown has every measure, alone and combined with points.",
+        " run's Markdown has every measure, alone and combined with points. Invalid replies"
+        " were rejected and asked again; reply warnings are slips a lenient spec accepted."
+        " With several trials, ρ uses each target's mean over them; ρ per trial is each"
+        " trial alone, and trial agreement the mean ρ between two trials' scores (how well"
+        " one trial's ranking repeats).",
         "",
         "| Spec | Clue-giver | Guesser | Games | Solved | At step 1 | Mean steps (solved) |"
-        " Gave up | Errors | Invalid replies | $/game | Clue-giver $/call | ρ |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        " Gave up | Errors | Invalid replies | Reply warnings | $/game | Clue-giver $/call | ρ |"
+        " ρ per trial | Trial agreement |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     out += [screen_row(s) for s in stats]
     out += ["", f"![ρ against cost per game]({prefix}-rho-cost.svg)"]
@@ -406,8 +481,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_rep.add_argument("--figure", type=Path, metavar="PATH",
                        help="also write the scatterplot here (no targets in it, so it can"
                        " go in docs/)")
+    p_rep.add_argument("--linear-cost", action="store_true",
+                       help="plot cost per game on a linear scale instead of a log scale")
     args = parser.parse_args(argv)
-    text, svg = report(args.prefix)
+    text, svg = report(args.prefix, log_cost=not args.linear_cost)
     reports = PRIVATE_SIM / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     for path, content in [(reports / f"{args.prefix}.md", text),

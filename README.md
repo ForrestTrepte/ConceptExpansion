@@ -97,7 +97,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run pytest` | Runs the tests. LLM calls replay from the cache | [simulated-playtesting.md](docs/simulated-playtesting.md) |
 | `uv run python tools/simplay.py run <spec>` | Plays a simulated-playtest spec from `sim-playtests/specs/`, replaying from the cache | [simulated-playtesting.md](docs/simulated-playtesting.md#storing-results) |
 | `uv run python tools/simplay.py all` | Replays every recorded simulated run and rewrites its results (private IneG runs too, when `private/` is there) | [simulated-playtesting.md](docs/simulated-playtesting.md#storing-results) |
-| `uv run python tools/sim_ineg.py report <prefix> [--figure <svg>]` | Compares private simulated IneG runs whose spec IDs start with `<prefix>`: outcomes, cost, and ρ with people's effort; writes `private/ineg-concept/sim/reports/<prefix>.md` and a scatterplot of ρ against cost, which `--figure` also copies into the docs | [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13) |
+| `uv run python tools/sim_ineg.py report <prefix> [--figure <svg>] [--linear-cost]` | Compares private simulated IneG runs whose spec IDs start with `<prefix>`: outcomes, cost, and ρ with people's effort; writes `private/ineg-concept/sim/reports/<prefix>.md` and a scatterplot of ρ against cost, which `--figure` also copies into the docs | [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13) |
 | `LLMEMO_MODE=record uv run python tools/simplay.py play play` | Interactive game: you guess against the clue-giver model on an unplayed draft prompt; the game is logged in `playtests/` (live calls) | [playtesting.md](docs/playtesting.md#playing-against-the-clue-giver-model) |
 | `uv run python tools/playtest_logs.py check` | Checks that the playtest logs in `playtests/` follow the format simulated playtests read | [playtesting.md](docs/playtesting.md#recording-results) |
 | `uv run python tools/ineg_logs.py` | Converts the IneG/concept rounds in `private/` into playtest logs in `private/ineg-concept/logs/` (needs the dataset) | [prompt-pipeline.md](docs/prompt-pipeline.md#converted-logs) |
@@ -235,10 +235,11 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-12 | Plan order: check simulation against IneG, then the points formula (with simulation as a measure if it passes), then round 2 with verb pairs among the learning picks; the verbs lesson waits for round 2's results | Owner's call. The verbs lesson needs a $21 recording and few played prompts have verbs, so round 2 should supply evidence first; simulation could feed the formula change |
 | 2026-12-13 | Simulation is checked against IneG with model clue-givers and model guessers, judged above all by what a measure adds to the rubric's points. Measures (steps, markers, guesses, markers + guesses, solve rate, confidence) are explored on a 20-target screen and 96 targets, then the chosen one is confirmed on fresh targets. A model guesser on people's clues isn't planned | Scoring our prompts needs both roles, and the model only has to rank targets like people's effort, not play like people; many measures on 96 targets would find one by chance |
 | 2026-12-13 | In the IneG simulation runs the clue-giver can't skip (it still rates its confidence), clue-givers may run on OpenRouter, and IneG targets may be sent there with no provider restriction. Screen: Fable and Astra at medium effort; Opus, Sonnet, Sol, Terra, DeepSeek V4 Pro and Flash at high; guessers Haiku and DeepSeek V4 Flash | Owner's calls. A skip leaves nothing to measure; two guesser families show whether a clue-giver only works with its own family |
+| 2026-12-14 | The 96-target simulation run uses 3 trials and two setups: DeepSeek V4 Flash + Haiku and Terra + Haiku, with the notation reminder and lenient parsing | Owner's call after trial agreement: single trials swing by up to 0.33 and the 3-trial mean repeats at about 0.8; these two had the best ρ, and the cheapest and the cleanest replies |
 
 ## Next steps
 
-**Where things stand (2026-12-12).** Round 1 (cards 19–21) is played and scored. The
+**Where things stand (2026-12-13).** Round 1 (cards 19–21) is played and scored. The
 live rubric is variant (c), no examples (`35a52d0`); the examples change is finished
 (results in [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
 [rubric/compare/](rubric/compare/)). The G5 check removed 183 base-game duplicates, 50
@@ -270,13 +271,25 @@ about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo 
      Every setup's ρ is +0.10 to +0.47 on 20 targets, too few to rank setups; points
      alone are about 0.00 there. Claude clue-givers did worse with the Haiku guesser
      than with the DeepSeek V4 Flash guesser (same-family reading?). Give every OpenRouter clue-giver spec a
-     `max_tokens` (OpenRouter reserves credit for it). Next: owner picks the 2–3 setups
-     for trial agreement (suggested: Terra + Haiku, Sol + Haiku, DeepSeek V4 Flash +
-     DeepSeek V4 Flash; Opus + DeepSeek V4 Flash if cost allows), then the 96-target run.
-   - Screen: 8 clue-givers (Fable, Opus, Sonnet; OpenAI Astra, Sol, Terra; DeepSeek V4
-     Pro and Flash) × 2 guessers (Haiku, DeepSeek V4 Flash) on `ineg-trial`, 1 trial:
-     ~$17.50 Pro + ~$10–35 OpenRouter. Then trial agreement for the best 2–3, a
-     96-target run of 3–4 setups, and a confirmation run on fresh targets.
+     `max_tokens` (OpenRouter reserves credit for it).
+   - Before trial agreement (owner, 2026-12-13): the clue-giver prompt change "lines
+     hold notation only" and lenient parsing with reply warnings, as spec settings
+     (`notation_reminder`, `lenient`) so the screen runs stay as recorded. Built
+     2026-12-13; every new spec sets both.
+   - Trial agreement recorded 2026-12-13 (owner's picks; specs `trial-*`, 3 trials on
+     `ineg-trial`): ρ of the 3-trial means +0.25 to +0.38, below every pairing's screen
+     ρ; single trials swing by up to 0.33, trials agree at about +0.6 (3-trial mean
+     about 0.8). Best: DeepSeek V4 Flash + Haiku and Terra + Haiku (+0.38, +0.37).
+     Reminder and lenient parsing cut invalid replies to 1–7 per 60 games with Haiku.
+     Results in [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
+   - Next: **96-target run** on `ineg-sample`, 3 trials (the 20 `ineg-trial` targets
+     replay), with two setups (owner, 2026-12-14): DeepSeek V4 Flash + Haiku and Terra +
+     Haiku, specs `sample-*`. From the trial runs' per-game costs: about $4.40 Pro
+     (Haiku guesser and Sonnet judge; about 16% of a 5-hour window) and $1.60
+     OpenRouter, about 3,100 calls. The test is whether markers + guesses adds to points
+     (Δ), with points at about +0.26 there.
+   - Then a confirmation run on fresh targets with the setup and measure chosen, and
+     the pass mark set before it.
 2. **Test a new points formula and level thresholds.** Code turns the model's measures
    into points and levels, so alternatives can be computed from the 3-sample runs of
    (c) with no new calls. If step 1's simulation passed, try it as a measure too,

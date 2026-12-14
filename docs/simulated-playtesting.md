@@ -266,26 +266,26 @@ markers + guesses ratio. Δ: how much the mean rank of that measure and the (c) 
 beats points alone. Points alone have ρ ≈ 0.00 on these 20 targets (about +0.26 on the
 96), so Δ here is mostly simulation's own signal.
 
-| Clue-giver | Guesser | Solved | At step 1 | ρ | Δ | $/game |
-|---|---|---|---|---|---|---|
-| DeepSeek V4 Pro | Haiku | 90% | 50% | +0.47 [-0.04, +0.84] | +0.24 | 0.013 |
-| Terra | Haiku | 80% | 60% | +0.46 [+0.04, +0.75] | +0.28 | 0.021 |
-| DeepSeek V4 Flash | DeepSeek V4 Flash | 70% | 40% | +0.45 [-0.01, +0.82] | +0.22 | 0.014 |
-| Sol | Haiku | 90% | 75% | +0.43 [-0.02, +0.74] | +0.30 | 0.015 |
-| Terra | DeepSeek V4 Flash | 75% | 35% | +0.43 [-0.02, +0.77] | +0.23 | 0.021 |
-| Opus | DeepSeek V4 Flash | 80% | 45% | +0.43 [+0.01, +0.75] | +0.23 | 0.088 |
-| Astra | DeepSeek V4 Flash | 70% | 40% | +0.42 [-0.02, +0.76] | +0.25 | 0.035 |
-| Sonnet | DeepSeek V4 Flash | 70% | 40% | +0.41 [-0.05, +0.72] | +0.19 | 0.057 |
-| Astra | Haiku | 90% | 65% | +0.40 [-0.01, +0.73] | +0.23 | 0.021 |
-| DeepSeek V4 Flash | Haiku | 90% | 60% | +0.39 [-0.07, +0.75] | +0.19 | 0.009 |
-| Haiku | DeepSeek V4 Flash | 55% | 35% | +0.39 [-0.04, +0.72] | +0.20 | 0.024 |
-| Sol | DeepSeek V4 Flash | 85% | 40% | +0.34 [-0.14, +0.69] | +0.20 | 0.035 |
-| Sonnet | Haiku | 85% | 60% | +0.33 [-0.13, +0.68] | +0.16 | 0.047 |
-| Luna | Haiku | 80% | 45% | +0.22 [-0.31, +0.67] | +0.15 | 0.015 |
-| DeepSeek V4 Pro | DeepSeek V4 Flash | 75% | 40% | +0.20 [-0.28, +0.60] | +0.14 | 0.016 |
-| Haiku | Haiku | 80% | 50% | +0.18 [-0.35, +0.59] | +0.01 | 0.018 |
-| Luna | DeepSeek V4 Flash | 65% | 25% | +0.16 [-0.32, +0.61] | +0.11 | 0.019 |
-| Opus | Haiku | 90% | 60% | +0.10 [-0.31, +0.46] | +0.05 | 0.073 |
+| Clue-giver | Guesser | Solved | At step 1 | ρ | Δ | $/game | Invalid replies | Lost games |
+|---|---|---|---|---|---|---|---|---|
+| DeepSeek V4 Pro | Haiku | 90% | 50% | +0.47 [-0.04, +0.84] | +0.24 | 0.013 | 10 | 0 |
+| Terra | Haiku | 80% | 60% | +0.46 [+0.04, +0.75] | +0.28 | 0.021 | 0 | 0 |
+| DeepSeek V4 Flash | DeepSeek V4 Flash | 70% | 40% | +0.45 [-0.01, +0.82] | +0.22 | 0.014 | 29 | 2 |
+| Sol | Haiku | 90% | 75% | +0.43 [-0.02, +0.74] | +0.30 | 0.015 | 0 | 0 |
+| Terra | DeepSeek V4 Flash | 75% | 35% | +0.43 [-0.02, +0.77] | +0.23 | 0.021 | 7 | 0 |
+| Opus | DeepSeek V4 Flash | 80% | 45% | +0.43 [+0.01, +0.75] | +0.23 | 0.088 | 4 | 0 |
+| Astra | DeepSeek V4 Flash | 70% | 40% | +0.42 [-0.02, +0.76] | +0.25 | 0.035 | 3 | 0 |
+| Sonnet | DeepSeek V4 Flash | 70% | 40% | +0.41 [-0.05, +0.72] | +0.19 | 0.057 | 11 | 0 |
+| Astra | Haiku | 90% | 65% | +0.40 [-0.01, +0.73] | +0.23 | 0.021 | 0 | 0 |
+| DeepSeek V4 Flash | Haiku | 90% | 60% | +0.39 [-0.07, +0.75] | +0.19 | 0.009 | 11 | 0 |
+| Haiku | DeepSeek V4 Flash | 55% | 35% | +0.39 [-0.04, +0.72] | +0.20 | 0.024 | 10 | 1 |
+| Sol | DeepSeek V4 Flash | 85% | 40% | +0.34 [-0.14, +0.69] | +0.20 | 0.035 | 2 | 0 |
+| Sonnet | Haiku | 85% | 60% | +0.33 [-0.13, +0.68] | +0.16 | 0.047 | 2 | 0 |
+| Luna | Haiku | 80% | 45% | +0.22 [-0.31, +0.67] | +0.15 | 0.015 | 4 | 0 |
+| DeepSeek V4 Pro | DeepSeek V4 Flash | 75% | 40% | +0.20 [-0.28, +0.60] | +0.14 | 0.016 | 25 | 1 |
+| Haiku | Haiku | 80% | 50% | +0.18 [-0.35, +0.59] | +0.01 | 0.018 | 4 | 0 |
+| Luna | DeepSeek V4 Flash | 65% | 25% | +0.16 [-0.32, +0.61] | +0.11 | 0.019 | 10 | 0 |
+| Opus | Haiku | 90% | 60% | +0.10 [-0.31, +0.46] | +0.05 | 0.073 | 1 | 0 |
 
 ![Scatterplot of the screen setups: ρ against cost per game, Haiku guesser as blue circles and DeepSeek V4 Flash guesser as orange squares. The cheap DeepSeek and OpenAI clue-givers reach ρ +0.4 to +0.47 for $0.01–0.02 a game; Opus and Sonnet cost 3–6 times as much for no more ρ; Luna, Haiku, and DeepSeek V4 Pro with the DeepSeek guesser cluster near +0.2, and Opus with the Haiku guesser is lowest at +0.10.](images/screen-rho-cost.svg)
 
@@ -306,10 +306,13 @@ beats points alone. Points alone have ρ ≈ 0.00 on these 20 targets (about +0.
   and negative for DeepSeek V4 Flash.
 - Solved at step 1: 25–75% per setup, so the ceiling isn't a problem. Haiku clue-giving
   for the DeepSeek V4 Flash guesser gave up on 2 games, the only give-ups.
-- Reply problems: DeepSeek clue-givers (V4 Pro and Flash) sometimes put the verdict into the markers list,
-  and the DeepSeek V4 Flash guesser sometimes returns a bare list; retries fix most (DeepSeek
-  V4 Flash clue-giving for the DeepSeek V4 Flash guesser still lost 2 games). Terra, Sol, and Astra with the Haiku guesser
-  had no invalid replies. Parsers weren't loosened, so recorded games keep replaying.
+- Reply problems. "Invalid replies" counts replies from either role that the script
+  rejected and asked again (with the error), plus calls with no reply (timeouts);
+  "Lost games" are games that ended as errors after 3 failed tries. DeepSeek
+  clue-givers (V4 Pro and Flash) sometimes put the verdict into the markers list, and
+  the DeepSeek V4 Flash guesser sometimes returns a bare list; retries fix most. Terra,
+  Sol, and Astra with the Haiku guesser had none. Parsers weren't loosened, so recorded
+  games keep replaying.
 - Measured clue-giver cost per call: DeepSeek V4 Flash $0.0004, Luna $0.0005, V4 Pro
   $0.0008, Haiku $0.0014, Terra $0.003, Sol $0.004, Astra $0.006–0.007 (at medium
   effort its replies are under 100 tokens), Sonnet $0.012, Opus $0.027. The judge (about $0.0044 a call) is most of a cheap setup's
@@ -325,6 +328,44 @@ beats points alone. Points alone have ρ ≈ 0.00 on these 20 targets (about +0.
   spec now sets `max_tokens` (Sol 16000, Astra 4000; Sol's longest reply was about 2,000
   tokens).
 
+**Trial agreement (2026-12-13).** Six setups, owner's picks from the screen, on the
+same 20 targets with 3 trials each, `notation_reminder` and `lenient` on (so trial 1 is
+a new request, not the screen game). ρ uses each target's mean over the 3 trials. Trial
+agreement is the mean Spearman ρ between two trials' scores: how well one trial's
+ranking of the targets repeats.
+
+| Clue-giver | Guesser | Solved | At step 1 | ρ (3-trial mean) | ρ per trial | Trial agreement | Δ | $/game | Invalid replies | Reply warnings | Lost games |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| DeepSeek V4 Flash | Haiku | 88% | 45% | +0.38 [-0.10, +0.77] | +0.32 / +0.32 / +0.21 | +0.60 | +0.21 | 0.011 | 7 | 1 | 1 |
+| Terra | Haiku | 87% | 70% | +0.37 [-0.07, +0.70] | +0.38 / +0.45 / +0.10 | +0.60 | +0.21 | 0.014 | 1 | 0 | 0 |
+| DeepSeek V4 Pro | Haiku | 87% | 45% | +0.28 [-0.21, +0.65] | +0.20 / +0.35 / +0.14 | +0.57 | +0.14 | 0.012 | 6 | 3 | 0 |
+| Sol | Haiku | 87% | 65% | +0.28 [-0.18, +0.64] | +0.34 / +0.12 / +0.01 | +0.38 | +0.21 | 0.020 | 1 | 0 | 0 |
+| DeepSeek V4 Flash | DeepSeek V4 Flash | 77% | 27% | +0.27 [-0.25, +0.66] | +0.10 / +0.34 / +0.24 | +0.53 | +0.19 | 0.015 | 17 | 24 | 0 |
+| Terra | DeepSeek V4 Flash | 83% | 50% | +0.25 [-0.24, +0.62] | +0.40 / +0.12 / +0.20 | +0.67 | +0.12 | 0.018 | 0 | 13 | 0 |
+
+![Scatterplot of the trial-agreement setups: ρ of the 3-trial means against cost per game, Haiku guesser as blue circles and DeepSeek V4 Flash guesser as orange squares. DeepSeek V4 Flash and Terra with the Haiku guesser are highest, near +0.38, at $0.011 and $0.014 a game; the other four sit between +0.25 and +0.28, at $0.012 to $0.020.](images/trial-rho-cost.svg)
+
+- **One trial is noisy.** Within a setup, single trials' ρ differ by up to 0.33 (Sol:
+  +0.34, +0.12, +0.01). Trials agree with each other at +0.38 to +0.67, about +0.6
+  for most setups; by Spearman–Brown, the mean of 3 trials repeats at about 0.8.
+- **The screen's best results regressed.** Every pairing's ρ is lower than in the
+  screen (+0.39 to +0.47 there, +0.25 to +0.38 here). Setups were picked partly for a
+  lucky single trial, and the reminder changed every request.
+- **Models agree with themselves more than with people.** Trial agreement (about
+  +0.6) is about twice the ρ with people (about +0.3), so even with the noise averaged
+  away, simulated effort tracks people's effort only moderately. People's own ratios
+  are noisy too (most targets have 2–4 plays), which caps any ρ.
+- **Δ over points is +0.12 to +0.21**, but points have ρ ≈ 0.00 on these 20 targets,
+  so this is simulation's own signal; whether it adds to points needs the 96 targets,
+  where points reach about +0.26.
+- **The reminder and lenient parsing worked.** With the Haiku guesser, invalid replies
+  fell to 1–7 per 60 games (screen: 0–11 per 20), and one game was lost in 360. The
+  DeepSeek V4 Flash guesser still slips most (13–24 warnings, 17 invalid with the
+  DeepSeek clue-giver), mostly bare lists, now accepted.
+- **Cost per game $0.011–0.020.** The Sonnet judge is half to three quarters of it
+  ($0.007–0.014 a game); clue-givers cost $0.0008 (DeepSeek V4 Flash) to $0.010 (Sol)
+  a game.
+
 **How it's set up** (built 2026-12-13):
 
 - **Spec settings** (`tools/simplay.py`): `prompt_set = "ineg-trial"` (or
@@ -339,9 +380,23 @@ beats points alone. Points alone have ρ ≈ 0.00 on these 20 targets (about +0.
   `private/ineg-concept/sim/runs/`. A spec with `prompt_set` must be private. Spec
   IDs, labels, and tags reach the committed ledger, so they never name a target.
   `simplay.py all` replays private runs too when `private/` is there.
+- **Notation reminder and lenient parsing** (built 2026-12-13, after the screen; spec
+  settings, off by default, so the screen runs replay unchanged).
+  `notation_reminder = true` adds a point to the clue-giver's instructions after "Codes
+  only": lines hold notation only, the Yes or No goes in `verdict`, a pawn is removed
+  with `-?g` or `-!r` (no code), and a group cleared with `-r all` (no pawn sign). It
+  changes the request, so every call is new. `lenient = true` accepts the slips the
+  screen saw most instead of asking again: a verdict repeated as a line (dropped),
+  `-!k all` (read as `-k all`), `-!y C3` when that pawn is on C3 (read as `-!y`), and a
+  guesser's bare list of guesses. Each accepted slip is a **reply warning**, kept per
+  game and counted in the report next to invalid replies; anything else is still
+  invalid and retried. In the screen, these slips were about 60 of 75 invalid replies
+  in the four DeepSeek setups, and the first errors of all 4 lost games.
 - **Specs:** `screen-<clue-giver>-<guesser>` for the 16 screen pairings
   (clue-givers `fable`, `opus`, `sonnet`, `astra`, `sol`, `terra`, `dspro`, `dsflash`;
-  guessers `haiku`, `dsflash`), identical except for the models.
+  guessers `haiku`, `dsflash`), identical except for the models. `trial-<clue-giver>-<guesser>`
+  for trial agreement: the same settings with 3 trials, `notation_reminder`, and
+  `lenient`.
 - **Usage per role:** each game's usage now has calls and cost per role, so a run
   gives per-call costs by model and role for later estimates.
 - **Report** (`tools/sim_ineg.py`): every IneG run's Markdown gets an "Against
@@ -349,10 +404,13 @@ beats points alone. Points alone have ρ ≈ 0.00 on these 20 targets (about +0.
   combined with the (c) points, with bootstrap intervals over targets.
   `uv run python tools/sim_ineg.py report screen` writes a table across the runs
   (`private/ineg-concept/sim/reports/screen.md`): solve rates, solved at step 1, give-ups,
-  errors, invalid replies, cost per game and per clue-giver call, and the headline ρ
-  (markers + guesses against people's markers + guesses ratio). It also draws a
+  errors, invalid replies, reply warnings, cost per game and per clue-giver call, and
+  the headline ρ (markers + guesses against people's markers + guesses ratio). With
+  several trials, ρ uses each target's mean over them, and two more columns show each
+  trial's ρ alone and the trial agreement (mean ρ between two trials' scores). It also draws a
   scatterplot of that ρ against cost per game (`<prefix>-rho-cost.svg`, next to the
-  report), with only model names and aggregates in it, so `--figure
+  report; cost on a log scale, or linear with `--linear-cost`), with only model names
+  and aggregates in it, so `--figure
   docs/images/<prefix>-rho-cost.svg` copies it into the docs. Committed findings are
   aggregates only, in [prompt-pipeline.md](prompt-pipeline.md#ineg-calibrations) and
   here.
