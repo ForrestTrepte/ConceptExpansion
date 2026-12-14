@@ -3,6 +3,12 @@
 Plan for playtests where one model gives clues and another guesses. Back to
 [README](../README.md).
 
+**Outcome (2026-12-14): not used to score prompts.** Simulated games don't predict
+people's difficulty well enough: guessers alone didn't (2026-11-24), and model
+clue-givers with model guessers, checked against IneG, added nothing to the rubric's
+points on fresh targets ([Checking against IneG](#checking-against-ineg-plan-2026-12-13)).
+The harness and every recorded run still replay.
+
 **Status (2026-11-22): phase 1 done.** LLM calls go through
 [llmemo](https://github.com/ForrestTrepte/llmemo) (v0.4.0 since 2026-12-02), pinned in `pyproject.toml`.
 `tools/simplay.py` plays both modes. The dry run (`sim-playtests/runs/dry-run-*.md`)
@@ -163,8 +169,8 @@ useful guesser solves much more of what people solved than of what they failed:
 
 ## Checking against IneG (plan, 2026-12-13)
 
-README Next step 1. The screen is recorded (results below); the later stages aren't.
-Pass marks are set by the owner before the confirmation run.
+README Next step 1, **finished 2026-12-14: not adopted.** Every stage below was
+recorded; the confirmation failed its pass mark (results after the 96-target run).
 
 **The question.** Does anything a simulated game measures (model clue-giver against
 model guesser, the `model-clues` mode) rise with how hard people found the same
@@ -201,12 +207,9 @@ So the 96-target run picks a measure, and a **confirmation run** on fresh target
 (about 200 more were played at least twice) tests it before step 2 relies on it. That
 run also needs rubric (c) points for them, about $0.11 a target (Opus, 3 samples).
 
-**Proposed pass mark** (for the confirmation run, on the chosen measure): within 0.05
-of points' ρ alone, **or** the combination (mean rank of simulation and points) beats
-points alone by ≥ 0.08, with a paired bootstrap over targets. The second matters more,
-since the rubric scores the pool anyway. Combinations tuned on IneG targets are also
-checked on the tabletop prompts, which needs model-clues games on our played prompts
-(public cache, cheap).
+**Pass mark.** First proposed (2026-12-13): within 0.05 of points' ρ alone, or the
+combination with points beating points alone by ≥ 0.08. Replaced by the owner's pass
+marks of 2026-12-14, in stage 4 below.
 
 **Setup.** The `model-clues` prompts and the `list` board reference, with two changes
 for these runs:
@@ -271,8 +274,7 @@ family's guesser shows the shared-reading effect.
    Markers + guesses and markers + confidence are reported beside it, not tested.
 5. **Before step 2 relies on it:** scoring the pool (491 prompts) by simulation costs
    about $30 (cheap clue-giver) to $300 (Fable) at 3 trials, on top of the rubric's
-   $55. Confidence alone costs one call per prompt, a cheap substitute if it carries
-   the signal.
+   $55. Not needed: the confirmation failed.
 
 **Screen results (2026-12-13).** 16 pairings: every clue-giver in the table above
 except Fable, plus Luna (`openai/gpt-6-luna`, OpenRouter)
@@ -654,5 +656,6 @@ Notes:
    models, effort, and round cap. Record the findings here.
 3. **(Optional) Add OpenRouter guessers** and compare.
 4. **If calibrated, use it in card reassembly** (README Next steps): re-rank a
-   shortlist per band. The whole pool (about 2,300 games) is too much for Pro.
+   shortlist per band. The whole pool (about 2,300 games) is too much for Pro. Not
+   calibrated: see the outcome at the top.
 5. **Record decisions** in the README and update Next steps.
