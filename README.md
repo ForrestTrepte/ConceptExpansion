@@ -108,6 +108,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/rubric.py score <set> --phase screen\|rank [--samples N]` | Scores a set of prompts with the clueability rubric, replaying from the cache | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
 | `uv run python tools/rubric.py all` | Rewrites the outcome tables and replays every rubric run | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run python tools/rubric.py compare <rev> <rev> ... [--samples N]` | Compares rubric versions on the same prompts, tabletop and IneG apart, with bootstrap intervals; writes a report to `rubric/compare/` | [prompt-pipeline.md](docs/prompt-pipeline.md#comparing-rubric-versions) |
+| `uv run python tools/rubric.py formulas <rev>` | Compares points formulas and fits level cuts on a rubric version's stored replies (no calls); writes `rubric/compare/formulas-<rev>.md` | [prompt-pipeline.md](docs/prompt-pipeline.md#testing-a-points-formula) |
 | `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run llmemo limits` | How much of the Claude Pro 5-hour and weekly windows $1 of API-equivalent calls uses, and how much is left now, from the ledger | [simulated-playtesting.md](docs/simulated-playtesting.md#backends) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
@@ -238,47 +239,28 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-14 | The 96-target simulation run uses 3 trials and two setups: DeepSeek V4 Flash + Haiku and Terra + Haiku, with the notation reminder and lenient parsing | Owner's call after trial agreement: single trials swing by up to 0.33 and the 3-trial mean repeats at about 0.8; these two had the best ρ, and the cheapest and the cleanest replies |
 | 2026-12-14 | Simulation's official measure is markers (Terra clue-giver, Haiku guesser, 3 trials), combined with the (c) points by mean rank. It is confirmed twice before scoring the pool: on IneG (`ineg-confirm`, 100 fresh targets) it passes if its gain over points alone against people's markers + guesses ratio has a paired 95% interval above zero, and is promising if the gain is at least +0.05; on our 43 tabletop prompts it passes if it does no worse than points alone against the outcome. Markers + guesses and markers + confidence are reported beside it | Owner's call after the 96-target run, where markers led (Δ +0.12 [+0.03, +0.23]); a measure picked as the best of many needs fresh targets, and the confirmation costs only about $2.80 beyond the Pro plan |
 | 2026-12-14 | Simulation isn't used to score prompts; the 2026-11-24 decision stands. Step 1 (check simulation against IneG) is finished | The confirmation failed its pass mark: on 100 fresh IneG targets markers combined with points changed ρ by −0.03 [−0.14, +0.07] (markers +0.23, points +0.36), and no simulated measure added to points; on 43 tabletop prompts it was +0.00 |
+| 2026-12-14 | Points formula and level thresholds are tested on (c)'s stored replies (`35a52d0`, no calls), with pass marks set before any result. **Formula:** (3 − D1) + built + 3 × far replaces the current points if on `ineg-confirm` (100 targets not used to choose it) its paired ρ gain, averaged over the guess and step ratios, is at least +0.05, and on the 43 tabletop prompts its ρ with the outcome is no more than 0.05 lower; (3 − D1) + built is reported beside it. **Thresholds:** the easy/medium and medium/hard cuts are fit for the chosen formula to the group's ratings and the designers' bands with equal weight (mean absolute level error), too-hard rules unchanged, and are adopted if their held-out error (tabletop by leave-one-out, IneG on `ineg-confirm`) is at least 0.05 levels lower than the current cuts' | Owner's calls. A re-recording costs about $21, so the formula must gain, not just tie; far parts are almost never scored (3 of 100 targets), so the test is whether dropping D3 and D4 helps, and keeping far keeps one far part hard. Levels run 0.7 easy against the group but 0.4 against the bands, so both count |
+| 2026-12-14 | The points formula and level cuts stay as they are; the formula step of the 2026-12-12 plan order is finished | Both failed their pass marks: on `ineg-confirm`, (3 − D1) + built + 3 × far changed ρ by −0.01 [−0.11, +0.08] (it led by +0.07 on `ineg-sample`, where it was chosen), and the best cuts for the current formula (easy only at 0 points) lowered the held-out level error by 0.02, not 0.05. See [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) |
 
 ## Next steps
 
-**Where things stand (2026-12-14).** Simulation was checked against IneG and isn't
-used (step 1). Round 1 (cards 19–21) is played and scored. The
-live rubric is variant (c), no examples (`35a52d0`); the examples change is finished
-(results in [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
-[rubric/compare/](rubric/compare/)). The G5 check removed 183 base-game duplicates, 50
-of them from cards, so most cards are short. The pool holds 491 unassigned prompts.
-Content version 0.3, not printed.
+**Where things stand (2026-12-14).** The rubric work planned before round 2 is done:
+simulation was checked against IneG and isn't used, and a simpler points formula and
+shifted level cuts were tested on stored replies and not adopted (results in
+[prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
+[rubric/compare/](rubric/compare/)). The live rubric is variant (c), no examples
+(`35a52d0`), with its formula and cuts unchanged; it has 3-sample runs on `played`,
+`ineg-sample`, and `ineg-confirm`, so a later change can be checked on 200 IneG targets.
+Round 1 (cards 19–21) is played and
+scored. The G5 check removed 183 base-game duplicates, 50 of them from cards, so most
+cards are short. The pool holds 491 unassigned prompts. Content version 0.3, not
+printed.
 
 Before each recording step, show the owner an estimate and wait for approval (see
 CLAUDE.md). A 3-sample run of one rubric version on `played` and `ineg-sample` costs
 about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo limits`.
 
-1. **Check simulation against IneG: done (2026-12-14), not adopted.** Model clue-givers
-   and guessers were screened on 20 IneG targets, checked for trial agreement, run on
-   100 targets, and the best measure (markers, Terra + Haiku, 3 trials) was confirmed
-   on 100 fresh targets (`ineg-confirm`) and our 43 tabletop prompts. It failed: on the
-   fresh targets it added nothing to the rubric's points (Δ −0.03 [−0.14, +0.07]).
-   Results in
-   [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
-   Left over: the code and specs replay; `ineg-confirm` now has (c) points, so a later
-   rubric change can be checked on 200 IneG targets instead of 100.
-2. **Test a new points formula and level thresholds.** Code turns the model's measures
-   into points and levels, so alternatives can be computed from the 3-sample runs of
-   (c) with no new calls (step 1's simulation failed, so points stay the only
-   measure). Candidates:
-   - (3 − D1) + built. It was chosen after seeing IneG, so the 31 tabletop prompts are
-     the fair test; on round 1 it tied the current formula.
-   - Thresholds shifted toward harder levels: round 1's levels ran about one step easy
-     ([Tabletop calibrations](docs/prompt-pipeline.md#tabletop-calibrations)).
-
-   Set the pass marks first, against (c): points' ρ on IneG +0.21 (guesses) / +0.26
-   (steps), tabletop +0.68 with the outcome; a paired comparison detects about
-   0.08–0.1. If an alternative holds up, rewrite "Scores" in
-   [prompt-guidelines.md](docs/prompt-guidelines.md) as a new version (the model's own
-   level reads that text), name it in [rubric/versions.csv](rubric/versions.csv),
-   record it at 3 samples, and compare (see
-   [Comparing rubric versions](docs/prompt-pipeline.md#comparing-rubric-versions)).
-3. **Prepare round 2.**
+1. **Prepare round 2.**
    - Owner: decide Spill the beans (card 19, skipped on a whim in round 1).
    - Track who has seen what: `- Players:` lines in text-playtest logs, `simplay.py
      play` writing one, and a per-player listing.
@@ -287,6 +269,9 @@ about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo 
    - Select 27 prompts for 3 new cards, about a third chosen to learn from (see
      [Select a round](docs/prompt-pipeline.md#2-select-a-round)), and run
      `overlap.py --cards <new> --against <earlier>`. G5 is checked by `cards.py check`.
+     Levels still run easy (bias −0.55 on tabletop; the best-fitting cuts make only
+     0 points easy), so fill Blue slots with the lowest-point prompts and expect some
+     1-point prompts to play medium.
    - Among the learning picks, include a few prompts whose hardest part is a verb, in
      pairs: one verb with a close icon, one without. They test the verbs lesson from
      the round 1 log of 2026-12-07: nouns can be built from parts, but verbs mostly
@@ -294,9 +279,10 @@ about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo 
      have no route. Note each one's predicted contrast in the round's notes.
    - Print: `cards.py pdf --cards <round>` on a copy of `data/prompts.csv` holding only
      that round's cards (the other cards are short), plus `scoresheet.py <cards>`.
-4. **Play round 2:** log the games, run `rubric.py eval played`, and apply the owner's
-   verdicts.
-5. **Revise the rubric from round 2,** one change at a time. Consider the verbs lesson
+2. **Play round 2:** log the games, run `rubric.py eval played`, and apply the owner's
+   verdicts. `rubric.py formulas 35a52d0` then shows whether the formula and cuts
+   tested on 2026-12-14 do any better on the new tabletop prompts (no calls).
+3. **Revise the rubric from round 2,** one change at a time. Consider the verbs lesson
    here, with round 2's verb pairs as evidence: it changes the text the model reads, so
    it needs a recorded version (about $21) compared against the live rubric, with a
    pass mark on the verb prompts as well as overall, since few prompts have verbs and

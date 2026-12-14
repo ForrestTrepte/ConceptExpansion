@@ -223,6 +223,29 @@ targets) can detect differences of about 0.1.
 
 Set the pass marks before recording a change, and record them in the README.
 
+### Testing a points formula
+
+Code turns the measures in each reply into points and a level, so a different formula
+or different level cuts can be tried on stored replies with no calls:
+`uv run python tools/rubric.py formulas <rev>` re-scores the `played`, `ineg-sample`,
+and `ineg-confirm` runs at that docs revision and writes
+`rubric/compare/formulas-<rev>.md` (IneG: statistics only). The candidate formulas are
+listed in `tools/rubric_formulas.py`.
+
+- **Formulas:** each one's points against play, as in a version comparison, with paired
+  intervals for its difference from the current formula. A formula chosen on
+  `ineg-sample` is judged on `ineg-confirm`.
+- **Level cuts** (the fewest points for medium and for hard) are fit for each formula
+  by the mean absolute level error, the group's ratings and the designers' bands
+  weighted equally. The held-out error (tabletop by leave-one-out, IneG on
+  `ineg-confirm` with cuts fit on `ineg-sample`) is compared with the current cuts'.
+  The too-hard rules stay as they are.
+
+The report also says whether each candidate meets the pass marks of 2026-12-14
+(README). Adopting a formula or cuts means rewriting "Scores" in
+[prompt-guidelines.md](prompt-guidelines.md), since the model's own level reads it, and
+recording that version.
+
 ## The IneG/concept dataset
 
 [IneG/concept](https://huggingface.co/datasets/IneG/concept) holds Board Game Arena
@@ -509,6 +532,21 @@ markers ρ +0.23 against points' +0.36, and combining them changes ρ by −0.03
 fresh targets. Simulation isn't used to score prompts; the points alone stay. On these
 fresh targets (c) points reach +0.36 against people's markers + guesses ratio, +0.34
 against the guess ratio, and +0.29 against the step ratio.
+
+**2026-12-14, points formula and level cuts at (c) (`35a52d0`): neither changes.**
+Computed from stored replies with `rubric.py formulas`
+([report](../rubric/compare/formulas-35a52d0.md)); pass marks set first (README).
+
+- **(3 − D1) + built + 3 × far fails.** On `ineg-sample`, where it was chosen, it led
+  the current points by +0.07 (mean of the guess and step ratios); on the 100 fresh
+  `ineg-confirm` targets it was −0.01 [−0.11, +0.08], and on the 43 tabletop prompts
+  −0.03 with the outcome (+0.06 with the rating). (3 − D1) + built did the same. Exact
+  wording and open neighbors neither help nor hurt the points' ranking.
+- **Shifted cuts fail.** For the current formula the best cuts make only 0 points easy
+  (medium 1–3): the level bias falls from −0.55 to −0.26 on tabletop and from −0.27 to
+  −0.02 on `ineg-confirm`, but the held-out level error falls only from 0.62 to 0.60
+  (pass mark 0.05): moving the prompts at 1 point from easy to medium places about as
+  many wrongly as before. Levels still run easy.
 
 ## Backlog
 
