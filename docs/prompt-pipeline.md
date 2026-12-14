@@ -491,6 +491,14 @@ to 0.33. Trials agree with each other at about +0.6, twice their ρ with people,
 averaging trials helps, but simulated effort tracks people's only moderately. Nothing
 in the rubric changed.
 
+**2026-12-14, simulation 96-target run on `ineg-sample`.** Two setups, 3 trials
+([results](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)). Terra
+clue-giver with the Haiku guesser: markers + guesses ρ +0.41 against people's markers +
+guesses ratio, where (c) points have +0.31; combined with points it gains +0.11 [+0.01,
++0.21]. DeepSeek V4 Flash with Haiku: +0.30, gain +0.04 (interval spans zero). The best
+of many measure pairs, so a confirmation run on fresh targets comes next. Nothing in
+the rubric changed.
+
 ## Backlog
 
 - **More candidates.** There are about 630 unplayed drafts, enough for many rounds. If

@@ -239,7 +239,7 @@ Newest at the bottom. Include the date and a one-line reason.
 
 ## Next steps
 
-**Where things stand (2026-12-13).** Round 1 (cards 19–21) is played and scored. The
+**Where things stand (2026-12-14).** Round 1 (cards 19–21) is played and scored. The
 live rubric is variant (c), no examples (`35a52d0`); the examples change is finished
 (results in [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
 [rubric/compare/](rubric/compare/)). The G5 check removed 183 base-game duplicates, 50
@@ -282,14 +282,26 @@ about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo 
      about 0.8). Best: DeepSeek V4 Flash + Haiku and Terra + Haiku (+0.38, +0.37).
      Reminder and lenient parsing cut invalid replies to 1–7 per 60 games with Haiku.
      Results in [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
-   - Next: **96-target run** on `ineg-sample`, 3 trials (the 20 `ineg-trial` targets
-     replay), with two setups (owner, 2026-12-14): DeepSeek V4 Flash + Haiku and Terra +
-     Haiku, specs `sample-*`. From the trial runs' per-game costs: about $4.40 Pro
-     (Haiku guesser and Sonnet judge; about 16% of a 5-hour window) and $1.60
-     OpenRouter, about 3,100 calls. The test is whether markers + guesses adds to points
-     (Δ), with points at about +0.26 there.
-   - Then a confirmation run on fresh targets with the setup and measure chosen, and
-     the pass mark set before it.
+   - 96-target run recorded 2026-12-14 (specs `sample-*`, 3 trials on `ineg-sample`,
+     100 targets in the report). Terra + Haiku: markers + guesses ρ +0.41 against
+     people's markers + guesses ratio, where (c) points have +0.31; combined with
+     points, Δ +0.11 [+0.01, +0.21]. Markers alone: ρ +0.44, Δ +0.12 [+0.03, +0.23].
+     DeepSeek V4 Flash + Haiku: +0.30, Δ +0.04 (spans zero). Trial agreement +0.70 /
+     +0.63. Terra + Haiku cost $0.015 a game. Results in
+     [simulated-playtesting.md](docs/simulated-playtesting.md#checking-against-ineg-plan-2026-12-13).
+   - Next, owner: choose the setup (suggested: Terra + Haiku) and **one** measure
+     (markers + guesses, the planned headline; markers, slightly ahead here; or markers +
+     Terra's confidence, +0.49 but found after the fact), and set
+     the pass mark (e.g. Δ with points above 0 with its paired interval, on the same
+     people's ratio).
+   - Then the **confirmation run** on fresh targets. Code: an `ineg-confirm` set, the
+     next targets after `ineg-sample` in the same hash order among those played at least
+     twice (81 Blue, 84 Red, 39 Black are left; 33/33/34 fits). It needs (c) points for
+     those targets too: a rank-phase run of the live rubric at 3 samples, about 300 Opus
+     calls (about $11 Pro, from the $21 for `played` + `ineg-sample`), plus the
+     simulation, about $4.50 (about $2.60 Pro, $1.90 OpenRouter) for 100 targets × 3
+     trials with Terra + Haiku. If it passes, the 2026-11-24 decision (simulated
+     guessers don't re-rank prompts) reopens, and step 2 tries simulation with points.
 2. **Test a new points formula and level thresholds.** Code turns the model's measures
    into points and levels, so alternatives can be computed from the 3-sample runs of
    (c) with no new calls. If step 1's simulation passed, try it as a measure too,

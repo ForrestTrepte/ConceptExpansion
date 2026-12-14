@@ -366,6 +366,55 @@ ranking of the targets repeats.
   ($0.007–0.014 a game); clue-givers cost $0.0008 (DeepSeek V4 Flash) to $0.010 (Sol)
   a game.
 
+**96-target run (2026-12-14).** The two best trial setups (owner's picks) on
+`ineg-sample`, 3 trials, specs `sample-*`; the report counts 100 targets. ρ is against
+people's markers + guesses ratio; on these targets the (c) points alone have +0.31
+[+0.11, +0.49]. Δ is the gain of the mean rank of the measure and points over points
+alone, with its paired 95% interval.
+
+| Clue-giver + guesser | Solved | At step 1 | Markers + guesses ρ | Δ with points | Markers ρ | Δ with points | Trial agreement | $/game | Invalid replies | Lost games |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Terra + Haiku | 88% | 65% | +0.41 [+0.24, +0.56] | +0.11 [+0.01, +0.21] | +0.44 [+0.26, +0.58] | +0.12 [+0.03, +0.23] | +0.70 | 0.015 | 5 | 1 |
+| DeepSeek V4 Flash + Haiku | 87% | 47% | +0.30 [+0.12, +0.46] | +0.04 [−0.07, +0.15] | +0.34 [+0.17, +0.50] | +0.06 [−0.05, +0.17] | +0.63 | 0.011 | 35 | 3 |
+
+- **Terra + Haiku adds to points.** Markers + guesses reaches +0.41 alone, more than
+  points' +0.31, and combined with points it gains +0.11, with an interval just above
+  zero. Markers alone does a little better (+0.44, Δ +0.12 [+0.03, +0.23]), and the
+  same holds against people's marker ratio (Δ +0.12 to +0.13). These are the best of
+  about 24 measure-and-ratio pairs per setup, so the confirmation run must test one
+  measure chosen in advance.
+- **DeepSeek V4 Flash + Haiku doesn't.** It tracks people about as well as points do
+  (+0.30), but adds only +0.04, an interval spanning zero: it seems to rank targets
+  much as points do.
+- **Terra's confidence carries signal here** (+0.36 against the markers + guesses
+  ratio; Δ +0.04 with points, interval from +0.00), unlike in the screen. DeepSeek V4
+  Flash's confidence carries none (+0.05).
+- **But Terra's confidence mostly repeats the rubric** (checked 2026-12-14 on the 99
+  targets with a rating in every trial). Low confidence correlates +0.56 with (c)
+  points: both are a model's read of the prompt before any clue. So it adds little to
+  points (+0.34 combined against +0.30 alone), while markers, which come from play,
+  add +0.12. Alone, its 3-trial mean (+0.34) ties points (+0.30; paired difference
+  [−0.11, +0.23]), but it can't replace the rubric:
+  - Terra rated 256 games 5 and 43 games 4, nothing lower; in trial 1, 89 of 99
+    targets got 5. It flags about a quarter of prompts as less sure and can't rank the
+    rest, too coarse to pick Blue, Red, and Black.
+  - One rating (trial 1 alone) reaches only +0.19; it needs 3 trials to match points.
+  - In the screen, Terra rated nearly every game 5, and confidence carried little.
+  - The rubric also checks the gates (pictured elements, base-game duplicates,
+    familiarity), records routes, and scores quality.
+
+  It is cheap: three Terra first calls cost about $0.008 a prompt, against about
+  $0.11 for the rubric's 3 Opus samples. Markers + confidence reached +0.49, the best
+  combination seen, but it was found after many tries, so it counts only if named as
+  the confirmation run's measure in advance.
+- **Trials repeat better than on 20 targets:** agreement +0.70 (Terra) and +0.63, so
+  the 3-trial means repeat at about 0.85.
+- **Per-trial ρ:** Terra +0.34 / +0.43 / +0.30, DeepSeek V4 Flash +0.33 / +0.25 / +0.21.
+  One trial would have shown Terra at +0.30 to +0.43.
+- **Cost:** $4.54 (Terra) and $3.26 (DeepSeek V4 Flash) for 300 games each, the 60
+  trial games included, about $0.015 and $0.011 a game. Scoring 491 pool prompts this
+  way at 3 trials would cost about $22 with Terra + Haiku.
+
 **How it's set up** (built 2026-12-13):
 
 - **Spec settings** (`tools/simplay.py`): `prompt_set = "ineg-trial"` (or
