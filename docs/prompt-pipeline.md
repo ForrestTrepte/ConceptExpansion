@@ -106,10 +106,11 @@ The script's output is evidence, not the final word.
 
 ## 3–4. Playtest and log
 
-See [playtesting.md](playtesting.md#tabletop-sessions): print a score sheet with
-`tools/scoresheet.py`, tick result, time, difficulty, and interest for each prompt,
-note who clued and guessed, and photograph the final board. An AI session turns the
-sheet and photos into log entries.
+See [playtesting.md](playtesting.md#tabletop-sessions). From round 2, each clue-giver
+gets a player sheet with their prompts (`tools/scoresheet.py --round N`) and ticks the
+result, difficulty, and interest; no timing
+or photos. Round 1 used printed cards, a score sheet with times, and photos of the
+final board. An AI session turns the sheets into log entries.
 
 ## 5. Evaluate and revise
 

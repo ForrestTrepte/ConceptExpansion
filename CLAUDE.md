@@ -45,9 +45,10 @@ contributor, put it in README.md or a linked doc in `docs/` instead.
 
 ## Printed rounds
 
-- The owner plays in the tabletop rounds. Until a printed card has been fully played,
-  don't show its unplayed prompts in replies, file names, or summaries, and don't score
-  it with the rubric (run files and reports name every prompt). Name only prompts
+- The owner plays in the tabletop rounds. Until a printed card or a round's player
+  sheets (`data/rounds.csv`) have been fully played, don't show their unplayed prompts
+  in replies, file names, or summaries, and don't score them with the rubric (run files
+  and reports name every prompt). Name only prompts
   already played. Round 1 (cards 19–21) was fully played by 2026-12-07, so its prompts
   can be named.
 

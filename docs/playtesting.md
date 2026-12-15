@@ -247,7 +247,18 @@ VS Code's Markdown preview.
 
 ### Tabletop sessions
 
-Before a round, print a score sheet for its cards:
+**Player sheets (from round 2).** Instead of printed cards, each clue-giver gets a sheet
+with their own prompts (4 each in round 2), listed in `data/rounds.csv` (see
+[data-and-printing.md](data-and-printing.md#rounds-on-player-sheets-dataroundscsv)).
+`uv run python tools/scoresheet.py --round 2` writes `output/round-2-sheets.pdf`, one page per sheet.
+The sheet shows the prompt text, so the clue-giver keeps it hidden. Bands aren't
+shown, so they don't sway the ratings. For each prompt the group ticks the result
+(with a reason for a skip), difficulty, and interest, and writes the guessers' names
+and any comments. There is no timing and no photo, so these games have no `- Clues:`
+block or `- Time:` line, and their outcome is only solved, failed, or skipped (no step
+count). Skips and ratings are logged as below.
+
+**Printed cards (round 1 and earlier).** Before a round, print a score sheet for its cards:
 `uv run python tools/scoresheet.py 19-21` writes `output/scoresheet-19-21.pdf`. It
 lists prompts by card and number only (never the text), so anyone at the table can
 fill it in. For each prompt, tick:

@@ -104,6 +104,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/player_aid.py` | Downloads the player aid; writes coded PDF and icon images to `output/player-aid/` | [data-and-printing.md](docs/data-and-printing.md#player-aid-with-icon-codes) |
 | `uv run python tools/illustrate_logs.py` | Writes copies of the playtest logs and simulated runs with icon pictures to `output/illustrated/` (needs the player aid) | [playtesting.md](docs/playtesting.md#recording-results) |
 | `uv run python tools/scoresheet.py <cards>` | Writes a printable score sheet for a tabletop round to `output/` (prompts by card and number only) | [playtesting.md](docs/playtesting.md#tabletop-sessions) |
+| `uv run python tools/scoresheet.py --round <N>` | Writes a PDF with one player sheet per clue-giver for a round in `data/rounds.csv` to `output/` (shows the prompts) | [playtesting.md](docs/playtesting.md#tabletop-sessions) |
 | `uv run python tools/rubric.py preview <prompt>` | Prints the rubric request for a prompt (no call) | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
 | `uv run python tools/rubric.py score <set> --phase screen\|rank [--samples N]` | Scores a set of prompts with the clueability rubric, replaying from the cache | [prompt-pipeline.md](docs/prompt-pipeline.md#1-analyze) |
 | `uv run python tools/rubric.py all` | Rewrites the outcome tables and replays every rubric run | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
@@ -241,6 +242,8 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-14 | Simulation isn't used to score prompts; the 2026-11-24 decision stands. Step 1 (check simulation against IneG) is finished | The confirmation failed its pass mark: on 100 fresh IneG targets markers combined with points changed ρ by −0.03 [−0.14, +0.07] (markers +0.23, points +0.36), and no simulated measure added to points; on 43 tabletop prompts it was +0.00 |
 | 2026-12-14 | Points formula and level thresholds are tested on (c)'s stored replies (`35a52d0`, no calls), with pass marks set before any result. **Formula:** (3 − D1) + built + 3 × far replaces the current points if on `ineg-confirm` (100 targets not used to choose it) its paired ρ gain, averaged over the guess and step ratios, is at least +0.05, and on the 43 tabletop prompts its ρ with the outcome is no more than 0.05 lower; (3 − D1) + built is reported beside it. **Thresholds:** the easy/medium and medium/hard cuts are fit for the chosen formula to the group's ratings and the designers' bands with equal weight (mean absolute level error), too-hard rules unchanged, and are adopted if their held-out error (tabletop by leave-one-out, IneG on `ineg-confirm`) is at least 0.05 levels lower than the current cuts' | Owner's calls. A re-recording costs about $21, so the formula must gain, not just tie; far parts are almost never scored (3 of 100 targets), so the test is whether dropping D3 and D4 helps, and keeping far keeps one far part hard. Levels run 0.7 easy against the group but 0.4 against the bands, so both count |
 | 2026-12-14 | The points formula and level cuts stay as they are; the formula step of the 2026-12-12 plan order is finished | Both failed their pass marks: on `ineg-confirm`, (3 − D1) + built + 3 × far changed ρ by −0.01 [−0.11, +0.08] (it led by +0.07 on `ineg-sample`, where it was chosen), and the best cuts for the current formula (easy only at 0 points) lowered the held-out level error by 0.02, not 0.05. See [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) |
+| 2026-12-14 | Round 2 is played from player sheets, not printed cards: 4 prompts per clue-giver (12 for three players), listed in `data/rounds.csv` and logged as `### Pool:` games. No timing, no photos, and no step count; the group ticks result, difficulty, and interest. Bands aren't shown on the sheets | Owner's call: an evening doesn't fit 9 prompts each, and the times and photos were more bookkeeping than the analysis uses. Without a step count the outcome loses solved-in-1-step, which carried most of round 1's outcome spread, so the group's difficulty rating becomes the main measure; hidden bands keep it unprimed |
+| 2026-12-14 | Round 2 was chosen by reading, without rubric scores, and the rubric scores it after play (`played` at `35a52d0`, about 36 calls). Picks: two verb pairs (a close icon vs. none), 0- and 1-point Blue-like prompts to test the easy bias of the levels, and deck checks (approved card prompts and pool drafts, one pop-culture prompt). Each row of `data/rounds.csv` says why it was picked | Scoring the pool first (about $60) would use nearly all of the weekly Pro limit left before it resets on 2026-12-17, and the owner wanted prompts this week. The rubric never sees results, so scoring after play still tests its predictions |
 
 ## Next steps
 
@@ -250,45 +253,41 @@ shifted level cuts were tested on stored replies and not adopted (results in
 [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
 [rubric/compare/](rubric/compare/)). The live rubric is variant (c), no examples
 (`35a52d0`), with its formula and cuts unchanged; it has 3-sample runs on `played`,
-`ineg-sample`, and `ineg-confirm`, so a later change can be checked on 200 IneG targets.
-Round 1 (cards 19–21) is played and
-scored. The G5 check removed 183 base-game duplicates, 50 of them from cards, so most
-cards are short. The pool holds 491 unassigned prompts. Content version 0.3, not
-printed.
+`ineg-sample`, and `ineg-confirm`. Round 1 (cards 19–21) is played and scored. Round 2
+is selected: 12 prompts on three player sheets (A–C, 4 each) in `data/rounds.csv`,
+chosen by reading, not yet played. The G5 check removed 183 base-game duplicates, 50 of
+them from cards, so most cards are short. Content version 0.3, not printed.
 
 Before each recording step, show the owner an estimate and wait for approval (see
-CLAUDE.md). A 3-sample run of one rubric version on `played` and `ineg-sample` costs
-about $21 (about 560 calls), about 71% of a 5-hour window; check `uv run llmemo limits`.
+CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmemo limits`.
 
-1. **Prepare round 2.**
+1. **Play round 2.** Print `uv run python tools/scoresheet.py --round 2` (`output/round-2-sheets.pdf`,
+   one page per sheet); one clue-giver per sheet, assumed to be the round 1 players (Forrest, M,
+   B). None of the 12 has been in a logged game. Owner: don't read `data/rounds.csv` or
+   its diff until the round is played.
+2. **Log and score round 2.**
+   - Write the games as `### Pool:` entries in a tabletop log, with no Clues or Time
+     (no step count, so a solved game counts as solved, not solved in 1 step).
+   - Record the rubric on the new prompts: `rubric.py score played --phase rank` at
+     `35a52d0` (about 36 calls, about $1.35; estimate and approval first). Then run
+     `rubric.py eval played` and `rubric.py formulas 35a52d0` (no calls).
+   - Check each verb pair against its predicted contrast in `data/rounds.csv` (`why`),
+     and the Blue-like picks against the level bias. Apply the owner's verdicts and add
+     a playtest line to each prompt's notes.
    - Owner: decide Spill the beans (card 19, skipped on a whim in round 1).
+3. **Score the pool** after the weekly Pro limit resets (2026-12-17): live rubric, rank
+   phase, 3 samples, about 1,600 calls, about $60, about two 5-hour windows and 28% of
+   the week. It ranks the pool for round 3 and for assembling the deck.
+4. **Revise the rubric from rounds 1–2,** one change at a time. Consider the verbs
+   lesson with the round 2 verb pairs as evidence: it changes the text the model reads,
+   so it needs a recorded version (about $21) compared against the live rubric, with a
+   pass mark on the verb prompts as well as overall. Then repeat the loop (rubric-ranked
+   rounds on player sheets, about a third learning picks) toward about 25 playtested
+   cards' worth of prompts, then 100; refill the cards G5 shortened as part of
+   assembling the deck. After a couple of rounds, publish an alpha on BGG for feedback
+   and outside playtesters.
    - Track who has seen what: `- Players:` lines in text-playtest logs, `simplay.py
      play` writing one, and a per-player listing.
-   - Score the pool with the live rubric, rank phase, 3 samples: about 1,470 calls,
-     about $55, about two 5-hour windows and a quarter of the week.
-   - Select 27 prompts for 3 new cards, about a third chosen to learn from (see
-     [Select a round](docs/prompt-pipeline.md#2-select-a-round)), and run
-     `overlap.py --cards <new> --against <earlier>`. G5 is checked by `cards.py check`.
-     Levels still run easy (bias −0.55 on tabletop; the best-fitting cuts make only
-     0 points easy), so fill Blue slots with the lowest-point prompts and expect some
-     1-point prompts to play medium.
-   - Among the learning picks, include a few prompts whose hardest part is a verb, in
-     pairs: one verb with a close icon, one without. They test the verbs lesson from
-     the round 1 log of 2026-12-07: nouns can be built from parts, but verbs mostly
-     can't, so a verb with no close icon is a far part, and a vague verb ("going") may
-     have no route. Note each one's predicted contrast in the round's notes.
-   - Print: `cards.py pdf --cards <round>` on a copy of `data/prompts.csv` holding only
-     that round's cards (the other cards are short), plus `scoresheet.py <cards>`.
-2. **Play round 2:** log the games, run `rubric.py eval played`, and apply the owner's
-   verdicts. `rubric.py formulas 35a52d0` then shows whether the formula and cuts
-   tested on 2026-12-14 do any better on the new tabletop prompts (no calls).
-3. **Revise the rubric from round 2,** one change at a time. Consider the verbs lesson
-   here, with round 2's verb pairs as evidence: it changes the text the model reads, so
-   it needs a recorded version (about $21) compared against the live rubric, with a
-   pass mark on the verb prompts as well as overall, since few prompts have verbs and
-   the overall ρ may not move. Then repeat the loop toward about 25 playtested cards,
-   then 100; refill the cards G5 shortened as part of assembling the deck. After a
-   couple of rounds, publish an alpha on BGG for feedback and outside playtesters.
 
 ### Future tasks
 
