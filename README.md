@@ -244,48 +244,42 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-14 | The points formula and level cuts stay as they are; the formula step of the 2026-12-12 plan order is finished | Both failed their pass marks: on `ineg-confirm`, (3 − D1) + built + 3 × far changed ρ by −0.01 [−0.11, +0.08] (it led by +0.07 on `ineg-sample`, where it was chosen), and the best cuts for the current formula (easy only at 0 points) lowered the held-out level error by 0.02, not 0.05. See [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) |
 | 2026-12-14 | Round 2 is played from player sheets, not printed cards: 4 prompts per clue-giver (12 for three players), listed in `data/rounds.csv` and logged as `### Pool:` games. No timing, no photos, and no step count; the group ticks result, difficulty, and interest. Bands aren't shown on the sheets | Owner's call: an evening doesn't fit 9 prompts each, and the times and photos were more bookkeeping than the analysis uses. Without a step count the outcome loses solved-in-1-step, which carried most of round 1's outcome spread, so the group's difficulty rating becomes the main measure; hidden bands keep it unprimed |
 | 2026-12-14 | Round 2 was chosen by reading, without rubric scores, and the rubric scores it after play (`played` at `35a52d0`, about 36 calls). Picks: two verb pairs (a close icon vs. none), 0- and 1-point Blue-like prompts to test the easy bias of the levels, and deck checks (approved card prompts and pool drafts, one pop-culture prompt). Each row of `data/rounds.csv` says why it was picked | Scoring the pool first (about $60) would use nearly all of the weekly Pro limit left before it resets on 2026-12-17, and the owner wanted prompts this week. The rubric never sees results, so scoring after play still tests its predictions |
+| 2026-12-15 | Round 2 verdicts: Rainforest and Ceiling fan approved for Red; Blow off steam, Zip your lip, and Drop the ball approved for Black; SpongeBob and Barista stay in Red; Treehouse too easy (off card 16 to the pool); Alarm clock dropped; Go the extra mile, Speed bump, and Comfort zone rejected as too hard. Content v0.4 | Owner's call from the 2026-12-14 ratings. Alarm clock played hard and the group wondered whether it's dated; the rejected three were given up or skipped with no route |
 
 ## Next steps
 
-**Where things stand (2026-12-14).** The rubric work planned before round 2 is done:
-simulation was checked against IneG and isn't used, and a simpler points formula and
-shifted level cuts were tested on stored replies and not adopted (results in
+**Where things stand (2026-12-15).** The live rubric is variant (c), no examples
+(`35a52d0`), with its formula and cuts unchanged; simulation isn't used, and the
+formula and cut changes tested on 2026-12-14 weren't adopted (results in
 [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
-[rubric/compare/](rubric/compare/)). The live rubric is variant (c), no examples
-(`35a52d0`), with its formula and cuts unchanged; it has 3-sample runs on `played`,
-`ineg-sample`, and `ineg-confirm`. Round 1 (cards 19–21) is played and scored. Round 2
-is selected: 12 prompts on three player sheets (A–C, 4 each) in `data/rounds.csv`,
-chosen by reading, not yet played. The G5 check removed 183 base-game duplicates, 50 of
-them from cards, so most cards are short. Content version 0.3, not printed.
+[rubric/compare/](rubric/compare/)). Rounds 1 (cards 19–21) and 2 (player sheets, 12
+prompts, [playtests/2026-12-14-tabletop.md](playtests/2026-12-14-tabletop.md)) are
+played, scored, and their verdicts applied: 55 tabletop prompts in all. On round 2 the
+rubric's levels ranked the group's ratings about as well as choosing by reading and ran
+less easy (bias −0.33 against −0.58; see
+[Tabletop calibrations](docs/prompt-pipeline.md#tabletop-calibrations)). The two verb
+pairs gave the verbs lesson little support. The G5 check and the verdicts left most
+cards short. Content version 0.4, not printed.
 
 Before each recording step, show the owner an estimate and wait for approval (see
 CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmemo limits`.
 
-1. **Play round 2.** Print `uv run python tools/scoresheet.py --round 2` (`output/round-2-sheets.pdf`,
-   one page per sheet); one clue-giver per sheet, assumed to be the round 1 players (Forrest, M,
-   B). None of the 12 has been in a logged game. Owner: don't read `data/rounds.csv` or
-   its diff until the round is played.
-2. **Log and score round 2.**
-   - Write the games as `### Pool:` entries in a tabletop log, with no Clues or Time
-     (no step count, so a solved game counts as solved, not solved in 1 step).
-   - Record the rubric on the new prompts: `rubric.py score played --phase rank` at
-     `35a52d0` (about 36 calls, about $1.35; estimate and approval first). Then run
-     `rubric.py eval played` and `rubric.py formulas 35a52d0` (no calls).
-   - Check each verb pair against its predicted contrast in `data/rounds.csv` (`why`),
-     and the Blue-like picks against the level bias. Apply the owner's verdicts and add
-     a playtest line to each prompt's notes.
-   - Owner: decide Spill the beans (card 19, skipped on a whim in round 1).
-3. **Score the pool** after the weekly Pro limit resets (2026-12-17): live rubric, rank
+1. **Score the pool** after the weekly Pro limit resets (2026-12-17): live rubric, rank
    phase, 3 samples, about 1,600 calls, about $60, about two 5-hour windows and 28% of
    the week. It ranks the pool for round 3 and for assembling the deck.
-4. **Revise the rubric from rounds 1–2,** one change at a time. Consider the verbs
-   lesson with the round 2 verb pairs as evidence: it changes the text the model reads,
-   so it needs a recorded version (about $21) compared against the live rubric, with a
-   pass mark on the verb prompts as well as overall. Then repeat the loop (rubric-ranked
-   rounds on player sheets, about a third learning picks) toward about 25 playtested
-   cards' worth of prompts, then 100; refill the cards G5 shortened as part of
-   assembling the deck. After a couple of rounds, publish an alpha on BGG for feedback
-   and outside playtesters.
+   - Owner: decide Spill the beans (card 19, skipped on a whim in round 1).
+2. **Round 3 on player sheets,** chosen from the pool scores: about 2/3 top candidates
+   and 1/3 to learn from (see [Select a round](docs/prompt-pipeline.md#2-select-a-round)),
+   4 per clue-giver, listed in `data/rounds.csv`, checked with `overlap.py` (on a copy of
+   the CSV with the round on a temporary card) and printed with
+   `scoresheet.py --round 3`. Levels still run a little easy, so expect 1-point
+   prompts to play medium. More verb pairs are optional: round 2 showed that an idiom's
+   other words can fail first, so pair verbs whose other words are direct.
+3. **Revise the rubric** one change at a time once the pool rounds add evidence (the
+   verbs lesson needs about $21 to record and more support than two pairs). Then repeat
+   the loop toward about 25 playtested cards' worth of prompts, then 100, and refill the
+   short cards while assembling the deck. After a couple of rounds, publish an alpha on
+   BGG for feedback and outside playtesters.
    - Track who has seen what: `- Players:` lines in text-playtest logs, `simplay.py
      play` writing one, and a per-player listing.
 

@@ -10,13 +10,13 @@ Brackets are 95% intervals from resamples of the prompts, the same resamples for
 
 ## Points against play
 
-### Tabletop: 43 prompts, 11 unsolved
+### Tabletop: 55 prompts, 14 unsolved
 
 | | now | F1 | F2 | F1 − now | F2 − now |
 |---|---|---|---|---|---|
-| ρ outcome | +0.57 [+0.30, +0.78] | +0.54 [+0.28, +0.74] | +0.54 [+0.28, +0.74] | -0.03 [-0.19, +0.10]: no clear difference | -0.03 [-0.19, +0.10]: no clear difference |
-| ρ difficulty rating | +0.54 [+0.26, +0.75] | +0.60 [+0.33, +0.80] | +0.60 [+0.33, +0.80] | +0.06 [-0.07, +0.21]: no clear difference | +0.06 [-0.07, +0.21]: no clear difference |
-| AUC unsolved | +0.65 [+0.43, +0.85] | +0.66 [+0.44, +0.85] | +0.65 [+0.44, +0.85] | +0.01 [-0.09, +0.09]: no clear difference | +0.01 [-0.09, +0.09]: no clear difference |
+| ρ outcome | +0.55 [+0.31, +0.73] | +0.54 [+0.31, +0.72] | +0.55 [+0.32, +0.73] | -0.01 [-0.11, +0.09]: no clear difference | +0.00 [-0.11, +0.10]: no clear difference |
+| ρ difficulty rating | +0.63 [+0.44, +0.78] | +0.67 [+0.47, +0.81] | +0.67 [+0.47, +0.81] | +0.04 [-0.05, +0.14]: no clear difference | +0.03 [-0.05, +0.14]: no clear difference |
+| AUC unsolved | +0.66 [+0.48, +0.82] | +0.67 [+0.49, +0.81] | +0.68 [+0.49, +0.83] | +0.01 [-0.06, +0.07]: no clear difference | +0.01 [-0.05, +0.08]: no clear difference |
 
 ### IneG sample: 100 prompts, 23 given up at least once
 
@@ -38,7 +38,7 @@ Brackets are 95% intervals from resamples of the prompts, the same resamples for
 
 **Pass mark** (README, 2026-12-14): on `ineg-confirm`, the mean ρ gain over the guess and step ratios is at least +0.05; on tabletop, ρ with the outcome is no more than 0.05 lower.
 
-- F1: confirm gain -0.01, tabletop -0.03: **fails**.
+- F1: confirm gain -0.01, tabletop -0.01: **fails**.
 
 ## Level cuts
 
@@ -46,21 +46,21 @@ Current cuts: easy 0–1, medium 2–3, hard 4–5; too hard at 6 or more, footh
 
 | Formula | Fitted cuts | LOO folds agreeing | Error now: tabletop / confirm / mean | Held out: tabletop LOO / confirm / mean | Pass | Cuts fit on every set |
 |---|---|---|---|---|---|---|
-| now | easy 0–0, medium 1–3, hard 4–5 | 36 of 38 | 0.66 / 0.59 / 0.62 | 0.63 / 0.56 / 0.60 | no | easy 0–0, medium 1–3, hard 4–5 |
-| F1 | easy 0–0, medium 1–2, hard 3–5 | 38 of 38 | 0.84 / 0.65 / 0.75 | 0.50 / 0.56 / 0.53 | yes | easy 0–0, medium 1–2, hard 3–5 |
-| F2 | easy 0–0, medium 1–2, hard 3–5 | 38 of 38 | 0.84 / 0.65 / 0.75 | 0.50 / 0.57 / 0.53 | yes | easy 0–0, medium 1–2, hard 3–5 |
+| now | easy 0–0, medium 1–3, hard 4–5 | 50 of 50 | 0.66 / 0.59 / 0.62 | 0.58 / 0.56 / 0.57 | yes | easy 0–0, medium 1–3, hard 4–5 |
+| F1 | easy 0–0, medium 1–2, hard 3–5 | 50 of 50 | 0.88 / 0.65 / 0.77 | 0.54 / 0.56 / 0.55 | yes | easy 0–0, medium 1–2, hard 3–5 |
+| F2 | easy 0–0, medium 1–2, hard 3–5 | 50 of 50 | 0.90 / 0.65 / 0.78 | 0.56 / 0.57 / 0.56 | yes | easy 0–0, medium 1–2, hard 3–5 |
 
 Level bias (mean predicted level minus the truth; −1 is a full level too easy) and predicted levels (too easy / easy / medium / hard / too hard), with the current cuts and with the cuts fit on every set:
 
 | Formula | Set | Bias now | Bias fitted | Levels now | Levels fitted |
 |---|---|---|---|---|---|
-| now | Tabletop | -0.55 | -0.26 | 2 / 22 / 12 / 6 / 1 | 2 / 11 / 23 / 6 / 1 |
+| now | Tabletop | -0.50 | -0.26 | 2 / 25 / 17 / 8 / 3 | 2 / 13 / 29 / 8 / 3 |
 | now | IneG sample | -0.40 | -0.16 | 6 / 36 / 50 / 7 / 1 | 6 / 12 / 74 / 7 / 1 |
 | now | IneG confirm | -0.27 | -0.02 | 2 / 40 / 42 / 14 / 2 | 2 / 15 / 67 / 14 / 2 |
-| F1 | Tabletop | -0.74 | -0.34 | 2 / 26 / 12 / 3 / 0 | 2 / 15 / 18 / 8 / 0 |
+| F1 | Tabletop | -0.76 | -0.34 | 2 / 31 / 17 / 5 / 0 | 2 / 17 / 23 / 13 / 0 |
 | F1 | IneG sample | -0.51 | -0.14 | 6 / 42 / 49 / 2 / 1 | 6 / 21 / 54 / 18 / 1 |
 | F1 | IneG confirm | -0.45 | -0.10 | 2 / 44 / 50 / 4 / 0 | 2 / 26 / 51 / 21 / 0 |
-| F2 | Tabletop | -0.74 | -0.34 | 2 / 26 / 12 / 3 / 0 | 2 / 15 / 18 / 8 / 0 |
+| F2 | Tabletop | -0.78 | -0.36 | 2 / 31 / 18 / 4 / 0 | 2 / 17 / 24 / 12 / 0 |
 | F2 | IneG sample | -0.52 | -0.16 | 6 / 42 / 49 / 3 / 0 | 6 / 21 / 55 / 18 / 0 |
 | F2 | IneG confirm | -0.47 | -0.11 | 2 / 45 / 50 / 3 / 0 | 2 / 26 / 52 / 20 / 0 |
 

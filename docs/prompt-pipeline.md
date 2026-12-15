@@ -193,6 +193,27 @@ rubric doesn't name, 5 unsolved:
 - Caveats: one group, 31 prompts, and the outcome mostly separates solved in one step
   from solved in more.
 
+**2026-12-15, round 2 (player sheets) added, 35a52d0, rank phase.** 12 prompts chosen
+by reading and scored after play ([report](../rubric/evals/played-35a52d0.md)); 9
+solved, 2 given up, 1 skipped. With no step counts, the group's rating is the main
+measure.
+
+- **On the 12 alone,** the rubric's level ranks the ratings about as well as the bands
+  chosen by reading (ρ +0.64 against +0.69) and runs less easy: 5 exact and 11 within
+  one level, bias −0.33, against 4 exact and −0.58 for reading. Its biggest miss was
+  Alarm clock (predicted easy, rated hard); SpongeBob, Drop the ball, and Speed bump
+  also played one level harder. It called Comfort zone too hard, and it was skipped.
+- **All 55 tabletop prompts:** level ρ +0.65 with the outcome and +0.70 with the
+  rating; points +0.55 and +0.63. The outcome correlations fell from round 1's because
+  round 2's games have no step count.
+- **Formulas:** neither tested formula differs clearly from the current points on the
+  55 prompts ([formulas-35a52d0.md](../rubric/compare/formulas-35a52d0.md)), so the
+  2026-12-14 decision stands.
+- **Verb pairs:** Go the extra mile (no icon for "go") failed and Blow off steam (close
+  icon) was solved, as predicted, but the players said "extra" and "mile" were what
+  couldn't be clued. Drop the ball (close icon) and Zip your lip (built through
+  "zipper") both played hard. Two pairs give the verbs lesson little support.
+
 ### Comparing rubric versions
 
 The rubric is changed one step at a time, and each step is tested against the version

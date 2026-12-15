@@ -11,6 +11,7 @@ outcomes they're checked against: [outcomes.md](../outcomes.md).
 | Report | Set | Docs revision |
 |---|---|---|
 | [pilot-eddb617.md](pilot-eddb617.md) | `pilot`: 5 played prompts, for the first recording | eddb617 (2026-11-28) |
+| [played-35a52d0.md](played-35a52d0.md) | `played`: every prompt with human guessers in `playtests/` | 35a52d0 (2026-12-10) |
 | [played-eddb617.md](played-eddb617.md) | `played`: every prompt with human guessers in `playtests/` | eddb617 (2026-11-28) |
 
 ## IneG/concept (private)
