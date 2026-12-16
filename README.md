@@ -246,6 +246,8 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-14 | Round 2 was chosen by reading, without rubric scores, and the rubric scores it after play (`played` at `35a52d0`, about 36 calls). Picks: two verb pairs (a close icon vs. none), 0- and 1-point Blue-like prompts to test the easy bias of the levels, and deck checks (approved card prompts and pool drafts, one pop-culture prompt). Each row of `data/rounds.csv` says why it was picked | Scoring the pool first (about $60) would use nearly all of the weekly Pro limit left before it resets on 2026-12-17, and the owner wanted prompts this week. The rubric never sees results, so scoring after play still tests its predictions |
 | 2026-12-15 | Round 2 verdicts: Rainforest and Ceiling fan approved for Red; Blow off steam, Zip your lip, and Drop the ball approved for Black; SpongeBob and Barista stay in Red; Treehouse too easy (off card 16 to the pool); Alarm clock dropped; Go the extra mile, Speed bump, and Comfort zone rejected as too hard. Content v0.4 | Owner's call from the 2026-12-14 ratings. Alarm clock played hard and the group wondered whether it's dated; the rejected three were given up or skipped with no route |
 | 2026-12-16 | Level cuts changed in code (`CUTS` in `tools/rubric.py`): easy is 0 points only, medium 1–3, hard 4–5 (was easy 0–1, medium 2–3). The rubric text's Scores table isn't edited, so the model's own level and the live rubric version (`35a52d0`) stay as they are; the table is updated with the next recorded text change. Replaces the cuts part of the 2026-12-14 decision | With round 2's prompts the fitted cuts met the 2026-12-14 pass mark (held-out level error 0.57 against 0.62, exactly 0.05 lower), and tabletop bias fell from −0.50 to −0.26. Editing the text would make a new rubric version that needs a $21 recording |
+| 2026-12-16 | Try embedding similarity to the board: an exploratory phase on IneG (all targets but `ineg-confirm`), then up to two finalists confirmed on `ineg-confirm` and the tabletop prompts with pass marks set first. Plan in [docs/embedding-similarity.md](docs/embedding-similarity.md) | Owner's call. Embeddings cost a fraction of a cent per prompt, so many variants can be explored, but choosing among many needs held-out targets |
+| 2026-12-16 | Embedding plan details: commercial models on OpenRouter (Gemini Embedding 2, Cohere Embed 5 Pro, Qwen3 Embedding 8B, OpenAI text-embedding-3-large), every call cached through llmemo, and the cache of board and our prompts' vectors committed (about 50 MB); two goals with their own pass marks (adds to the rubric's points; a cheap filter alone); icon images (Gemini, Cohere), Haiku glosses, and board text with and without small details are all tried; IneG targets may be sent to these models. Icon pictures are sent as `HashOnly` values, so the cache keeps only their hashes and image entries are committed too | Owner's calls. Cost isn't a factor at about $1; the two multimodal models put prompts and icon pictures in one space; llmemo handles embeddings, and `HashOnly` (asked for and added in 0.5.0) keeps the copyrighted artwork out of the cache; committing the cache makes results replay from a fresh clone |
 
 ## Next steps
 
@@ -278,7 +280,12 @@ CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmem
    `scoresheet.py --round 3`. Levels use the cuts of 2026-12-16 (easy at 0 points
    only) and still run a little easy (tabletop bias −0.26). More verb pairs are optional: round 2 showed that an idiom's
    other words can fail first, so pair verbs whose other words are direct.
-3. **Revise the rubric** one change at a time once the pool rounds add evidence (the
+3. **Embedding similarity to the board** (about $1 OpenRouter and $1.20 Pro usage, so
+   it can run beside 1–2): plan approved in
+   [docs/embedding-similarity.md](docs/embedding-similarity.md). Next: stage 0 (setup,
+   with a few test calls after an estimate), then stage 1 (do the icons people placed
+   rank high in each embedding space).
+4. **Revise the rubric** one change at a time once the pool rounds add evidence (the
    verbs lesson needs about $21 to record and more support than two pairs). Then repeat
    the loop toward about 25 playtested cards' worth of prompts, then 100, and refill the
    short cards while assembling the deck. After a couple of rounds, publish an alpha on
@@ -309,12 +316,8 @@ CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmem
       can't go into requests stored in the committed cache, and IneG can't be used to
       score our prompts ([rules](docs/prompt-pipeline.md#the-inegconcept-dataset)). An
       IneG-examples rubric could only be studied in `private/`, on IneG targets.
-  - **Embedding similarity to the board.** Measures from how close a prompt's
-    embedding is to each icon's meanings and pictured elements: the best match
-    (foothold), how many icons are close, how far the nearest icon is for each word.
-    Calibrate on the 96 IneG targets and the tabletop prompts; it costs no model calls
-    if the embedding model runs locally. Similarity to IneG items themselves is not
-    allowed, only to the board.
+  - **Embedding similarity to the board:** now planned, see Next steps and
+    [docs/embedding-similarity.md](docs/embedding-similarity.md).
 - **Publish the printable PDF for others to download.** Plan: publish it as a GitHub
   Release asset (e.g. `v0.1-playtest`, `v1.0`), ideally built automatically by a
   GitHub Action when a version tag is pushed, rather than committing the PDF to the

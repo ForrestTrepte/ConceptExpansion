@@ -1,0 +1,206 @@
+# Embedding similarity to the board (plan, 2026-12-16)
+
+**Status: plan approved by the owner (2026-12-16).**
+Nothing is built or measured yet. Back to [README](../README.md).
+
+**The question.** Can embeddings tell how clueable a prompt is, from how close it sits
+to the board's icons? Two goals, each tested on its own:
+
+1. **Improve on the rubric:** a measure that adds to the rubric's points.
+2. **A cheap filter:** a measure good enough alone to sort new candidates before the
+   rubric scores them. The cheap rubric screen failed at this (Sonnet screen ρ +0.04
+   with guesses on IneG); embeddings cost a fraction of a cent per prompt.
+
+The design follows the simulation check
+([simulated-playtesting.md](simulated-playtesting.md#checking-against-ineg-plan-2026-12-13)):
+explore many variants on one set of targets, pick at most two, and confirm them on
+targets the exploration never touched, with pass marks set first.
+
+## Rules this plan keeps
+
+- **IneG** ([rules](prompt-pipeline.md#the-inegconcept-dataset)): IneG targets are
+  embedded only into the private cache, and compared only with the **board**, never
+  with each other or with our prompts. No measure may be fit on raw IneG embeddings
+  (for example a regression from a target's vector to its effort): that would score
+  our prompts by their likeness to base-game prompts. Fitting a few weights on
+  board-derived measures is allowed, as with the rubric's formula. Committed reports
+  give statistics only, with no IneG target named. The owner approved sending IneG
+  targets to the embedding models below and to the gloss model (2026-12-16).
+- **Tabletop prompts held out.** Our 55 tabletop prompts' outcomes and ratings are
+  used only in the confirmation (stage 4). Stage 1 may use our logs' icons, since that
+  doesn't look at results.
+- **Every call goes through llmemo** and is cached, so each text is embedded once per
+  model (and per request option). One text per request, so adding prompts later
+  misses only the new ones. The fixed vocabulary (below) is sent in fixed batches.
+  Before each recording step, show an estimate and wait for approval (CLAUDE.md).
+- **Icon artwork never enters git.** An image request carries the picture as base64,
+  and llmemo stores the whole request in the entry, so each picture is marked
+  `HashOnly(data_url)` (llmemo 0.5.0): the backend gets the picture, the cache keeps
+  only its SHA-256. Image entries are then committed like the rest. Setup checks that
+  no image bytes reach any cache or ledger file.
+- Unplayed prompts of printed rounds stay out of replies and reports (CLAUDE.md).
+
+## Caches
+
+llmemo needs no new feature: `OpenRouter.embeddings_request` sends the request,
+each reply's `embedding` is stored as a binary vector file (f32, `embeddings_dtype="f32"`),
+and `HashOnly` keeps a picture out of the cache (0.5.0; entries recorded with it can't
+be read by llmemo 0.4 or earlier).
+
+| What | Cache | Committed |
+|---|---|---|
+| Board texts and icon images (images by hash only), our prompts, their words and glosses | `embeddings/cache/` (glosses: `sim-playtests/cache/`, with the other LLM calls) | Yes |
+| IneG targets, their words and glosses | `private/ineg-concept/cache/` | Private repo |
+| The vocabulary | `output/embeddings-cache/` | No (cents to rebuild) |
+
+Vectors are requested at 1024 dimensions where the model and OpenRouter allow it (setup
+checks), about 4 KB each in f32. Stage 1 checks on one model that this loses nothing
+against the full size. The committed cache will be about 50 MB (about 12,000 vectors
+for the four models), growing about 16 KB per new prompt. Committed (owner,
+2026-12-16), so every result replays from a fresh clone, like the LLM cache.
+
+## Data
+
+| Set | Items | Used for |
+|---|---|---|
+| Board | 118 icons: 276 labels ([board-icons.md](board-icons.md)); 206 pictured elements, 6 look-alikes, and 70 small details ([pictured-elements.md](pictured-elements.md)); the 12 colors; the icon images from `tools/player_aid.py` | What prompts are compared with |
+| IneG rounds | about 1,100 rounds with the icons people placed | Stage 1 |
+| Our logs | text and tabletop playtests | Stage 1, icons only |
+| **Explore** | the 433 IneG targets not in `ineg-confirm` (204 played at least twice); `ineg-sample` (96) is the part with (c) points | Stage 2 |
+| **Confirm** | `ineg-confirm` (100 targets, with (c) points) and the 55 tabletop prompts | Stage 4 only |
+
+Outcomes come from the IneG effort table (`private/ineg-concept/rubric/effort.csv`):
+guess, step, and markers + guesses ratios to the game's median, restarts, and `(Yes)` +
+near-word guesses. Single-play targets are noisy, so stage 2 reports both all 433 and
+the 204 played at least twice.
+
+## Approaches to try
+
+A variant is a model, a board representation, a prompt text, and a measure.
+
+### Models
+
+Four commercial models on OpenRouter, from different families. Two are multimodal,
+so the same space holds the prompt text and the icon pictures:
+
+| Model | OpenRouter ID | Inputs | Price per M tokens | Why |
+|---|---|---|---|---|
+| Gemini Embedding 2 | `google/gemini-embedding-2` | text, images | $0.20 text, $0.45 image | Google's multimodal model; strong general-purpose text embeddings |
+| Cohere Embed 5 Pro | `cohere/embed-5-pro` | text, images | $0.12 text, $0.40 image | Cohere's newest (2026-11); a second picture space |
+| Qwen3 Embedding 8B | `qwen/qwen3-embedding-8b` | text | $0.01 | A different family; takes a task instruction, so the request can say what the similarity is for |
+| OpenAI text-embedding-3-large | `openai/text-embedding-3-large` | text | $0.13 | The most widely used embedding model; a well-known baseline that takes a `dimensions` option |
+
+If a multimodal model fails at setup (images refused, odd replies),
+`mongodb/voyage-multimodal-3.5` stands in.
+
+### Board representations
+
+- **R1 labels:** each label of an icon on its own (`Fauna`, `Animal`); the icon's score
+  is its best label.
+- **R2 whole icon:** all of an icon's labels in one text.
+- **R3 labels + pictures:** R1 plus each pictured element and look-alike as its own
+  text, tried **with and without the small details** (R3a, R3b). It isn't clear that
+  people clue with the details.
+- **R4 images:** the icon picture alone (multimodal models).
+- **R5 image + labels:** the picture and its labels in one input, which both
+  multimodal models embed jointly.
+
+### Prompt texts
+
+- **The prompt as written.**
+- **With an instruction** (Qwen only), such as "Find board icons a player could use to
+  clue this word or phrase". Gemini and Cohere take a query or document type where
+  OpenRouter passes it through; setup checks.
+- **A gloss:** idioms and names embed by their literal words. A cheap model writes one
+  plain line on what each prompt means and what it brings to mind, and the gloss is
+  embedded instead of, or beside, the prompt. Haiku at low effort, one call per prompt.
+
+### Measures
+
+Each computed from a prompt's similarity to every icon (and color). Raw cosines differ
+by model, so thresholds are set per model (z-scores against the board, or percentiles
+over the explore set).
+
+| Family | Measure | Rubric measure it shadows |
+|---|---|---|
+| Foothold | best icon's similarity; mean of the top 3 | D1 foothold |
+| Breadth | icons above a threshold; entropy of a softmax over icons | Q1 routes, D4 neighbors |
+| Weakest part | split the prompt into content words; each word's best icon; the minimum and mean over words | D2 parts (bands go by the hardest part) |
+| Composition | greedily pick up to 5 icons whose summed vectors best match the prompt; the final cosine, and how much it rose after the first icon | built parts |
+| Findability | rank the prompt among a vocabulary (the 10,000 most common English words from `wordfreq`, plus our pool; never IneG), seen from the composed clue vector; how many vocabulary items sit closer | D3 exact wording, D4 neighbors |
+
+**Baselines** every measure must beat: word count, letter count, mean word frequency
+(Zipf, from `wordfreq`), proper noun or not, the designers' band (IneG), and (c) points
+where they exist.
+
+## Stages
+
+Each stage ends with a short write-up in this doc and a pause for the owner.
+
+**0. Setup.** `uv add wordfreq`. Write `tools/embed_board.py`: board texts from
+`tools/board.py`, prompt texts from `data/prompts.csv` or the IneG effort table,
+requests through llmemo (replay by default), one function per measure, and a report
+command that reuses the bootstrap and ρ helpers in `tools/rubric_compare.py`. Tests
+replay a few cached entries for made-up prompts (marked `llm`), never IneG rounds
+(CLAUDE.md). mypy strict. Then a few test calls (estimate first), to check:
+base64 images are accepted, the `dimensions` and input-type options pass through, and
+replies replay.
+
+**1. Does the space see the board the way clue-givers do?** For each round, rank all
+icons by similarity to the target and see where the icons people placed land: recall
+of the first step's icons in the top 5 and top 10, and the reciprocal rank of the first
+Main Concept icon. Compare with an icon-popularity baseline (always predict the most
+used icons), which a space has to beat. Run every model × board representation × prompt
+text. **Keep the 2–3 best combinations.** This step chooses without looking at effort,
+so it doesn't inflate stage 2's ρ, and 1,100 rounds make it precise. It also shows
+which icons people use by picture rather than label, and whether the small details
+matter.
+
+**2. Measures against effort (explore set).** For the kept combinations, every measure
+family and its variants, about 30 combinations. For each, Spearman ρ with the guess,
+step, and markers + guesses ratios, with restarts (foothold measures) and `(Yes)` +
+near-word guesses (findability), within each band, and partial ρ given word count, with
+95% bootstrap intervals. On `ineg-sample`, the gain of each measure combined with (c)
+points by mean rank, over points alone (paired bootstrap, as in the simulation check).
+Read the top icons of a sample of targets where the best measure disagrees most with
+people, to see what it misses (privately; no names in the doc).
+
+**3. Choose finalists.** For each goal, at most two finalists, chosen by explore-set ρ
+(filter) or gain on `ineg-sample` (improvement), and only ones that beat the
+baselines. With about 30 combinations on 433 targets (ρ's standard error about 0.05),
+the best will look about 0.1 better than it is. Pass marks (owner, 2026-12-16):
+
+- **Improves on the rubric** (could join the points when selecting rounds): on
+  `ineg-confirm`, the gain of the mean-rank combination over points alone, averaged
+  over the guess and step ratios, is at least +0.05 with a paired 95% interval above
+  zero. At least +0.05 with an interval reaching zero is *promising*. On the 55
+  tabletop prompts, the combination is no more than 0.05 below points alone against the
+  group's rating and against the outcome.
+- **Cheap filter** (sorts new candidates before rubric scoring, the backlog's
+  generation pipeline): ρ alone on `ineg-confirm` at least +0.20 against the mean of
+  the guess and step ratios, with its interval above zero, and positive on the tabletop
+  prompts against the group's rating.
+
+**4. Confirm.** Compute the finalists on `ineg-confirm` and the tabletop prompts, once.
+Report the result against the pass marks in this doc and in
+[prompt-pipeline.md](prompt-pipeline.md#ineg-calibrations); decision in the README.
+
+**5. If a finalist passes:** embed the pool and use the measure as its pass mark
+allows: combined with points in round selection, or as a filter for new candidates.
+Neither changes the rubric's text, so no re-recording.
+
+## Costs
+
+Rough, before setup's test calls give real figures; an estimate is shown before each
+recording step.
+
+- **Text embeddings:** per model about 3,000 of our texts, 2,000 IneG texts, and the
+  10,000-word vocabulary, mostly 1–15 tokens each: well under 1M tokens in all. Under
+  $0.20 per model, under $0.60 for the four (OpenRouter).
+- **Images:** 118 icons, alone and with labels, on two models: about $0.25.
+- **Glosses:** about 1,200 Haiku calls (our pool and IneG) at about $0.001 each: about
+  $1.20 API-equivalent on the Pro plan, a few percent of a 5-hour window (check
+  `uv run llmemo limits` first).
+
+Total about $1 of OpenRouter credit (`spend_limit` $3) and about $1.20 of Pro usage.
+Nothing here waits on the weekly Pro reset, so it can run beside scoring the pool.
