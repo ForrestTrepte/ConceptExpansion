@@ -42,25 +42,25 @@ Brackets are 95% intervals from resamples of the prompts, the same resamples for
 
 ## Level cuts
 
-Current cuts: easy 0–1, medium 2–3, hard 4–5; too hard at 6 or more, foothold 0, or a part with no route; too easy when one icon gives it away. Cuts are fit to the mean absolute level error, the group's ratings and the designers' bands weighted equally. **Pass mark:** the held-out error is at least 0.05 levels below the current cuts' error on the same prompts.
+Current cuts: easy 0–0, medium 1–3, hard 4–5; too hard at 6 or more, foothold 0, or a part with no route; too easy when one icon gives it away. Cuts are fit to the mean absolute level error, the group's ratings and the designers' bands weighted equally. **Pass mark:** the held-out error is at least 0.05 levels below the current cuts' error on the same prompts.
 
 | Formula | Fitted cuts | LOO folds agreeing | Error now: tabletop / confirm / mean | Held out: tabletop LOO / confirm / mean | Pass | Cuts fit on every set |
 |---|---|---|---|---|---|---|
-| now | easy 0–0, medium 1–3, hard 4–5 | 50 of 50 | 0.66 / 0.59 / 0.62 | 0.58 / 0.56 / 0.57 | yes | easy 0–0, medium 1–3, hard 4–5 |
-| F1 | easy 0–0, medium 1–2, hard 3–5 | 50 of 50 | 0.88 / 0.65 / 0.77 | 0.54 / 0.56 / 0.55 | yes | easy 0–0, medium 1–2, hard 3–5 |
-| F2 | easy 0–0, medium 1–2, hard 3–5 | 50 of 50 | 0.90 / 0.65 / 0.78 | 0.56 / 0.57 / 0.56 | yes | easy 0–0, medium 1–2, hard 3–5 |
+| now | easy 0–0, medium 1–3, hard 4–5 | 50 of 50 | 0.58 / 0.56 / 0.57 | 0.58 / 0.56 / 0.57 | no | easy 0–0, medium 1–3, hard 4–5 |
+| F1 | easy 0–0, medium 1–2, hard 3–5 | 50 of 50 | 0.66 / 0.63 / 0.65 | 0.54 / 0.56 / 0.55 | yes | easy 0–0, medium 1–2, hard 3–5 |
+| F2 | easy 0–0, medium 1–2, hard 3–5 | 50 of 50 | 0.68 / 0.64 / 0.66 | 0.56 / 0.57 / 0.56 | yes | easy 0–0, medium 1–2, hard 3–5 |
 
 Level bias (mean predicted level minus the truth; −1 is a full level too easy) and predicted levels (too easy / easy / medium / hard / too hard), with the current cuts and with the cuts fit on every set:
 
 | Formula | Set | Bias now | Bias fitted | Levels now | Levels fitted |
 |---|---|---|---|---|---|
-| now | Tabletop | -0.50 | -0.26 | 2 / 25 / 17 / 8 / 3 | 2 / 13 / 29 / 8 / 3 |
-| now | IneG sample | -0.40 | -0.16 | 6 / 36 / 50 / 7 / 1 | 6 / 12 / 74 / 7 / 1 |
-| now | IneG confirm | -0.27 | -0.02 | 2 / 40 / 42 / 14 / 2 | 2 / 15 / 67 / 14 / 2 |
-| F1 | Tabletop | -0.76 | -0.34 | 2 / 31 / 17 / 5 / 0 | 2 / 17 / 23 / 13 / 0 |
-| F1 | IneG sample | -0.51 | -0.14 | 6 / 42 / 49 / 2 / 1 | 6 / 21 / 54 / 18 / 1 |
-| F1 | IneG confirm | -0.45 | -0.10 | 2 / 44 / 50 / 4 / 0 | 2 / 26 / 51 / 21 / 0 |
-| F2 | Tabletop | -0.78 | -0.36 | 2 / 31 / 18 / 4 / 0 | 2 / 17 / 24 / 12 / 0 |
-| F2 | IneG sample | -0.52 | -0.16 | 6 / 42 / 49 / 3 / 0 | 6 / 21 / 55 / 18 / 0 |
-| F2 | IneG confirm | -0.47 | -0.11 | 2 / 45 / 50 / 3 / 0 | 2 / 26 / 52 / 20 / 0 |
+| now | Tabletop | -0.26 | -0.26 | 2 / 13 / 29 / 8 / 3 | 2 / 13 / 29 / 8 / 3 |
+| now | IneG sample | -0.16 | -0.16 | 6 / 12 / 74 / 7 / 1 | 6 / 12 / 74 / 7 / 1 |
+| now | IneG confirm | -0.02 | -0.02 | 2 / 15 / 67 / 14 / 2 | 2 / 15 / 67 / 14 / 2 |
+| F1 | Tabletop | -0.50 | -0.34 | 2 / 17 / 31 / 5 / 0 | 2 / 17 / 23 / 13 / 0 |
+| F1 | IneG sample | -0.30 | -0.14 | 6 / 21 / 70 / 2 / 1 | 6 / 21 / 54 / 18 / 1 |
+| F1 | IneG confirm | -0.27 | -0.10 | 2 / 26 / 68 / 4 / 0 | 2 / 26 / 51 / 21 / 0 |
+| F2 | Tabletop | -0.52 | -0.36 | 2 / 17 / 32 / 4 / 0 | 2 / 17 / 24 / 12 / 0 |
+| F2 | IneG sample | -0.31 | -0.16 | 6 / 21 / 70 / 3 / 0 | 6 / 21 / 55 / 18 / 0 |
+| F2 | IneG confirm | -0.28 | -0.11 | 2 / 26 / 69 / 3 / 0 | 2 / 26 / 52 / 20 / 0 |
 

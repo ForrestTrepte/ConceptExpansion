@@ -213,6 +213,12 @@ measure.
   icon) was solved, as predicted, but the players said "extra" and "mile" were what
   couldn't be clued. Drop the ball (close icon) and Zip your lip (built through
   "zipper") both played hard. Two pairs give the verbs lesson little support.
+- **Level cuts, adopted 2026-12-16:** with round 2 added, the cuts fit for the current
+  points (easy at 0 points only, medium 1–3) met the 2026-12-14 pass mark: held-out
+  level error 0.57 against 0.62. Bias fell from −0.50 to −0.26 on tabletop and to −0.16
+  and −0.02 on the two IneG sets. The level's rank correlations fell (tabletop ρ with
+  the outcome +0.65 → +0.52, with the rating +0.70 → +0.64), since more prompts now
+  share the medium level; ranking within a level uses points, which didn't change.
 
 ### Comparing rubric versions
 
@@ -264,9 +270,12 @@ listed in `tools/rubric_formulas.py`.
   The too-hard rules stay as they are.
 
 The report also says whether each candidate meets the pass marks of 2026-12-14
-(README). Adopting a formula or cuts means rewriting "Scores" in
+(README). Adopting a formula means rewriting "Scores" in
 [prompt-guidelines.md](prompt-guidelines.md), since the model's own level reads it, and
-recording that version.
+recording that version. Cuts can be adopted in code alone (`CUTS` in `tools/rubric.py`),
+since the computed level is all code; the table in the rubric text then waits for the
+next recorded text change. **Adopted 2026-12-16:** easy at 0 points only, medium 1–3
+(the text still says 0–1 and 2–3, so the model's own level keeps the old cuts).
 
 ## The IneG/concept dataset
 

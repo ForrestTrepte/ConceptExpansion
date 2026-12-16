@@ -10,7 +10,7 @@ Named in the rubric text (0): none
 
 | Measure | ρ outcome | AUC unsolved | ρ difficulty rating | ρ interest |
 |---|---|---|---|---|
-| level | +0.65 | 0.735 | +0.70 | – |
+| level | +0.52 | 0.688 | +0.64 | – |
 | model_level | +0.53 | 0.655 | +0.67 | – |
 | points | +0.55 | 0.662 | +0.63 | – |
 | d1_foothold (↓) | -0.53 | 0.340 | -0.62 | – |
@@ -18,7 +18,7 @@ Named in the rubric text (0): none
 | far | +0.27 | 0.557 | +0.27 | – |
 | d3_exact_wording | +0.43 | 0.590 | +0.55 | – |
 | g1_recognition (↓) | -0.01 | 0.512 | -0.13 | – |
-| spread | +0.35 | 0.664 | +0.31 | – |
+| spread | +0.06 | 0.604 | +0.22 | – |
 | open_neighbors | +0.13 | 0.599 | -0.04 | – |
 | quality | -0.02 | 0.525 | +0.01 | +0.17 |
 | q1_routes | -0.15 | 0.519 | -0.11 | -0.12 |
@@ -30,7 +30,7 @@ Named in the rubric text (0): none
 
 | Measure | ρ outcome | AUC unsolved |
 |---|---|---|
-| level | +0.32 | 0.652 |
+| level | +0.19 | 0.617 |
 | model_level | +0.39 | 0.698 |
 | points | +0.38 | 0.695 |
 | d1_foothold (↓) | -0.37 | 0.306 |
@@ -38,7 +38,7 @@ Named in the rubric text (0): none
 | far | – | 0.500 |
 | d3_exact_wording | +0.34 | 0.661 |
 | g1_recognition (↓) | +0.03 | 0.525 |
-| spread | -0.08 | 0.456 |
+| spread | +0.09 | 0.508 |
 | open_neighbors | +0.25 | 0.634 |
 | quality | -0.25 | 0.378 |
 | q1_routes | -0.25 | 0.433 |
@@ -51,8 +51,8 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Predicted | skipped | failed | too easy | easy | medium | hard | too hard |
 |---|---|---|---|---|---|---|---|
 | too easy |  |  | 2 |  |  |  |  |
-| easy |  | 3 | 3 | 7 | 8 | 4 |  |
-| medium | 3 | 2 |  |  | 7 | 5 |  |
+| easy |  | 2 | 1 | 5 | 3 | 2 |  |
+| medium | 3 | 3 | 2 | 2 | 12 | 7 |  |
 | hard | 1 | 3 |  |  |  | 4 |  |
 | too hard | 2 |  |  |  |  | 1 |  |
 
@@ -62,24 +62,24 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 
 | Prompt | Kind | Result | Steps | Rating | rank level (points) | Model's level |
 |---|---|---|---|---|---|---|
-| Pizza | claude-clues | solved | 1 |  | easy (1) | easy |
+| Pizza | claude-clues | solved | 1 |  | medium (1) | easy |
 | Umbrella | claude-clues | solved | 1 |  | easy (0) | easy |
 | Penguin | claude-clues | solved | 3 |  | easy (0.33) | easy |
 | Food truck | claude-clues | solved | 1 |  | medium (2.33) | easy |
 | Selfie | claude-clues | failed | 4 |  | medium (3) | medium |
 | Lifeguard | claude-clues | solved | 4 |  | easy (0) | easy |
 | Break the ice | claude-clues | solved | 9 |  | medium (3.33) | medium |
-| Spider-Man | claude-clues | solved | 1 |  | easy (1.33) | easy |
+| Spider-Man | claude-clues | solved | 1 |  | medium (1.33) | easy |
 | Hit the snooze button | claude-clues | solved | 5 |  | medium (3.33) | medium |
 | Octopus | tabletop | solved | 1 | too easy | too easy (1) | too easy |
 | Taco | tabletop | skipped |  |  | medium (1.67) | easy |
 | Light bulb | tabletop | solved | 1 | too easy | too easy (0) | too easy |
 | Star Wars | tabletop | solved | 1 | easy | easy (0) | easy |
-| Drone | tabletop | solved | 1 | medium | easy (1) | easy |
+| Drone | tabletop | solved | 1 | medium | medium (1) | easy |
 | Statue of Liberty | tabletop | failed | 4 | hard | medium (1.33) | easy |
 | Couch potato | tabletop | solved | 3 | hard | hard (4.33) | medium |
 | Déjà vu | tabletop | skipped |  |  | medium (3) | medium |
-| Elvis Presley | tabletop | failed | 1 | hard | easy (0.67) | easy |
+| Elvis Presley | tabletop | failed | 1 | hard | medium (0.67) | easy |
 | Popcorn | tabletop | failed | 4 | medium | easy (0.33) | easy |
 | Snail | tabletop | failed | 1 | medium | easy (0) | easy |
 | Lighthouse | tabletop | solved | 1 | easy | easy (0) | easy |
@@ -88,7 +88,7 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Lego | tabletop | solved | 1 | medium | easy (0.33) | easy |
 | Rain check | tabletop | failed | 3 | hard | hard (4) | medium |
 | New Year's resolution | claude-clues | failed | 3 |  | medium (3.33) | medium |
-| Frankenstein | claude-clues | solved | 1 |  | easy (1.33) | easy |
+| Frankenstein | claude-clues | solved | 1 |  | medium (1.33) | easy |
 | Elbow room | claude-clues | failed | 2 |  | medium (2.67) | medium |
 | Achilles' heel | claude-clues | solved | 2 |  | medium (3.33) | medium |
 | Hospital | claude-clues | solved | 1 |  | easy (0) | easy |
@@ -100,50 +100,50 @@ Predicted level (rows) against tabletop results: a skip, a failure, or the group
 | Green Eggs and Ham | claude-clues | solved | 1 |  | medium (2) | medium |
 | Rush hour | claude-clues | solved | 1 |  | medium (2.33) | medium |
 | Friday the 13th | claude-clues | failed | 2 |  | medium (3) | medium |
-| Soup | claude-clues | failed | 3 |  | easy (1.33) | easy |
+| Soup | claude-clues | failed | 3 |  | medium (1.33) | easy |
 | Writer's block | claude-clues | failed | 2 |  | medium (1.67) | medium |
 | Golden ticket | claude-clues | failed | 2 |  | medium (3.33) | medium |
 | James Bond | claude-clues | failed | 5 |  | medium (3) | medium |
-| The Sound of Music | claude-clues | failed | 3 |  | easy (1) | easy |
+| The Sound of Music | claude-clues | failed | 3 |  | medium (1) | easy |
 | Sloth | claude-clues | failed | 2 |  | medium (2) | medium |
 | Polar bear | claude-clues | solved | 2 |  | easy (0) | easy |
 | Talk of the town | claude-clues | failed | 3 |  | medium (3) | medium |
 | Mister Rogers | claude-clues | solved | 2 |  | medium (3.33) | medium |
 | Pandora's box | claude-clues | solved | 1 |  | medium (2) | medium |
 | Rat race | claude-clues | failed | 8 |  | medium (3.33) | medium |
-| Security camera | claude-clues | solved | 1 |  | easy (1.33) | easy |
+| Security camera | claude-clues | solved | 1 |  | medium (1.33) | easy |
 | Bend over backwards | claude-clues | solved | 1 |  | hard (3.67) | hard |
 | In the doghouse | claude-clues | failed | 3 |  | medium (4) | medium |
-| Ice cream | tabletop | solved | 1 | too easy | easy (1) | easy |
+| Ice cream | tabletop | solved | 1 | too easy | medium (1) | easy |
 | Bicycle | tabletop | solved | 1 | easy | easy (0.33) | easy |
-| Dentist | tabletop | solved | 1 | easy | easy (1) | easy |
+| Dentist | tabletop | solved | 1 | easy | medium (1) | easy |
 | Time flies | tabletop | solved | 3 | medium | medium (2) | easy |
 | Escalator | tabletop | solved | 3 | hard | medium (2) | medium |
 | Kangaroo | tabletop | solved | 2 | medium | medium (3) | easy |
 | Tent | tabletop | solved | 1 | hard | easy (0.33) | easy |
 | Tornado | tabletop | solved | 1 | easy | easy (0.33) | easy |
 | When pigs fly | tabletop | solved | 4 | medium | medium (3.33) | medium |
-| Mount Rushmore | tabletop | solved | 1 | medium | easy (1.33) | easy |
+| Mount Rushmore | tabletop | solved | 1 | medium | medium (1.33) | easy |
 | Pet peeve | tabletop | skipped |  |  | too hard (6.67) | hard |
 | Igloo | tabletop | solved | 1 | easy | easy (0) | easy |
-| Robot | tabletop | solved | 1 | too easy | easy (1) | easy |
-| Hot air balloon | tabletop | solved | 1 | medium | easy (1) | easy |
+| Robot | tabletop | solved | 1 | too easy | medium (1) | easy |
+| Hot air balloon | tabletop | solved | 1 | medium | medium (1) | easy |
 | Piece of cake | tabletop | solved | 2 | hard | medium (3) | medium |
-| Vending machine | tabletop | solved | 3 | hard | easy (1) | easy |
-| Batman | tabletop | solved | 2 | easy | easy (1.33) | easy |
+| Vending machine | tabletop | solved | 3 | hard | medium (1) | easy |
+| Batman | tabletop | solved | 2 | easy | medium (1.33) | easy |
 | Spill the beans | tabletop | skipped |  |  | hard (5) | hard |
 | Bite the bullet | tabletop | solved | 3 | hard | hard (4.33) | medium |
 | Midlife crisis | tabletop | solved | 5 | hard | medium (3.33) | medium |
-| Back to the Future | tabletop | solved | 2 | medium | easy (1.33) | easy |
+| Back to the Future | tabletop | solved | 2 | medium | medium (1.33) | easy |
 | Burn bridges | tabletop | solved | 3 | hard | medium (3.33) | medium |
 | Neil Armstrong | tabletop | solved | 1 | medium | easy (0.33) | easy |
 | Albert Einstein | tabletop | solved | 2 | hard | easy (0) | easy |
 | Needle in a haystack | tabletop | solved | 4 | hard | hard (4.33) | medium |
 | Going viral | tabletop | failed | 4 | too hard | hard (4) | medium |
-| The Matrix | tabletop | solved | 1 | medium | easy (1) | easy |
+| The Matrix | tabletop | solved | 1 | medium | medium (1) | easy |
 | Rainforest | tabletop | solved |  | medium | medium (2.33) | easy |
 | Go the extra mile | tabletop | failed |  | too hard | hard (3.67) | medium |
-| Alarm clock | tabletop | solved |  | hard | easy (1.33) | easy |
+| Alarm clock | tabletop | solved |  | hard | medium (1.33) | easy |
 | Blow off steam | tabletop | solved |  | hard | hard (3.67) | medium |
 | Ceiling fan | tabletop | solved |  | medium | medium (3) | medium |
 | Drop the ball | tabletop | solved |  | hard | medium (2.33) | medium |
