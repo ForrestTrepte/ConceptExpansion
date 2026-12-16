@@ -106,10 +106,11 @@ The script's output is evidence, not the final word.
 
 ## 3–4. Playtest and log
 
-See [playtesting.md](playtesting.md#tabletop-sessions): print a score sheet with
-`tools/scoresheet.py`, tick result, time, difficulty, and interest for each prompt,
-note who clued and guessed, and photograph the final board. An AI session turns the
-sheet and photos into log entries.
+See [playtesting.md](playtesting.md#tabletop-sessions). From round 2, each clue-giver
+gets a player sheet with their prompts (`tools/scoresheet.py --round N`) and ticks the
+result, difficulty, and interest; no timing
+or photos. Round 1 used printed cards, a score sheet with times, and photos of the
+final board. An AI session turns the sheets into log entries.
 
 ## 5. Evaluate and revise
 
@@ -191,6 +192,27 @@ rubric doesn't name, 5 unsolved:
   outcome, +0.65 with the rating.
 - Caveats: one group, 31 prompts, and the outcome mostly separates solved in one step
   from solved in more.
+
+**2026-12-15, round 2 (player sheets) added, 35a52d0, rank phase.** 12 prompts chosen
+by reading and scored after play ([report](../rubric/evals/played-35a52d0.md)); 9
+solved, 2 given up, 1 skipped. With no step counts, the group's rating is the main
+measure.
+
+- **On the 12 alone,** the rubric's level ranks the ratings about as well as the bands
+  chosen by reading (ρ +0.64 against +0.69) and runs less easy: 5 exact and 11 within
+  one level, bias −0.33, against 4 exact and −0.58 for reading. Its biggest miss was
+  Alarm clock (predicted easy, rated hard); SpongeBob, Drop the ball, and Speed bump
+  also played one level harder. It called Comfort zone too hard, and it was skipped.
+- **All 55 tabletop prompts:** level ρ +0.65 with the outcome and +0.70 with the
+  rating; points +0.55 and +0.63. The outcome correlations fell from round 1's because
+  round 2's games have no step count.
+- **Formulas:** neither tested formula differs clearly from the current points on the
+  55 prompts ([formulas-35a52d0.md](../rubric/compare/formulas-35a52d0.md)), so the
+  2026-12-14 decision stands.
+- **Verb pairs:** Go the extra mile (no icon for "go") failed and Blow off steam (close
+  icon) was solved, as predicted, but the players said "extra" and "mile" were what
+  couldn't be clued. Drop the ball (close icon) and Zip your lip (built through
+  "zipper") both played hard. Two pairs give the verbs lesson little support.
 
 ### Comparing rubric versions
 

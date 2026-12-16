@@ -6,7 +6,7 @@ guessers). The clueability rubric is checked against this table; see
 games are the main evidence; model-clued games (`claude-clues`) weigh less.
 Steps in tabletop games are counted at each change of group.
 
-## Tabletop games (43: 32 solved, 6 failed, 5 skipped)
+## Tabletop games (55: 41 solved, 8 failed, 6 skipped)
 
 | Prompt | Band played | Result | Steps | Time | Difficulty | Interest |
 |---|---|---|---|---|---|---|
@@ -53,6 +53,18 @@ Steps in tabletop games are counted at each change of group.
 | Needle in a haystack | Black | solved | 4 | 3:15 | hard | high |
 | Going viral | Black | failed | 4 | 6:34 | too hard | medium |
 | The Matrix | Black | solved | 1 | 0:13 | medium | medium |
+| Rainforest | Red | solved |  |  | medium | medium |
+| Go the extra mile | Black | failed |  |  | too hard | low |
+| Alarm clock | Blue | solved |  |  | hard | high |
+| Blow off steam | Black | solved |  |  | hard | high |
+| Ceiling fan | Red | solved |  |  | medium | medium |
+| Drop the ball | Black | solved |  |  | hard | medium |
+| SpongeBob | Red | solved |  |  | medium | high |
+| Zip your lip | Black | solved |  |  | hard | high |
+| Treehouse | Blue | solved |  |  | too easy | medium |
+| Speed bump | Red | failed |  |  | hard | low |
+| Barista | Red | solved |  |  | medium | high |
+| Comfort zone | Black | skipped |  |  | too hard | medium |
 
 ## Model-clued games (36: 20 solved, 16 failed)
 

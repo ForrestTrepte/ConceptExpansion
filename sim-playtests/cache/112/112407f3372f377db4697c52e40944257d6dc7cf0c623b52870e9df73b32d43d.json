@@ -1,0 +1,361 @@
+{
+  "contentSha256": "47dca407076ab7ff285634e8b04d5aeefcb18670cc1eebd7443d3744f6df5937",
+  "entryFormat": 2,
+  "entryId": "c6f6295248aa48e030a8f74384c2f7595a1c7163dd6421bfbd28e3cbe30383e7",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "high",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "d1_foothold": {
+            "maximum": 3,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d2_parts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "part": {
+                  "type": "string"
+                },
+                "rating": {
+                  "enum": [
+                    "direct",
+                    "built",
+                    "far",
+                    "none"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "part",
+                "rating",
+                "icons"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "d3_exact_wording": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "d4_neighbors": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "neighbor": {
+                  "type": "string"
+                },
+                "separating_icons": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "neighbor",
+                "separating_icons"
+              ],
+              "type": "object"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array"
+          },
+          "first_guess": {
+            "type": "string"
+          },
+          "g1_recognition": {
+            "maximum": 5,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "g2_durable": {
+            "type": "boolean"
+          },
+          "g3_family_friendly": {
+            "type": "boolean"
+          },
+          "g6_icon": {
+            "type": "string"
+          },
+          "g6_pictured": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "too easy",
+              "easy",
+              "medium",
+              "hard",
+              "too hard"
+            ],
+            "type": "string"
+          },
+          "one_icon_gives_away": {
+            "type": "boolean"
+          },
+          "q1_routes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "q2_aha_neighbor": {
+            "type": "boolean"
+          },
+          "q3_picture_play": {
+            "type": "boolean"
+          },
+          "q4_new_angle": {
+            "type": "boolean"
+          },
+          "route": {
+            "additionalProperties": false,
+            "properties": {
+              "main_concept": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "string"
+              },
+              "supporting": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "main_concept",
+              "supporting",
+              "plan"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "g1_recognition",
+          "g2_durable",
+          "g3_family_friendly",
+          "g6_pictured",
+          "g6_icon",
+          "route",
+          "d1_foothold",
+          "d2_parts",
+          "d3_exact_wording",
+          "d4_neighbors",
+          "q1_routes",
+          "q2_aha_neighbor",
+          "q3_picture_play",
+          "q4_new_angle",
+          "one_icon_gives_away",
+          "first_guess",
+          "level"
+        ],
+        "type": "object"
+      },
+      "model": "claude-opus-5-5",
+      "prompt": "Prompt: Rainforest",
+      "system": [
+        {
+          "$llmemo.text": "29d73c99f00758a55ed046d05b0403c1ca98589e4f1e9e1a977874ccbdd10cbc"
+        },
+        {
+          "$llmemo.text": "872f0c50679667f419d4d5ba417451a703eccb1423a16ccaeb5b3d779af74ff2"
+        },
+        {
+          "$llmemo.text": "f373fc6916e23cbfb200734dc22a2e5e9c5e4036a219150f66eed09550c1df85"
+        },
+        {
+          "$llmemo.text": "576a205b388d2de2687aa48482bb5fb1d0a4bfa1caba2ef2add78cb9408c909b"
+        }
+      ]
+    },
+    "variant": "sample-2"
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "17f20759-dirty",
+    "costUsd": 0.12290039999999999,
+    "latencyMs": 13849,
+    "recordedAt": "2026-12-15T19:43:46.424Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-opus-5-5",
+    "tags": {
+      "run": "played-rank-35a52d0"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 12076,
+      "inputTokens": 2,
+      "outputTokens": 1308,
+      "reasoningTokens": 569
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0001244,
+        "inputTokens": 1174,
+        "maxOutputTokens": 128000,
+        "outputTokens": 14,
+        "provider": "firstParty",
+        "thinkingTokens": 0,
+        "webSearchRequests": 0
+      },
+      "claude-opus-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 12076,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 12076,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-opus-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.122776,
+        "inputTokens": 2,
+        "maxOutputTokens": 128000,
+        "outputTokens": 1308,
+        "provider": "firstParty",
+        "thinkingTokens": 569,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": {
+      "$llmemo.text": "486bc1531166ffc9db31d8243269439c4500746ecd34d9d219950afa3912c9ce"
+    },
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "d1_foothold": 2,
+      "d2_parts": [
+        {
+          "icons": [
+            "E1",
+            "F3"
+          ],
+          "part": "rain",
+          "rating": "direct"
+        },
+        {
+          "icons": [
+            "B4",
+            "E9",
+            "Green"
+          ],
+          "part": "forest",
+          "rating": "built"
+        }
+      ],
+      "d3_exact_wording": 0,
+      "d4_neighbors": [
+        {
+          "neighbor": "Jungle",
+          "separating_icons": [
+            "E1"
+          ]
+        },
+        {
+          "neighbor": "Forest",
+          "separating_icons": [
+            "E1",
+            "F1"
+          ]
+        },
+        {
+          "neighbor": "Amazon",
+          "separating_icons": []
+        }
+      ],
+      "first_guess": "Jungle",
+      "g1_recognition": 5,
+      "g2_durable": true,
+      "g3_family_friendly": true,
+      "g6_icon": "",
+      "g6_pictured": false,
+      "level": "medium",
+      "one_icon_gives_away": false,
+      "q1_routes": 2,
+      "q2_aha_neighbor": true,
+      "q3_picture_play": false,
+      "q4_new_angle": false,
+      "route": {
+        "main_concept": "A9",
+        "plan": "A place (A9) full of trees (several cubes on B4), green and hot (F1). A red Sub-Concept on E1 (the raindrops cloud) with F3 water adds the rain, which turns the likely guess 'jungle' or 'forest' into 'rainforest'.",
+        "supporting": [
+          "B4",
+          "B4",
+          "B4",
+          "Green",
+          "F1",
+          "E1",
+          "F3"
+        ]
+      }
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 12076,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 12076,
+      "cache_read_input_tokens": 0,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 12076,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 12076,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 2,
+          "output_tokens": 1308,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 1308,
+      "output_tokens_details": {
+        "thinking_tokens": 569
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

@@ -40,3 +40,28 @@ def test_pdf_has_no_prompt_text(tmp_path: Path, data: Path) -> None:
 def test_unknown_card(data: Path) -> None:
     with pytest.raises(ValueError, match="no such cards"):
         scoresheet.rows_for([999], data)
+
+
+def test_player_sheets_by_round(tmp_path: Path, data: Path) -> None:
+    from pypdf import PdfReader
+
+    rounds = tmp_path / "rounds.csv"
+    rounds.write_text("round,sheet,prompt,why\n9,A,Kite,\n9,A,Vase,\n9,B,Moth,\n8,A,Lamp,\n", encoding="utf-8")
+    assert scoresheet.sheets_for("9", rounds, data) == {"A": ["Kite", "Vase"], "B": ["Moth"]}
+    out = tmp_path / "sheets.pdf"
+    assert scoresheet.main(["--round", "9", "--rounds", str(rounds), "--data", str(data),
+                            "--out", str(out)]) == 0
+    pages = [page.extract_text() for page in PdfReader(out).pages]
+    assert len(pages) == 2
+    text = pages[0]
+    assert "sheet A" in text and "Kite" in text and "Vase" in text and "Interest" in text
+    assert "Moth" not in text and "Lamp" not in text
+    assert "sheet B" in pages[1] and "Moth" in pages[1]
+    assert "Time" not in text and "Photo" not in text
+
+
+def test_player_sheets_reject_unknown_prompt(tmp_path: Path, data: Path) -> None:
+    rounds = tmp_path / "rounds.csv"
+    rounds.write_text("round,sheet,prompt,why\n9,A,Kazoo,\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="isn't in"):
+        scoresheet.sheets_for("9", rounds, data)

@@ -44,6 +44,17 @@ or moving prompts between cards or bands). Don't bump it for layout or other
 cosmetic changes, or for edits that only touch the unassigned pool. Versions 0.x are
 playtest decks; the first public release will be 1.0.
 
+## Rounds on player sheets: `data/rounds.csv`
+
+Rounds played from player sheets instead of printed cards (from round 2) are listed
+here, one row per prompt: `round`, `sheet` (A, B, ...: one sheet per clue-giver),
+`prompt` (as in `data/prompts.csv`), and `why` (what the prompt was picked to test,
+with any predicted contrast). Rows are in play order. The prompts stay unassigned in
+`data/prompts.csv` (blank `card`), and their games are logged as `### Pool:` entries.
+`uv run python tools/scoresheet.py --round 2` writes them to `output/round-2-sheets.pdf`, one page per sheet
+(see [Tabletop sessions](playtesting.md#tabletop-sessions)). The file names every
+prompt, so players shouldn't read it before the round is played.
+
 ## Overlapping prompts: `data/overlap-reviewed.csv`
 
 Prompts may not overlap: strictly within a round, more loosely across the deck (see

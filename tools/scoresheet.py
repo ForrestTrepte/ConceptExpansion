@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
-"""Printable score sheet for a tabletop playtest round.
+"""Printable score sheets for a tabletop playtest round.
 
     uv run python tools/scoresheet.py 19-21          # writes output/scoresheet-19-21.pdf
+    uv run python tools/scoresheet.py --round 2      # writes output/round-2-sheets.pdf
 
-One row per prompt on the given cards, with boxes for who clued and guessed, the
-result, time, difficulty, and interest, and whether the final board was photographed.
+**Cards** (rounds played from printed cards): one row per prompt on the given cards,
+with boxes for who clued and guessed, the result, time, difficulty, and interest, and
+whether the final board was photographed. Prompts are listed by card and number only,
+never by text, so guessers can see the sheet. Each row shows its band color.
+
+**Player sheets** (rounds listed in data/rounds.csv): one PDF with a page per sheet,
+each for the player who gives the clues for its prompts. A sheet shows the prompt
+text, so the clue-giver keeps it hidden, and has boxes for the guessers, the result,
+difficulty, interest, and comments. Bands aren't shown, so they don't sway the
+ratings. No time, no photo.
+
 The fields match the tabletop log format in docs/playtesting.md (Recording results).
-Prompts are listed by card and number only, never by text, so guessers can see the
-sheet. Each row shows its band color.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
 from pathlib import Path
 
@@ -20,6 +29,8 @@ from cards import DEFAULT_DATA, cards_from, load, parse_ranges, read_version
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "output"
+ROUNDS = ROOT / "data" / "rounds.csv"
+ROUND_COLUMNS = ["round", "sheet", "prompt", "why"]
 
 # Columns: (heading, width in inches, box labels or None for a blank to write in).
 COLUMNS: list[tuple[str, float, tuple[str, ...] | None]] = [
@@ -127,12 +138,129 @@ def build(rows: list[tuple[int, int, str]], title: str, out: Path, version: str)
     c.save()
 
 
+def sheets_for(round_name: str, rounds: Path = ROUNDS, data: Path = DEFAULT_DATA) -> dict[str, list[str]]:
+    """The round's prompts by sheet, in play order (the order of rows in rounds.csv)."""
+    with rounds.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames != ROUND_COLUMNS:
+            raise ValueError(f"{rounds.name}: header must be exactly: {','.join(ROUND_COLUMNS)}")
+        rows = [r for r in reader if r["round"].strip() == round_name]
+    if not rows:
+        raise ValueError(f"no rows for round {round_name} in {rounds.name}")
+    prompts, errors = load(data)
+    if errors:
+        raise ValueError("; ".join(errors))
+    status = {p.prompt: p.status for p in prompts}
+    sheets: dict[str, list[str]] = {}
+    seen: set[str] = set()
+    for r in rows:
+        prompt = r["prompt"].strip()
+        if prompt not in status:
+            raise ValueError(f"round {round_name}: {prompt!r} isn't in {data.name}")
+        if status[prompt] in ("rejected", "example"):
+            raise ValueError(f"round {round_name}: {prompt!r} is {status[prompt]}")
+        if prompt in seen:
+            raise ValueError(f"round {round_name}: {prompt!r} is listed twice")
+        seen.add(prompt)
+        sheets.setdefault(r["sheet"].strip(), []).append(prompt)
+    return sheets
+
+
+def build_player_sheets(sheets: dict[str, list[str]], round_name: str, out: Path, version: str) -> None:
+    """One page per sheet, in sheet order."""
+    from reportlab.lib.colors import HexColor
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.units import inch
+    from reportlab.pdfgen.canvas import Canvas
+
+    width, height = letter
+    margin, box = 0.6 * inch, 0.13 * inch
+    c = Canvas(str(out), pagesize=(width, height))
+    c.setTitle(f"New Notions player sheets: round {round_name}")
+    grey, black = HexColor("#555555"), HexColor("#000000")
+
+    def boxes(x: float, y: float, labels: tuple[str, ...]) -> float:
+        c.setFont("Helvetica", 9)
+        for label in labels:
+            c.rect(x, y - 1, box, box, stroke=1, fill=0)
+            c.drawString(x + box + 3, y, label)
+            x += box + 12 + c.stringWidth(label, "Helvetica", 9)
+        return x
+
+    for sheet, prompts in sheets.items():
+        title = f"round {round_name}, sheet {sheet}"
+        y = height - margin
+        c.setFont("Helvetica-Bold", 14)
+        c.drawString(margin, y - 14, f"New Notions playtest · {title} · v{version}")
+        c.setFont("Helvetica", 10)
+        c.drawString(margin, y - 34, "Clue-giver ______________________     Date ______________")
+        c.setFillColor(grey)
+        c.setFont("Helvetica", 8.5)
+        for i, line in enumerate((
+            "Keep this sheet hidden from the guessers. Give clues for these prompts in order.",
+            "You may skip a prompt if you can't see how to start after about a minute; write why in a few words.",
+            "After each prompt, tick the boxes with the group.",
+        )):
+            c.drawString(margin, y - 52 - 11 * i, line)
+        c.setFillColor(black)
+        y -= 100
+        block = (y - margin) / max(len(prompts), 4)
+        for n, prompt in enumerate(prompts, 1):
+            top = y
+            c.setStrokeColor(HexColor("#888888"))
+            c.line(margin, top, width - margin, top)
+            c.setStrokeColor(HexColor("#333333"))
+            c.setFont("Helvetica-Bold", 15)
+            c.drawString(margin, top - 22, f"{n}.  {prompt}")
+            c.setFont("Helvetica", 9)
+            c.drawString(margin + 3.9 * inch, top - 20, "Guessers ____________________________")
+            rows: list[tuple[str, tuple[str, ...]]] = [
+                ("Result", ("solved", "gave up", "skipped, because: ________________________________")),
+                ("Difficulty", ("too easy", "easy", "medium", "hard", "too hard")),
+                ("Interest", ("low", "medium", "high", "fantastic")),
+            ]
+            ry = top - 44
+            for label, labels in rows:
+                c.setFont("Helvetica-Bold", 9)
+                c.drawString(margin + 0.2 * inch, ry, label)
+                boxes(margin + 1.2 * inch, ry, labels)
+                ry -= 18
+            c.setFont("Helvetica-Bold", 9)
+            c.drawString(margin + 0.2 * inch, ry, "Comments")
+            c.setStrokeColor(HexColor("#bbbbbb"))
+            for k in range(2):
+                c.line(margin + 1.2 * inch, ry - 2 - 18 * k, width - margin, ry - 2 - 18 * k)
+            y -= block
+        c.showPage()
+    c.save()
+
+
+def main_round(round_name: str, rounds: Path, data: Path, out: Path | None = None) -> int:
+    try:
+        sheets = sheets_for(round_name, rounds, data)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    out = out or OUT_DIR / f"round-{round_name}-sheets.pdf"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    build_player_sheets(sheets, round_name, out, read_version())
+    shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+    print(f"Wrote {shown} ({len(sheets)} sheets, {sum(map(len, sheets.values()))} prompts)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("cards", help="card numbers, e.g. 19-21 or 5,6")
+    ap.add_argument("cards", nargs="?", help="card numbers, e.g. 19-21 or 5,6")
+    ap.add_argument("--round", help="write player sheets for this round of data/rounds.csv instead")
+    ap.add_argument("--rounds", type=Path, default=ROUNDS, help=argparse.SUPPRESS)
     ap.add_argument("--out", type=Path, help="output PDF (default output/scoresheet-<cards>.pdf)")
     ap.add_argument("--data", type=Path, default=DEFAULT_DATA)
     args = ap.parse_args(argv)
+    if (args.cards is None) == (args.round is None):
+        ap.error("give either card numbers or --round")
+    if args.round is not None:
+        return main_round(args.round, args.rounds, args.data, args.out)
     numbers = sorted(parse_ranges(args.cards))
     try:
         rows = rows_for(numbers, args.data)

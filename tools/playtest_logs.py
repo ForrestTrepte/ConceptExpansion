@@ -287,8 +287,11 @@ def parse_log(path: Path) -> list[LogGame]:
         if len(clue_at) > 1:
             raise fail(start + 1 + clue_at[1], "one '- Clues:' block per entry")
         played = result in ("solved", "failed")
-        if played != bool(clues):
-            raise fail(start + 1, "played games need a clue block, and skipped ones none")
+        if clues and not played:
+            raise fail(start + 1, "skipped games have no clue block")
+        if played and not clues and kind != "tabletop":
+            # Tabletop games from player sheets (round 2 on) have no board photo.
+            raise fail(start + 1, "played games need a clue block (only tabletop logs may leave it out)")
         if kind == "tabletop" and len(clues) > 1:
             raise fail(start + 1, "tabletop logs have no pauses (blank lines in clue blocks)")
         board = Board()

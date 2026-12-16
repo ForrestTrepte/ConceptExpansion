@@ -84,6 +84,15 @@ def test_format_errors(tmp_path: Path, name: str, old: str, new: str) -> None:
         parse_log(write(tmp_path, name, text))
 
 
+def test_tabletop_game_without_clues(tmp_path: Path) -> None:
+    """Player-sheet games (round 2 on) have no board photo, so no clue block."""
+    text = "# Log\n\n### Pool: Kite\n- Clue-giver: human · Guessed: no\n- Difficulty: hard\n"
+    kite = parse_log(write(tmp_path, "2026-01-01-tabletop.md", text))[0]
+    assert (kite.prompt, kite.result, kite.clues, kite.steps) == ("Kite", "failed", (), ())
+    with pytest.raises(LogFormatError):
+        parse_log(write(tmp_path, "2026-01-02-claude-clues.md", text))
+
+
 def test_repo_logs_are_valid() -> None:
     games = playtest_logs.load_logs()
     human = playtest_logs.human_guessed()
