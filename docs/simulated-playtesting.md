@@ -10,7 +10,7 @@ points on fresh targets ([Checking against IneG](#checking-against-ineg-plan-202
 The harness and every recorded run still replay.
 
 **Status (2026-11-22): phase 1 done.** LLM calls go through
-[llmemo](https://github.com/ForrestTrepte/llmemo) (v0.4.0 since 2026-12-02), pinned in `pyproject.toml`.
+[llmemo](https://github.com/ForrestTrepte/llmemo) (v0.5.0 since 2026-12-16), pinned in `pyproject.toml`.
 `tools/simplay.py` plays both modes. The dry run (`sim-playtests/runs/dry-run-*.md`)
 cost $0.13 API-equivalent for 6 games, about 8k tokens and 3–5 s per call, nearly all
 of it the shared system prompt. Haiku as guesser solved every prompt, including ones
@@ -336,12 +336,16 @@ beats points alone. Points alone have ρ ≈ 0.00 on these 20 targets (about +0.
   cost.
 - **Fable isn't covered by the Pro plan.** Every Fable call through `claude -p` failed
   at once with HTTP 429 ("out of usage credits"), with the 5-hour window nearly empty:
-  Fable needs paid usage credits. The 60 failures are saved in the private cache, so
-  `screen-fable-*` replay as all errors. Fable can still run on OpenRouter
+  Fable needs paid usage credits. The 60 failures were saved in the private cache, and
+  `screen-fable-*` replayed as all errors; on 2026-12-16 they and those two run files
+  were removed, so the specs show as never recorded. Since llmemo 0.5.0 an account that
+  can't pay raises `InsufficientCredit`, which is never saved and stops the run. Fable
+  can still run on OpenRouter
   (`anthropic/claude-fable-5.2`, $8/$40), a new request, for about $5–8.
 - **OpenRouter reserves credit for `max_tokens`** at the output price on every request,
   and with no `max_tokens` it reserves for the model's maximum reply. On a small balance
-  that fails with HTTP 402, which llmemo saves as a failure. Every OpenRouter clue-giver
+  that fails with HTTP 402 (saved as a failure before llmemo 0.5.0; the 143 saved ones
+  were removed on 2026-12-16, and none was in a recorded run). Every OpenRouter clue-giver
   spec now sets `max_tokens` (Sol 16000, Astra 4000; Sol's longest reply was about 2,000
   tokens).
 

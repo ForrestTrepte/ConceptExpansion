@@ -187,7 +187,7 @@ def log_game(
 
 
 def cmd_play(spec_id: str, read: Input = input) -> int:
-    from llmemo import Cache, ClaudeCli, Ledger, UsageLimitReached, git_code_version
+    from llmemo import Cache, ClaudeCli, InsufficientCredit, Ledger, UsageLimitReached, git_code_version
 
     spec = simplay.load_spec(spec_id)
     if spec.mode != "model-clues":
@@ -237,6 +237,10 @@ def cmd_play(spec_id: str, read: Input = input) -> int:
             when = e.resets_at.astimezone().strftime("%Y-%m-%d %H:%M %Z") if e.resets_at else "unknown"
             print(f"\nStopped: the Claude usage limit was reached. It resets at {when}.")
             print("This game wasn't logged.")
+            return 2
+        except InsufficientCredit as e:
+            print(f"\nStopped: the account can't pay for the call ({e}).")
+            print("Add credits or switch models. This game wasn't logged.")
             return 2
         last = game.turns[-1] if game.turns else None
         if game.outcome == "solved" and last is not None:
