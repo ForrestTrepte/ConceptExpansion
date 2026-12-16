@@ -324,7 +324,10 @@ def parse_reply(reply: object, phase: str) -> dict[str, Any]:
     return out
 
 
-CUTS = (2, 4)  # the fewest points for medium and for hard
+# The fewest points for medium and for hard. Since 2026-12-16 easy is 0 points only (the
+# rubric text the model reads still says 0–1, so its own level keeps the old cuts):
+# fit on stored replies, see rubric/compare/formulas-35a52d0.md.
+CUTS = (1, 4)
 TOO_HARD_POINTS = 6
 
 

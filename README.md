@@ -245,12 +245,14 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-14 | Round 2 is played from player sheets, not printed cards: 4 prompts per clue-giver (12 for three players), listed in `data/rounds.csv` and logged as `### Pool:` games. No timing, no photos, and no step count; the group ticks result, difficulty, and interest. Bands aren't shown on the sheets | Owner's call: an evening doesn't fit 9 prompts each, and the times and photos were more bookkeeping than the analysis uses. Without a step count the outcome loses solved-in-1-step, which carried most of round 1's outcome spread, so the group's difficulty rating becomes the main measure; hidden bands keep it unprimed |
 | 2026-12-14 | Round 2 was chosen by reading, without rubric scores, and the rubric scores it after play (`played` at `35a52d0`, about 36 calls). Picks: two verb pairs (a close icon vs. none), 0- and 1-point Blue-like prompts to test the easy bias of the levels, and deck checks (approved card prompts and pool drafts, one pop-culture prompt). Each row of `data/rounds.csv` says why it was picked | Scoring the pool first (about $60) would use nearly all of the weekly Pro limit left before it resets on 2026-12-17, and the owner wanted prompts this week. The rubric never sees results, so scoring after play still tests its predictions |
 | 2026-12-15 | Round 2 verdicts: Rainforest and Ceiling fan approved for Red; Blow off steam, Zip your lip, and Drop the ball approved for Black; SpongeBob and Barista stay in Red; Treehouse too easy (off card 16 to the pool); Alarm clock dropped; Go the extra mile, Speed bump, and Comfort zone rejected as too hard. Content v0.4 | Owner's call from the 2026-12-14 ratings. Alarm clock played hard and the group wondered whether it's dated; the rejected three were given up or skipped with no route |
+| 2026-12-16 | Level cuts changed in code (`CUTS` in `tools/rubric.py`): easy is 0 points only, medium 1–3, hard 4–5 (was easy 0–1, medium 2–3). The rubric text's Scores table isn't edited, so the model's own level and the live rubric version (`35a52d0`) stay as they are; the table is updated with the next recorded text change. Replaces the cuts part of the 2026-12-14 decision | With round 2's prompts the fitted cuts met the 2026-12-14 pass mark (held-out level error 0.57 against 0.62, exactly 0.05 lower), and tabletop bias fell from −0.50 to −0.26. Editing the text would make a new rubric version that needs a $21 recording |
 
 ## Next steps
 
 **Where things stand (2026-12-15).** The live rubric is variant (c), no examples
 (`35a52d0`), with its formula and cuts unchanged; simulation isn't used, and the
-formula and cut changes tested on 2026-12-14 weren't adopted (results in
+formula tested on 2026-12-14 wasn't adopted; the level cuts were shifted on 2026-12-16
+(easy at 0 points only), in code only (results in
 [prompt-pipeline.md](docs/prompt-pipeline.md#ineg-calibrations) and
 [rubric/compare/](rubric/compare/)). Rounds 1 (cards 19–21) and 2 (player sheets, 12
 prompts, [playtests/2026-12-14-tabletop.md](playtests/2026-12-14-tabletop.md)) are
@@ -265,15 +267,16 @@ Before each recording step, show the owner an estimate and wait for approval (se
 CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmemo limits`.
 
 1. **Score the pool** after the weekly Pro limit resets (2026-12-17): live rubric, rank
-   phase, 3 samples, about 1,600 calls, about $60, about two 5-hour windows and 28% of
+   phase, 3 samples, with `--rev 35a52d0` (the newest docs commit, `e27fd73`, has the
+   same docs but would name the run differently), about 1,600 calls, about $60, about two 5-hour windows and 28% of
    the week. It ranks the pool for round 3 and for assembling the deck.
    - Owner: decide Spill the beans (card 19, skipped on a whim in round 1).
 2. **Round 3 on player sheets,** chosen from the pool scores: about 2/3 top candidates
    and 1/3 to learn from (see [Select a round](docs/prompt-pipeline.md#2-select-a-round)),
    4 per clue-giver, listed in `data/rounds.csv`, checked with `overlap.py` (on a copy of
    the CSV with the round on a temporary card) and printed with
-   `scoresheet.py --round 3`. Levels still run a little easy, so expect 1-point
-   prompts to play medium. More verb pairs are optional: round 2 showed that an idiom's
+   `scoresheet.py --round 3`. Levels use the cuts of 2026-12-16 (easy at 0 points
+   only) and still run a little easy (tabletop bias −0.26). More verb pairs are optional: round 2 showed that an idiom's
    other words can fail first, so pair verbs whose other words are direct.
 3. **Revise the rubric** one change at a time once the pool rounds add evidence (the
    verbs lesson needs about $21 to record and more support than two pairs). Then repeat
