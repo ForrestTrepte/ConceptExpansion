@@ -1,0 +1,63 @@
+{
+  "contentSha256": "0bcfc16ada7e8f69f09f502b7e37fb93a74c4e9c23a19486ab5039dbc2a0a7a7",
+  "entryFormat": 2,
+  "entryId": "3ea2e429a9538fd775d37300de36ee67c29e945d740a780d27ca7dd5b83057f0",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Scent lines",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 8e-7,
+    "latencyMs": 1017,
+    "recordedAt": "2026-12-17T01:35:53.334Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 4
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "3889520647cb0d9cbf4b959849b65c2a717f7f85b1c40b8def6bcd4d3b7c04e2"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471353-xWDDOsY3b9nNTloOslYm",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 8e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 8e-7,
+        "upstream_inference_prompt_cost": 8e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 4,
+      "total_tokens": 4
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "contentSha256": "e93ed2303f8e5d11a8ce9b20885a41241666e1b430778d1e4b654cf16aaf7c63",
+  "entryFormat": 3,
+  "entryId": "f1824fb159ed526545e02a67b4acde9d6da9ef300166312d4b865b0ff03dc037",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Religion / Myth / Spirituality",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "8e92f5e5226be7f845c38d7fb08be7b85131576ae84856cf105a6cb354d1dbe2"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001171,
+    "latencyMs": 1461,
+    "recordedAt": "2026-12-17T01:34:07.407Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 263
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "a7e3f8e1fa675071dae52d908b4a6e02caea86b47f8da0774f05d427299f2992"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471246-lIcAdHvXlD3dlIqKHjmR",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001171,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001171,
+        "upstream_inference_prompt_cost": 0.0001171
+      },
+      "is_byok": false,
+      "prompt_tokens": 263,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 5
+      },
+      "total_tokens": 263
+    }
+  }
+}

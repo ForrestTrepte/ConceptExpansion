@@ -1,0 +1,84 @@
+{
+  "contentSha256": "55fbfb63810873573882c30d68f8be0c6cf69a28a9949d9f763e0b363e33382e",
+  "entryFormat": 3,
+  "entryId": "97173feaffaddf17891c6577c6a2960a3a8f24498c7ad2b1905a42690fa80f92",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Arm / Hand / Finger",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "8e6b91acc50fa036d7bc8f4c3015cf47e21bbc74f45083704d2f7a07bc0ec26b"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001175,
+    "latencyMs": 1638,
+    "recordedAt": "2026-12-17T01:36:13.709Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 265
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "38e7edba785676db4e667684bbf31cf7007d657d3073bba2efb2b4203a521542"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471373-zODTCMuMKZim8RpCCTDi",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001175,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001175,
+        "upstream_inference_prompt_cost": 0.0001175
+      },
+      "is_byok": false,
+      "prompt_tokens": 265,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 7
+      },
+      "total_tokens": 265
+    }
+  }
+}

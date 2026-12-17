@@ -1,0 +1,62 @@
+{
+  "contentSha256": "22d31fb7ffb77a32983b6f2fd06e2c1389387c39816ce17d6e3a89d6f8ddc2ea",
+  "entryFormat": 2,
+  "entryId": "37e2b208d339964409ea87d544a49ea821b039cc3e290e6762a21805c0b0862b",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Star Wars\" is the name of a famous science-fiction film franchise about a galaxy far away, with heroes, villains, laser swords, and a mystical \"Force,\" and for a typical American adult it brings to mind space battles, Darth Vader's heavy breathing, lightsabers, and the iconic opening crawl.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000013,
+    "latencyMs": 1073,
+    "recordedAt": "2026-12-17T01:33:29.675Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 65
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "314c91685cc32908ecc314dbe75beddbd024b248d0428d1a1cc5ff7fade19361"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471209-4Y4oMqQ9glLeskcZkLHa",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000013,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000013,
+        "upstream_inference_prompt_cost": 0.000013
+      },
+      "is_byok": false,
+      "prompt_tokens": 65,
+      "total_tokens": 65
+    }
+  }
+}

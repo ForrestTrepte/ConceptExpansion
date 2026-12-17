@@ -1,0 +1,63 @@
+{
+  "contentSha256": "30f3609ed48f149d8e1db381cafa9cddbba3e47e6785448a3147eb11978de68d",
+  "entryFormat": 2,
+  "entryId": "584c9e73a50531215a13b4bcfd5f181700b8fdf6a3c941d39eb3eb8d2772e1f2",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Popcorn is a snack made by heating corn kernels until they pop into fluffy, puffed-up bites, and for a typical American adult it brings to mind movie theaters, buttery bags eaten in the dark during a film, and cozy nights at home.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000112,
+    "latencyMs": 1112,
+    "recordedAt": "2026-12-17T01:35:34.848Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 56
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "d938a3f93799905395665aab1c25d4684746bcce5b1fe3bf6f4e4701ee3d5c2c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471334-nnbmBlkdvMM2dBI2fkHB",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000112,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000112,
+        "upstream_inference_prompt_cost": 0.0000112
+      },
+      "is_byok": false,
+      "prompt_tokens": 56,
+      "total_tokens": 56
+    }
+  }
+}

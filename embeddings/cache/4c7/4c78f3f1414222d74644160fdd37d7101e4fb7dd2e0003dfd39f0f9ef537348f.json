@@ -1,0 +1,63 @@
+{
+  "contentSha256": "0773c8fb7f5729390e59f611122022bd8fd8daf4366f5c29fb5aad0716f91fe8",
+  "entryFormat": 2,
+  "entryId": "c86ffd218c447168384787292a7c611f9f2742b06645186a2048d55ac4a4b929",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A \"couch potato\" is a person who spends a lot of time lying around watching TV or sitting idle rather than being active, and for a typical American adult it brings to mind a lazy, snack-eating person slumped on the sofa in front of the television.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000012,
+    "latencyMs": 1080,
+    "recordedAt": "2026-12-17T01:35:33.423Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 60
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "67ff4c2718c7240bb926a8c75f3574e66771210499317ef499bb638c261676e4"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471333-cZKm4DDCBgILm7FRXXHS",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000012,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000012,
+        "upstream_inference_prompt_cost": 0.000012
+      },
+      "is_byok": false,
+      "prompt_tokens": 60,
+      "total_tokens": 60
+    }
+  }
+}

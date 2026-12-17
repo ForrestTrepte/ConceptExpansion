@@ -1,0 +1,63 @@
+{
+  "contentSha256": "756c4d2d45b8a1900cfc963b5832d19b02dc9c029b23aabd3b10f4f7c9027535",
+  "entryFormat": 2,
+  "entryId": "ae5d6b52a70b0f42b67dd19c7e79c4931a01e510112c787250929822c65ef28f",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Square being cut",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000001,
+    "latencyMs": 988,
+    "recordedAt": "2026-12-17T01:35:55.418Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 5
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "2de5e855ac0879492e6281ae37c93d8080ff9951d4737e6c248dbe174296ea6b"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471355-z6wP3aun0dTKIlhWhMxL",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000001,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000001,
+        "upstream_inference_prompt_cost": 0.000001
+      },
+      "is_byok": false,
+      "prompt_tokens": 5,
+      "total_tokens": 5
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "contentSha256": "5d18463c3a3e7762891456ab13efd96d868b8f8583ca33bfa1e0a8de8d2e0d72",
+  "entryFormat": 2,
+  "entryId": "50f08bc53a23b23105a5365b0a55a41cec878faa3b1b7cba4e4f7d75e658c6fc",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Book with \"???\" on the cover",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000002,
+    "latencyMs": 1077,
+    "recordedAt": "2026-12-17T01:35:46.871Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 10
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "083c22ddc096b552cb63771d09fa88e3d098eee996bf275ec07252f0db7f5824"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471346-9X99VUH7hwi7N9nyttL9",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000002,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000002,
+        "upstream_inference_prompt_cost": 0.000002
+      },
+      "is_byok": false,
+      "prompt_tokens": 10,
+      "total_tokens": 10
+    }
+  }
+}

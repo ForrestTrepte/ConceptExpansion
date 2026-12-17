@@ -1,0 +1,63 @@
+{
+  "contentSha256": "57829848f010bd7918ba0382e5e5033d20a0137d17513e1a2150af0016f03864",
+  "entryFormat": 2,
+  "entryId": "91bf6429ecb68214e9bc528ba6b8af371802ea71079727e357f6af2f1669a5f9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Neil Armstrong",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000018,
+    "latencyMs": 977,
+    "recordedAt": "2026-12-17T01:34:48.250Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 9
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "949ebc0afaaa25935acfd442dc32b98907aa36cb127fa16a711d24531a2345f0"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471287-z6GQNIaRVG3R755r8xRT",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000018,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000018,
+        "upstream_inference_prompt_cost": 0.0000018
+      },
+      "is_byok": false,
+      "prompt_tokens": 9,
+      "total_tokens": 9
+    }
+  }
+}

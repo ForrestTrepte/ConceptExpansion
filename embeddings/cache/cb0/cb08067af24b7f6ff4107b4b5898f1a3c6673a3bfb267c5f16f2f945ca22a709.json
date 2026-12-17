@@ -1,0 +1,63 @@
+{
+  "contentSha256": "b819cf9855da005ac8c1badb1b4835564e0084b501b46ce4f4d60f93f22a70bf",
+  "entryFormat": 2,
+  "entryId": "4d3b1508424a290c6f142d3289a4e31ad286e2408b1bf22e773c3a2d7438a4fb",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Literature, Writing, Book",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000014,
+    "latencyMs": 1496,
+    "recordedAt": "2026-12-17T01:35:36.695Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 7
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "6a42460fa62fadee301ed3fa9963ced5980b53e3f222503e6449f63abc8039a4"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471336-uyEiL4vrPCuARhiaGvGG",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000014,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000014,
+        "upstream_inference_prompt_cost": 0.0000014
+      },
+      "is_byok": false,
+      "prompt_tokens": 7,
+      "total_tokens": 7
+    }
+  }
+}

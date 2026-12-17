@@ -1,0 +1,83 @@
+{
+  "contentSha256": "c33fcd5d1426b8bfcd68f11b1e6e96c0ad419e745ecd9d9459afe11d3a730d97",
+  "entryFormat": 3,
+  "entryId": "4af324d43ec71a686309f41315f8b82591b72ca98503d63ed0d1e1ead3619d66",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Title / Brand / Name",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "534e3633204fda45bb5c085708c5f631d55a1e34a403c57998f5ab351b39575a"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000114,
+    "latencyMs": 947,
+    "recordedAt": "2026-12-17T01:37:47.571Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 32
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "4a360da3f9e900a541fe6eab2f884fca433ec6a50ec9ed5f1b534c1c048aa592"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471467-VDlyjvoGwUdFj5pA7hRR",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.0000114,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000114,
+        "upstream_inference_prompt_cost": 0.0000114
+      },
+      "is_byok": false,
+      "prompt_tokens": 32,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 5
+      },
+      "total_tokens": 32
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "contentSha256": "1be59c788ff28ccc485df474e78c231f383c299c52d1b3e58f66eebff4b82853",
+  "entryFormat": 2,
+  "entryId": "d85c6c1dd681995f69a0efb5a8b4ab10071d153c59c887a563aa203f8fc86ae1",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A light bulb is the glass-and-metal device that screws into a lamp or ceiling socket to produce light when electricity runs through it, and to a typical American adult it brings to mind an everyday household object, often used as a symbol of a sudden bright idea.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000624,
+    "latencyMs": 549,
+    "recordedAt": "2026-12-17T01:38:33.077Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 52
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "51a886828db9d5bd9b8a4d252f96447b48702edb9962ae6bdf7a1c703ea9f19d"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471512-tcmfbv4JN05moK880J9F",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000624,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000624,
+        "upstream_inference_prompt_cost": 0.00000624
+      },
+      "is_byok": false,
+      "prompt_tokens": 52,
+      "total_tokens": 52
+    }
+  }
+}

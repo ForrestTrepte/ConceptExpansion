@@ -1,0 +1,63 @@
+{
+  "contentSha256": "f59c920fb6d3d666c43e951db6282714b5e73a3e7bf9191ac13daf8ca0c4e483",
+  "entryFormat": 2,
+  "entryId": "76ed9372ea51eb20d32837356240c726fd24aedb69f37471b2a94d979ffa0600",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Flat shape lying on a floor",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000016,
+    "latencyMs": 965,
+    "recordedAt": "2026-12-17T01:35:56.394Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 8
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "b8fda9a3a71466f97ed7bdfb0d76c592d9799cf9a04f1c22d82a63d42e547293"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471356-LahoTiNXiXKqaVyST7uU",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000016,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000016,
+        "upstream_inference_prompt_cost": 0.0000016
+      },
+      "is_byok": false,
+      "prompt_tokens": 8,
+      "total_tokens": 8
+    }
+  }
+}

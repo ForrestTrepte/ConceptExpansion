@@ -1,0 +1,63 @@
+{
+  "contentSha256": "a99722b7a21ef6185ccaa24880253f8562c0c8fa3078db4098e821aeef36b75f",
+  "entryFormat": 2,
+  "entryId": "8765f2c6e2a24027d6045139d1bb1e61960821bc97810231ec1190357bd05e62",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Albert Einstein",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 4.8e-7,
+    "latencyMs": 632,
+    "recordedAt": "2026-12-17T01:38:12.272Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 4
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "f582088a0e795b34b5174b3413cadf083393d918c535da163be2e48fa6cd92d0"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471492-9bowODZZKsYQm295KjmB",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 4.8e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 4.8e-7,
+        "upstream_inference_prompt_cost": 4.8e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 4,
+      "total_tokens": 4
+    }
+  }
+}

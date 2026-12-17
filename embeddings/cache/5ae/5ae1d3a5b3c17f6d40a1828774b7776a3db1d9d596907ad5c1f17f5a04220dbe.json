@@ -1,0 +1,62 @@
+{
+  "contentSha256": "a103e202223f319ff5f49bdcd93cfb2467896061efdeb55495754b5cca1195b9",
+  "entryFormat": 2,
+  "entryId": "6d1a54c1fad4514c32841ff21e9b72fbb7b9a590e77137e87c0be3b20dfb2b54",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A lighthouse is a tall tower with a powerful light at the top that warns ships away from rocks and guides them safely to shore. For a typical American adult, it brings to mind a picturesque coastal tower, often white with a red roof, standing on a rocky seaside cliff.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000011,
+    "latencyMs": 1137,
+    "recordedAt": "2026-12-17T01:33:28.912Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 55
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "181fb78952b1099da1c0e4e22c7eb9bd7fb925597863d0a3d82510f7c645cda9"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471208-Jp3nH7WgCRGrkAC28ljM",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000011,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000011,
+        "upstream_inference_prompt_cost": 0.000011
+      },
+      "is_byok": false,
+      "prompt_tokens": 55,
+      "total_tokens": 55
+    }
+  }
+}

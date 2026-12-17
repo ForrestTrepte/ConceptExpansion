@@ -1,0 +1,62 @@
+{
+  "contentSha256": "12320cd7c94d81fd422f2ef87994b191b8657353df0ee82356d8430c26ab04f1",
+  "entryFormat": 2,
+  "entryId": "9a0211473a274548c7b0bd7abd61bd194f09caa69d5bc645fb06fd3764b7a951",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Statue (classical armless woman)",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000014,
+    "latencyMs": 906,
+    "recordedAt": "2026-12-17T01:33:38.104Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 7
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "304de1a90e1c2c51b978a65ca34d37c6ad6fa4b8839f9a2875f3608f00cb7d6b"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471217-c3t0wmTlxeNWO5ww2ZCt",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000014,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000014,
+        "upstream_inference_prompt_cost": 0.0000014
+      },
+      "is_byok": false,
+      "prompt_tokens": 7,
+      "total_tokens": 7
+    }
+  }
+}

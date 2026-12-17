@@ -1,0 +1,63 @@
+{
+  "contentSha256": "c239266d7e34ddc7e118fde00a3b1c0b4a0a3803723512a4d43c94a680a09ca7",
+  "entryFormat": 2,
+  "entryId": "80056bd56863a5b944509601004e5b5a125a2735aa5947a50c0e59004b7e37ec",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A dentist is a doctor who takes care of your teeth and gums, checking for cavities, cleaning, and fixing problems. For a typical American adult, it brings to mind a dental office with a reclining chair, bright lights, the whirr of a drill, and the twice-a-year cleaning appointment, often with a little anxiety.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000015,
+    "latencyMs": 1088,
+    "recordedAt": "2026-12-17T01:35:33.508Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 75
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "a79937d8df9a584937c2f698bf7a7ba04c921a93352e6dcbf93fe7284eaabe9b"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471333-D2VlyqHHCo8Ar34GB2yq",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000015,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000015,
+        "upstream_inference_prompt_cost": 0.000015
+      },
+      "is_byok": false,
+      "prompt_tokens": 75,
+      "total_tokens": 75
+    }
+  }
+}

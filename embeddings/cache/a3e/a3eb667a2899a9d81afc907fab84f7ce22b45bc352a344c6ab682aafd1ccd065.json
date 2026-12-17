@@ -1,0 +1,62 @@
+{
+  "contentSha256": "c22163729d65c853eb34a7e45658400e419612b986d1412a48b6a908b10b177d",
+  "entryFormat": 2,
+  "entryId": "bac4adef511ac43bbc0aeb0d74cacd121123cc71b0686e4543dd38db96593031",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Illness",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 4e-7,
+    "latencyMs": 1182,
+    "recordedAt": "2026-12-17T01:32:17.882Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 2
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "795c7fcd39d9bab279e36dbd9cb029dfbdfa76ae45ae14b59dc2367f672d9587"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471137-CRAuy3ZGNu6Ni0llpZ7x",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 4e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 4e-7,
+        "upstream_inference_prompt_cost": 4e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 2,
+      "total_tokens": 2
+    }
+  }
+}

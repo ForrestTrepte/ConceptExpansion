@@ -1,0 +1,63 @@
+{
+  "contentSha256": "19d663a2bc1b84ac3235c44bb66d1821b2c4d2705575c0134427863f58973da5",
+  "entryFormat": 2,
+  "entryId": "1abc33b0d9ad0f708813ca7408af17c9e154462336bae6168663ad1233ff8db7",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Unclear yellow side dish (fries, potatoes, or pasta)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000003,
+    "latencyMs": 882,
+    "recordedAt": "2026-12-17T01:35:49.893Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 15
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9ed2f8ddea7b8d6dd91ddaf2042ce3d766b4ad01af221b9170c6c677e6661dca"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471349-MwX7qc3Me3Wky08Cat3g",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000003,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000003,
+        "upstream_inference_prompt_cost": 0.000003
+      },
+      "is_byok": false,
+      "prompt_tokens": 15,
+      "total_tokens": 15
+    }
+  }
+}

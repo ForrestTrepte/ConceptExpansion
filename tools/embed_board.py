@@ -128,14 +128,17 @@ class Embedder:
     """Embedding calls through one llmemo cache. Replays unless the command sets
     LLMEMO_MODE=record."""
 
-    def __init__(self, cache_dir: Path = CACHE_DIR, *, spend_limit: float | None = None,
-                 run: str = "embed") -> None:
+    def __init__(self, cache_dir: Path = CACHE_DIR, *, spend_limit: Any = None,
+                 run: str = "embed", failures: str = "replay") -> None:
+        """`spend_limit` is US dollars or an llmemo SpendLimit shared with other caches.
+        `failures="replay"` saves a refused request, so it replays as refused (the smoke
+        checks); `"discard"` doesn't, so a rerun tries a failed call again."""
         from llmemo import Cache, Ledger, OpenRouter, git_code_version
 
         self.cache: Cache = Cache(
             cache_dir,
             mode="replay",  # LLMEMO_MODE=record overrides this for one command
-            failures="replay",  # a refused option replays as refused
+            failures=failures,  # type: ignore[arg-type]
             spend_limit=spend_limit,
             ledger=Ledger(LEDGER_DIR),
             code_version=git_code_version(ROOT),
@@ -146,6 +149,10 @@ class Embedder:
 
     def embed(self, req: dict[str, Any]) -> list[list[float]]:
         return vectors(self.cache.call(req, self.openrouter, label=LABEL).reply)
+
+    async def aembed(self, req: dict[str, Any]) -> list[list[float]]:
+        result = await self.cache.acall(req, self.openrouter.acall, label=LABEL)
+        return vectors(result.reply)
 
 
 # Stage 0: smoke checks ----------------------------------------------------------------

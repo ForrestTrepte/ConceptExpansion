@@ -1,0 +1,62 @@
+{
+  "contentSha256": "2dce7421ab6f79da52dba86a94b09ffc3d433b87433207d07409b4bc3c9388a7",
+  "entryFormat": 2,
+  "entryId": "fed5416d76ecda4cd3724e32c1521f9b72268a12cacbb8d2654649912a6c7b38",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A vending machine is a coin- or card-operated box that dispenses snacks, drinks, or other items when you pick a selection, and for a typical American adult it brings to mind a snack or soda bought quickly from a machine in a break room, hallway, gas station, or office lobby.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000122,
+    "latencyMs": 1060,
+    "recordedAt": "2026-12-17T01:33:30.051Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 61
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "ff85b03528ecbeef10c66e8fd2041292d51b0c2a28f5d16a9801f61afedb48d9"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471209-H9NaHxri0ISEGAITQrxL",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000122,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000122,
+        "upstream_inference_prompt_cost": 0.0000122
+      },
+      "is_byok": false,
+      "prompt_tokens": 61,
+      "total_tokens": 61
+    }
+  }
+}

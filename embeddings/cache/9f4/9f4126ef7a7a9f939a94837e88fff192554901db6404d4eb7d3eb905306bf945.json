@@ -1,0 +1,62 @@
+{
+  "contentSha256": "40e251f227242fbffca567b42fa7fe07a44a1a8630e0245aa567465c9b41d269",
+  "entryFormat": 2,
+  "entryId": "e251cd3807972b2e20e1ec7dc6947b77b5dad666e4b2597d6edc60ed8df7c76a",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Book with \"???\" on the cover",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000104,
+    "latencyMs": 1202,
+    "recordedAt": "2026-12-17T01:49:18.222Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 8
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "f69a5f81cf0c681c370ea13225212e5c6104af15326a687fad068c12871c724a"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472157-UaSdJ2KBQNg2jIL5yYrz",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 0.00000104,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000104,
+        "upstream_inference_prompt_cost": 0.00000104
+      },
+      "is_byok": false,
+      "prompt_tokens": 8,
+      "total_tokens": 8
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "contentSha256": "02e53c4c3531f97f25c4197562f66d4db41b22816b3b487fbe3529014d7ccade",
+  "entryFormat": 2,
+  "entryId": "be6d6aaef206d94fd312ea31fe8d70a29076928e0f07aab349932c4dc2d3fc57",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Water, Liquid, Aquatic",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000014,
+    "latencyMs": 1007,
+    "recordedAt": "2026-12-17T01:35:40.791Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 7
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "23e7d8e90641205c793f4ba697bf2522ff6cbe2bbb321c5bb84f163a3238f69c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471340-w3XIm8LU2SdpFeQIHrSM",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000014,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000014,
+        "upstream_inference_prompt_cost": 0.0000014
+      },
+      "is_byok": false,
+      "prompt_tokens": 7,
+      "total_tokens": 7
+    }
+  }
+}

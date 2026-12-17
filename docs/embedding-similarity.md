@@ -1,7 +1,7 @@
 # Embedding similarity to the board (plan, 2026-12-16)
 
-**Status: plan approved by the owner (2026-12-16); stage 0 done (2026-12-16).**
-Nothing is built or measured yet. Back to [README](../README.md).
+**Status: plan approved by the owner (2026-12-16); stages 0 (2026-12-16) and 1
+(2026-12-17) done.** Back to [README](../README.md).
 
 **The question.** Can embeddings tell how clueable a prompt is, from how close it sits
 to the board's icons? Two goals, each tested on its own:
@@ -166,6 +166,53 @@ text. **Keep the 2–3 best combinations.** This step chooses without looking at
 so it doesn't inflate stage 2's ρ, and 1,100 rounds make it precise. It also shows
 which icons people use by picture rather than label, and whether the small details
 matter.
+
+*Stage 1 results (2026-12-17).* `tools/embed_eval.py stage1` ranked the 118 board
+codes for 845 IneG rounds (433 targets) and 48 of our games with people's clues, over
+72 variants (4 models × up to 6 boards × prompt or gloss × input type), plus one
+full-size check. It recorded 466 Haiku glosses ($0.24 API-equivalent) and 10,718
+embeddings ($0.08); report in
+[embeddings/reports/stage1.md](../embeddings/reports/stage1.md). R@10 below is the
+share of the first step's icons in the top 10; MRR is for the first Main Concept icon.
+
+| Variant | IneG R@10 | IneG MRR | Ours R@10 | Ours MRR |
+|---|---|---|---|---|
+| OpenAI, whole icon (R2), gloss | 0.596 | 0.402 | 0.586 | 0.428 |
+| Gemini, labels (R1), prompt | 0.587 | 0.432 | 0.469 | 0.366 |
+| Cohere, labels + pictures (R3b), gloss, `search_query` | 0.586 | 0.374 | 0.546 | 0.394 |
+| Best Qwen: R3b, gloss | 0.516 | 0.331 | 0.551 | 0.339 |
+| Popularity baseline | 0.362 | 0.232 | 0.206 | 0.349 |
+
+IneG intervals are about ±0.03 on R@10 and MRR; ours are about ±0.08 and ±0.11, so
+the IneG figures do the choosing.
+
+- **Every model's best variant beats popularity by a wide margin** (R@10 0.52–0.60
+  against 0.36 on IneG), so the spaces do see which icons a clue-giver reaches for.
+  The top three variants are within 0.01 of each other, one per model.
+- **Glosses help OpenAI, Cohere, and Qwen but not Gemini.** OpenAI's whole-icon board
+  goes from 0.46 with the prompt to 0.60 with the gloss. Gemini is best with the
+  prompt itself (its glosses drop R@10 by about 0.09).
+- **Input types matter for Cohere and hurt the others.** Cohere's glosses need
+  `search_query` (untyped, R1 with the gloss falls to 0.36, popularity level). Gemini's
+  query and document types lower R@10 by up to 0.07. Qwen's task instruction lowers
+  its gloss variants by 0.12–0.17.
+- **Pictures don't help.** Picture alone (R4) is the weakest board for Gemini and
+  Cohere, and on IneG picture + labels (R5) is below the label texts. (On our 48
+  games Gemini R5 is Gemini's best, within the noise.) Whatever people take from the
+  pictures, these spaces get more from the words.
+- **Small details don't matter.** R3a and R3b are within 0.01 everywhere.
+- **1024 dimensions lose a little.** The leader at full size (3,072) has R@10 0.604
+  and MRR 0.416 on IneG (+0.01 and +0.015), and 0.599 and 0.482 on ours. That's small
+  next to the gaps between variants, so 1024 is fine for choosing. Finalists can use
+  full size for under a cent more.
+- **Our clue-givers' first Main Concept is predictable from habit.** On our games
+  popularity has MRR 0.35 (0.23 on IneG), about as good as most spaces: one group
+  reuses the same few Main Concepts.
+
+**Kept for stage 2:** the three leaders, one per model family. OpenAI R2 with the
+gloss leads both sets. Gemini R1 with the prompt has the best MRR and needs no gloss,
+so it's the cheapest filter. Cohere R3b with the gloss and `search_query` adds a third
+family. Qwen is dropped.
 
 **2. Measures against effort (explore set).** For the kept combinations, every measure
 family and its variants, about 30 combinations. For each, Spearman ρ with the guess,

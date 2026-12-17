@@ -1,0 +1,83 @@
+{
+  "contentSha256": "7e1d43e8185add9dbba2c7f94549eea2d819c3c5f8c880a3b56b2faf39fc8480",
+  "entryFormat": 3,
+  "entryId": "44eea88156082e7fb764fd47ac416f3d192950e508ae575993dea7a43b1a573e",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Baby – Child / Young / New",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "49229036892d9a37e3b62ddcf75555b3d4be8c6e05ce1de6a78ebbba1c8aa08d"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001164,
+    "latencyMs": 801,
+    "recordedAt": "2026-12-17T01:37:47.953Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 34
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "c5fb2e0ce3feeb68c4e6376a225cbd147ec8894858b8ce05665aa668fbea0e77"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471467-O5bDwOTXfqqYoj583dhq",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00001164,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001164,
+        "upstream_inference_prompt_cost": 0.00001164
+      },
+      "is_byok": false,
+      "prompt_tokens": 34,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 7
+      },
+      "total_tokens": 34
+    }
+  }
+}

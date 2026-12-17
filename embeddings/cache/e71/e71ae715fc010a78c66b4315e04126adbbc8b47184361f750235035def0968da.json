@@ -1,0 +1,63 @@
+{
+  "contentSha256": "8810de8fc16b92a5a1b6a992337f362b90ba74d2eb241450192dfe5278cce460",
+  "entryFormat": 2,
+  "entryId": "dd81821d1dfe8b20e2afb3fad6670222b76fd4f6ed201482b5db1272b9ef0e70",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A midlife crisis is a period of intense self-doubt and restlessness, often around age 40 to 60, when someone questions their life choices, career, or relationships and may make sudden changes like buying a sports car, quitting a job, or starting a new hobby. For a typical American adult, it brings to mind a middle-aged man in a flashy red convertible, trying to feel young again.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000184,
+    "latencyMs": 1114,
+    "recordedAt": "2026-12-17T01:35:34.289Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 92
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "587bc85aebce1872925fb49c632203c3e03a30eaae2e330dde96fe83468811c9"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471333-TGsKbsUzVCA38Y7Ey7CP",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000184,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000184,
+        "upstream_inference_prompt_cost": 0.0000184
+      },
+      "is_byok": false,
+      "prompt_tokens": 92,
+      "total_tokens": 92
+    }
+  }
+}

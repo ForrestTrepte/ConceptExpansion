@@ -1,0 +1,61 @@
+{
+  "contentSha256": "c48d44b1787dfd1a02330a1e87dc2140293b24c9145c5407b1faacf6acfaa671",
+  "entryFormat": 2,
+  "entryId": "9641def905ff55b7a8af6116498f684c8750c1ff66dba1d3c17253b5e673705f",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "encoding_format": "float",
+        "input": "A robot is a machine, often shaped like a person or an animal, that can carry out tasks on its own or by following programmed instructions; for a typical American adult, it brings to mind a metal humanoid like R2-D2 or the Terminator, or a factory arm or a household vacuum.",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000078,
+    "latencyMs": 1401,
+    "recordedAt": "2026-12-17T01:52:16.752Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 60
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "4dd250ed4b1fb57df5feeb08acf61d278df1a38c614ac422386dc69321650555"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472336-auwPK3Amfk913dxbgatM",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 0.0000078,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000078,
+        "upstream_inference_prompt_cost": 0.0000078
+      },
+      "is_byok": false,
+      "prompt_tokens": 60,
+      "total_tokens": 60
+    }
+  }
+}

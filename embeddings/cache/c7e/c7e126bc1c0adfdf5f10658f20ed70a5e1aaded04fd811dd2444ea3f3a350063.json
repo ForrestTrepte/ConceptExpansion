@@ -1,0 +1,64 @@
+{
+  "contentSha256": "ba98fefb6a0eb1fda87e876641df983e11fd38c3518237b2e1f4c8fe93fe4814",
+  "entryFormat": 2,
+  "entryId": "4c1e266ae0f129a2df1ba095396b9536bd7a8ef201c94f33f74d57302e7ba479",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": {
+          "$llmemo.text": "265d468d6624c70a510845b0a42e3113b546d4481288684ef68cd2a245678e5d"
+        },
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 3.1e-7,
+    "latencyMs": 2384,
+    "recordedAt": "2026-12-17T01:45:01.010Z",
+    "recordedBy": "claude",
+    "servedBy": "DeepInfra",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 31
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "a04e5bf97b9e8941eb2f82cc20924e089304ec577c456f81814fe9b35e009254"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471900-lQ2hejPxEdoZR8gEKejr",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "DeepInfra",
+    "usage": {
+      "cost": 3.1e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 3.1e-7,
+        "upstream_inference_prompt_cost": 3.1e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 31,
+      "total_tokens": 31
+    }
+  }
+}

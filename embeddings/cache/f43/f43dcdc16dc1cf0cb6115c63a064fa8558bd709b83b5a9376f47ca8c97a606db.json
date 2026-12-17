@@ -1,0 +1,62 @@
+{
+  "contentSha256": "8e42c99d02c27503374037f1de2d40c1176aa5c40dcf1463c31c258bd1a5927d",
+  "entryFormat": 2,
+  "entryId": "ed8b13afb5291bc55377a13a16afef50d0477b7189a203132913c66cb8f86c16",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Book with \"???\" on the cover",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 3.6e-7,
+    "latencyMs": 4079,
+    "recordedAt": "2026-12-17T01:42:37.685Z",
+    "recordedBy": "claude",
+    "servedBy": "SiliconFlow",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 9
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "d3b39edb4b2b1325af35077ccc1c296c543b1266e6df711725b39afbde9215d4"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471757-uJZ8AkOimKFoXD5aO3qB",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "SiliconFlow",
+    "usage": {
+      "cost": 3.6e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 3.6e-7,
+        "upstream_inference_prompt_cost": 3.6e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 9,
+      "total_tokens": 9
+    }
+  }
+}

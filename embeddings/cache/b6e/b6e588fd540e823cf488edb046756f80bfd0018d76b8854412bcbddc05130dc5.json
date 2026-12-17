@@ -1,0 +1,83 @@
+{
+  "contentSha256": "3dac5dc5eab6e91763f5e9a4d96608d82a2332b63f58bcfefb692b1772a8328a",
+  "entryFormat": 3,
+  "entryId": "609896c76c5fccd56ec94470ad8675301f4b745065006e22215f8b698d24a13c",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "One / Unit / Number",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "653017dd0e3cb175bbf41820fbd0aaa9b349149866941fc49687f184f45e1462"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000114,
+    "latencyMs": 696,
+    "recordedAt": "2026-12-17T01:37:50.222Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 32
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "687a6fd3be04e2514a7212df501cd288cde784ff80d5c468c54716e1fa8f016a"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471469-mQR9vfTgML2Bu39ozhY9",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.0000114,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000114,
+        "upstream_inference_prompt_cost": 0.0000114
+      },
+      "is_byok": false,
+      "prompt_tokens": 32,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 5
+      },
+      "total_tokens": 32
+    }
+  }
+}

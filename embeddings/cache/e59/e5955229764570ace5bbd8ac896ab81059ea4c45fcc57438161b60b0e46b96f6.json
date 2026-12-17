@@ -1,0 +1,83 @@
+{
+  "contentSha256": "60189c73568aa099123ce987aaf06112356316c2abf22ad77fe9f65d636f83de",
+  "entryFormat": 3,
+  "entryId": "690f7ed6a4f1c0d83bb86480afbdf1b55f90bdd18135fb41bd8bc0f240f455e9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Seacraft / Naval / Swimming",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "f212b548ff74d69feaae1726f875eb01de7c4c676a951df9519b8f482dbfba46"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001164,
+    "latencyMs": 852,
+    "recordedAt": "2026-12-17T01:37:46.866Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 34
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "e5a0683a302fc88d1498433aef423e983bc24dd0aec35c8590fb243a73c35940"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471466-EH94OYUYUzvA2GxhxV7v",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00001164,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001164,
+        "upstream_inference_prompt_cost": 0.00001164
+      },
+      "is_byok": false,
+      "prompt_tokens": 34,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 7
+      },
+      "total_tokens": 34
+    }
+  }
+}

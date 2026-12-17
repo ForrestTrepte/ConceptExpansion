@@ -1,0 +1,63 @@
+{
+  "contentSha256": "274e2152bbf7294aaa6c8593532d2818a0f92b363cd98385a0419bf50c6efe83",
+  "entryFormat": 2,
+  "entryId": "38a751f62c69bdce5b91a7a09e363ed841f172e26033b62b92d1e8ca0adfde4e",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "When pigs fly",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 3.6e-7,
+    "latencyMs": 620,
+    "recordedAt": "2026-12-17T01:38:11.560Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 3
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9c18c0dff020f01e96e386aec5a303ffb0780a48e41b5dc7cd977e059d7c4d42"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471491-A29OViZ1EmRxpFj9nyav",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 3.6e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 3.6e-7,
+        "upstream_inference_prompt_cost": 3.6e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 3,
+      "total_tokens": 3
+    }
+  }
+}

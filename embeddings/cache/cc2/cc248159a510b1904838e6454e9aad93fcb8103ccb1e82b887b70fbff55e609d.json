@@ -1,0 +1,63 @@
+{
+  "contentSha256": "2120065fc1079e86aaa2ba82fb1778e08b37fc4585f020f8bf9f31a700bdd269",
+  "entryFormat": 2,
+  "entryId": "caa5ecb7299b27bd92bbba967b00dfeb26d17228e4dc8c8157a2f59bb95ec138",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Wooden mannequin: arm, elbow, wrist, and hand",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000026,
+    "latencyMs": 1016,
+    "recordedAt": "2026-12-17T01:35:53.075Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 13
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "d3040c4db44ee064523c1c053fd38ba350d66dbfa70fb52f639129e2cba3d1ff"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471352-UBw2hLlw7VbgCn8YHuLe",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000026,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000026,
+        "upstream_inference_prompt_cost": 0.0000026
+      },
+      "is_byok": false,
+      "prompt_tokens": 13,
+      "total_tokens": 13
+    }
+  }
+}

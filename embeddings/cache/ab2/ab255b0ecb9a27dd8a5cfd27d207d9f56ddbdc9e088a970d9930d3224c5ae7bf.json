@@ -1,0 +1,63 @@
+{
+  "contentSha256": "e9cf8a9db18c40f8b6d658b3622490c4a151727d536d93b66e8522a57204d6c1",
+  "entryFormat": 2,
+  "entryId": "eb27024043c5877a0c7b2369c33dec727bc0d1e93c091321221d5cce34650624",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Wooden mannequin: leg, knee, ankle, and foot",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000026,
+    "latencyMs": 1105,
+    "recordedAt": "2026-12-17T01:35:53.202Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 13
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "b232090c67d721089fb9104f26ab1573f8cb17108ab88138f17582d94ed16d98"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471352-BdxXO1UoHcV7DWxMtEis",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000026,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000026,
+        "upstream_inference_prompt_cost": 0.0000026
+      },
+      "is_byok": false,
+      "prompt_tokens": 13,
+      "total_tokens": 13
+    }
+  }
+}

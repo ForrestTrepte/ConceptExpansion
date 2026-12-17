@@ -1,0 +1,83 @@
+{
+  "contentSha256": "d18b5ddda7e4da5e19e6e4aba0ba610940bb2148bce521c62785752fe87367df",
+  "entryFormat": 3,
+  "entryId": "8a24be7894eeb08211c562d82ae6bfe2d6cb2672613c12acc09492cbc164316d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Aircraft / Aerial / Flying",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "2625ba931de42d3619ca6a9d1fd00a32712451ba5e55e3e92a1d2b5b076d160c"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001152,
+    "latencyMs": 782,
+    "recordedAt": "2026-12-17T01:37:47.740Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 33
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "03ef135f72d64b22ddd96c1e4549a41bdc6ad8929749161b32b671a1e648843a"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471467-Ldhu4PyhuG37AP5LOEim",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00001152,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001152,
+        "upstream_inference_prompt_cost": 0.00001152
+      },
+      "is_byok": false,
+      "prompt_tokens": 33,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 6
+      },
+      "total_tokens": 33
+    }
+  }
+}

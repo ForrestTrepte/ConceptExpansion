@@ -1,0 +1,63 @@
+{
+  "contentSha256": "c17c18d4f790aea0508c92453a1f1907a54c42fd563ed73eda66accc93940d95",
+  "entryFormat": 2,
+  "entryId": "c883cec38b4603f11890930f92d9a882ca2e131f1827608a9bad33ba1ae6969a",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "April Fools' Day (the \"1 APRIL\" page)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000028,
+    "latencyMs": 1118,
+    "recordedAt": "2026-12-17T01:35:48.213Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 14
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "5c47cd231c835d9e836fd9cccfe66189418a4de3dfb7a2b04d1c23b87c8e3a30"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471347-OYj6RBXUTCgczZQdp4rm",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000028,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000028,
+        "upstream_inference_prompt_cost": 0.0000028
+      },
+      "is_byok": false,
+      "prompt_tokens": 14,
+      "total_tokens": 14
+    }
+  }
+}

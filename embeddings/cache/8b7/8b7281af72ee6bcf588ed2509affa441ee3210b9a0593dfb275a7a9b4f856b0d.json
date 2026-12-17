@@ -1,0 +1,63 @@
+{
+  "contentSha256": "3b55bff84e8586c8ec3fb6cb93081376d590295f2a359dd72f2d1e2181cce570",
+  "entryFormat": 2,
+  "entryId": "de3798f448524a208b00334ec4b62e7cbf3e620a9b2a356bcfc06a585297eef4",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Movie camera (old reel-to-reel)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000024,
+    "latencyMs": 1059,
+    "recordedAt": "2026-12-17T01:35:45.979Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 12
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "584771b556de6fd602f5d67209f0e3008b441e269e47c7c1abf47b3512ba46fd"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471345-2Sr1iDFnvjvfCs6CbTqz",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000024,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000024,
+        "upstream_inference_prompt_cost": 0.0000024
+      },
+      "is_byok": false,
+      "prompt_tokens": 12,
+      "total_tokens": 12
+    }
+  }
+}

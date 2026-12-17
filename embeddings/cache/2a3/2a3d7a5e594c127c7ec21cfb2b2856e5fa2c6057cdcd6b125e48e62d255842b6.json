@@ -1,0 +1,63 @@
+{
+  "contentSha256": "1e199e6ae2f8979a12c2d4a2dfdb63c6e1607689e1bce406eedcdbb803020cdb",
+  "entryFormat": 2,
+  "entryId": "925dda1a0d26df657d899bd3af755fa488f09f502bd9eed4d7248488d16cd90c",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A vending machine is a coin- or card-operated box that dispenses snacks, drinks, or other items when you pick a selection, and for a typical American adult it brings to mind a snack or soda bought quickly from a machine in a break room, hallway, gas station, or office lobby.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000136,
+    "latencyMs": 1116,
+    "recordedAt": "2026-12-17T01:35:35.625Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 68
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9c4d6040c3e6ce3498cb381dd759ee6365f27fa5ceec0f3157a8134258eb4a36"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471335-bWwTIRdyQpW7naOMCIwp",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000136,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000136,
+        "upstream_inference_prompt_cost": 0.0000136
+      },
+      "is_byok": false,
+      "prompt_tokens": 68,
+      "total_tokens": 68
+    }
+  }
+}

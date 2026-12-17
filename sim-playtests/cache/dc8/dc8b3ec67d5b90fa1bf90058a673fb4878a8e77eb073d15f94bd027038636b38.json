@@ -1,0 +1,118 @@
+{
+  "contentSha256": "048d8a5c05792141db4648baca656ec98c16009d5058821b1329f182a6e7a197",
+  "entryFormat": 2,
+  "entryId": "96c64e8aecdf88ae4c0aefe327b940767f029d1805296796cf00eed0900fee14",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "gloss",
+    "request": {
+      "backend": "claude-cli",
+      "effort": "low",
+      "jsonSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "gloss": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "gloss"
+        ],
+        "type": "object"
+      },
+      "model": "claude-haiku-5-5",
+      "prompt": {
+        "$llmemo.text": "4976e78183bb6aaf4b902ad692912514e7b73b8a4e68ff3a46cc62509fda8e5d"
+      },
+      "system": "You explain words and phrases from a party guessing game in plain language."
+    }
+  },
+  "meta": {
+    "billing": "subscription",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0004957,
+    "latencyMs": 3921,
+    "recordedAt": "2026-12-17T01:31:46.437Z",
+    "recordedBy": "claude",
+    "servedBy": "firstParty",
+    "servedModel": "claude-haiku-5-5",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "toolVersion": "2.1.332 (Claude Code)",
+    "usage": {
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 1429,
+      "inputTokens": 2,
+      "outputTokens": 159,
+      "reasoningTokens": 40
+    }
+  },
+  "reply": {
+    "api_error_status": null,
+    "is_error": false,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "cacheCreationEphemeral1hInputTokens": 1429,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationInputTokens": 1429,
+        "cacheReadInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.0004957,
+        "inputTokens": 1209,
+        "maxOutputTokens": 128000,
+        "outputTokens": 178,
+        "provider": "firstParty",
+        "thinkingTokens": 40,
+        "webSearchRequests": 0
+      }
+    },
+    "num_turns": 2,
+    "permission_denials": [],
+    "result": "{\"gloss\":\"A bicycle is a two-wheeled vehicle that you move by pedaling, and for a typical American adult it brings to mind riding around on a bike as a kid, or a bike for exercise or getting around town.\"}",
+    "stop_reason": "tool_use",
+    "structured_output": {
+      "gloss": "A bicycle is a two-wheeled vehicle that you move by pedaling, and for a typical American adult it brings to mind riding around on a bike as a kid, or a bike for exercise or getting around town."
+    },
+    "subtype": "success",
+    "terminal_reason": "completed",
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1429,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 1429,
+      "cache_read_input_tokens": 0,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "iterations": [
+        {
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1429,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "cache_creation_input_tokens": 1429,
+          "cache_read_input_tokens": 0,
+          "input_tokens": 2,
+          "output_tokens": 159,
+          "type": "message"
+        }
+      ],
+      "output_tokens": 159,
+      "output_tokens_details": {
+        "thinking_tokens": 40
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  }
+}

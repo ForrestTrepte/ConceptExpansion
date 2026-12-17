@@ -1,0 +1,63 @@
+{
+  "contentSha256": "4bdb90f6eb834ead94f9b53be1de87de5ea54596729d3876bd15c07dcff59a39",
+  "entryFormat": 2,
+  "entryId": "e890b8fb258d4b9c303e43f68de7b8112b30e510ce313f72f9f03a0e34090291",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Harry Potter\" is the name of a hugely popular series of fantasy novels (and the movies based on them) about a boy who discovers he is a wizard and attends a magic school called Hogwarts, so for a typical American adult it brings to mind childhood reading, midnight book releases, the wizarding world with spells, Hogwarts houses, and Quidditch.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000009,
+    "latencyMs": 1296,
+    "recordedAt": "2026-12-17T01:38:21.671Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 75
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "b96042496c8fc3b032d6f7e484a2196d9ee7548a745db782439fcfa7155c01a7"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471501-OlSJBCAefsOUxhg3t0wK",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.000009,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000009,
+        "upstream_inference_prompt_cost": 0.000009
+      },
+      "is_byok": false,
+      "prompt_tokens": 75,
+      "total_tokens": 75
+    }
+  }
+}

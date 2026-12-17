@@ -1,0 +1,62 @@
+{
+  "contentSha256": "81fffb90513857c7aa27a9972dec730e175f705746f7feca81538ddded5fd2b8",
+  "entryFormat": 2,
+  "entryId": "2c84d1838a3078256cb6ac862741cd1e489a7c57829e8a5b8bff7b50cd684510",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "small yellow bird (chick, duckling)",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 1.1e-7,
+    "latencyMs": 3828,
+    "recordedAt": "2026-12-17T01:42:32.442Z",
+    "recordedBy": "claude",
+    "servedBy": "DeepInfra",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 11
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "13e641547cb5703389989deea56a636935fb3e9d073c6a82b916f9cc7be8f6db"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471752-9ErlUu7eZVywcpkZeiRA",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "DeepInfra",
+    "usage": {
+      "cost": 1.1e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 1.1e-7,
+        "upstream_inference_prompt_cost": 1.1e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 11,
+      "total_tokens": 11
+    }
+  }
+}

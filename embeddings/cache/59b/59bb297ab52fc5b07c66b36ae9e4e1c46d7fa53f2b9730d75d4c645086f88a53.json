@@ -1,0 +1,63 @@
+{
+  "contentSha256": "cdd056db05b8040bc37f15c17fe4e787c810b98fd6321391d3e21254f94fd9a1",
+  "entryFormat": 2,
+  "entryId": "77e0f4e5a4a8c123ccbd0bcbbe37a045149a6614e8f23e9e3319658856a8aaaa",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A drone is a small unmanned aircraft, often with several rotors, that is flown by remote control or on its own; for a typical American adult it brings to mind a hobbyist quadcopter with a camera, or a military aircraft used for surveillance or strikes.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000118,
+    "latencyMs": 1035,
+    "recordedAt": "2026-12-17T01:35:09.505Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 59
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "a9f962c9083e5b18e712c779b8c2b95d04119bc79ae34abf29187ac6adfc74b6"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471309-kNb5Kkeh1CQwLCum3c55",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000118,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000118,
+        "upstream_inference_prompt_cost": 0.0000118
+      },
+      "is_byok": false,
+      "prompt_tokens": 59,
+      "total_tokens": 59
+    }
+  }
+}

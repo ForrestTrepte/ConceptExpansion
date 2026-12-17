@@ -1,0 +1,63 @@
+{
+  "contentSha256": "d1397646db1f1a4645ed8a5ba1bdb92aa1f898b454f86f06adc938cc7d547fa9",
+  "entryFormat": 2,
+  "entryId": "87352fd43f32522851e7e100579426aa8ba2d1519d704cb391b95aec24c79c48",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "An escalator is a moving staircase that carries people up or down between floors. For a typical American adult, it brings to mind a shopping mall, department store, airport, or subway station, with its metal steps sliding along and a handrail moving beside you.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000636,
+    "latencyMs": 582,
+    "recordedAt": "2026-12-17T01:38:19.543Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 53
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "36a00eca4eb80aa602a8b78f314c0ba57689ce94b64a3d784371c4f52ab5e9af"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471499-N8nkK3QyCUoOIYJwcmSh",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000636,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000636,
+        "upstream_inference_prompt_cost": 0.00000636
+      },
+      "is_byok": false,
+      "prompt_tokens": 53,
+      "total_tokens": 53
+    }
+  }
+}

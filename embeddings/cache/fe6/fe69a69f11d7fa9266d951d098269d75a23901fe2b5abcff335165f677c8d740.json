@@ -1,0 +1,62 @@
+{
+  "contentSha256": "463982213339285c8e99b83bb8f4fa2273ab2c7c41ba8d3047220d006d0d71e2",
+  "entryFormat": 2,
+  "entryId": "5cf8a1c64d7bab4154fd6b07655faa0ded7fb660593b62ae3cc0db335bbbe467",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A volcano is a mountain or hill with an opening that lets out hot molten rock, ash, and gas from deep underground; for a typical American adult it brings to mind a towering, smoking mountain, like Mount St. Helens or Hawaii's lava flows, and maybe the danger of an eruption.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000012,
+    "latencyMs": 913,
+    "recordedAt": "2026-12-17T01:33:25.967Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 60
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "67c9d5b25908b004a94d37ffe990147f9eae79f13bf0d56f353183aafc114ed8"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471205-SuA2wCSobtOvsNdLEcqt",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000012,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000012,
+        "upstream_inference_prompt_cost": 0.000012
+      },
+      "is_byok": false,
+      "prompt_tokens": 60,
+      "total_tokens": 60
+    }
+  }
+}

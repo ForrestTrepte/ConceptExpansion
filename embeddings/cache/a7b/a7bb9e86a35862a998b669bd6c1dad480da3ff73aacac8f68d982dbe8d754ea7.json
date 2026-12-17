@@ -1,0 +1,62 @@
+{
+  "contentSha256": "77e64776c232e7d08f31a9967ff0c110d8426adad34603cf24bee6a59cb64e2d",
+  "entryFormat": 2,
+  "entryId": "f8a697baba63ce40eaa5cc916f022cb12db8d86b195f801d71ab38a1fd0afae8",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Plate of food: chicken drumstick, peas",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 1e-7,
+    "latencyMs": 3058,
+    "recordedAt": "2026-12-17T01:42:50.396Z",
+    "recordedBy": "claude",
+    "servedBy": "DeepInfra",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 10
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "81ce2d1d4e1bee1505c375c4e4dadc913521e0bac209a590277741fdfff0e449"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471770-wBsvvHIEU6VzqShO5hTR",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "DeepInfra",
+    "usage": {
+      "cost": 1e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 1e-7,
+        "upstream_inference_prompt_cost": 1e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 10,
+      "total_tokens": 10
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "contentSha256": "64fe95e1cf7efc3c1bc68733b57c34f5088a00f4575188b105d22905bd581f3f",
+  "entryFormat": 2,
+  "entryId": "564e6028c7cee88bd35c96c56d04132b2a1bc7313a9534ebffdf6128fd9c386c",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Airplane (jet)",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 6.5e-7,
+    "latencyMs": 1345,
+    "recordedAt": "2026-12-17T01:49:20.686Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 5
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "86704a2e6793197fcf630e2102f0d30c538af199efe913dc1f1b19a5f018089b"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472160-i1j7nOorTPAUw8c7I069",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 6.5e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 6.5e-7,
+        "upstream_inference_prompt_cost": 6.5e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 5,
+      "total_tokens": 5
+    }
+  }
+}

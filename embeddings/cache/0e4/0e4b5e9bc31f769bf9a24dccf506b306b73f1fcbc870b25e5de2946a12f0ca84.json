@@ -1,0 +1,63 @@
+{
+  "contentSha256": "e96f2b9ce3c1ed5cc2195633a3e4e7e3a00459c84240ea1dd342d144dc018354",
+  "entryFormat": 2,
+  "entryId": "6fb1e8194a088d45491c5627d6bad682b85786cf5160973364d248e98dd7f026",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Albert Einstein was a German-born physicist famous for his theory of relativity and for being the genius with the wild white hair who stands for brilliance and \"big ideas\"; a typical American adult would likely picture that frizzy-haired scientist, maybe with E=mc² on a chalkboard.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000696,
+    "latencyMs": 608,
+    "recordedAt": "2026-12-17T01:38:32.558Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 58
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "09e8250b86675b9031c4a321513bb94358398b2dfe6173157e4544510d11beae"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471512-F8ylHmDqUmKA10JTwZUL",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000696,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000696,
+        "upstream_inference_prompt_cost": 0.00000696
+      },
+      "is_byok": false,
+      "prompt_tokens": 58,
+      "total_tokens": 58
+    }
+  }
+}

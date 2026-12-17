@@ -1,0 +1,84 @@
+{
+  "contentSha256": "0fcb13c27da67ae55386f2aa33172ebe2e5924e7ee1371065b611c55d8dd2a6e",
+  "entryFormat": 3,
+  "entryId": "45e3a707bbd8bb505830ebc3bbe2315f3f5a9d5af1202c5c5b72ae984f1e154a",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "House – Dwelling / Room / Domestic",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "ceb324396ae74ef65653ee91c6ed778b7103603ebda97ca060c4a781a62d16f7"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001181,
+    "latencyMs": 1688,
+    "recordedAt": "2026-12-17T01:36:11.520Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 268
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0b26048548050b1a74670c1115bcfa8825d34fb4ae4408b783dac52284a327c8"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471370-2DmOqNm0JmFNXXg7WUvH",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001181,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001181,
+        "upstream_inference_prompt_cost": 0.0001181
+      },
+      "is_byok": false,
+      "prompt_tokens": 268,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 10
+      },
+      "total_tokens": 268
+    }
+  }
+}

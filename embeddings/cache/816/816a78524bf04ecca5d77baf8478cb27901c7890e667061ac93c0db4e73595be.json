@@ -1,0 +1,63 @@
+{
+  "contentSha256": "2ef8559bb0b51bae39a0c9eb2a9e954cae2c28d201988497d2f6a16cb9832475",
+  "entryFormat": 2,
+  "entryId": "6d5d313342de0787bd536f4b0014ea8f7c1a37147ae1883cb256332e763f4850",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Superhero in blue suit and red cape with \"S\" on chest",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000003,
+    "latencyMs": 1048,
+    "recordedAt": "2026-12-17T01:35:43.811Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 15
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "1a1cb0e1ca4793f3dd50f546bbb9ec57ec68cc3ac27e1f1dfef9c8e94a886678"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471343-RUtIC6ohsdUr9LMQ03tW",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000003,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000003,
+        "upstream_inference_prompt_cost": 0.000003
+      },
+      "is_byok": false,
+      "prompt_tokens": 15,
+      "total_tokens": 15
+    }
+  }
+}

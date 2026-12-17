@@ -1,0 +1,62 @@
+{
+  "contentSha256": "b40d1b6ab36c66a5b79d15ab49ee7b0edee866aaed25c9b230c8986c03d05df1",
+  "entryFormat": 2,
+  "entryId": "064987d15a6fde4bca87661fc9e341cd2c007906d9d67a690a35d75f33ff2a3f",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A robot is a machine, often shaped like a person or an animal, that can carry out tasks on its own or by following programmed instructions; for a typical American adult, it brings to mind a metal humanoid like R2-D2 or the Terminator, or a factory arm or a household vacuum.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000122,
+    "latencyMs": 941,
+    "recordedAt": "2026-12-17T01:33:18.328Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 61
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "59a5b7cb434465fb866b95420df55ffdabdc516a1110e477bacc5d93468c4513"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471198-ZEuwYvi4ZaRDYI2Fe5Ql",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000122,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000122,
+        "upstream_inference_prompt_cost": 0.0000122
+      },
+      "is_byok": false,
+      "prompt_tokens": 61,
+      "total_tokens": 61
+    }
+  }
+}

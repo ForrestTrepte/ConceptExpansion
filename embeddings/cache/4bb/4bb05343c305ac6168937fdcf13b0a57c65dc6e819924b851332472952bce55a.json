@@ -1,0 +1,84 @@
+{
+  "contentSha256": "fa81d7b85029a6973c97f4bd4e384b9050ea9bb3dfa823e3b82ef4e0940f4778",
+  "entryFormat": 3,
+  "entryId": "9c4a2e1edadc05e53feb5df7d537a77de2f27f90f1633863da717a4186a52ce1",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Slow / Slow motion",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "9b4d61b199051f15d667107f088a8aa0039dc4f556aff7ba7bfef70213275000"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001173,
+    "latencyMs": 1185,
+    "recordedAt": "2026-12-17T01:36:11.496Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 264
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "bed68f27f297cf2687ed45b527df32eee235d5fdde30fa70afe1a28cedd86301"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471371-WWOPr1fHMaK3PAp7O88o",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001173,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001173,
+        "upstream_inference_prompt_cost": 0.0001173
+      },
+      "is_byok": false,
+      "prompt_tokens": 264,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 6
+      },
+      "total_tokens": 264
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "contentSha256": "a9ced6dda0dc6f435c9d5969c5c79967081ae0c7981dde99fca92e80ee0275ba",
+  "entryFormat": 2,
+  "entryId": "69c9cc80e23c28f8e92d9db9cb7349cc292be1241eeb79b6f34a5ff286b111ea",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Building, Monument, City",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 6.5e-7,
+    "latencyMs": 1109,
+    "recordedAt": "2026-12-17T01:49:07.987Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 5
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "bfe7258d5ba6fd58873a72ffa671d88229882e015aa94ed0348616c54c4a6e74"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472147-dNJFNwJ4RdYvEScxWHmb",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 6.5e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 6.5e-7,
+        "upstream_inference_prompt_cost": 6.5e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 5,
+      "total_tokens": 5
+    }
+  }
+}

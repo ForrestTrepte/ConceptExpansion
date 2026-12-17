@@ -1,0 +1,63 @@
+{
+  "contentSha256": "00b6abcee6a47d7d12ba1ed9fe7c08833ba2b1d722d7318b1073b42eb623d337",
+  "entryFormat": 2,
+  "entryId": "b7950cec14e875cb16e6602ebca38e199c0f62ca04cfda978f092096cbf64fc2",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A tornado is a violently spinning column of air that reaches down from a storm cloud to the ground, and for most Americans it brings to mind dark skies, a funnel-shaped cloud, sirens, basements, and the destruction of houses and trees.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000576,
+    "latencyMs": 692,
+    "recordedAt": "2026-12-17T01:38:33.794Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 48
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9231253870f8dae8417f348a03ab230cf4de2d691ce2d9903d9dbe46ccfeedc6"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471513-htxE54XiomhLjGLZOW2R",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000576,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000576,
+        "upstream_inference_prompt_cost": 0.00000576
+      },
+      "is_byok": false,
+      "prompt_tokens": 48,
+      "total_tokens": 48
+    }
+  }
+}

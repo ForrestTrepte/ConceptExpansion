@@ -1,0 +1,63 @@
+{
+  "contentSha256": "92d4c971777396c6f0e2769267b080a458db57f63f221eec4c6f183383ba33ae",
+  "entryFormat": 2,
+  "entryId": "8519ae897cc391fcd30a6f2a81c47e7876a37dd84f8ea07f0faa68bc05e68945",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A giraffe is the tallest animal on Earth, a long-necked, spotted African mammal, and for a typical American adult it brings to mind a tall, gentle zoo animal with a long neck and brown patches.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000098,
+    "latencyMs": 853,
+    "recordedAt": "2026-12-17T01:35:12.220Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 49
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "44917993611916142e7b4088cb8034d4945c7b912b62ce4f32d819086effe2c4"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471311-I2oak9UxjyZHSDkFEcJH",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000098,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000098,
+        "upstream_inference_prompt_cost": 0.0000098
+      },
+      "is_byok": false,
+      "prompt_tokens": 49,
+      "total_tokens": 49
+    }
+  }
+}

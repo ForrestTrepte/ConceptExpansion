@@ -1,0 +1,83 @@
+{
+  "contentSha256": "105df9f7eda77b2b75d0d750634cfc1a7a1cf430890c59b011d940184c68ed8f",
+  "entryFormat": 3,
+  "entryId": "010995ed6488cc5126a54463caeed40dc63d1cc171d5462ddf70cb43cea5e277",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Clothing / Accessory / Costume",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "53b7998884dae8924ee77701884e2679fee3b79726d872b46808e11a3fb89264"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001152,
+    "latencyMs": 817,
+    "recordedAt": "2026-12-17T01:37:47.893Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 33
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "edddf1c071e949d179a74b38cba303843e9a6c2046114730f480202b49d1581c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471467-ArvT75BDiGPcgKP2eYbY",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00001152,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001152,
+        "upstream_inference_prompt_cost": 0.00001152
+      },
+      "is_byok": false,
+      "prompt_tokens": 33,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 6
+      },
+      "total_tokens": 33
+    }
+  }
+}

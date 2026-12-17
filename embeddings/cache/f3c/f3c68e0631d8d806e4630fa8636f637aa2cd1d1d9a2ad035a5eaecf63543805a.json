@@ -1,0 +1,62 @@
+{
+  "contentSha256": "e4c268aefffc6e8c57e80800ff0a9e2ca66ab62ab87a72254112a506134eb925",
+  "entryFormat": 2,
+  "entryId": "8135368511e94a4f44ca2462e9cf220c3fa7f3309064874ebef70ce290be291a",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A snail is a small, slow-moving creature with a soft body and a spiral shell on its back, and for a typical American adult it brings to mind a garden or sidewalk after rain, or the slow, shell-carrying pace of a creature that moves at a crawl.",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000648,
+    "latencyMs": 640,
+    "recordedAt": "2026-12-17T01:37:21.001Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 54
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "d9f032e0f9cff08c59fc05df6e94beb09479db0363b611c524e01eed40bde667"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471440-IVxuIF1tSxQA8hUxnNUS",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000648,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000648,
+        "upstream_inference_prompt_cost": 0.00000648
+      },
+      "is_byok": false,
+      "prompt_tokens": 54,
+      "total_tokens": 54
+    }
+  }
+}

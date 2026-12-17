@@ -1,0 +1,63 @@
+{
+  "contentSha256": "91b83ff51273cc566c1c182d3d5e206a59290e508a55013cac1c4d70f37788a0",
+  "entryFormat": 2,
+  "entryId": "d06602ce2ff6876b6c6bf46a6b6ad5e271d5be91349ba3d72019201eae8ccf31",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A bicycle is a two-wheeled vehicle that you move by pedaling, and for a typical American adult it brings to mind riding around on a bike as a kid, or a bike for exercise or getting around town.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000528,
+    "latencyMs": 691,
+    "recordedAt": "2026-12-17T01:38:32.674Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 44
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "8ceef76f7408cd64023c3b94a2881b4df3a7a7df1af55efe96ac8f2d0a56f204"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471512-RUCCZR3TRbDLeS8wREoZ",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000528,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000528,
+        "upstream_inference_prompt_cost": 0.00000528
+      },
+      "is_byok": false,
+      "prompt_tokens": 44,
+      "total_tokens": 44
+    }
+  }
+}

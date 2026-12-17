@@ -1,0 +1,63 @@
+{
+  "contentSha256": "d82ae0679db9dd786160bb7885fc83613c8142e08443c63bcfa7213d040fd66c",
+  "entryFormat": 2,
+  "entryId": "9a7140d1591d42109fc9779c1b1f5c7ad81b57958cca10a0512692396e442998",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Airplane (jet)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000012,
+    "latencyMs": 895,
+    "recordedAt": "2026-12-17T01:35:48.772Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 6
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "f40c9f858cd9072e0854256a227c9d066d1214bee6441e1202c37fb04a376fab"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471348-EURKt0AzT8ASi6RyFG1v",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000012,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000012,
+        "upstream_inference_prompt_cost": 0.0000012
+      },
+      "is_byok": false,
+      "prompt_tokens": 6,
+      "total_tokens": 6
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "contentSha256": "a7eb16062615cb7c380eb0b9b660eafb87b8ce0ad4612b97bd7811ee957399f6",
+  "entryFormat": 2,
+  "entryId": "7148785a0f99dfd716626ed8ad1afd8ef4c106a02616a0c1e7f267487f15ef09",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "House with red roof",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 5.2e-7,
+    "latencyMs": 1135,
+    "recordedAt": "2026-12-17T01:49:22.332Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 4
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "660787f8c9b1e29193fb0fae801468bcbd0e582e4c3c119f70bef31dab80e601"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472161-RpDTyxTL3p0UZzxInf1O",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 5.2e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 5.2e-7,
+        "upstream_inference_prompt_cost": 5.2e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 4,
+      "total_tokens": 4
+    }
+  }
+}

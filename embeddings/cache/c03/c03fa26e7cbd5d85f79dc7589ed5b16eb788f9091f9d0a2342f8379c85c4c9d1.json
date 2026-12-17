@@ -1,0 +1,63 @@
+{
+  "contentSha256": "84a7b9d2003d41975d894dd6d4364edb0a1454018252ef89d577bb53cd7d9936",
+  "entryFormat": 2,
+  "entryId": "c1e52ac51fd3deec5d3b9e9696dc1630a3a0274fa8375188e86264247513f4dc",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "The Statue of Liberty is a huge green copper statue of a woman holding a torch, standing on an island in New York Harbor and given to the U.S. by France as a symbol of freedom and welcome to immigrants; for a typical American adult it brings to mind New York, the Atlantic coast, and the idea of America as a land of freedom and opportunity.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000162,
+    "latencyMs": 1206,
+    "recordedAt": "2026-12-17T01:35:23.783Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 81
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "b7bb0949230cd2b79b7899a82456759366a08394726e7103fde2c67c76aae216"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471323-CJiWY1zdsCeaHnOiE9wi",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000162,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000162,
+        "upstream_inference_prompt_cost": 0.0000162
+      },
+      "is_byok": false,
+      "prompt_tokens": 81,
+      "total_tokens": 81
+    }
+  }
+}

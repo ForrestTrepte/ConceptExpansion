@@ -1,0 +1,84 @@
+{
+  "contentSha256": "20ca28e9f1ef5558e3c43afffbd0a19fe7bc354e9c3b718ea0f187798511e328",
+  "entryFormat": 3,
+  "entryId": "031b412e5f9cbdfc094d24b288a3b7c627f23047899d7a828ebd3cfde03ed28d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Ground transportation / Road",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "7b9308807ab9a8b2b87d6e8a4623237c897aae24d41e9b23a963a44cda790625"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001173,
+    "latencyMs": 1305,
+    "recordedAt": "2026-12-17T01:36:09.810Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 264
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "3c31f23e0bf284be329d85202c2da798d3df4cbca06c9c788b633835c91fcbeb"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471369-gVcecIbF0LFo8b1HHRpM",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001173,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001173,
+        "upstream_inference_prompt_cost": 0.0001173
+      },
+      "is_byok": false,
+      "prompt_tokens": 264,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 6
+      },
+      "total_tokens": 264
+    }
+  }
+}

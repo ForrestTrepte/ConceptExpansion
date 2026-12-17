@@ -1,0 +1,63 @@
+{
+  "contentSha256": "494052d5de460aa6097ada76551138e54678c138c8afebeb1c2681c34d7c78d6",
+  "entryFormat": 2,
+  "entryId": "675de6df2aa4586e37ea5e65bdfeb8016bc21f1b6a4ea001c73f5e42e48cdd0d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Harry Potter",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 3.6e-7,
+    "latencyMs": 776,
+    "recordedAt": "2026-12-17T01:38:01.141Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 3
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "bab73c10941806ec2e38b2a34ea73d283a779e7c3f9922e5c891b833066d7b04"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471480-aACpoUXVpgg7tjaNjuXg",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 3.6e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 3.6e-7,
+        "upstream_inference_prompt_cost": 3.6e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 3,
+      "total_tokens": 3
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "contentSha256": "ed18e6660c7577b9a4ec21f34e2fa4075347a57998007807737e9da7699f5a1e",
+  "entryFormat": 2,
+  "entryId": "3e870990972f7dacf4605f4490e055ec48df57d8b48bca547d3909f00ef3e0f8",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Jurassic Park is a 1993 Steven Spielberg movie, based on Michael Crichton's novel, about a theme park that brings cloned dinosaurs back to life and the disastrous results when they escape; for a typical American adult it brings to mind giant dinosaurs roaring, the iconic T. rex attack, and the famous line \"life finds a way.\"",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000852,
+    "latencyMs": 593,
+    "recordedAt": "2026-12-17T01:38:33.007Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 71
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9b5c5254fb7bcfa7e25e77195a2e7599c0bbce2eba76d6c1319e0d50e01ac779"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471512-WMIiKsMIDeTgeII7aH9B",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000852,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000852,
+        "upstream_inference_prompt_cost": 0.00000852
+      },
+      "is_byok": false,
+      "prompt_tokens": 71,
+      "total_tokens": 71
+    }
+  }
+}

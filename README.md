@@ -113,6 +113,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run llmemo limits` | How much of the Claude Pro 5-hour and weekly windows $1 of API-equivalent calls uses, and how much is left now, from the ledger | [simulated-playtesting.md](docs/simulated-playtesting.md#backends) |
 | `uv run python tools/embed_board.py smoke` | Replays the stage 0 checks of the four embedding models (vector sizes, options, pictures kept by hash only) | [embedding-similarity.md](docs/embedding-similarity.md#stages) |
+| `uv run python tools/embed_eval.py stage1` | Replays stage 1 (do people's icons rank high in each embedding space) and writes `embeddings/reports/stage1.md` | [embedding-similarity.md](docs/embedding-similarity.md#stages) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 | `uv run python tools/cards.py g5` | Lists base-game duplicates and near matches (G5) by name in `private/base-game/g5-report.md` (needs the private list) | [data-and-printing.md](docs/data-and-printing.md#base-game-duplicates-g5) |
 | `uv run python tools/overlap.py --cards <round> --against <earlier>` | Lists pairs in a round's cards that may overlap each other or earlier rounds' prompts (shared word or route) | [data-and-printing.md](docs/data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv) |
@@ -250,6 +251,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-16 | Try embedding similarity to the board: an exploratory phase on IneG (all targets but `ineg-confirm`), then up to two finalists confirmed on `ineg-confirm` and the tabletop prompts with pass marks set first. Plan in [docs/embedding-similarity.md](docs/embedding-similarity.md) | Owner's call. Embeddings cost a fraction of a cent per prompt, so many variants can be explored, but choosing among many needs held-out targets |
 | 2026-12-16 | Embedding plan details: commercial models on OpenRouter (Gemini Embedding 2, Cohere Embed 5 Pro, Qwen3 Embedding 8B, OpenAI text-embedding-3-large), every call cached through llmemo, and the cache of board and our prompts' vectors committed (about 50 MB); two goals with their own pass marks (adds to the rubric's points; a cheap filter alone); icon images (Gemini, Cohere), Haiku glosses, and board text with and without small details are all tried; IneG targets may be sent to these models. Icon pictures are sent as `HashOnly` values, so the cache keeps only their hashes and image entries are committed too | Owner's calls. Cost isn't a factor at about $1; the two multimodal models put prompts and icon pictures in one space; llmemo handles embeddings, and `HashOnly` (asked for and added in 0.5.0) keeps the copyrighted artwork out of the cache; committing the cache makes results replay from a fresh clone |
 | 2026-12-16 | Upgrade to llmemo v0.5.0. An account that can't pay (OpenRouter 402, a model the Pro plan doesn't cover) raises `InsufficientCredit`, which is never saved; `simplay.py`, `rubric.py`, and `play` stop on it as on the usage limit. The 203 account errors saved before (143 OpenRouter 402s, 60 Fable 429s) were removed from the private cache with `Cache.remove()`, with the two all-error Fable screen runs | Saved account errors made a run spend its retries and then replay the failure after the account was fixed; no recorded result used them. 0.5.0 also brings `HashOnly` for the embedding work; its entries can't be read by llmemo 0.4 or earlier |
+| 2026-12-17 | Embedding stage 1 keeps three variants for stage 2: OpenAI with whole-icon texts and Haiku glosses, Gemini with label texts and the prompt, and Cohere with labels + pictures, glosses, and `search_query`. Qwen, icon pictures, and small details are dropped; exploration stays at 1024 dimensions | Top three on 845 IneG rounds, within 0.01 of each other (R@10 about 0.59 against popularity's 0.36), one per model family; pictures and details added nothing; full size gained only +0.01 R@10 |
 
 ## Next steps
 
@@ -282,13 +284,15 @@ CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmem
    `scoresheet.py --round 3`. Levels use the cuts of 2026-12-16 (easy at 0 points
    only) and still run a little easy (tabletop bias −0.26). More verb pairs are optional: round 2 showed that an idiom's
    other words can fail first, so pair verbs whose other words are direct.
-3. **Embedding similarity to the board** (about $1 OpenRouter and $1.20 Pro usage, so
-   it can run beside 1–2): plan approved in
-   [docs/embedding-similarity.md](docs/embedding-similarity.md). Stage 0 is done: all
-   four models work through OpenRouter at 1024 dimensions, Gemini and Cohere take
-   pictures, and pictures stay out of the cache. Next: stage 1 (do the icons people
-   placed rank high in each embedding space), after an estimate. Open: Cohere ignored
-   `input_type: "query"`; try its own names in stage 1.
+3. **Embedding similarity to the board** (cheap enough to run beside 1–2): plan in
+   [docs/embedding-similarity.md](docs/embedding-similarity.md). Stages 0 and 1 are
+   done ($0.33 in all): every model's best variant puts far more of people's
+   first-step icons in its top 10 than icon popularity does (about 0.59 against 0.36
+   on IneG). Glosses help every model but Gemini, and pictures and small details
+   don't help. Next: stage 2 (measures against effort on the explore set) for the
+   three kept variants: OpenAI whole icon + gloss, Gemini labels + prompt, and Cohere
+   labels + pictures + gloss with `search_query`. It needs the `wordfreq` vocabulary
+   and our pool's texts for findability; show an estimate first.
 4. **Revise the rubric** one change at a time once the pool rounds add evidence (the
    verbs lesson needs about $21 to record and more support than two pairs). Then repeat
    the loop toward about 25 playtested cards' worth of prompts, then 100, and refill the

@@ -1,0 +1,62 @@
+{
+  "contentSha256": "3e34c836cc7f3594ebd221167a4fdddc1676602b753d0cd3d4ddd7a60dbb9f8a",
+  "entryFormat": 2,
+  "entryId": "acd9eae84a2ccb042e291c38efb1687483d8162291598846a48d8e233a615914",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Plate of food: chicken drumstick, peas",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000117,
+    "latencyMs": 1190,
+    "recordedAt": "2026-12-17T01:49:21.919Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 9
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "ea893810962c640dacb510470b857d6e0b2a34e86ca96d71d60b73061f008b2e"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472161-GZSRRREjATPieox6Luvx",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 0.00000117,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000117,
+        "upstream_inference_prompt_cost": 0.00000117
+      },
+      "is_byok": false,
+      "prompt_tokens": 9,
+      "total_tokens": 9
+    }
+  }
+}

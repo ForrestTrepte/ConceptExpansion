@@ -1,0 +1,63 @@
+{
+  "contentSha256": "4c2319f168d287a7f7d615424b4630649a929886f092a60c64f24a3b2ceb24ed",
+  "entryFormat": 2,
+  "entryId": "957256790202e2ee43f00a51675ea4078bb689f382741869f5cccc91192d15d5",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A lighthouse is a tall tower with a powerful light at the top that warns ships away from rocks and guides them safely to shore. For a typical American adult, it brings to mind a picturesque coastal tower, often white with a red roof, standing on a rocky seaside cliff.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000066,
+    "latencyMs": 561,
+    "recordedAt": "2026-12-17T01:38:33.103Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 55
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "a3c7fe8bf2010b5b3cd2c8db857d0c416409b553855b3cff9e55a1129649afa7"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471512-qvllSDV65TyPNWAfGArO",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.0000066,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000066,
+        "upstream_inference_prompt_cost": 0.0000066
+      },
+      "is_byok": false,
+      "prompt_tokens": 55,
+      "total_tokens": 55
+    }
+  }
+}

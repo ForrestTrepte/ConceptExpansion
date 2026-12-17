@@ -1,0 +1,62 @@
+{
+  "contentSha256": "e933bc807470cb7187edfdb1509941a8cdc26d6e50b604ceff2b9294be58f560",
+  "entryFormat": 2,
+  "entryId": "b2a586d3be8bd70ae2b6d1283777d194068e02a86ece9fb957d8b9a0c028afe0",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "small yellow bird (chick, duckling)",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000013,
+    "latencyMs": 1247,
+    "recordedAt": "2026-12-17T01:49:16.484Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 10
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "93742e516b8bddf625d9be02738896faa37dee6adb5a158ff7e20e94fe000a5a"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472156-gGLZhfui4TXiXerL8CgY",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 0.0000013,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000013,
+        "upstream_inference_prompt_cost": 0.0000013
+      },
+      "is_byok": false,
+      "prompt_tokens": 10,
+      "total_tokens": 10
+    }
+  }
+}

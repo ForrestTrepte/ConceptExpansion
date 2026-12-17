@@ -1,0 +1,62 @@
+{
+  "contentSha256": "528a6594cf3ea1d51f507ec36370cc69e6c6c01e0087a89b7233591cdec88eaf",
+  "entryFormat": 2,
+  "entryId": "c405b6364a4ba942ba2c19265abc1cebaa49db87b7eda5fb1c9e064020ba73be",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Coca-Cola can (red with white wave)",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 1.1e-7,
+    "latencyMs": 8082,
+    "recordedAt": "2026-12-17T01:42:42.030Z",
+    "recordedBy": "claude",
+    "servedBy": "Nebius",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 11
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "ff4ba5095be4481a161f16d4ce65891509eae5004c9f0fb5a816c1fbd8882e61"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471757-d0miuUgcddWaEdsJuKW2",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "Nebius",
+    "usage": {
+      "cost": 1.1e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 1.1e-7,
+        "upstream_inference_prompt_cost": 1.1e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 11,
+      "total_tokens": 11
+    }
+  }
+}

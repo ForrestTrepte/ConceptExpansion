@@ -1,0 +1,62 @@
+{
+  "contentSha256": "633a560216781463ebac4e59fd43fe0e06330d0c986e634305164203e73d9fbe",
+  "entryFormat": 2,
+  "entryId": "4cbb81b7da3c37d0b9c460933d1b39012f3cb6dad287edb0a9d3f9bcdc274050",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "thermometer (cold)",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 7.8e-7,
+    "latencyMs": 1272,
+    "recordedAt": "2026-12-17T01:49:27.210Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 6
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "6914344295a97aaaf8ed7032d92a908c6bdd2d7e48bac17e14abba736298a5a8"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472166-HS7Y720EoOUAmoUs0Nj6",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 7.8e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 7.8e-7,
+        "upstream_inference_prompt_cost": 7.8e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 6,
+      "total_tokens": 6
+    }
+  }
+}

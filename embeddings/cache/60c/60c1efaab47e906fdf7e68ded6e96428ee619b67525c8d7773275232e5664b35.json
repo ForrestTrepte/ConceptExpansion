@@ -1,0 +1,63 @@
+{
+  "contentSha256": "d6d089917848814a8f27a50d5f3cd4118239636c5e96c11f42c861a39d49c9f4",
+  "entryFormat": 2,
+  "entryId": "d5115309be19b0da772b7753ddce83a93115680ba6bb5f0d29f79bae0704f3bb",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Under the weather\" means feeling slightly sick or unwell, like you have a mild cold or are run down, and for a typical American adult it brings to mind sniffles, a scratchy throat, fatigue, and staying home on the couch instead of feeling your usual self.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000672,
+    "latencyMs": 607,
+    "recordedAt": "2026-12-17T01:38:33.719Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 56
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "38abc5706002175bf3f1209a2f86a4db529c450713297b8d6cc538d358aadc80"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471513-L3vEe9FTazapdaXV3Rqo",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000672,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000672,
+        "upstream_inference_prompt_cost": 0.00000672
+      },
+      "is_byok": false,
+      "prompt_tokens": 56,
+      "total_tokens": 56
+    }
+  }
+}

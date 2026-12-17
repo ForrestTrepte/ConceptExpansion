@@ -1,0 +1,84 @@
+{
+  "contentSha256": "eec135049bc0ca7dde06d3c2aee545a0abadc8861d65132081e6fd490085128b",
+  "entryFormat": 3,
+  "entryId": "45301775f0ecf3a9407fe379869d36968c9bd00218653d15933b3b03d6d00bad",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Night – Evening / Space / Moon – Star",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "cec6f1efa4ff1a1a0bd7e58f951518d3229590e0d9b911dfe0ef8bd788d6d551"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001183,
+    "latencyMs": 1737,
+    "recordedAt": "2026-12-17T01:36:14.283Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 269
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "278047d3a46d52d4e3350b52b2ddd6f402d6ae529372658e253ea64b899eea4c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471373-9oWZclGnoHd8GH3rO90i",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001183,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001183,
+        "upstream_inference_prompt_cost": 0.0001183
+      },
+      "is_byok": false,
+      "prompt_tokens": 269,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 11
+      },
+      "total_tokens": 269
+    }
+  }
+}

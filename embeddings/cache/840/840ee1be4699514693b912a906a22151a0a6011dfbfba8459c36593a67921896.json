@@ -1,0 +1,62 @@
+{
+  "contentSha256": "a42bd4e97330e43c8e1b0038b3cdbc28a5f10bd9320fca3d7974970c58990e75",
+  "entryFormat": 2,
+  "entryId": "deb001a556c9a14d0abeea9ea940aa9fe3671d67694c661630a1fd898131c990",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "House with red roof",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 5e-8,
+    "latencyMs": 11133,
+    "recordedAt": "2026-12-17T01:43:00.118Z",
+    "recordedBy": "claude",
+    "servedBy": "Nebius",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 5
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0b67e1804904795fcbb45139ba5eaae393ef0bb41ca8bfa218cbdbeb7d6ccd52"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471771-bX6glsrolxbMLn8JJ0Sc",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "Nebius",
+    "usage": {
+      "cost": 5e-8,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 5e-8,
+        "upstream_inference_prompt_cost": 5e-8
+      },
+      "is_byok": false,
+      "prompt_tokens": 5,
+      "total_tokens": 5
+    }
+  }
+}

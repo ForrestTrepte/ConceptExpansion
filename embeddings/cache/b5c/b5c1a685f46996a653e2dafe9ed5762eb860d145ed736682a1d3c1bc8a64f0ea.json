@@ -1,0 +1,63 @@
+{
+  "contentSha256": "3edcd6c410d481bb415511e057233e2964d27a894abf6a0de2ac5df4bf41d739",
+  "entryFormat": 2,
+  "entryId": "77244c563dd9d113a28461e52d0c1072d2e6fa58909c81556652879c7217cc8d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A tent is a portable, foldable shelter made of fabric held up by poles and stakes, used for sleeping outdoors while camping; for a typical American adult it brings to mind summer camping trips, campgrounds, sleeping bags, and backyard or wilderness getaways.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000006,
+    "latencyMs": 580,
+    "recordedAt": "2026-12-17T01:38:33.595Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 50
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "077929375807f24f2c76071c4bfe5e75891750becc17ec3cf0a89094134d8b9f"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471513-UE8YLjjHj02Zaax87dOE",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.000006,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000006,
+        "upstream_inference_prompt_cost": 0.000006
+      },
+      "is_byok": false,
+      "prompt_tokens": 50,
+      "total_tokens": 50
+    }
+  }
+}

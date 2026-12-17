@@ -1,0 +1,63 @@
+{
+  "contentSha256": "33905bce9c04e66522ea7d904bb605bdae267a399cd3bd19957f493cc4455776",
+  "entryFormat": 2,
+  "entryId": "3efd1b374e5dc20891d4ce5e5f0210fdf78096b692e4c69c83efccebc04d710b",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Rolled fabric with fringe (scarf, blanket, or towel)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000032,
+    "latencyMs": 995,
+    "recordedAt": "2026-12-17T01:35:54.969Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 16
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "cfcf409accf7f759a1e00e56bdfe5f777bf9dc48570d403b450337a5df530d61"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471354-Gv7pTKznMwSeqQm0QZlN",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000032,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000032,
+        "upstream_inference_prompt_cost": 0.0000032
+      },
+      "is_byok": false,
+      "prompt_tokens": 16,
+      "total_tokens": 16
+    }
+  }
+}

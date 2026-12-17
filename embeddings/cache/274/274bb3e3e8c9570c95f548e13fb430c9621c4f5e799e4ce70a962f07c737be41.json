@@ -1,0 +1,63 @@
+{
+  "contentSha256": "8c45b606c23d6e9af4e0de5d1d96332029023ccb98b6c7b304c1b08fa5b08eae",
+  "entryFormat": 2,
+  "entryId": "98b8821a272998dcba9ec8f018b330620a2a707cce89c145857c6b95ffea411f",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Going viral\" means something posted online, like a video, photo, or joke, suddenly spreading to huge numbers of people as others share it, which for a typical American adult brings to mind a funny cat video or meme that everyone seems to be sharing on Facebook, Instagram, or TikTok.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000132,
+    "latencyMs": 1125,
+    "recordedAt": "2026-12-17T01:35:33.737Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 66
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "416699be8bac6b677061bb6293ce952262a666e4789f6dc36807223e8b87dfd8"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471333-NiNBUVesqeAVSYBahe82",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000132,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000132,
+        "upstream_inference_prompt_cost": 0.0000132
+      },
+      "is_byok": false,
+      "prompt_tokens": 66,
+      "total_tokens": 66
+    }
+  }
+}
