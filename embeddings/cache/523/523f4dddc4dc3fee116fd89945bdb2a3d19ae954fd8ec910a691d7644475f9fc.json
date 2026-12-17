@@ -1,0 +1,62 @@
+{
+  "contentSha256": "b4ebdd0546b395c0377caa8d5b9ab176b9e07f8375a5d328b332583459d6b2d8",
+  "entryFormat": 2,
+  "entryId": "9f90679499ccde63a2c8ce52dfdb1be81b455cbb8b7fbf247b85603061940479",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "high-heeled shoe",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000001,
+    "latencyMs": 1079,
+    "recordedAt": "2026-12-17T01:33:41.473Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 5
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "805ce56e20e919e58ea9fecaf80a8f7ae79c35e3621b126aa17a41015fc70b49"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471221-jjtsTxVPr8qpa3Aj5ZcO",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000001,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000001,
+        "upstream_inference_prompt_cost": 0.000001
+      },
+      "is_byok": false,
+      "prompt_tokens": 5,
+      "total_tokens": 5
+    }
+  }
+}

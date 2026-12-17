@@ -1,0 +1,63 @@
+{
+  "contentSha256": "43ce1774366387768c0b5c51f2edc20316c2edb33f1fc70659b3ad86ac17ea3f",
+  "entryFormat": 2,
+  "entryId": "b46f5bbe83b01cce2b0d7d09649634d514fc3c28b1bf9f295afc06abfcad4293",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Ice cream is a frozen, sweet dessert made from milk or cream, sugar, and flavoring, and for a typical American adult it brings to mind summer days, cones or bowls, and childhood trips to the ice cream truck.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000106,
+    "latencyMs": 1126,
+    "recordedAt": "2026-12-17T01:35:33.811Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 53
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "425e25b03d3def6d26f348223e59c7fe9e9e88bb6336c355b22e73b914a18ddb"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471333-QLDMZDaPpbu8Iev2VO3X",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000106,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000106,
+        "upstream_inference_prompt_cost": 0.0000106
+      },
+      "is_byok": false,
+      "prompt_tokens": 53,
+      "total_tokens": 53
+    }
+  }
+}

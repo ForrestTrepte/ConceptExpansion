@@ -1,0 +1,83 @@
+{
+  "contentSha256": "b7aa40fadc30ab6907e44f6719762ddfe96b48970b827d20e9b0ceacee971639",
+  "entryFormat": 3,
+  "entryId": "c5603081d101245dc27f67689097bd98907359a3d87fb61ceaccce20d77a2854",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Stone / Mineral / Hard",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "91964640fdd5e43ec7413cb2855b9fa95e47fc0a27281bb37daa9ab847bd660d"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001171,
+    "latencyMs": 1676,
+    "recordedAt": "2026-12-17T01:34:09.892Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 263
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0204625e36764c50efc7d8c4934e2ab1b825a03eba3da25b8f3fee0fdf9270f5"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471249-0E0EFTJb87JDijQqRNia",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001171,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001171,
+        "upstream_inference_prompt_cost": 0.0001171
+      },
+      "is_byok": false,
+      "prompt_tokens": 263,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 5
+      },
+      "total_tokens": 263
+    }
+  }
+}

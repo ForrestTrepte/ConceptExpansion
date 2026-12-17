@@ -250,6 +250,18 @@ def test_usage_limit_stops_the_run(monkeypatch: pytest.MonkeyPatch, capsys: pyte
     assert "usage limit" in out and "2026-11-2" in out
 
 
+def test_insufficient_credit_stops_the_run(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    from llmemo import InsufficientCredit
+
+    async def refused(_spec: Spec) -> tuple[dict[str, Any], object]:
+        raise InsufficientCredit("credit too low", http_status=402)
+
+    monkeypatch.setattr(simplay, "run_spec", refused)
+    monkeypatch.setattr(simplay, "write_run", lambda _run: pytest.fail("wrote a partial run"))
+    assert simplay.cmd_run(["dry-run-model-clues"]) == 2
+    assert "Add credits" in capsys.readouterr().out
+
+
 def test_agreement_with_humans() -> None:
     def g(human: str, outcome: str, comments: bool = False) -> dict[str, Any]:
         return {"human_result": human, "outcome": outcome, "clue_comments": comments}
@@ -411,6 +423,20 @@ def test_usage_limit_is_not_retried() -> None:
 
     with pytest.raises(UsageLimitReached):
         asyncio.run(simplay.play_model_clues(limited, spec(), "Pizza", 1))
+
+
+def test_insufficient_credit_is_not_retried() -> None:
+    from llmemo import InsufficientCredit
+
+    calls: list[int] = []
+
+    async def broke(role: str, request: dict[str, Any], attempt: int) -> object:
+        calls.append(attempt)
+        raise InsufficientCredit("credit too low", http_status=402)
+
+    with pytest.raises(InsufficientCredit):
+        asyncio.run(simplay.play_model_clues(broke, spec(), "Pizza", 1))
+    assert calls == [0]
 
 
 def test_in_daemon_thread() -> None:

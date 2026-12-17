@@ -1,0 +1,75 @@
+{
+  "contentSha256": "6823714ebabbda6271b587710eff96f7b7af9ecee48d696415ee5840904c983c",
+  "entryFormat": 3,
+  "entryId": "87a365e51056371bef1baf8d72aab927b3acef05a06c628eba7862df16f19088",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "0530acca9e8c623e1cc0ca510ad5501516918f7671a0cd39cba1cbb09f956bdd"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000108,
+    "latencyMs": 736,
+    "recordedAt": "2026-12-17T01:37:43.775Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 27
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9decb4be156b4564cf353976409a464ecf8c4811f45dda78ab9fb9fa6e407871"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471463-SdSKjgTCTJTPwaCNHb8s",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.0000108,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000108,
+        "upstream_inference_prompt_cost": 0.0000108
+      },
+      "is_byok": false,
+      "prompt_tokens": 27,
+      "total_tokens": 27
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "contentSha256": "986a90d6fb5ea8b433220bf6f0ffc3e905e38c789489bfadb6802efae656ad5b",
+  "entryFormat": 2,
+  "entryId": "b260d296a81c42d35aa362070f1f6509c5baf7e6f4e5f4c496f70184a3a9a0bc",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "toy soldier (green army man)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000018,
+    "latencyMs": 922,
+    "recordedAt": "2026-12-17T01:35:49.369Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 9
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0ebb7ef6066747063c42700280252a9fe41e7fcdc16466a75d8b1e67a183349c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471349-2gXNFymR7doWX1606yk7",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000018,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000018,
+        "upstream_inference_prompt_cost": 0.0000018
+      },
+      "is_byok": false,
+      "prompt_tokens": 9,
+      "total_tokens": 9
+    }
+  }
+}

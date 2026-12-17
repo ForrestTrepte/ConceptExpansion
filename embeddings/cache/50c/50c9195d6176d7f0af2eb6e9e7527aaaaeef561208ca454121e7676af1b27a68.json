@@ -1,0 +1,63 @@
+{
+  "contentSha256": "aaec0a61bc54f19e110aeef9c86f2906aa4d2e34f613e7705961c2d26c9910cc",
+  "entryFormat": 2,
+  "entryId": "bdf139886ab3cdbc8577405e99e63fdda10fa00095980ae2a441df576825614b",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Torso – Back, Stomach, Body",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000002,
+    "latencyMs": 1072,
+    "recordedAt": "2026-12-17T01:35:40.012Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 10
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "4a09fce3515e8cae0737941c5ad0e12705f3505e734b66ce0ed3aa0d9250db63"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471339-rUq4vKXEDBHKgPQFYpeo",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000002,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000002,
+        "upstream_inference_prompt_cost": 0.000002
+      },
+      "is_byok": false,
+      "prompt_tokens": 10,
+      "total_tokens": 10
+    }
+  }
+}

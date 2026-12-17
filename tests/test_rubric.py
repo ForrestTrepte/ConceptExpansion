@@ -211,6 +211,20 @@ def test_score_prompt_gives_up_after_three_invalid_replies() -> None:
     assert out["score"] is None and len(out["invalid"]) == rubric.MAX_ATTEMPTS
 
 
+def test_score_prompt_stops_when_the_account_cant_pay() -> None:
+    from llmemo import InsufficientCredit
+
+    calls: list[int] = []
+
+    async def ask(req: dict[str, Any], sample: int, attempt: int) -> object:
+        calls.append(attempt)
+        raise InsufficientCredit("credit too low", http_status=402)
+
+    with pytest.raises(InsufficientCredit):
+        asyncio.run(rubric.score_prompt(ask, docs(), "rank", "X", 1))
+    assert calls == [0]
+
+
 def test_ineg_sample_is_a_fixed_third_per_band_of_repeat_targets() -> None:
     class T:
         def __init__(self, band: str, n: int) -> None:

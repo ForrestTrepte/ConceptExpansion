@@ -1,0 +1,63 @@
+{
+  "contentSha256": "5eb887170af62ad97d9643b690cdb7571ed15b7aaf16abb1ecb94336b40bb524",
+  "entryFormat": 2,
+  "entryId": "8bf26fb85164254524d512f7b1b537e21dc9aeb4a1789c5d0d745ef840d02044",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Man in top hat, black suit, bow tie",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000024,
+    "latencyMs": 1006,
+    "recordedAt": "2026-12-17T01:35:43.546Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 12
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "f57cdb86decc28d7312f885cad0dbb2f54fccb6553a6ec8273681638e56b78d7"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471343-APfy8ymWJdYKxmgqf4Ml",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000024,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000024,
+        "upstream_inference_prompt_cost": 0.0000024
+      },
+      "is_byok": false,
+      "prompt_tokens": 12,
+      "total_tokens": 12
+    }
+  }
+}

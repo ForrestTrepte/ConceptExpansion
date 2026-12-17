@@ -1,0 +1,63 @@
+{
+  "contentSha256": "345263dfa448f028b48b02fa0690362f4bc2d2d0cb9a0ff648278f38c7fd7f3f",
+  "entryFormat": 2,
+  "entryId": "92f20db18374f1d075b0ba96b0c2f6aa8771076f6db4bab180b6c308a6073cae",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "tennis ball",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 8e-7,
+    "latencyMs": 1083,
+    "recordedAt": "2026-12-17T01:35:44.994Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 4
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "be3a86278f16bd97edec53ef92135dcb2a4b7415533dca11fc72a1890913d537"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471344-tiKqndKsOdEEQ08tVOPD",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 8e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 8e-7,
+        "upstream_inference_prompt_cost": 8e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 4,
+      "total_tokens": 4
+    }
+  }
+}

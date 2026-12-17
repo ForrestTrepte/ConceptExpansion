@@ -1,0 +1,62 @@
+{
+  "contentSha256": "5d6d34b1fb785a7eb6074ad8ff6f368ebb0a4231a5233f98e1f26d05ddd4b56b",
+  "entryFormat": 2,
+  "entryId": "1518e9d26c08b2abdfd5ef05214f1aa1b64b78c6df0ef4ae20c2a7321cfab789",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Superhero in blue suit and red cape with \"S\" on chest",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 1.5e-7,
+    "latencyMs": 3040,
+    "recordedAt": "2026-12-17T01:42:28.210Z",
+    "recordedBy": "claude",
+    "servedBy": "Nebius",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 15
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "81ecf3d4d1533a6c56cd8735d1ece2f05f2b3a925034abc268bc46d52640d0af"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471746-c5xZrdoNRZ6LYfL1pfEG",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "Nebius",
+    "usage": {
+      "cost": 1.5e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 1.5e-7,
+        "upstream_inference_prompt_cost": 1.5e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 15,
+      "total_tokens": 15
+    }
+  }
+}

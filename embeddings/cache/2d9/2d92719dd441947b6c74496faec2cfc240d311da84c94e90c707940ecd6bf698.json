@@ -1,0 +1,63 @@
+{
+  "contentSha256": "5d3f9b3aa61f182397e8d8925733f57e5a2bc4e54e20d3b32121096ae707682c",
+  "entryFormat": 2,
+  "entryId": "08e192fd7b36964047415ce30a636b71ead97f28eb0fee5a260300986248d78c",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Plate of food: chicken drumstick, peas",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000022,
+    "latencyMs": 955,
+    "recordedAt": "2026-12-17T01:35:49.671Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 11
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "d0dca25af7cf069bb87e377ca8cb36ac5ff9eb7e0d41740ef0335dfacbc52ec5"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471349-ibagJgVisyrw0aJnw3OX",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000022,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000022,
+        "upstream_inference_prompt_cost": 0.0000022
+      },
+      "is_byok": false,
+      "prompt_tokens": 11,
+      "total_tokens": 11
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "contentSha256": "245bde56de499a97d79f5db81fb8f194b172842a95de81900222a46ab6a4a560",
+  "entryFormat": 2,
+  "entryId": "ac390db9443854d858a73c2549117041d9c3e06e7046d77beac3ee1f3e858066",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A roller coaster is a amusement park ride with a track of steep drops, sharp turns, and loops that thrill riders. For a typical American adult, it brings to mind summer theme parks, screaming with excitement, and the mix of fear and fun.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001,
+    "latencyMs": 1008,
+    "recordedAt": "2026-12-17T01:33:29.529Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 50
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "a6851f87d9057a54605f5ec09357a1959097216b221e1882fa3a114063897094"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471209-4D9OQjKkW4Snf6TuUnZM",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.00001,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001,
+        "upstream_inference_prompt_cost": 0.00001
+      },
+      "is_byok": false,
+      "prompt_tokens": 50,
+      "total_tokens": 50
+    }
+  }
+}

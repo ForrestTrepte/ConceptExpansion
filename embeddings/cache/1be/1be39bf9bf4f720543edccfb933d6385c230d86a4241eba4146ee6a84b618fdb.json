@@ -1,0 +1,83 @@
+{
+  "contentSha256": "c69df2e609aac355d7e18900ed071216c511a5ab2e79f184e9f74a6021e8d5a2",
+  "entryFormat": 3,
+  "entryId": "de6ee313aee5f868eacce0a17fe3c878ea514f39ede5b9cfffae875469e1e79b",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Human / Society / Group",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "ae117aebbc86a6a5aa0f884e0621f0937ffc2cc13de2d8b6ebb891a7b9760889"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000114,
+    "latencyMs": 929,
+    "recordedAt": "2026-12-17T01:37:47.205Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 32
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9dd260ea38eb37e06105c05d908a7991e01e431b42021f306153b64ca62cdc07"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471466-QYAPVHnWgwU7lGIMFFgP",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.0000114,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000114,
+        "upstream_inference_prompt_cost": 0.0000114
+      },
+      "is_byok": false,
+      "prompt_tokens": 32,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 5
+      },
+      "total_tokens": 32
+    }
+  }
+}

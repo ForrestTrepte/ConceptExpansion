@@ -1,0 +1,63 @@
+{
+  "contentSha256": "b263cba50b7c374de45687afd70824e007228dbd20a85ea55bda88fac9bf7702",
+  "entryFormat": 2,
+  "entryId": "098dba79c99dbcad954ea1b2cbcb80eb6546d64e8f18d454b644dbfdb175a58d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "nurse in cap and uniform with red cross",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000002,
+    "latencyMs": 1098,
+    "recordedAt": "2026-12-17T01:35:44.183Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 10
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9b975c7eafb8851c642417cebbf5bcb87f862b6909d5db4f5eca6625224f9b3e"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471343-Sn9hZr0KNQ4Cpcoqnstk",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000002,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000002,
+        "upstream_inference_prompt_cost": 0.000002
+      },
+      "is_byok": false,
+      "prompt_tokens": 10,
+      "total_tokens": 10
+    }
+  }
+}

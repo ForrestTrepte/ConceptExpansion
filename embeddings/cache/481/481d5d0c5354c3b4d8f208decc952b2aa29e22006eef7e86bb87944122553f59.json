@@ -1,0 +1,63 @@
+{
+  "contentSha256": "4e986097fcbe4179d137d2bad8104e82cff509880b89d78774ccd350a1f220a1",
+  "entryFormat": 2,
+  "entryId": "200035098bd7515e38e8ddabc9dd683884fa1b770718071f85766f213ea1d38b",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Two elderly people, stooped",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000016,
+    "latencyMs": 954,
+    "recordedAt": "2026-12-17T01:35:50.531Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 8
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0326bff24916afe63ac038d973db306c18870ac4dcb48496624c5ef7657a74bf"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471350-KLTKdLEf4bY6pubFHskx",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000016,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000016,
+        "upstream_inference_prompt_cost": 0.0000016
+      },
+      "is_byok": false,
+      "prompt_tokens": 8,
+      "total_tokens": 8
+    }
+  }
+}

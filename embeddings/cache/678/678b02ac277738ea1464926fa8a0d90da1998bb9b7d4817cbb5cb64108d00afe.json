@@ -1,0 +1,63 @@
+{
+  "contentSha256": "81123861cd5e91be08d7ea3406db5bcafbbd9c6fb0c3e8561617ad22bf6cd12f",
+  "entryFormat": 2,
+  "entryId": "ede873febddd66a6880aef61a346a3d56f67fe45afa8a9430a5519131c28cea7",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Battlements (castle wall top)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000018,
+    "latencyMs": 1123,
+    "recordedAt": "2026-12-17T01:35:51.264Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 9
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "a59edc9990888130142f451cbc26ea538a97e9822b1d6096d7bc0e9a12eaf921"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471350-6RCiv0apYlMPunT9VOeg",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000018,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000018,
+        "upstream_inference_prompt_cost": 0.0000018
+      },
+      "is_byok": false,
+      "prompt_tokens": 9,
+      "total_tokens": 9
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "contentSha256": "67b8aec68bab349c0ad165db3391c769d7679e4854325739f410f16855464acd",
+  "entryFormat": 2,
+  "entryId": "d9c2529a3582838249509480b7f6ca55d90a705f465b6a85a8efc3a2c1e2541d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Back to the Future\" is the 1985 time-travel comedy about teenager Marty McFly, who is sent back to 1955 in a DeLorean car by his eccentric scientist friend Doc Brown, and it can also mean going back to an earlier way of doing things. For a typical American adult, it brings to mind the DeLorean with its flux capacitor, the \"1.21 gigawatts\" line, Michael J. Fox, and the hoverboard and 2015 scenes from the sequel.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000236,
+    "latencyMs": 993,
+    "recordedAt": "2026-12-17T01:35:03.595Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 118
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "ce72c95cb675f095d33a600fb7f4c2741fec2979d8806ff1ec40c6d1708df083"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471303-rwy2BcgqYFoQimfIZBcJ",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000236,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000236,
+        "upstream_inference_prompt_cost": 0.0000236
+      },
+      "is_byok": false,
+      "prompt_tokens": 118,
+      "total_tokens": 118
+    }
+  }
+}

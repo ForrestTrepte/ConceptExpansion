@@ -1,0 +1,62 @@
+{
+  "contentSha256": "a221d7ba1c8aed5d316a7dc26c5404a74dfeb4dd0ef65957fe3aa54544702769",
+  "entryFormat": 2,
+  "entryId": "dc46c45e08d1add7170e40a7fb3b4b43feda36acb54a076fb90c09eeffe5c012",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "House with red roof",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 4.8e-7,
+    "latencyMs": 638,
+    "recordedAt": "2026-12-17T01:37:35.434Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 4
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "6456c9c268a347fcca3e6f02a537975971d4ad94aec20b6b25804ef00ef9442c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471455-wKxM5KIHgVMHUajyeUy2",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 4.8e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 4.8e-7,
+        "upstream_inference_prompt_cost": 4.8e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 4,
+      "total_tokens": 4
+    }
+  }
+}

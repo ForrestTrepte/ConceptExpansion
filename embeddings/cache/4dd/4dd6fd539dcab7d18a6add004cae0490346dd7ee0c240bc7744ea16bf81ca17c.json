@@ -1,0 +1,62 @@
+{
+  "contentSha256": "f9abead9e3587a785bfd4ff5edb829411be554bf1eb2ce01ba14f623dc5ed07c",
+  "entryFormat": 2,
+  "entryId": "27fc3d181d16c467ca918aac3b297f29a239c4db468da3c104e7d8b2ba8491e4",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A snail is a small, slow-moving creature with a soft body and a spiral shell on its back, and for a typical American adult it brings to mind a garden or sidewalk after rain, or the slow, shell-carrying pace of a creature that moves at a crawl.",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000741,
+    "latencyMs": 1513,
+    "recordedAt": "2026-12-17T01:48:55.365Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 57
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "bb6fdabea53748e2e8e46348675997b93529d5b3b373e75ffd03fbb17bc46af9"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472134-saJ3qtCxBVFEgRwg5a13",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 0.00000741,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000741,
+        "upstream_inference_prompt_cost": 0.00000741
+      },
+      "is_byok": false,
+      "prompt_tokens": 57,
+      "total_tokens": 57
+    }
+  }
+}

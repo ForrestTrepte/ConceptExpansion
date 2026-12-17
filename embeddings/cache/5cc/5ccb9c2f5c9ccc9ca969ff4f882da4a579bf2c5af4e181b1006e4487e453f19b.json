@@ -1,0 +1,83 @@
+{
+  "contentSha256": "12ef874d3f8b807bfb145b14b3e825bbfded5c892f2392d1c9f42828db0500e8",
+  "entryFormat": 3,
+  "entryId": "3ef6a1a860a04f492bd060143c90c3de6f704f39b3eb75196cfeddd187ccf825",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Attack / Conflict – Combat / Weapon",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "1244e33dc96e17a7e9238ca50fac8ff187da532ce42d62eea884355d7010896f"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001175,
+    "latencyMs": 1345,
+    "recordedAt": "2026-12-17T01:34:08.206Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 265
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "1579a0fc02bbf38656ffeb9b15e624514a69c9c207740115355aafce4fb0355f"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471247-ah33TgbOc7S4t3PTlCJZ",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001175,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001175,
+        "upstream_inference_prompt_cost": 0.0001175
+      },
+      "is_byok": false,
+      "prompt_tokens": 265,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 7
+      },
+      "total_tokens": 265
+    }
+  }
+}

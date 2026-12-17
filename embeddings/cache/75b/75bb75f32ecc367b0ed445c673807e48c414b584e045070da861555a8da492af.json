@@ -1,0 +1,63 @@
+{
+  "contentSha256": "085b758d2e414f8c27a37ab25d76e13a5b6fcd8399de86da023213ec53c29b20",
+  "entryFormat": 2,
+  "entryId": "f49060f15ab199b1918909889e666f80a6290e0c20e19e0d05d46bb2a3bd99a8",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "first-aid kit (box with red cross)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000024,
+    "latencyMs": 999,
+    "recordedAt": "2026-12-17T01:35:52.759Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 12
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "4737fc3a5f28b9c9db09f8813ddd5c0c65f84c071ba5946e670bfbf6796c9e9c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471352-lbExfYRtStW75Y7T9oYl",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000024,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000024,
+        "upstream_inference_prompt_cost": 0.0000024
+      },
+      "is_byok": false,
+      "prompt_tokens": 12,
+      "total_tokens": 12
+    }
+  }
+}

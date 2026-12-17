@@ -1,0 +1,62 @@
+{
+  "contentSha256": "07973dab672b47c80aaf0f4f0cdd2a466a14f49de598e7f1fbac887461df2bad",
+  "entryFormat": 2,
+  "entryId": "5f983248d7bdd9d59960d464a51a9b358cf033cf9a2f7f31ba24938047052e5d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Harry Potter",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 4e-7,
+    "latencyMs": 909,
+    "recordedAt": "2026-12-17T01:32:40.325Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 2
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "6a94ab7461ca637e5e8bf6ff8466c1bdbfcb4c34af6d709d86f7ab34ac11164c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471160-cegBGc8CAAGlBnZKhYmr",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 4e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 4e-7,
+        "upstream_inference_prompt_cost": 4e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 2,
+      "total_tokens": 2
+    }
+  }
+}

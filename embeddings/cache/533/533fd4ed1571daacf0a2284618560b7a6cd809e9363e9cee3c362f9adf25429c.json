@@ -1,0 +1,83 @@
+{
+  "contentSha256": "78fcce8ec79465df053c177b575143d3bc63994749c11914aa2a6782884da8d3",
+  "entryFormat": 3,
+  "entryId": "d855fe3ad470b2b1969d6e0df05c7c22ea4941dbd511a10fa261455ba7f2a3b8",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Religion / Myth / Spirituality",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "8e92f5e5226be7f845c38d7fb08be7b85131576ae84856cf105a6cb354d1dbe2"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000114,
+    "latencyMs": 646,
+    "recordedAt": "2026-12-17T01:37:48.294Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 32
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "89ac605fc3977e3e76e8fe479945be341853a6536ca8828eccc05bc4e8c2a000"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471468-S03VSSMOyur5l9migmrt",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.0000114,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000114,
+        "upstream_inference_prompt_cost": 0.0000114
+      },
+      "is_byok": false,
+      "prompt_tokens": 32,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 5
+      },
+      "total_tokens": 32
+    }
+  }
+}

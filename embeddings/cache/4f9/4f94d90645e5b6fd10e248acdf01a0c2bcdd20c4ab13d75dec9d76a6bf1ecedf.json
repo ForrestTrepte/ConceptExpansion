@@ -1,0 +1,63 @@
+{
+  "contentSha256": "47dcac7277817526c65b50398d7941a3a1ffc86e8730da4efafa27947ff668de",
+  "entryFormat": 2,
+  "entryId": "878a9c5258c677d437f14ba0686f42e369944b0899ca5d22d6adcb9ecab7198f",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Ice cream is a frozen, sweet dessert made from milk or cream, sugar, and flavoring, and for a typical American adult it brings to mind summer days, cones or bowls, and childhood trips to the ice cream truck.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000054,
+    "latencyMs": 608,
+    "recordedAt": "2026-12-17T01:38:32.954Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 45
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "a8796709791a7ebec9c2d24e03f420df7d6888e36bd3ccdab63112ee1f3a2568"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471512-lWVZw4PkXG1uqdZLtayQ",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.0000054,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000054,
+        "upstream_inference_prompt_cost": 0.0000054
+      },
+      "is_byok": false,
+      "prompt_tokens": 45,
+      "total_tokens": 45
+    }
+  }
+}

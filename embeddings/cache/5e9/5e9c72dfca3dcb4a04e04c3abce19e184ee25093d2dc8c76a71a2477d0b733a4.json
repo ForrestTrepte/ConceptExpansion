@@ -1,0 +1,63 @@
+{
+  "contentSha256": "c4125a46f30c885530e76423c69dcb7a5f34c0b0516c72a7767d7100167c5068",
+  "entryFormat": 2,
+  "entryId": "d4827be6ca020d1c0695ab7d15b5b017f6f0bfc10088e6f5f2a3e12a81266164",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Under the weather",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000002,
+    "latencyMs": 1020,
+    "recordedAt": "2026-12-17T01:35:01.844Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 10
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "5c7a96169b411ba8fb857fcbd2c7e2e1f940a511ad3e7807cf7855f9a3d68f8d"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471301-gfcyNBAgKMjqnDGBXgGs",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000002,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000002,
+        "upstream_inference_prompt_cost": 0.000002
+      },
+      "is_byok": false,
+      "prompt_tokens": 10,
+      "total_tokens": 10
+    }
+  }
+}

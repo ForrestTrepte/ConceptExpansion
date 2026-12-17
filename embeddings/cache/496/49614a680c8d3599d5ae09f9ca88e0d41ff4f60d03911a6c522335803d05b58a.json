@@ -1,0 +1,62 @@
+{
+  "contentSha256": "f90fbc4e646bbf2eeaa5b45e0381a9ae3f759d13a4ab5a1863ab2465e38bbfe2",
+  "entryFormat": 2,
+  "entryId": "252ea5e29fd51dcd71372a90b6828a9bcdd6e92a4612565b1c67596e1f4dc1e6",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A snail is a small, slow-moving creature with a soft body and a spiral shell on its back, and for a typical American adult it brings to mind a garden or sidewalk after rain, or the slow, shell-carrying pace of a creature that moves at a crawl.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000112,
+    "latencyMs": 1126,
+    "recordedAt": "2026-12-17T01:33:20.246Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 56
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9474507224253b0bb4685b72e38c6fbaa58a6a6601680e5481b00698faf255a0"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471199-DhmiezVxBMrZHkiWTQeQ",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000112,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000112,
+        "upstream_inference_prompt_cost": 0.0000112
+      },
+      "is_byok": false,
+      "prompt_tokens": 56,
+      "total_tokens": 56
+    }
+  }
+}

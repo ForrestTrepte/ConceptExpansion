@@ -1,0 +1,63 @@
+{
+  "contentSha256": "872de7e2ce2ec55b388e8395bf7f44447b9c1611a184ec31b5567e3b6c5c8650",
+  "entryFormat": 2,
+  "entryId": "62d59c54fc5bcd64536bc8868747a24c3df998d8e9d225d9666d417954862d44",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Wooden mannequin: head, neck, and shoulders",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000022,
+    "latencyMs": 1002,
+    "recordedAt": "2026-12-17T01:35:52.982Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 11
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "748ec204f0dfd06f727bdd18ef8ead815e7f6cdff33f659875ab5a6557d51642"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471352-zyfImTVHPjebWx6VQl9Z",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000022,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000022,
+        "upstream_inference_prompt_cost": 0.0000022
+      },
+      "is_byok": false,
+      "prompt_tokens": 11,
+      "total_tokens": 11
+    }
+  }
+}

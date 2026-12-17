@@ -1,0 +1,63 @@
+{
+  "contentSha256": "894edfef93eb9843f4d8c92a7e0a35f70079a60852a3698ea9e2cd3022aad344",
+  "entryFormat": 2,
+  "entryId": "6f0755d7a41099d586dd946ccb319a79ff6a879ef7c3eb550e89bc11247c3af5",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "jack-o'-lantern (carved pumpkin)",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000022,
+    "latencyMs": 1057,
+    "recordedAt": "2026-12-17T01:35:48.299Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 11
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "28ebdc72b3239ba1bb645fd49d4496dffc134887111fcf76116c9ffc2b655711"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471347-bPgW2MiZNQRvzxQXDCTF",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000022,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000022,
+        "upstream_inference_prompt_cost": 0.0000022
+      },
+      "is_byok": false,
+      "prompt_tokens": 11,
+      "total_tokens": 11
+    }
+  }
+}

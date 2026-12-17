@@ -1,0 +1,83 @@
+{
+  "contentSha256": "4ccecc35d196329f8679de0146782ba837dc43a601dc1f332003cdd1ab285ea2",
+  "entryFormat": 3,
+  "entryId": "dadb9e46b7478be37da9e014a8bcfe76d3e4c963a1642c166d380c4b58fecc06",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Fauna / Animal",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "4dbfd31cb029f586064369f3d671b076baa0b8a2728a345d83d37bd9528981f1"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001128,
+    "latencyMs": 651,
+    "recordedAt": "2026-12-17T01:37:46.419Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 31
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "56326a15bb8dcb6b08af9e5c504dd0c7ca957fc006639277b6186ccd9e9a4dd3"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471466-OaMYrsqeozZmeJHXncGB",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00001128,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001128,
+        "upstream_inference_prompt_cost": 0.00001128
+      },
+      "is_byok": false,
+      "prompt_tokens": 31,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 4
+      },
+      "total_tokens": 31
+    }
+  }
+}

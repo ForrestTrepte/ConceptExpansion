@@ -1,0 +1,63 @@
+{
+  "contentSha256": "61114718a4e5e7b24c80df6d1909f5ba29284b3d44f29987dce6c73f0080417e",
+  "entryFormat": 2,
+  "entryId": "28772de7eb036c9b7ac67109dba5f3750fb3d14972577f322e1a6050fcf88fa3",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A kangaroo is a large Australian marsupial that hops on its powerful back legs and carries its young in a pouch on its belly; for a typical American adult, it brings to mind a bouncing animal from Australia, often seen in zoos, cartoons, or the phrase \"kangaroo court.\"",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000013,
+    "latencyMs": 1138,
+    "recordedAt": "2026-12-17T01:35:34.097Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 65
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "ba792d64cbb924011e0313daf915c3f8909f19a49dd47d6f80bae1ec63e173c4"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471333-wUa1SGRZJPkoBR7tYkrz",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000013,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000013,
+        "upstream_inference_prompt_cost": 0.000013
+      },
+      "is_byok": false,
+      "prompt_tokens": 65,
+      "total_tokens": 65
+    }
+  }
+}

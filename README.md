@@ -112,6 +112,9 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/rubric.py formulas <rev>` | Compares points formulas and fits level cuts on a rubric version's stored replies (no calls); writes `rubric/compare/formulas-<rev>.md` | [prompt-pipeline.md](docs/prompt-pipeline.md#testing-a-points-formula) |
 | `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run llmemo limits` | How much of the Claude Pro 5-hour and weekly windows $1 of API-equivalent calls uses, and how much is left now, from the ledger | [simulated-playtesting.md](docs/simulated-playtesting.md#backends) |
+| `uv run python tools/embed_board.py smoke` | Replays the stage 0 checks of the four embedding models (vector sizes, options, pictures kept by hash only) | [embedding-similarity.md](docs/embedding-similarity.md#stages) |
+| `uv run python tools/embed_eval.py stage1` | Replays stage 1 (do people's icons rank high in each embedding space) and writes `embeddings/reports/stage1.md` | [embedding-similarity.md](docs/embedding-similarity.md#stages) |
+| `uv run python tools/embed_eval.py stage2` | Replays stage 2 (embedding measures against people's effort on the IneG explore set) and writes `embeddings/reports/stage2.md` (needs `private/` and the uncommitted vocabulary cache, cents to rebuild) | [embedding-similarity.md](docs/embedding-similarity.md#stages) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 | `uv run python tools/cards.py g5` | Lists base-game duplicates and near matches (G5) by name in `private/base-game/g5-report.md` (needs the private list) | [data-and-printing.md](docs/data-and-printing.md#base-game-duplicates-g5) |
 | `uv run python tools/overlap.py --cards <round> --against <earlier>` | Lists pairs in a round's cards that may overlap each other or earlier rounds' prompts (shared word or route) | [data-and-printing.md](docs/data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv) |
@@ -246,10 +249,15 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-14 | Round 2 was chosen by reading, without rubric scores, and the rubric scores it after play (`played` at `35a52d0`, about 36 calls). Picks: two verb pairs (a close icon vs. none), 0- and 1-point Blue-like prompts to test the easy bias of the levels, and deck checks (approved card prompts and pool drafts, one pop-culture prompt). Each row of `data/rounds.csv` says why it was picked | Scoring the pool first (about $60) would use nearly all of the weekly Pro limit left before it resets on 2026-12-17, and the owner wanted prompts this week. The rubric never sees results, so scoring after play still tests its predictions |
 | 2026-12-15 | Round 2 verdicts: Rainforest and Ceiling fan approved for Red; Blow off steam, Zip your lip, and Drop the ball approved for Black; SpongeBob and Barista stay in Red; Treehouse too easy (off card 16 to the pool); Alarm clock dropped; Go the extra mile, Speed bump, and Comfort zone rejected as too hard. Content v0.4 | Owner's call from the 2026-12-14 ratings. Alarm clock played hard and the group wondered whether it's dated; the rejected three were given up or skipped with no route |
 | 2026-12-16 | Level cuts changed in code (`CUTS` in `tools/rubric.py`): easy is 0 points only, medium 1–3, hard 4–5 (was easy 0–1, medium 2–3). The rubric text's Scores table isn't edited, so the model's own level and the live rubric version (`35a52d0`) stay as they are; the table is updated with the next recorded text change. Replaces the cuts part of the 2026-12-14 decision | With round 2's prompts the fitted cuts met the 2026-12-14 pass mark (held-out level error 0.57 against 0.62, exactly 0.05 lower), and tabletop bias fell from −0.50 to −0.26. Editing the text would make a new rubric version that needs a $21 recording |
+| 2026-12-16 | Try embedding similarity to the board: an exploratory phase on IneG (all targets but `ineg-confirm`), then up to two finalists confirmed on `ineg-confirm` and the tabletop prompts with pass marks set first. Plan in [docs/embedding-similarity.md](docs/embedding-similarity.md) | Owner's call. Embeddings cost a fraction of a cent per prompt, so many variants can be explored, but choosing among many needs held-out targets |
+| 2026-12-16 | Embedding plan details: commercial models on OpenRouter (Gemini Embedding 2, Cohere Embed 5 Pro, Qwen3 Embedding 8B, OpenAI text-embedding-3-large), every call cached through llmemo, and the cache of board and our prompts' vectors committed (about 50 MB); two goals with their own pass marks (adds to the rubric's points; a cheap filter alone); icon images (Gemini, Cohere), Haiku glosses, and board text with and without small details are all tried; IneG targets may be sent to these models. Icon pictures are sent as `HashOnly` values, so the cache keeps only their hashes and image entries are committed too | Owner's calls. Cost isn't a factor at about $1; the two multimodal models put prompts and icon pictures in one space; llmemo handles embeddings, and `HashOnly` (asked for and added in 0.5.0) keeps the copyrighted artwork out of the cache; committing the cache makes results replay from a fresh clone |
+| 2026-12-16 | Upgrade to llmemo v0.5.0. An account that can't pay (OpenRouter 402, a model the Pro plan doesn't cover) raises `InsufficientCredit`, which is never saved; `simplay.py`, `rubric.py`, and `play` stop on it as on the usage limit. The 203 account errors saved before (143 OpenRouter 402s, 60 Fable 429s) were removed from the private cache with `Cache.remove()`, with the two all-error Fable screen runs | Saved account errors made a run spend its retries and then replay the failure after the account was fixed; no recorded result used them. 0.5.0 also brings `HashOnly` for the embedding work; its entries can't be read by llmemo 0.4 or earlier |
+| 2026-12-17 | Embedding stage 1 keeps three variants for stage 2: OpenAI with whole-icon texts and Haiku glosses, Gemini with label texts and the prompt, and Cohere with labels + pictures, glosses, and `search_query`. Qwen, icon pictures, and small details are dropped; exploration stays at 1024 dimensions | Top three on 845 IneG rounds, within 0.01 of each other (R@10 about 0.59 against popularity's 0.36), one per model family; pictures and details added nothing; full size gained only +0.01 R@10 |
+| 2026-12-17 | Embedding similarity ends after stage 2: no finalists, stages 3–5 not run, and embeddings aren't used to score or filter prompts. The code, caches, and reports stay so the results replay | Owner's call. The best of 36 measures reached ρ +0.18 with people's effort on 433 IneG targets (designers' band +0.21) and added at most +0.03 to the (c) points, short of both goals' pass marks before selection optimism |
 
 ## Next steps
 
-**Where things stand (2026-12-15).** The live rubric is variant (c), no examples
+**Where things stand (2026-12-17).** The live rubric is variant (c), no examples
 (`35a52d0`), with its formula and cuts unchanged; simulation isn't used, and the
 formula tested on 2026-12-14 wasn't adopted; the level cuts were shifted on 2026-12-16
 (easy at 0 points only), in code only (results in
@@ -261,7 +269,9 @@ rubric's levels ranked the group's ratings about as well as choosing by reading 
 less easy (bias −0.33 against −0.58; see
 [Tabletop calibrations](docs/prompt-pipeline.md#tabletop-calibrations)). The two verb
 pairs gave the verbs lesson little support. The G5 check and the verdicts left most
-cards short. Content version 0.4, not printed.
+cards short. Content version 0.4, not printed. Embedding similarity to the board was
+tried and isn't used (2026-12-17; see
+[embedding-similarity.md](docs/embedding-similarity.md)).
 
 Before each recording step, show the owner an estimate and wait for approval (see
 CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmemo limits`.
@@ -309,12 +319,11 @@ CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmem
       can't go into requests stored in the committed cache, and IneG can't be used to
       score our prompts ([rules](docs/prompt-pipeline.md#the-inegconcept-dataset)). An
       IneG-examples rubric could only be studied in `private/`, on IneG targets.
-  - **Embedding similarity to the board.** Measures from how close a prompt's
-    embedding is to each icon's meanings and pictured elements: the best match
-    (foothold), how many icons are close, how far the nearest icon is for each word.
-    Calibrate on the 96 IneG targets and the tabletop prompts; it costs no model calls
-    if the embedding model runs locally. Similarity to IneG items themselves is not
-    allowed, only to the board.
+  - **Word rarity beside the points.** In the embedding experiment, word rarity (Zipf
+    frequency from `wordfreq`, free) added +0.08 [−0.06, +0.21] to the (c) points on
+    `ineg-sample`, more than any embedding measure. It was noticed after looking, so
+    test it like the formula change: a pass mark set first, then `ineg-confirm` and the
+    tabletop prompts. No calls needed.
 - **Publish the printable PDF for others to download.** Plan: publish it as a GitHub
   Release asset (e.g. `v0.1-playtest`, `v1.0`), ideally built automatically by a
   GitHub Action when a version tag is pushed, rather than committing the PDF to the

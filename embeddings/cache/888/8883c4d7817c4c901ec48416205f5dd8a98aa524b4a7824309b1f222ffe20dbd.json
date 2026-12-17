@@ -1,0 +1,83 @@
+{
+  "contentSha256": "b6e8e71462ed29a3dcecc5a0ffc627ad6e9a5a422dcba66fe6dddc905d471c72",
+  "entryFormat": 3,
+  "entryId": "026f7f81b6b2d040a31f089ee65e1506bd8b18367593674722e2d0bd983795da",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Leg / Foot",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "3912aac1c08ecda10def322da35aa272a0d91a473af79035b32d4003325e0681"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001116,
+    "latencyMs": 677,
+    "recordedAt": "2026-12-17T01:37:48.992Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 30
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "f4dac20e9ecfb4431c4e28a9e1221392b7367fdd1778290a5161ba3da1bc1dc1"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471468-JAsG8Crqw8GRX07Pi3wH",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00001116,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001116,
+        "upstream_inference_prompt_cost": 0.00001116
+      },
+      "is_byok": false,
+      "prompt_tokens": 30,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 3
+      },
+      "total_tokens": 30
+    }
+  }
+}

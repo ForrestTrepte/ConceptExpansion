@@ -1,0 +1,62 @@
+{
+  "contentSha256": "0eb6bbcc2f2b1c386c411b6dfa4608a7c44e76cb9445c47f2a16f5d9a08aaa76",
+  "entryFormat": 2,
+  "entryId": "ea8a31da1953c23e43131753d8c30cb5c8f08c3c6a0c4a06045315e6db640223",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Book with \"???\" on the cover",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 9.6e-7,
+    "latencyMs": 618,
+    "recordedAt": "2026-12-17T01:37:33.548Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 8
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "e8be5d3234e5e715c0497203bed97011413809dd5d46855d29a88367d08091be"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471453-lXzj9TpAr7RzsZfGBssq",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 9.6e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 9.6e-7,
+        "upstream_inference_prompt_cost": 9.6e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 8,
+      "total_tokens": 8
+    }
+  }
+}

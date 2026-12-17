@@ -1,0 +1,63 @@
+{
+  "contentSha256": "b5d985d63a1907ed4339bee4bc46b0a99098f759d1bbf2709c8167d8e738207e",
+  "entryFormat": 2,
+  "entryId": "d3f572f659097b7892873722891f17038dc78d5e2d889c5408a5c5d8fd907003",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Piece of cake\" means something is very easy to do. For a typical American adult, it brings to mind a simple task that takes little effort, like a slice of cake that is effortless to eat.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000098,
+    "latencyMs": 984,
+    "recordedAt": "2026-12-17T01:35:18.775Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 49
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "86547c0572e7c7fa9225c382b0f75a76c422663510af04514d71ec67af958c15"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471318-tA7yMPC8n0FrGN2Xqyxn",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000098,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000098,
+        "upstream_inference_prompt_cost": 0.0000098
+      },
+      "is_byok": false,
+      "prompt_tokens": 49,
+      "total_tokens": 49
+    }
+  }
+}

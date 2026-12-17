@@ -1,0 +1,63 @@
+{
+  "contentSha256": "5546f7a1082b45d855855f7a45dd8852319ba2b338de165540657204fa104ceb",
+  "entryFormat": 2,
+  "entryId": "ac207dc121e8221ee6c98d8ee0b9cbdd4df771cc1bbfe7ffcd2d668eaff5b927",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Neil Armstrong was the American astronaut who became the first person to walk on the Moon in 1969, so for a typical American adult the name brings to mind the Apollo 11 moonwalk, the famous \"one small step for man\" line, and the pride of the space race.",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000072,
+    "latencyMs": 711,
+    "recordedAt": "2026-12-17T01:38:24.641Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 60
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "241904d5ec42dde506e4a1ed0be972930489339bfe624edf93efc5d5dc9563aa"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471504-1YrQnL6IH3v4mdnzhwxo",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.0000072,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000072,
+        "upstream_inference_prompt_cost": 0.0000072
+      },
+      "is_byok": false,
+      "prompt_tokens": 60,
+      "total_tokens": 60
+    }
+  }
+}

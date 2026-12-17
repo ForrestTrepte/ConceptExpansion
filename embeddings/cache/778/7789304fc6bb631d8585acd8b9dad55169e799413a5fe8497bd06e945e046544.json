@@ -1,0 +1,62 @@
+{
+  "contentSha256": "e5181005440ae792979424cabe02bed741981f5a53e81d073927624a28088f33",
+  "entryFormat": 2,
+  "entryId": "df7ab4321127b5fefed03f657548c379d5672abfead148a49f926992b3281a74",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Building, Monument, City",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 6e-8,
+    "latencyMs": 3974,
+    "recordedAt": "2026-12-17T01:42:02.007Z",
+    "recordedBy": "claude",
+    "servedBy": "DeepInfra",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 6
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "fd8f15e04aa634ec301b6cc8ffa6bae983843295bc3d08e052ead48d02a61e4a"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471720-ak2FONtZ0frcIIDtuXQP",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "DeepInfra",
+    "usage": {
+      "cost": 6e-8,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 6e-8,
+        "upstream_inference_prompt_cost": 6e-8
+      },
+      "is_byok": false,
+      "prompt_tokens": 6,
+      "total_tokens": 6
+    }
+  }
+}

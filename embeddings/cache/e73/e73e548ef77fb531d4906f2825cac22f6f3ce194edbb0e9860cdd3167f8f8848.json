@@ -1,0 +1,63 @@
+{
+  "contentSha256": "373d575f13ed5e18cf47372932837b09dfebc52dc53cf7be97093ca98aee68ab",
+  "entryFormat": 2,
+  "entryId": "6ff1e5e0e7585c93e5a1e148c3e5b70b2dba41ab907aac5a5dea2f530a693ecc",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Once in a blue moon\" means something happens very rarely, since a \"blue moon\" (a second full moon in one calendar month) is itself an uncommon event; for a typical American adult it brings to mind an occasional treat or outing that doesn't happen often, like eating at a fancy restaurant or a relative who only calls once in a while.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000016,
+    "latencyMs": 1103,
+    "recordedAt": "2026-12-17T01:35:34.540Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 80
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "742e1c26dad14cedb13159b1a779f9c840d7f4fa4aded515a541b733888a6981"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471334-xUVonwZfgHc9EGOEWfIu",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000016,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000016,
+        "upstream_inference_prompt_cost": 0.000016
+      },
+      "is_byok": false,
+      "prompt_tokens": 80,
+      "total_tokens": 80
+    }
+  }
+}

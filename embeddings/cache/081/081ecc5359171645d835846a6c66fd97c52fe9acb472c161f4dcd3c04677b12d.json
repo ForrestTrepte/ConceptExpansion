@@ -1,0 +1,63 @@
+{
+  "contentSha256": "1b13203cd25609515aec212bd4f1f335a2df74cb1ce83dc8ed7135a385a92eac",
+  "entryFormat": 2,
+  "entryId": "8039a3079bc41f1888199dd26af1860a94fbd292ba2b281522d14c6777bb0b81",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Star Wars",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 2.4e-7,
+    "latencyMs": 611,
+    "recordedAt": "2026-12-17T01:38:13.339Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 2
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "3639b6f235c773cf78fa81e30ea2e1cc7e0a929beb6c232cd3298ecbd6ec3fa4"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471493-ug5IlKWsroZuSd54IABa",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 2.4e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 2.4e-7,
+        "upstream_inference_prompt_cost": 2.4e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 2,
+      "total_tokens": 2
+    }
+  }
+}

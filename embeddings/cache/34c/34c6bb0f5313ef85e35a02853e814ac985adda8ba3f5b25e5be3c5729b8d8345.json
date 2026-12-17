@@ -1,0 +1,83 @@
+{
+  "contentSha256": "7b55ad304ebd37475b42d67249ceedc14f1ea38963029c1573f408f0e334c5f1",
+  "entryFormat": 3,
+  "entryId": "e9524422ad3e12678e6a320d0bf1d734608d3037ab470a9ff75d3da338c7a5ad",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Seacraft / Naval / Swimming",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "f212b548ff74d69feaae1726f875eb01de7c4c676a951df9519b8f482dbfba46"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001173,
+    "latencyMs": 1440,
+    "recordedAt": "2026-12-17T01:34:04.930Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 264
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "c02748c03925c8fa83c91e92894f80a46a3020858913c4a9dd71a61531ec8151"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471244-7MdtqA8lfeFi2uIw1SIH",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001173,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001173,
+        "upstream_inference_prompt_cost": 0.0001173
+      },
+      "is_byok": false,
+      "prompt_tokens": 264,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 6
+      },
+      "total_tokens": 264
+    }
+  }
+}

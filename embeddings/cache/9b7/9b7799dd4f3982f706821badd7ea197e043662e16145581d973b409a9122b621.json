@@ -1,0 +1,63 @@
+{
+  "contentSha256": "8eff0bd24ca61a50ee5a01d40ff2da1d162bc57382fda94a87b46409513e8478",
+  "entryFormat": 2,
+  "entryId": "b165b685f6b9f45bca8421bbbeb032c2569240a6fae0543a28c4907ce264431d",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"The Matrix\" is a 1999 sci-fi movie in which most people unknowingly live in a fake, computer-simulated world while machines use their bodies for power, and it brings to mind Keanu Reeves, the red and blue pills, and the \"there is no spoon\" line, or, more loosely, the feeling that reality itself might be an illusion.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000017,
+    "latencyMs": 1033,
+    "recordedAt": "2026-12-17T01:35:35.282Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 85
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "7910c1fb92f6403e339f6908f925db95f736266f72e5671500f0a5f26ae0fb60"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471334-xCsq7OmXQg96z58TNYKt",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000017,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000017,
+        "upstream_inference_prompt_cost": 0.000017
+      },
+      "is_byok": false,
+      "prompt_tokens": 85,
+      "total_tokens": 85
+    }
+  }
+}

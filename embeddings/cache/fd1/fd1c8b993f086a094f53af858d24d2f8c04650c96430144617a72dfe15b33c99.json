@@ -1,0 +1,63 @@
+{
+  "contentSha256": "f94baf5a6cd65e354315a8936cb81745f817539ce973bd48304603cadc6ec45e",
+  "entryFormat": 2,
+  "entryId": "f3c888294c9098730485a24736844f44c8917476d7300f33ccc2c476d4b238ce",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Needle in a haystack\" means something that is extremely hard to find because it is hidden among a huge amount of similar stuff, like a tiny needle lost in a giant pile of hay; for a typical American adult it brings to mind searching frantically for one small item, such as a lost earring or a specific document, buried in a messy garage, closet, or junk drawer.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000166,
+    "latencyMs": 1111,
+    "recordedAt": "2026-12-17T01:35:34.483Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 83
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "f32791d150c70a4e1c5624a3c26592476fabd72858868bfea5a015ff23088c66"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471334-Mfq2e8vYbX6wJeX68HDk",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000166,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000166,
+        "upstream_inference_prompt_cost": 0.0000166
+      },
+      "is_byok": false,
+      "prompt_tokens": 83,
+      "total_tokens": 83
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "contentSha256": "af3b2d78a927b44e8c6f756fdf9244febccac6b05a502d7f9d7c42fe1bb04c81",
+  "entryFormat": 2,
+  "entryId": "5d0008d8ad88b249086c65a4b9bcfc275047aedfc3a4dceab47b66f2eb130bcc",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A smartphone is a mobile phone that also works as a small handheld computer, letting you make calls, text, browse the internet, use apps, take photos, and more. For a typical American adult, it brings to mind a flat touchscreen device they carry everywhere and check constantly, such as an iPhone or Android phone.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000142,
+    "latencyMs": 1055,
+    "recordedAt": "2026-12-17T01:35:34.891Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 71
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "81e43b26e15b0f1356c8e81956eec2f45bf25acac8e9c784b06b59486f08a5cf"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471334-CHGrFjhKTUJ0LZJfsUBG",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000142,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000142,
+        "upstream_inference_prompt_cost": 0.0000142
+      },
+      "is_byok": false,
+      "prompt_tokens": 71,
+      "total_tokens": 71
+    }
+  }
+}

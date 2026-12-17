@@ -1,0 +1,84 @@
+{
+  "contentSha256": "55253fbd09d110d30ced3d0a41f20372dd5f68af2fb0c7f7261c7597df6abe7c",
+  "entryFormat": 3,
+  "entryId": "9c935cdd5c8c6ac04ad6a57bf8788cb4c481de8c73f45f33f465353664be61ec",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Thin – Fine / Narrow / Short",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "7636a27734540c21ef70c689dc97717dde74b82ea39fb9e7ee77de12d379b888"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001179,
+    "latencyMs": 2378,
+    "recordedAt": "2026-12-17T01:36:20.067Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 267
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "aafd70090ebb3985581789b0661b3afac23391bbeaa723cd36fa25a23f093fa8"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471379-fiWGUrlOamZVl7Z0rGk7",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001179,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001179,
+        "upstream_inference_prompt_cost": 0.0001179
+      },
+      "is_byok": false,
+      "prompt_tokens": 267,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 9
+      },
+      "total_tokens": 267
+    }
+  }
+}

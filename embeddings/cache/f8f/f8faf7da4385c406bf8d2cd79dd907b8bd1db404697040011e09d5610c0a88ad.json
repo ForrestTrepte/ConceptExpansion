@@ -1,0 +1,62 @@
+{
+  "contentSha256": "7c90201ad7dc18f5cdab2a7645917272b3b242c0f54c9f2ccf57b954ead4e594",
+  "entryFormat": 2,
+  "entryId": "d697d875beba1b476ad1934c9f1aba731986c159e2ac0e7ebd8190b3aa5aa779",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "banknotes (\"100¢\")",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 9e-8,
+    "latencyMs": 3951,
+    "recordedAt": "2026-12-17T01:43:01.407Z",
+    "recordedBy": "claude",
+    "servedBy": "Nebius",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 9
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "46d89fc02f977a048f5956a69ff9b22a72658c6d026da7a62621dc606480bed6"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471778-NdOg5bzqzKWQUZvQ9HxB",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "Nebius",
+    "usage": {
+      "cost": 9e-8,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 9e-8,
+        "upstream_inference_prompt_cost": 9e-8
+      },
+      "is_byok": false,
+      "prompt_tokens": 9,
+      "total_tokens": 9
+    }
+  }
+}

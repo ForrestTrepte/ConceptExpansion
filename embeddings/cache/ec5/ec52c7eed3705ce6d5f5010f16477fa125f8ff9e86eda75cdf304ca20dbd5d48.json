@@ -1,0 +1,62 @@
+{
+  "contentSha256": "3ad8dcfca22283fa3589c9eb55e51ac1e9e28d06b56403425da15b9911109ffe",
+  "entryFormat": 2,
+  "entryId": "5e887d02bb2fc8868ca4e2e562c52f392066c4886a81c0f5a00cb7418657d4a7",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Heartbeat line (EKG)",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 8e-8,
+    "latencyMs": 2820,
+    "recordedAt": "2026-12-17T01:43:02.513Z",
+    "recordedBy": "claude",
+    "servedBy": "DeepInfra",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 8
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "fb59be4a5e66c94fd728650ec4acdf4492799146d3241fb53564a49567bdea98"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471782-D2jLPMdqkE2yKhcbsV7c",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "DeepInfra",
+    "usage": {
+      "cost": 8e-8,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 8e-8,
+        "upstream_inference_prompt_cost": 8e-8
+      },
+      "is_byok": false,
+      "prompt_tokens": 8,
+      "total_tokens": 8
+    }
+  }
+}

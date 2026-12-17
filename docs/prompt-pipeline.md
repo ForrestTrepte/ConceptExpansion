@@ -579,6 +579,17 @@ Computed from stored replies with `rubric.py formulas`
   (pass mark 0.05): moving the prompts at 1 point from easy to medium places about as
   many wrongly as before. Levels still run easy.
 
+**2026-12-17, embedding similarity to the board: not used.** Stages 0–2 of
+[embedding-similarity.md](embedding-similarity.md), on the 433 IneG targets outside
+`ineg-confirm`. The embedding spaces rank people's first-step icons well (about 59% in
+their top 10, against 36% for icon popularity), but closeness to the board predicts
+effort only weakly: the best of 36 measures reached ρ +0.18 with the mean of the guess
+and step ratios (designers' band +0.21), and none added more than +0.03 to the (c)
+points on `ineg-sample`. The owner ended the experiment before choosing finalists, so
+`ineg-confirm` stays fresh. Side observation: word rarity (Zipf frequency) added +0.08
+[−0.06, +0.21] to the points, more than any embedding measure; it was noticed after
+looking, so it would need its own test.
+
 ## Backlog
 
 - **More candidates.** There are about 630 unplayed drafts, enough for many rounds. If

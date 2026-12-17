@@ -41,7 +41,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
-from llmemo import BackendError, Totals, UsageLimitReached
+from llmemo import BackendError, InsufficientCredit, Totals, UsageLimitReached
 from notation import Board, NotationError, normalize_code
 from playtest_logs import LogGame, human_guessed
 
@@ -655,7 +655,7 @@ async def ask_valid(
     for attempt in range(MAX_ATTEMPTS):
         try:
             reply = await ask(role, build(error), attempt)
-        except UsageLimitReached:
+        except (UsageLimitReached, InsufficientCredit):
             raise
         except BackendError as e:
             # No reply (e.g. a timeout). The cache saves it as an error entry, so a
@@ -1259,8 +1259,6 @@ def write_run(run: dict[str, Any], runs_dir: Path | None = None) -> None:
 
 
 def cmd_run(spec_ids: Sequence[str]) -> int:
-    from llmemo import UsageLimitReached
-
     for spec_id in spec_ids:
         try:
             run, totals = asyncio.run(run_spec(load_spec(spec_id)))
@@ -1272,6 +1270,11 @@ def cmd_run(spec_ids: Sequence[str]) -> int:
             print(f"{spec_id}: stopped, the Claude usage limit was reached ({e})")
             print(
                 f"Limit resets at: {when}. Rerun the same command after that.")
+            return 2
+        except InsufficientCredit as e:
+            # Never saved, like the usage limit; waiting doesn't help.
+            print(f"{spec_id}: stopped, the account can't pay for the call ({e})")
+            print("Add credits or switch models, then rerun the same command.")
             return 2
         write_run(run)
         where = (PRIVATE_RUNS_DIR if run["spec"].get("private") else RUNS_DIR).relative_to(ROOT)

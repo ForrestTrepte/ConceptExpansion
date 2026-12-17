@@ -1,0 +1,62 @@
+{
+  "contentSha256": "21a2732050ccad9bc9e32fb746c2e784cae52a769537347946054deae45ae74c",
+  "entryFormat": 2,
+  "entryId": "d9a949d57e594af413be9961bbc6373aebfd35aea2757703979df1143f1ded72",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A robot is a machine, often shaped like a person or an animal, that can carry out tasks on its own or by following programmed instructions; for a typical American adult, it brings to mind a metal humanoid like R2-D2 or the Terminator, or a factory arm or a household vacuum.",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000078,
+    "latencyMs": 1296,
+    "recordedAt": "2026-12-17T01:48:53.130Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 60
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "25bfe8270e7cb51a3d6b68ad8c49e5507733f595ba2d79f820fb6e5eb6469953"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472132-ZeJrJ1AlwCB0cJpGtNn4",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 0.0000078,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000078,
+        "upstream_inference_prompt_cost": 0.0000078
+      },
+      "is_byok": false,
+      "prompt_tokens": 60,
+      "total_tokens": 60
+    }
+  }
+}

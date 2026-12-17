@@ -1,0 +1,62 @@
+{
+  "contentSha256": "fbb678a643bbf7f2f5d90308e75327fa9630ae59bffc4eb5b6df9157cda50c66",
+  "entryFormat": 2,
+  "entryId": "3e9e98cd6a60beefbda2432f244acd193d7a16ce3c40b6ad20d579ae3c943d36",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Popcorn is a snack made by heating corn kernels until they pop into fluffy, puffed-up bites, and for a typical American adult it brings to mind movie theaters, buttery bags eaten in the dark during a film, and cozy nights at home.",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000006,
+    "latencyMs": 611,
+    "recordedAt": "2026-12-17T01:37:26.859Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 50
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "048aaaa9f1ca14c7ef67dbf2c6b38d85d2393a0910ee1d5e731163941f5ec97f"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471446-ev5XApCsZ7Tm0Fnlnoxq",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.000006,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000006,
+        "upstream_inference_prompt_cost": 0.000006
+      },
+      "is_byok": false,
+      "prompt_tokens": 50,
+      "total_tokens": 50
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "contentSha256": "9f551876563a2ebdceab8bccee38246e144dd954cb3cbe0c39ec84fc97f457b9",
+  "entryFormat": 3,
+  "entryId": "beb95fb27be4f604bf1b87e5e09e5d3b97019f14fa1b2fcc255d5050dc9b0687",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Fauna / Animal",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "4dbfd31cb029f586064369f3d671b076baa0b8a2728a345d83d37bd9528981f1"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "50f00347",
+    "costUsd": 0.0001167,
+    "latencyMs": 547,
+    "recordedAt": "2026-12-16T23:16:53.995Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-smoke"
+    },
+    "usage": {
+      "inputTokens": 261
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "dd10f6c3220145b28b16dc3ebfe59786a1ebc863a344c1d9de5ee46a76856acd"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797463013-1Sx9BV1MGJhzmNxcLu6k",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001167,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001167,
+        "upstream_inference_prompt_cost": 0.0001167
+      },
+      "is_byok": false,
+      "prompt_tokens": 261,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 3
+      },
+      "total_tokens": 261
+    }
+  }
+}

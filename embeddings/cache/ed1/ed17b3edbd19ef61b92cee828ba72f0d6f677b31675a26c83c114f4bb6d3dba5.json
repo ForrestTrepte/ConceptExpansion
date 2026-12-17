@@ -1,0 +1,62 @@
+{
+  "contentSha256": "17bbdf7ea110fd534b5c2fc50b756147ccff0845584da10eca25959123162875",
+  "entryFormat": 2,
+  "entryId": "375256c0d4ae19a9a3e517fd256c0f919737386a2de31f3c3a6d51c83448a9df",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A bicycle is a two-wheeled vehicle that you move by pedaling, and for a typical American adult it brings to mind riding around on a bike as a kid, or a bike for exercise or getting around town.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000009,
+    "latencyMs": 925,
+    "recordedAt": "2026-12-17T01:33:27.818Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 45
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "61f657aff55c4abfe3a4b1741dc3c92d72e3ab4408efa25ff99564ed951dd609"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471207-SQR8WiNDuET9nxKUXMGr",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000009,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000009,
+        "upstream_inference_prompt_cost": 0.000009
+      },
+      "is_byok": false,
+      "prompt_tokens": 45,
+      "total_tokens": 45
+    }
+  }
+}

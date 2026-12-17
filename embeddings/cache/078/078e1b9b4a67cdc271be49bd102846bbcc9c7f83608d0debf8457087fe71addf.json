@@ -1,0 +1,61 @@
+{
+  "contentSha256": "b679a7150edf69d5aaf32e29517336be72db157aa505a4fadb8a98fa4add45ed",
+  "entryFormat": 2,
+  "entryId": "c878037770ff7d4b63c955207c2fb30aef7057f7bbacae05452d7d29d77abaa9",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "encoding_format": "float",
+        "input": "A toothbrush is a small handheld tool with bristles on one end, used for cleaning your teeth and gums each day. For a typical American adult, it brings to mind the morning and bedtime routine at the bathroom sink, with a tube of toothpaste nearby.",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000689,
+    "latencyMs": 1187,
+    "recordedAt": "2026-12-17T01:52:24.205Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 53
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "deb8fd78ca23389d8546b4ca2480229b2542492688dc78147ece2e43d121df06"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472343-4etbZiYitOSEfhuDQaGb",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 0.00000689,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000689,
+        "upstream_inference_prompt_cost": 0.00000689
+      },
+      "is_byok": false,
+      "prompt_tokens": 53,
+      "total_tokens": 53
+    }
+  }
+}

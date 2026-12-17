@@ -1,0 +1,62 @@
+{
+  "contentSha256": "c06d62de17846d42e61c710ce8a6a123f79d78ed8ec5270604ac4609a4f213e9",
+  "entryFormat": 2,
+  "entryId": "d3790e877dd0d51af488e5b855dc5cd662798bb095ef6a970674556ac48fa514",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Time flies\" means time passes much faster than you expect, so it feels like days, months, or years have vanished before you noticed; for a typical American adult it brings to mind the surprise of looking up and realizing how quickly the years have gone, like watching kids grow up or a holiday coming around again.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000128,
+    "latencyMs": 992,
+    "recordedAt": "2026-12-17T01:33:29.866Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 64
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "751cedd35aa6aa389d4e6c71396444713b30517cbe840972a057f5c2f2141d01"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471209-TaQO5mbUP8kizZY67dTR",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000128,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000128,
+        "upstream_inference_prompt_cost": 0.0000128
+      },
+      "is_byok": false,
+      "prompt_tokens": 64,
+      "total_tokens": 64
+    }
+  }
+}

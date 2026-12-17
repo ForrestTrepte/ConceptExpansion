@@ -1,0 +1,83 @@
+{
+  "contentSha256": "38976004e18be12c632576864fc3c78fb175ad4709a32883a5f86b091f086883",
+  "entryFormat": 3,
+  "entryId": "66bc6d4bc3797e6cd16283cb8d4b1010f30348aba26f1d8a0b724fd26bd4fe54",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Art / Sculpture – Painting / Drawing – Cartoon",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "6d51759f30ce0fbc417393e158880af5218bb0f6628ea78799fdc8ed31249076"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0001179,
+    "latencyMs": 1723,
+    "recordedAt": "2026-12-17T01:34:05.894Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 267
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "d720653fdd2cd3096a4c4442bb9e2dd4c9f978055f22dfa4e655af33ec9da36e"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471245-wEBVrNieKdwhv8JodGtS",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0001179,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0001179,
+        "upstream_inference_prompt_cost": 0.0001179
+      },
+      "is_byok": false,
+      "prompt_tokens": 267,
+      "prompt_tokens_details": {
+        "image_tokens": 258,
+        "text_tokens": 9
+      },
+      "total_tokens": 267
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "contentSha256": "232528a9baa6d6580d1e75b9015f6a20321bcf2540008b780e4826f06e1161fa",
+  "entryFormat": 2,
+  "entryId": "caf2ab07ba09341dd7a738eb42dbeab7cc14a82bd5b23fa30d235e29d9e625d8",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A hot air balloon is a large, colorful bag filled with heated air that lifts a basket carrying passengers up into the sky, so for a typical American adult it brings to mind a calm, scenic ride drifting slowly over fields or mountains at sunrise, often at festivals or on a special vacation.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000116,
+    "latencyMs": 1137,
+    "recordedAt": "2026-12-17T01:33:28.511Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 58
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "447bdd53d8ee9c07b5086a41993505ac39fe7f3b1d6018d5898cc892d5512f3a"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471208-MUVDoLQWHAkPmH9CByE2",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000116,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000116,
+        "upstream_inference_prompt_cost": 0.0000116
+      },
+      "is_byok": false,
+      "prompt_tokens": 58,
+      "total_tokens": 58
+    }
+  }
+}

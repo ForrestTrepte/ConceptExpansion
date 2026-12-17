@@ -1,0 +1,62 @@
+{
+  "contentSha256": "df59dea0b7496cd8393c51b463db7cfaf10f1c910604aba63271a0208518d761",
+  "entryFormat": 2,
+  "entryId": "7a52db4705443d1b02a0802ed0047820c6e3acda6f3b8a7f84acd8555dd6bb5f",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Lego is a brand of plastic building bricks that snap together to build toys and models, and for a typical American adult it brings to mind colorful interlocking blocks from childhood, maybe the feeling of stepping barefoot on one.",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000516,
+    "latencyMs": 622,
+    "recordedAt": "2026-12-17T01:37:26.473Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 43
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0bc217bf8309533f73c7b42516928d58763f15123bcea4e586f3fd886a3d31ba"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471446-vD5zHjp7g9Gh8oSvBJxI",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000516,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000516,
+        "upstream_inference_prompt_cost": 0.00000516
+      },
+      "is_byok": false,
+      "prompt_tokens": 43,
+      "total_tokens": 43
+    }
+  }
+}

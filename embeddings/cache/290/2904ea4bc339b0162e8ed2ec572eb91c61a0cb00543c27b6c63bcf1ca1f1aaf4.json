@@ -1,0 +1,62 @@
+{
+  "contentSha256": "226d4775b356756fb4a8e0ea292e11c3d61341392f666ad53c0613c9aff39c96",
+  "entryFormat": 2,
+  "entryId": "4cf3ddccfd245c1aa4813bd29ad9104b6bcd4f8257a3d0d3851924cd31f3d4a8",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Plate of food: chicken drumstick, peas",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000108,
+    "latencyMs": 553,
+    "recordedAt": "2026-12-17T01:37:35.170Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 9
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "9509c48042030a33a040da5e5c413857792964be74246a3fc43b0c7e486e5250"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471455-BbZ7nNpM270pCKLNDFmn",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000108,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000108,
+        "upstream_inference_prompt_cost": 0.00000108
+      },
+      "is_byok": false,
+      "prompt_tokens": 9,
+      "total_tokens": 9
+    }
+  }
+}

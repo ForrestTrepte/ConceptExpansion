@@ -1,0 +1,63 @@
+{
+  "contentSha256": "7377bc48f8cf3190a3c3caccfd63cd0ebd907599db057a13bb2828cef7fad42d",
+  "entryFormat": 2,
+  "entryId": "f65a0c946236a872fa3b81cb4545412f5259d11915d937dbcde70be6d708ea67",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Black Friday is the day after Thanksgiving, the busy start of the holiday shopping season when stores slash prices on a lot of goods, so for a typical American adult it brings to mind crowded stores, doorbuster deals, online sales, and hunting for holiday gifts at a discount.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000124,
+    "latencyMs": 1061,
+    "recordedAt": "2026-12-17T01:35:33.300Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 62
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "c8c9b8bd8119d7ad6439ce7058e37554808271c1ba18b9cd54d0ff79cf671d7c"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471333-rFT0OXRJX2orCQvqKESX",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000124,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000124,
+        "upstream_inference_prompt_cost": 0.0000124
+      },
+      "is_byok": false,
+      "prompt_tokens": 62,
+      "total_tokens": 62
+    }
+  }
+}

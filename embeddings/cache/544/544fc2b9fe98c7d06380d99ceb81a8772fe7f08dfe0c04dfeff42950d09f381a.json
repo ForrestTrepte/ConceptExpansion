@@ -1,0 +1,63 @@
+{
+  "contentSha256": "9b3ced09fc0cd707cb9519878dab77bd70ab0148c7218f74dda2588caa5855e8",
+  "entryFormat": 2,
+  "entryId": "c37fd07317383fc07c71b1eb6342d02fcb5daf980bb2545a9bbb5b49e5dd5a35",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"Plumber\" means a skilled tradesperson who installs and repairs pipes, faucets, drains, and toilets, and for a typical American adult it brings to mind a worker in a van or truck fixing a leaky sink, clogged drain, or burst pipe, often arriving after an emergency at home.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000132,
+    "latencyMs": 1110,
+    "recordedAt": "2026-12-17T01:35:34.627Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 66
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0f48d42fbfc62ff84616313230679f74883911042ea7a7a9244aaaba10a7c066"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471334-rxHf1sliN5NHh28nP7C7",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000132,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000132,
+        "upstream_inference_prompt_cost": 0.0000132
+      },
+      "is_byok": false,
+      "prompt_tokens": 66,
+      "total_tokens": 66
+    }
+  }
+}

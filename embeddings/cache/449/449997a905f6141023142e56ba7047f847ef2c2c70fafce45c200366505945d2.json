@@ -1,0 +1,62 @@
+{
+  "contentSha256": "bed05f4eaaa99f8677bb2b82f8e5f5e1757c2874868c3db70ec078b95581a0b6",
+  "entryFormat": 2,
+  "entryId": "6cc5538cba6493094d18346d08a1403ea308a7f3fb42b07e3225cf1a9802477c",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Rolled fabric with fringe (scarf, blanket, or towel)",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 1.5e-7,
+    "latencyMs": 3928,
+    "recordedAt": "2026-12-17T01:43:11.650Z",
+    "recordedBy": "claude",
+    "servedBy": "DeepInfra",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 15
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "c6340fac34f31c3c2bb8cf8f026ab3f804dcfac28cfdeac21d04f32658fb65cc"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471791-fh7HDss2x5CZeW2ouSVV",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "DeepInfra",
+    "usage": {
+      "cost": 1.5e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 1.5e-7,
+        "upstream_inference_prompt_cost": 1.5e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 15,
+      "total_tokens": 15
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "contentSha256": "999979cdafc70f6609aed3c1f1ea499e85b385fa5982963e066842157c456a3e",
+  "entryFormat": 2,
+  "entryId": "6241ccc1fb06378ab2c71175479d2bd6c5dbe16fa6b3e0bd80743243fb996dce",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Coca-Cola can (red with white wave)",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000013,
+    "latencyMs": 1033,
+    "recordedAt": "2026-12-17T01:49:18.320Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 10
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "5420264e2aff9a77395697216efd7a016d937df332da6f259591c8b3112d8682"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472157-DrjhjoTxpJrqxWSgpr6f",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 0.0000013,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000013,
+        "upstream_inference_prompt_cost": 0.0000013
+      },
+      "is_byok": false,
+      "prompt_tokens": 10,
+      "total_tokens": 10
+    }
+  }
+}

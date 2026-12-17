@@ -1,0 +1,62 @@
+{
+  "contentSha256": "fac293a85b56d546891a6554b904dd4f3fc7f61b9dd263dc8707e98625a4f069",
+  "entryFormat": 2,
+  "entryId": "0ea93c905063fcaba10406f5f98241a2f49f1345ff6c5ae8831a7735f857d951",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "small house",
+        "model": "openai/text-embedding-3-large"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 2.6e-7,
+    "latencyMs": 1765,
+    "recordedAt": "2026-12-17T01:49:19.862Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "text-embedding-3-large",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 2
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "82e76836256db1da412237ca3cea2f0a45d3f00ab1a1d87f1bbba02f2524c6aa"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797472159-rmybrqhUfvxyUj4rJJWR",
+    "model": "text-embedding-3-large",
+    "object": "list",
+    "provider": "OpenAI",
+    "usage": {
+      "cost": 2.6e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 2.6e-7,
+        "upstream_inference_prompt_cost": 2.6e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 2,
+      "total_tokens": 2
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "contentSha256": "f0f29f6a8d4ae2a9b79a25e0388f9f1bed2a3b887514000f7af3d08c7808db82",
+  "entryFormat": 3,
+  "entryId": "7f1a2b9da28890fad5f830eba96912200494007d3035fe24ada4f37b17ffcb12",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Orange",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "0587ba1205be088321add7deb9a7d4714815dcaf6c9fd38ff944d6d2b4d59dba"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001092,
+    "latencyMs": 770,
+    "recordedAt": "2026-12-17T01:37:51.812Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 28
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "4b1ebf2dded8acbe4a9d7b7e2ead99c5a15ae046e438e6ec40ed41dad1272dfd"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471471-ZaWmD2cCfIYpHbKKUWv2",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00001092,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001092,
+        "upstream_inference_prompt_cost": 0.00001092
+      },
+      "is_byok": false,
+      "prompt_tokens": 28,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 1
+      },
+      "total_tokens": 28
+    }
+  }
+}

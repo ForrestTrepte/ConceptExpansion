@@ -472,14 +472,14 @@ Ask = Callable[[dict[str, Any], int, int], Awaitable[object]]
 async def score_prompt(ask: Ask, docs: Docs, phase: str, prompt: str, sample: int) -> dict[str, Any]:
     """One sample: ask until the reply is valid, at most MAX_ATTEMPTS times, telling the
     model why its last reply was rejected."""
-    from llmemo import BackendError, UsageLimitReached
+    from llmemo import BackendError, InsufficientCredit, UsageLimitReached
 
     invalid: list[str] = []
     error = ""
     for attempt in range(MAX_ATTEMPTS):
         try:
             reply = await ask(request(docs, phase, prompt, error=error), sample, attempt)
-        except UsageLimitReached:
+        except (UsageLimitReached, InsufficientCredit):
             raise
         except BackendError as e:
             invalid.append(f"backend: {e}")
@@ -664,7 +664,7 @@ def cmd_preview(prompt: str, phase: str) -> int:
 def cmd_score(set_name: str, phase: str, rev: str | None, spend_limit: float,
               concurrency: int, prompts: Sequence[str] | None = None,
               samples: int | None = None) -> int:
-    from llmemo import CacheMiss, UsageLimitReached
+    from llmemo import CacheMiss, InsufficientCredit, UsageLimitReached
     from simplay import call_summary
 
     if is_ineg(set_name) and not PRIVATE.exists():
@@ -686,6 +686,10 @@ def cmd_score(set_name: str, phase: str, rev: str | None, spend_limit: float,
         when = e.resets_at.astimezone().strftime("%Y-%m-%d %H:%M %Z") if e.resets_at else "unknown"
         print(f"stopped: the Claude usage limit was reached ({e}). Resets at {when}; rerun"
               " then, and everything recorded so far replays.")
+        return 2
+    except InsufficientCredit as e:
+        print(f"stopped: the account can't pay for the call ({e}). Add credits or switch"
+              " models, then rerun; everything recorded so far replays.")
         return 2
     except CacheMiss:
         print(f"{run_id(set_name, phase, docs.rev)}: not in the cache (nothing written). To"

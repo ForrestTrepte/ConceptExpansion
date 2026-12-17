@@ -1,0 +1,62 @@
+{
+  "contentSha256": "441944abd146f2e3f9cfb2bc82012233b66fdc69a9709382486a36a2c9fb7a36",
+  "entryFormat": 2,
+  "entryId": "fd240a09705e1fdc528f83448aa1e6a7c9e11e7fae17caa30190380b5640f0b0",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "An octopus is a sea animal with a soft round body, eight long arms covered in suckers, and a very smart brain. For a typical American adult, it brings to mind a squishy, eight-armed creature from the ocean, often pictured on a seafood menu, in a cooking show, or as a clever escape artist in aquarium videos.",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000136,
+    "latencyMs": 1093,
+    "recordedAt": "2026-12-17T01:33:29.208Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 68
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "946298b3b7243d583df1d2c196099885153ef78b185d9fc2f90bbcf676b728b9"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471208-kaOmnXapMwefeBstbZ0A",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000136,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000136,
+        "upstream_inference_prompt_cost": 0.0000136
+      },
+      "is_byok": false,
+      "prompt_tokens": 68,
+      "total_tokens": 68
+    }
+  }
+}

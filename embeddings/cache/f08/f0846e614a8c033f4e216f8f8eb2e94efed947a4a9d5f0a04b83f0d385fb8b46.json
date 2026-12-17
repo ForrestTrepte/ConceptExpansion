@@ -1,0 +1,83 @@
+{
+  "contentSha256": "ba54c19af364d0130172d4fca74046536da46b2d473ec25611fbc398d4c4bec5",
+  "entryFormat": 3,
+  "entryId": "077c0889c0e095e95b2cf2185e9c93e8a4fef27238e2951c6ef66e4b260c3e35",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Cylinder",
+                "type": "text"
+              },
+              {
+                "image_url": {
+                  "url": {
+                    "$llmemo.sha256": "46f8228a46000897f2b739f8da2aadfcd75d0b0fe76e252e1117aa2d11251910"
+                  }
+                },
+                "type": "image_url"
+              }
+            ]
+          }
+        ],
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00001104,
+    "latencyMs": 1807,
+    "recordedAt": "2026-12-17T01:37:52.454Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 29
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "86fbed6735a05ec8e4f543eb3b7f40861dcf4359c0958e9f6627daee76f6cfbb"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471471-C7jtPjPFjmlTPNWWfEMf",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00001104,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00001104,
+        "upstream_inference_prompt_cost": 0.00001104
+      },
+      "is_byok": false,
+      "prompt_tokens": 29,
+      "prompt_tokens_details": {
+        "image_tokens": 27,
+        "text_tokens": 2
+      },
+      "total_tokens": 29
+    }
+  }
+}

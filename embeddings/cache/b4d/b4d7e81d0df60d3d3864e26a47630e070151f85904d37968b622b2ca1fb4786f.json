@@ -1,0 +1,63 @@
+{
+  "contentSha256": "7174ff1323f865012cf7e179bb0856d83890177adaa804709c7f3b73c2d4a678",
+  "entryFormat": 2,
+  "entryId": "b3585a49be995cbcce337c11b7165d3ac8e84ec29524dca6526a439448e6f435",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "\"When pigs fly\" means something will never happen, because pigs can't fly; it's a playful way to say \"not a chance.\" For a typical American adult, it brings to mind a sarcastic reply someone gives when a friend promises something wildly unlikely, like \"Sure, I'll finally clean my garage when pigs fly.\"",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.00000756,
+    "latencyMs": 765,
+    "recordedAt": "2026-12-17T01:38:31.768Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 63
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0bea5b2e149f24626cac4716807034d46e98160bd12d899b31be4ed445982dba"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471511-DRDuBJUhZDBRDT1BBUMj",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 0.00000756,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.00000756,
+        "upstream_inference_prompt_cost": 0.00000756
+      },
+      "is_byok": false,
+      "prompt_tokens": 63,
+      "total_tokens": 63
+    }
+  }
+}

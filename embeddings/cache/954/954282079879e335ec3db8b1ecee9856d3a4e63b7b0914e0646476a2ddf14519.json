@@ -1,0 +1,63 @@
+{
+  "contentSha256": "e54ab1f269ff7516b3caa8a02b665cb924fe70f9cd9026abd5339987c0f78660",
+  "entryFormat": 2,
+  "entryId": "d4a8ff16ddeb0af434e31f61b35860d7674226a84836994fefab5dbfb9a22b52",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Under the weather",
+        "input_type": "search_query",
+        "model": "cohere/embed-5-pro"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 3.6e-7,
+    "latencyMs": 613,
+    "recordedAt": "2026-12-17T01:38:13.532Z",
+    "recordedBy": "claude",
+    "servedBy": "Cohere",
+    "servedModel": "embed-v5.0-pro",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 3
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "0c1653eee4b0ab010eb6b77725847e72cc0abcd38c5e53f11cbe98f6f7db1b01"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471493-Eyg60D6Ts7aCDpxtsKfq",
+    "model": "embed-v5.0-pro",
+    "object": "list",
+    "provider": "Cohere",
+    "usage": {
+      "cost": 3.6e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 3.6e-7,
+        "upstream_inference_prompt_cost": 3.6e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 3,
+      "total_tokens": 3
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "contentSha256": "a10417ac5e7a1ab3bea279c2e0dedfe897ba85bc4772b2953ea7286f41f0c2f4",
+  "entryFormat": 2,
+  "entryId": "4c19902ebf470a138c8f845a99900fb5f81328cbecf5fcf87892286fc284fab3",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "A bicycle is a two-wheeled vehicle that you move by pedaling, and for a typical American adult it brings to mind riding around on a bike as a kid, or a bike for exercise or getting around town.",
+        "model": "qwen/qwen3-embedding-8b"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 4.6e-7,
+    "latencyMs": 6518,
+    "recordedAt": "2026-12-17T01:41:50.442Z",
+    "recordedBy": "claude",
+    "servedBy": "Nebius",
+    "servedModel": "Qwen/Qwen3-Embedding-8B",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 46
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "05141cbf7c814d1c1129edb7a4c0f365174db21f2529a601de092a8f10f490a7"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471706-ooFuiW0UbUnrAfpz94mh",
+    "model": "Qwen/Qwen3-Embedding-8B",
+    "object": "list",
+    "provider": "Nebius",
+    "usage": {
+      "cost": 4.6e-7,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 4.6e-7,
+        "upstream_inference_prompt_cost": 4.6e-7
+      },
+      "is_byok": false,
+      "prompt_tokens": 46,
+      "total_tokens": 46
+    }
+  }
+}

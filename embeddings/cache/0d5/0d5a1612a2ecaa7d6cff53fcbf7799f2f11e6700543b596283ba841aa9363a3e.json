@@ -1,0 +1,63 @@
+{
+  "contentSha256": "82e120f7750cea70544e8b66938e3d45355a8e2dd9b3296fc7e037152297a2d3",
+  "entryFormat": 2,
+  "entryId": "898688019ea2761d9aa295f3b341ac065a3340988ce952d37bf1f17fb2d2cd95",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Mount Rushmore is a huge sculpture of four U.S. presidents' faces (Washington, Jefferson, Theodore Roosevelt, and Lincoln) carved into a granite mountain in South Dakota, and for a typical American adult it brings to mind a famous national monument, a symbol of the country's history and leaders, often pictured in school textbooks and on postcards or travel photos.",
+        "input_type": "query",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.0000162,
+    "latencyMs": 1263,
+    "recordedAt": "2026-12-17T01:35:34.572Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 81
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "28e73717b4696e9070902fff969938688aa35d7c6f22c3b1ee34bbebc9eb711a"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471334-YxOkjUYJukKtN8pKQYn6",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.0000162,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.0000162,
+        "upstream_inference_prompt_cost": 0.0000162
+      },
+      "is_byok": false,
+      "prompt_tokens": 81,
+      "total_tokens": 81
+    }
+  }
+}

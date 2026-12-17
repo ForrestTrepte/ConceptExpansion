@@ -1,0 +1,63 @@
+{
+  "contentSha256": "a97d72586e2a8ad315c61a7c0833e106302aa3302b87af17258a468c2eb8c350",
+  "entryFormat": 2,
+  "entryId": "c569c9ab3028a172e33e89cfdef46e1cdc8b166ab0aaaeb820b812656bbced71",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "embed",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "dimensions": 1024,
+        "encoding_format": "float",
+        "input": "Tear-off calendar pages reading \"1 APRIL\", \"2 APRIL\", \"3 APRIL\"",
+        "input_type": "document",
+        "model": "google/gemini-embedding-2"
+      },
+      "endpoint": "embeddings"
+    }
+  },
+  "meta": {
+    "billing": "api",
+    "codeVersion": "eb7fbd16-dirty",
+    "costUsd": 0.000004,
+    "latencyMs": 1010,
+    "recordedAt": "2026-12-17T01:35:48.004Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "gemini-embedding-2",
+    "tags": {
+      "run": "embed-stage1"
+    },
+    "usage": {
+      "inputTokens": 20
+    }
+  },
+  "reply": {
+    "data": [
+      {
+        "embedding": {
+          "$llmemo.f32": "c32f6c111bdffdbd89fcae518cadc0ac278a77bc627bd17cca4fb0a213626d79"
+        },
+        "index": 0,
+        "object": "embedding"
+      }
+    ],
+    "id": "gen-emb-1797471347-s9fxTEyYj1scKhM6dkJC",
+    "model": "gemini-embedding-2",
+    "object": "list",
+    "provider": "Google",
+    "usage": {
+      "cost": 0.000004,
+      "cost_details": {
+        "upstream_inference_completions_cost": 0,
+        "upstream_inference_cost": 0.000004,
+        "upstream_inference_prompt_cost": 0.000004
+      },
+      "is_byok": false,
+      "prompt_tokens": 20,
+      "total_tokens": 20
+    }
+  }
+}
