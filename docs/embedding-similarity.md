@@ -1,7 +1,19 @@
-# Embedding similarity to the board (plan, 2026-12-16)
+# Embedding similarity to the board (2026-12-16 to 2026-12-17)
 
-**Status: plan approved by the owner (2026-12-16); stages 0 (2026-12-16) and 1
-(2026-12-17) done.** Back to [README](../README.md).
+**Status: ended after stage 2 (owner, 2026-12-17).** No finalists were chosen, and
+stages 3–5 weren't run. Embeddings aren't used to score or filter prompts. The plan
+below is kept as the record of what was tried.
+
+**Conclusion.** Embedding spaces see which icons a clue-giver reaches for, but not how
+hard a prompt will be. In stage 1 every model's best variant put about 59% of people's
+first-step icons in its top 10, against 36% for icon popularity. In stage 2 the best
+of 36 measures built on that closeness reached only ρ +0.18 with people's effort on
+433 IneG targets, below the designers' band (+0.21). None added more than +0.03 to the
+rubric's points, and both goals' pass marks needed +0.05 or ρ +0.20 on fresh targets,
+after about 0.1 of selection optimism. The likely reason: a prompt's distance from
+the icons misses how people actually solve it. Famous names match no icon yet are
+often easy from a category, and some everyday objects with an obvious icon still take
+long. All three stages cost $0.33. Back to [README](../README.md).
 
 **The question.** Can embeddings tell how clueable a prompt is, from how close it sits
 to the board's icons? Two goals, each tested on its own:
@@ -66,7 +78,7 @@ for the four models), growing about 16 KB per new prompt. Committed (owner,
 | Board | 106 icons and 12 colors: 276 labels ([board-icons.md](board-icons.md)); 206 pictured elements, 6 look-alikes, and 70 small details ([pictured-elements.md](pictured-elements.md)); the 106 icon pictures from `tools/player_aid.py` | What prompts are compared with |
 | IneG rounds | about 1,100 rounds with the icons people placed | Stage 1 |
 | Our logs | text and tabletop playtests | Stage 1, icons only |
-| **Explore** | the 433 IneG targets not in `ineg-confirm` (204 played at least twice); `ineg-sample` (96) is the part with (c) points | Stage 2 |
+| **Explore** | the 433 IneG targets not in `ineg-confirm` (204 played at least twice); `ineg-sample` (100) is the part with (c) points | Stage 2 |
 | **Confirm** | `ineg-confirm` (100 targets, with (c) points) and the 55 tabletop prompts | Stage 4 only |
 
 Outcomes come from the IneG effort table (`private/ineg-concept/rubric/effort.csv`):
@@ -222,6 +234,55 @@ near-word guesses (findability), within each band, and partial ρ given word cou
 points by mean rank, over points alone (paired bootstrap, as in the simulation check).
 Read the top icons of a sample of targets where the best measure disagrees most with
 people, to see what it misses (privately; no names in the doc).
+
+*Stage 2 results (2026-12-17).* `tools/embed_eval.py stage2` computed 12 measures for
+each kept variant (36 in all) and 5 baselines on the 433 explore targets. New calls:
+1,566 embeddings ($0.0066): the content words of the targets, and the vocabulary in
+fixed batches (100 words; 96 for Cohere, its limit). Batches match single calls
+(cosine ≥ 0.9998). Report in [embeddings/reports/stage2.md](../embeddings/reports/stage2.md).
+Composition stops adding icons when none raises the cosine ("up to 5"). Findability's
+vocabulary for IneG targets is wordfreq alone: adding our pool would compare IneG
+targets with our prompts, which the rules forbid; our pool joins it only when our
+prompts are scored. The headline figures (ρ with the mean of the guess and step
+ratios, 433 targets; Δ: the gain when combined with (c) points on the 100
+`ineg-sample` targets, against points alone at +0.21):
+
+| Measure | ρ | Partial ρ (word count) | Δ with points |
+|---|---|---|---|
+| Gemini R1, mean word | +0.18 [+0.09, +0.27] | +0.18 | +0.03 [−0.09, +0.15] |
+| Gemini R1, weakest word | +0.18 [+0.09, +0.27] | +0.16 | −0.05 |
+| Cohere R3b, top-3 mean | +0.18 [+0.09, +0.27] | +0.16 | −0.04 |
+| Cohere R3b, composed cosine | +0.18 [+0.08, +0.26] | +0.16 | −0.03 |
+| Best OpenAI: closer words, 1 icon | +0.14 [+0.04, +0.23] | +0.12 | −0.03 |
+| Baseline: designers' band | +0.21 [+0.12, +0.30] | +0.19 | – |
+| Baseline: letter count | +0.12 [+0.03, +0.21] | +0.09 | −0.12 |
+| Baseline: rarity (−Zipf) | +0.11 [+0.02, +0.21] | +0.19 | +0.08 [−0.06, +0.21] |
+
+- **Weak, though real.** The best measures reach ρ +0.18, with intervals above zero,
+  and keep it with word count regressed out and within bands (about +0.13). They
+  beat the free text baselines (letter count +0.12, rarity +0.11) but not the
+  designers' band (+0.21).
+- **Nothing adds to the points.** No measure gains +0.05 on `ineg-sample`; the best is
+  +0.03 with an interval well across zero. The improvement goal's pass mark needs
+  +0.05 with an interval above zero on fresh targets, after about 0.1 of selection
+  optimism.
+- **Below the filter's mark too.** The filter needs ρ ≥ +0.20 on `ineg-confirm`; the
+  best explore-set ρ is +0.18 before that optimism.
+- **Families:** foothold (top-3 mean), weakest part, composed cosine, and findability
+  carry the signal and are close to each other. Breadth and the rise after the first
+  icon carry none. OpenAI, the stage 1 leader at ranking people's icons, is the weakest
+  at predicting effort.
+- **What the best measure misses** (Gemini weakest word, read privately): it calls
+  famous people and titles hard, since their name words match no icon, but people
+  often found them easy by category; and it calls everyday objects with an obvious
+  icon easy where some took people long. Most of the largest misses are targets
+  played once, so noise is a large part.
+- **A side observation, not a finding:** word rarity, a free baseline, did better
+  with points (+0.08) than any embedding measure, and its partial ρ (+0.19) is as high
+  as theirs. It was picked out after looking, so testing it would need its own pass
+  mark on fresh targets.
+
+*Stages 3–5 were not run (owner, 2026-12-17).*
 
 **3. Choose finalists.** For each goal, at most two finalists, chosen by explore-set ρ
 (filter) or gain on `ineg-sample` (improvement), and only ones that beat the

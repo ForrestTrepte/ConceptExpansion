@@ -1,5 +1,6 @@
-"""Stage 1 of docs/embedding-similarity.md: does each embedding space rank the icons
-people placed near the top?
+"""Stages 1 and 2 of docs/embedding-similarity.md.
+
+Stage 1: does each embedding space rank the icons people placed near the top?
 
 For each played round, every board code (106 icons and 12 colors) is ranked by its
 similarity to the target, and the report gives where the icons people used land:
@@ -12,6 +13,17 @@ targets' rounds) is reported beside them. Nothing here looks at effort.
 
 IneG targets (all but `ineg-confirm`, which stays fresh for stage 4) and their glosses
 go only to the private cache, and the committed report gives statistics only.
+
+Stage 2: for the variants stage 1 kept, measures of each explore target's closeness to
+the board (foothold, breadth, weakest part, composition, findability) and simple
+baselines, against people's effort, alone and combined with the rubric's points.
+
+    uv run python tools/embed_eval.py stage2
+    LLMEMO_MODE=record uv run python tools/embed_eval.py stage2 --spend-limit 0.25
+
+Findability ranks a target among wordfreq's common words, embedded in fixed batches in
+an uncommitted cache. The targets where the best measure and people disagree most go
+to a private file.
 """
 
 from __future__ import annotations
@@ -19,7 +31,9 @@ from __future__ import annotations
 import argparse
 import asyncio
 import functools
+import math
 import os
+import re
 import sys
 from collections import Counter
 from collections.abc import Awaitable, Callable, Sequence
@@ -37,6 +51,9 @@ ROOT = eb.ROOT
 PRIVATE_CACHE = ROOT / "private" / "ineg-concept" / "cache"
 GLOSS_CACHE = ROOT / "sim-playtests" / "cache"  # our prompts' glosses, with the other LLM calls
 REPORT = ROOT / "embeddings" / "reports" / "stage1.md"
+REPORT2 = ROOT / "embeddings" / "reports" / "stage2.md"
+VOCAB_CACHE = ROOT / "output" / "embeddings-cache"  # the fixed vocabulary; not committed
+DISAGREE = ROOT / "private" / "ineg-concept" / "embeddings" / "stage2-disagreements.md"
 
 # Query and document input types per model (None: no option). Cohere's default is its
 # document type; Qwen takes an instruction in the query text instead.
@@ -139,10 +156,12 @@ def board_request(model: str, item: BoardItem, typed: bool, urls: dict[str, str]
     return eb.request(model, item.text, dimensions=dims, input_type=kind)
 
 
-def query_request(model: str, text: str, typed: bool,
+def query_request(model: str, text: str | list[str], typed: bool,
                   dims: int | None = eb.DIMENSIONS) -> dict[str, Any]:
+    """A query embedding of one text, or of a fixed batch (the vocabulary)."""
     if typed and model == "qwen":
-        return eb.request(model, QWEN_INSTRUCT + text, dimensions=dims)
+        inst = QWEN_INSTRUCT + text if isinstance(text, str) else [QWEN_INSTRUCT + t for t in text]
+        return eb.request(model, inst, dimensions=dims)
     kind = QUERY_TYPE.get(model) if typed else None
     return eb.request(model, text, dimensions=dims, input_type=kind)
 
@@ -268,18 +287,20 @@ class Tally:
 
 
 class Runner:
-    """Embeds and glosses through four caches: ours and the private IneG one, for
-    embeddings (OpenRouter) and glosses (Claude CLI). One spend limit covers them all."""
+    """Embeds and glosses through five caches: ours and the private IneG one, for
+    embeddings (OpenRouter) and glosses (Claude CLI), plus the uncommitted vocabulary
+    cache. One spend limit covers them all."""
 
-    def __init__(self, spend_limit: float | None, private: set[str]) -> None:
+    def __init__(self, spend_limit: float | None, private: set[str],
+                 run: str = "embed-stage1") -> None:
         from llmemo import Cache, ClaudeCli, Ledger, SpendLimit, git_code_version
         from simplay import UsageProbe
 
         self.private = private  # texts that are IneG targets or their glosses
         limit = SpendLimit(spend_limit) if spend_limit else None
-        self.ours = eb.Embedder(spend_limit=limit, run="embed-stage1", failures="discard")
-        self.ineg = eb.Embedder(PRIVATE_CACHE, spend_limit=limit, run="embed-stage1",
-                                failures="discard")
+        self.ours = eb.Embedder(spend_limit=limit, run=run, failures="discard")
+        self.ineg = eb.Embedder(PRIVATE_CACHE, spend_limit=limit, run=run, failures="discard")
+        self.vocab = eb.Embedder(VOCAB_CACHE, spend_limit=limit, run=run, failures="discard")
         self.claude = ClaudeCli()
         ledger = Ledger(eb.LEDGER_DIR)
         self.probe = UsageProbe(self.claude, ledger, "embed stage1")
@@ -288,17 +309,25 @@ class Runner:
         def gloss_cache(root: Path) -> Cache:
             return Cache(root, mode="replay", failures="discard", spend_limit=limit,
                          ledger=ledger, code_version=git_code_version(ROOT),
-                         tags={"run": "embed-stage1"}, before_record=self.probe.before_record,
+                         tags={"run": run}, before_record=self.probe.before_record,
                          log_calls="misses")
 
         self.gloss_ours, self.gloss_ineg = gloss_cache(GLOSS_CACHE), gloss_cache(PRIVATE_CACHE)
         self.tally = Tally()
 
     async def embed(self, req: dict[str, Any], private: bool) -> np.ndarray | None:
+        """The vector of a one-text request, in our cache or the private one."""
+        out = await self.embed_all(req, "ineg" if private else "ours")
+        return None if out is None else out[0]
+
+    async def embed_all(self, req: dict[str, Any], where: str, n: int = 1) -> np.ndarray | None:
+        """All `n` vectors of a request (rows), from the cache named by `where`: "ours",
+        "ineg", or "vocab". A reply with the wrong number of vectors counts as failed."""
         from llmemo import BackendError, CacheMiss, InsufficientCredit, UsageLimitReached
 
+        embedder = {"ours": self.ours, "ineg": self.ineg, "vocab": self.vocab}[where]
         try:
-            vecs = await (self.ineg if private else self.ours).aembed(req)
+            vecs = await embedder.aembed(req)
         except CacheMiss:
             self.tally.missing += 1
             return None
@@ -307,7 +336,10 @@ class Runner:
         except BackendError:
             self.tally.failed += 1
             return None
-        return np.asarray(vecs[0], dtype=np.float32)
+        if len(vecs) != n:
+            self.tally.failed += 1
+            return None
+        return np.asarray(vecs, dtype=np.float32)
 
     async def gloss(self, prompt: str, private: bool) -> str | None:
         from llmemo import BackendError, CacheMiss, InsufficientCredit, UsageLimitReached
@@ -507,13 +539,472 @@ def cmd_stage1(spend_limit: float | None) -> int:
     return 0
 
 
+# Stage 2: measures against effort -----------------------------------------------------
+
+# The variants stage 1 kept (docs/embedding-similarity.md).
+KEPT = (
+    Variant("openai", "R2", "gloss", False),
+    Variant("gemini", "R1", "prompt", False),
+    Variant("cohere", "R3b", "gloss", True),
+)
+VOCAB_SIZE = 10_000  # wordfreq's most common English words (only plain words kept)
+VOCAB_BATCH = 100  # fixed batches: one request each
+BATCH_LIMIT = {"cohere": 96}  # models that take fewer inputs per request
+BATCH_CHECK = (0, 50, -1)  # positions in the first batch also embedded alone
+COMPOSE = 5  # icons picked greedily for the composition and findability measures
+FIND_AT = (1, 3, 5)
+Z_HIGH = 2.0
+WORD_STOP = frozenset({"a", "an", "the", "of", "and", "in", "on", "to", "for", "at", "by",
+                       "with", "from", "or", "into", "out", "off", "its", "his", "her"})
+
+# name: (family, sign); the sign makes higher mean harder, as expected beforehand.
+MEASURES: dict[str, tuple[str, int]] = {
+    "best icon": ("Foothold", -1),
+    "top-3 mean": ("Foothold", -1),
+    "best icon (z)": ("Foothold", -1),
+    f"icons at z ≥ {Z_HIGH:g}": ("Breadth", -1),
+    "softmax entropy": ("Breadth", 1),
+    "weakest word": ("Weakest part", -1),
+    "mean word": ("Weakest part", -1),
+    "composed cosine": ("Composition", -1),
+    "rise after first icon": ("Composition", 1),
+    **{f"closer words, {k} icon{'s' if k > 1 else ''}": ("Findability", 1) for k in FIND_AT},
+}
+BASELINES = ("word count", "letter count", "rarity (−Zipf)", "proper noun", "designers' band")
+BAND_LEVEL = {"Blue": 1.0, "Red": 2.0, "Black": 3.0}
+PEOPLE = ("guesses", "steps", "markers + guesses", "restarts", "(Yes) + near")
+
+
+def vocabulary() -> list[str]:
+    from wordfreq import top_n_list
+
+    return [w for w in top_n_list("en", VOCAB_SIZE) if re.fullmatch(r"[a-z][a-z'-]*", w)]
+
+
+def vocab_batches(model: str, vocab: Sequence[str]) -> list[list[str]]:
+    size = BATCH_LIMIT.get(model, VOCAB_BATCH)
+    return [list(vocab[i:i + size]) for i in range(0, len(vocab), size)]
+
+
+def content_words(prompt: str) -> list[str]:
+    """The words of a prompt without function words, as written (all words if every
+    one is a function word)."""
+    toks = re.findall(r"[A-Za-z0-9][A-Za-z0-9'-]*", prompt)
+    return [t for t in toks if t.lower() not in WORD_STOP] or toks
+
+
+def baselines(prompt: str, band: str) -> dict[str, float]:
+    from wordfreq import zipf_frequency
+
+    words = content_words(prompt)
+    later = prompt.split()[1:]
+    return {
+        "word count": float(len(prompt.split())),
+        "letter count": float(sum(c.isalpha() for c in prompt)),
+        "rarity (−Zipf)": -float(np.mean([zipf_frequency(w.lower(), "en") for w in words])),
+        # Capitalized words after the first (prompts capitalize only the first word
+        # otherwise), so a one-word name isn't counted.
+        "proper noun": float(any(w[:1].isupper() and w.lower() not in WORD_STOP for w in later)),
+        "designers' band": BAND_LEVEL.get(band, float("nan")),
+    }
+
+
+@dataclass(frozen=True)
+class Board:
+    vecs: np.ndarray  # one unit row per board item
+    codes: list[str]  # each row's code
+    order: list[str]  # every code, in board order
+
+
+def unit(x: np.ndarray) -> np.ndarray:
+    return np.asarray(x / np.linalg.norm(x, axis=-1, keepdims=True))
+
+
+def compose(q: np.ndarray, board: Board, n: int = COMPOSE) -> tuple[list[float], list[np.ndarray]]:
+    """Greedily add board items (each code once) whose summed vectors best match `q`,
+    stopping when no icon raises the cosine: the cosine and the summed vector after
+    each of `n` icons (repeating the last once it stops)."""
+    q = unit(q)
+    codes = np.array(board.codes)
+    acc = np.zeros_like(q)
+    used: list[str] = []
+    cos: list[float] = []
+    sums: list[np.ndarray] = []
+    for _ in range(n):
+        cand = acc + board.vecs
+        c = cand @ q / np.linalg.norm(cand, axis=1)
+        if used:
+            c[np.isin(codes, used)] = -np.inf
+        i = int(np.argmax(c))
+        if cos and c[i] <= cos[-1]:
+            cos.append(cos[-1])
+            sums.append(sums[-1])
+            continue
+        acc = cand[i]
+        used.append(board.codes[i])
+        cos.append(float(c[i]))
+        sums.append(acc.copy())
+    return cos, sums
+
+
+def target_measures(q: np.ndarray, plain: np.ndarray, words: Sequence[np.ndarray], board: Board,
+                    vocab: np.ndarray, skip: int | None) -> dict[str, float]:
+    """Every measure of one target, oriented so higher means harder. `q`: the target in
+    the variant's text (prompt or gloss); `plain`: the prompt itself, which findability
+    ranks among the unit `vocab` rows (`skip`: the prompt's own row, if it is there)."""
+    s = code_scores(q[None], board.vecs, board.codes, board.order)[0]
+    top = np.sort(s)[::-1]
+    z = (s - s.mean()) / s.std()
+    e = np.exp(z - z.max())
+    p = e / e.sum()
+    best_word = [float(code_scores(w[None], board.vecs, board.codes, board.order)[0].max())
+                 for w in words]
+    cos, sums = compose(q, board)
+    pn = unit(plain)
+    raw = {
+        "best icon": float(top[0]),
+        "top-3 mean": float(top[:3].mean()),
+        "best icon (z)": float(z.max()),
+        f"icons at z ≥ {Z_HIGH:g}": float((z >= Z_HIGH).sum()),
+        "softmax entropy": float(-(p * np.log(p)).sum()),
+        "weakest word": min(best_word),
+        "mean word": float(np.mean(best_word)),
+        "composed cosine": cos[-1],
+        "rise after first icon": cos[-1] - cos[0],
+    }
+    for k in FIND_AT:
+        c = unit(sums[k - 1])
+        sims = vocab @ c
+        if skip is not None:
+            sims[skip] = -np.inf
+        raw[f"closer words, {k} icon{'s' if k > 1 else ''}"] = float(np.log1p((sims > c @ pn).sum()))
+    return {name: sign * raw[name] for name, (_, sign) in MEASURES.items()}
+
+
+# Statistics (numpy: thousands of resamples of a few hundred targets)
+
+
+def avg_ranks(a: np.ndarray) -> np.ndarray:
+    """Ranks from 1, ties sharing their mean rank."""
+    order = np.argsort(a, kind="stable")
+    s = a[order]
+    new = np.concatenate(([True], s[1:] != s[:-1]))
+    starts = np.flatnonzero(new)
+    ends = np.append(starts[1:], len(a))
+    r = np.empty(len(a))
+    r[order] = ((starts + ends + 1) / 2)[np.cumsum(new) - 1]
+    return r
+
+
+def _pearson(a: np.ndarray, b: np.ndarray) -> float:
+    a, b = a - a.mean(), b - b.mean()
+    d = math.sqrt(float((a * a).sum() * (b * b).sum()))
+    return float((a * b).sum() / d) if d else float("nan")
+
+
+def spearman_np(x: np.ndarray, y: np.ndarray) -> float:
+    return _pearson(avg_ranks(x), avg_ranks(y))
+
+
+def partial_spearman(x: np.ndarray, y: np.ndarray, z: np.ndarray) -> float:
+    """Spearman ρ of x and y with z's ranks regressed out of both."""
+    rx, ry, rz = avg_ranks(x), avg_ranks(y), avg_ranks(z)
+    rz = rz - rz.mean()
+    if not (rz * rz).sum():
+        return spearman_np(x, y)
+
+    def resid(r: np.ndarray) -> np.ndarray:
+        r = r - r.mean()
+        return np.asarray(r - rz * (r @ rz) / (rz @ rz))
+
+    return _pearson(resid(rx), resid(ry))
+
+
+Value = tuple[float, tuple[float, float] | None]
+
+
+def boot(stat: Callable[[np.ndarray], float], n: int, idx: np.ndarray) -> Value:
+    """A statistic on all n items, with its 95% bootstrap interval over `idx` rows."""
+    from rubric_compare import interval
+
+    vals = [v for d in idx if not math.isnan(v := stat(d))]
+    return stat(np.arange(n)), interval(vals)
+
+
+def mean_rank_np(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    return np.asarray((avg_ranks(a) + avg_ranks(b)) / 2)
+
+
+def gain(m: np.ndarray, points: np.ndarray, ys: Sequence[np.ndarray], idx: np.ndarray) -> Value:
+    """Change in ρ from points alone to points combined with `m` by mean rank, averaged
+    over `ys`, with a paired bootstrap interval."""
+    both = mean_rank_np(m, points)
+
+    def stat(d: np.ndarray) -> float:
+        return float(np.mean([spearman_np(both[d], y[d]) - spearman_np(points[d], y[d]) for y in ys]))
+
+    return boot(stat, len(m), idx)
+
+
+def _fmt(v: Value) -> str:
+    x, ci = v
+    if math.isnan(x):
+        return "–"
+    return f"{x:+.2f}" + (f" [{ci[0]:+.2f}, {ci[1]:+.2f}]" if ci else "")
+
+
+# Running
+
+
+async def run_stage2(spend_limit: float | None) -> tuple[str | None, Tally]:
+    from outcomes import load_ineg
+    from rubric import set_prompts
+
+    confirm = set(set_prompts("ineg-confirm"))
+    effort = {p: t for p, t in load_ineg().items() if p not in confirm}
+    targets = sorted(effort)
+    private = set(targets) - {r.target for r in our_rounds()}
+    vocab = vocabulary()
+    runner = Runner(spend_limit, private, run="embed-stage2")
+    vecs: dict[tuple[str, bool, str, str], np.ndarray] = {}
+    try:
+        glosses_list = await limited(4, [
+            functools.partial(runner.gloss, t, t in private) for t in targets])
+        glosses = {t: g for t, g in zip(targets, glosses_list) if g is not None}
+        runner.tally.missing += sum(len(targets) - len(glosses) for v in KEPT if v.text == "gloss")
+        jobs: list[Callable[[], Awaitable[None]]] = []
+        seen: set[tuple[str, bool, str, str]] = set()
+
+        def add(key: tuple[str, bool, str, str], req: dict[str, Any], where: str, n: int = 1) -> None:
+            if key in seen:
+                return
+            seen.add(key)
+
+            async def job() -> None:
+                v = await runner.embed_all(req, where, n)
+                if v is not None:
+                    vecs[key] = v
+
+            jobs.append(job)
+
+        for v in KEPT:
+            for item in board_items(v.rep):
+                add((v.space, v.typed, "board", f"{item.code}|{item.text}|{item.picture}"),
+                    board_request(v.model, item, v.typed, {}, v.dims), "ours")
+            for t in targets:
+                where = "ineg" if t in private else "ours"
+                add((v.space, v.typed, "prompt", t), query_request(v.model, t, v.typed, v.dims), where)
+                if v.text == "gloss" and t in glosses:
+                    add((v.space, v.typed, "gloss", t),
+                        query_request(v.model, glosses[t], v.typed, v.dims), where)
+                for w in content_words(t):
+                    add((v.space, v.typed, "word", w), query_request(v.model, w, v.typed, v.dims), where)
+            batches = vocab_batches(v.model, vocab)
+            for i, b in enumerate(batches):
+                add((v.space, v.typed, "vocab", str(i)), query_request(v.model, b, v.typed, v.dims),
+                    "vocab", len(b))
+            for i in BATCH_CHECK:
+                w = batches[0][i]
+                add((v.space, v.typed, "check", w), query_request(v.model, w, v.typed, v.dims), "vocab")
+        await limited(16, jobs)
+    finally:
+        runner.probe.end()
+    if runner.tally.missing or runner.tally.failed:
+        return None, runner.tally
+    return stage2_report(effort, targets, vecs, glosses, vocab), runner.tally
+
+
+def batch_agreement(v: Variant, vecs: dict[tuple[str, bool, str, str], np.ndarray],
+                    vocab: Sequence[str]) -> float:
+    """The lowest cosine between a word's vector from the first vocabulary batch and
+    the same word embedded alone (1.0 if batches keep order and content)."""
+    first = vocab_batches(v.model, vocab)[0]
+    batch = unit(vecs[(v.space, v.typed, "vocab", "0")])
+    return min(float(batch[i] @ unit(vecs[(v.space, v.typed, "check", first[i])][0]))
+               for i in BATCH_CHECK)
+
+
+def variant_measures(v: Variant, targets: Sequence[str], vecs: dict[tuple[str, bool, str, str], np.ndarray],
+                     vocab: Sequence[str]) -> dict[str, np.ndarray]:
+    items = board_items(v.rep)
+    board = Board(unit(np.stack([vecs[(v.space, v.typed, "board", f"{i.code}|{i.text}|{i.picture}")][0]
+                                 for i in items])),
+                  [i.code for i in items], code_order())
+    nb = len(vocab_batches(v.model, vocab))
+    vmat = unit(np.concatenate([vecs[(v.space, v.typed, "vocab", str(i))] for i in range(nb)]))
+    row = {w: i for i, w in enumerate(vocab)}
+    cols: dict[str, list[float]] = {m: [] for m in MEASURES}
+    for t in targets:
+        plain = vecs[(v.space, v.typed, "prompt", t)][0]
+        q = vecs[(v.space, v.typed, v.text, t)][0]
+        words = [vecs[(v.space, v.typed, "word", w)][0] for w in content_words(t)]
+        for m, x in target_measures(q, plain, words, board, vmat, row.get(t.lower())).items():
+            cols[m].append(x)
+    return {m: np.array(xs) for m, xs in cols.items()}
+
+
+def top_codes(v: Variant, t: str, vecs: dict[tuple[str, bool, str, str], np.ndarray], k: int = 5) -> list[str]:
+    items = board_items(v.rep)
+    b = np.stack([vecs[(v.space, v.typed, "board", f"{i.code}|{i.text}|{i.picture}")][0] for i in items])
+    s = code_scores(vecs[(v.space, v.typed, v.text, t)], b, [i.code for i in items], code_order())[0]
+    order = code_order()
+    return [order[j] for j in np.argsort(-s)[:k]]
+
+
+def stage2_report(effort: dict[str, Any], targets: Sequence[str],
+                  vecs: dict[tuple[str, bool, str, str], np.ndarray], glosses: dict[str, str],
+                  vocab: Sequence[str]) -> str:
+    from rubric_compare import draws
+    from sim_ineg import load_points
+
+    n = len(targets)
+    idx = np.array(draws(n))
+    eff = [effort[t] for t in targets]
+    people = {
+        "guesses": np.array([np.mean(e.guess_ratios) for e in eff]),
+        "steps": np.array([np.mean(e.step_ratios) for e in eff]),
+        "markers + guesses": np.array([np.mean(e.effort_ratios) for e in eff]),
+        "restarts": np.array([e.mean("restarts") for e in eff]),
+        "(Yes) + near": np.array([e.mean("yes") + e.mean("near") for e in eff]),
+    }
+    y = (people["guesses"] + people["steps"]) / 2
+    bands = np.array([e.band for e in eff])
+    base = [baselines(t, e.band) for t, e in zip(targets, eff)]
+    cols: dict[str, np.ndarray] = {b: np.array([x[b] for x in base]) for b in BASELINES}
+    words_n = cols["word count"]
+    checks = {v.name: batch_agreement(v, vecs, vocab) for v in KEPT}
+    for v in KEPT:
+        cols |= {f"{v.name}: {m}": x for m, x in variant_measures(v, targets, vecs, vocab).items()}
+
+    points = load_points("ineg-sample")
+    sample = [i for i, t in enumerate(targets) if t in points]
+    sidx = np.array(draws(len(sample)))
+    pts = np.array([points[targets[i]] for i in sample])
+    sy = [people["guesses"][sample], people["steps"][sample]]
+
+    def within_bands(x: np.ndarray) -> float:
+        return float(np.mean([spearman_np(x[bands == b], y[bands == b]) for b in BAND_LEVEL]))
+
+    def row(name: str, x: np.ndarray) -> tuple[str, float]:
+        ok = ~np.isnan(x)
+        if not ok.all():  # the band, for a target without one
+            x, yy, wn = x[ok], y[ok], words_n[ok]
+        else:
+            yy, wn = y, words_n
+        alone = boot(lambda d: spearman_np(x[d], yy[d]), len(x), idx if ok.all() else np.array(draws(len(x))))
+        part = boot(lambda d: partial_spearman(x[d], yy[d], wn[d]), len(x),
+                    idx if ok.all() else np.array(draws(len(x))))
+        others = " | ".join(_fmt((spearman_np(x, people[h][ok]), None)) for h in PEOPLE)
+        xs = cols[name][sample]
+        g = gain(xs, pts, sy, sidx) if name != "designers' band" else (float("nan"), None)
+        return (f"| {name} | {_fmt(alone)} | {_fmt(part)} | {_fmt((within_bands(cols[name]), None))}"
+                f" | {others} | {_fmt((spearman_np(xs, (sy[0] + sy[1]) / 2), None))} | {_fmt(g)} |",
+                alone[0])
+
+    header = ("| Measure | ρ | partial ρ (word count) | within bands | " + " | ".join(PEOPLE)
+              + " | ρ on sample | Δ with points |\n|---|" + "---|" * (len(PEOPLE) + 5))
+    pts_rho = boot(lambda d: float(np.mean([spearman_np(pts[d], s[d]) for s in sy])), len(sample), sidx)
+    lines = [
+        "# Embedding similarity, stage 2: measures against people's effort",
+        "",
+        "Generated by `tools/embed_eval.py stage2` (see "
+        "[docs/embedding-similarity.md](../../docs/embedding-similarity.md)). Explore set: "
+        f"the {n} IneG targets not in `ineg-confirm`; statistics only. Every measure is "
+        "oriented so that higher should mean harder (a negative ρ means the opposite "
+        "direction held).",
+        "",
+        "**ρ:** Spearman with the mean of the guess and step ratios (each target's mean "
+        "over its rounds, each round as a ratio to its game's median), with a 95% "
+        "bootstrap interval over targets. **Partial ρ:** the same with word count "
+        "regressed out. **Within bands:** the mean of ρ within Blue, Red, and Black. The "
+        "five columns after it are ρ with each of people's measures alone (ratios for "
+        "the first three; restarts and (Yes) + near-word guesses are means per round). "
+        f"**On sample:** the {len(sample)} targets of `ineg-sample`, which have (c) points: "
+        "ρ alone, and the change in ρ when the measure is combined with points by mean "
+        "rank, over points alone, averaged over the guess and step ratios, with a paired "
+        f"interval. Points alone on the sample: {_fmt(pts_rho)}.",
+        "",
+        f"Vectors at {eb.DIMENSIONS} dimensions. Composition and findability pick up to "
+        f"{COMPOSE} icons greedily; findability counts the vocabulary words ({len(vocab)}: "
+        f"wordfreq's {VOCAB_SIZE:,} most common English words, plain words only) closer to "
+        "the composed clue than the prompt itself, as log(1 + count). Batch check (lowest "
+        "cosine between a word in a batch and alone): "
+        + ", ".join(f"{k} {c:.4f}" for k, c in checks.items()) + ".",
+        "",
+        "## Baselines",
+        "",
+        header,
+    ]
+    lines += [row(b, cols[b])[0] for b in BASELINES]
+    best: tuple[float, str] = (-2.0, "")
+    for v in KEPT:
+        lines += ["", f"## {v.name}", "", header]
+        for m, (fam, _) in MEASURES.items():
+            text, r = row(f"{v.name}: {m}", cols[f"{v.name}: {m}"])
+            lines.append(text.replace(f"| {v.name}: ", f"| {fam}: ", 1))
+            best = max(best, (r, f"{v.name}: {m}"))
+    write_disagreements(best[1], targets, cols[best[1]], y, effort, vecs, glosses)
+    return "\n".join(lines) + "\n"
+
+
+def write_disagreements(name: str, targets: Sequence[str], x: np.ndarray, y: np.ndarray,
+                        effort: dict[str, Any], vecs: dict[tuple[str, bool, str, str], np.ndarray],
+                        glosses: dict[str, str], k: int = 12) -> None:
+    """Private: the targets where the best measure and people disagree most by rank,
+    with the measure's top icons and the icons people placed first."""
+    meanings = icon_meanings()
+    v = next(v for v in KEPT if name.startswith(v.name + ":"))
+    gap = avg_ranks(x) - avg_ranks(y)  # positive: the measure says harder than people found
+    lines = [f"# Stage 2 disagreements: {name}", "",
+             "Private (IneG targets). Rank gap = measure rank − people's rank (of "
+             f"{len(targets)}).", ""]
+    for title, sel in (("Measure says hard, people found it easy", np.argsort(-gap)[:k]),
+                       ("Measure says easy, people found it hard", np.argsort(gap)[:k])):
+        lines += [f"## {title}", ""]
+        for i in sel:
+            t = targets[int(i)]
+            firsts = Counter(c for r in effort[t].rounds for c in r.first_step).most_common(5)
+            lines += [
+                f"- **{t}** ({effort[t].band}; gap {gap[i]:+.0f}; effort {y[i]:.2f})",
+                f"  - gloss: {glosses.get(t, '–')}",
+                "  - top icons: " + "; ".join(f"{c} ({meanings.get(c, c)[:40]})" for c in top_codes(v, t, vecs)),
+                "  - people's first step: " + "; ".join(f"{c}×{n}" for c, n in firsts),
+            ]
+        lines.append("")
+    DISAGREE.parent.mkdir(parents=True, exist_ok=True)
+    DISAGREE.write_text("\n".join(lines), encoding="utf-8")
+
+
+def cmd_stage2(spend_limit: float | None) -> int:
+    from llmemo import InsufficientCredit, SpendLimitExceeded, UsageLimitReached
+
+    if os.environ.get("LLMEMO_MODE") == "record" and not spend_limit:
+        print("error: recording needs --spend-limit (US dollars)")
+        return 1
+    try:
+        text, tally = asyncio.run(run_stage2(spend_limit))
+    except (InsufficientCredit, UsageLimitReached, SpendLimitExceeded) as e:
+        print(f"stopped: {type(e).__name__}: {e}. Rerun later; everything recorded replays.")
+        return 2
+    if text is None:
+        print(f"not complete: {tally.missing} calls not in the cache, {tally.failed} failed."
+              " To record, set LLMEMO_MODE=record on this one command and pass --spend-limit.")
+        return 1
+    REPORT2.parent.mkdir(parents=True, exist_ok=True)
+    REPORT2.write_text(text, encoding="utf-8")
+    print(f"wrote {REPORT2.relative_to(ROOT)} and {DISAGREE.relative_to(ROOT)} (private)")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("stage1", help="rank the board for each played round")
-    s.add_argument("--spend-limit", type=float, default=None)
+    for name, help_ in (("stage1", "rank the board for each played round"),
+                        ("stage2", "measures against people's effort on the explore set")):
+        s = sub.add_parser(name, help=help_)
+        s.add_argument("--spend-limit", type=float, default=None)
     args = p.parse_args(argv)
-    return cmd_stage1(args.spend_limit)
+    return (cmd_stage1 if args.cmd == "stage1" else cmd_stage2)(args.spend_limit)
 
 
 if __name__ == "__main__":

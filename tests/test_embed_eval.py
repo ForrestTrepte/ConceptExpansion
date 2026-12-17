@@ -85,3 +85,70 @@ def test_query_requests_by_model() -> None:
     assert ee.query_request("qwen", "Volcano", True)["body"]["input"].startswith("Instruct:")
     assert ee.query_request("cohere", "Volcano", True)["body"]["input_type"] == "search_query"
     assert "input_type" not in ee.query_request("cohere", "Volcano", False)["body"]
+
+
+# Stage 2 (made-up vectors and words)
+
+
+def test_content_words() -> None:
+    assert ee.content_words("Fire station") == ["Fire", "station"]
+    assert ee.content_words("Out of the blue") == ["blue"]
+    assert ee.content_words("Spider-Man") == ["Spider-Man"]
+    assert ee.content_words("The") == ["The"]  # all function words: keep them
+
+
+def test_baselines() -> None:
+    b = ee.baselines("Fire station", "Red")
+    assert b["word count"] == 2 and b["letter count"] == 11 and b["designers' band"] == 2
+    assert b["proper noun"] == 0 and ee.baselines("Golden Gate Bridge", "Black")["proper noun"] == 1
+    assert ee.baselines("Bee", "Blue")["rarity (−Zipf)"] > ee.baselines("Cat", "Blue")["rarity (−Zipf)"]
+
+
+def test_avg_ranks_share_ties() -> None:
+    assert ee.avg_ranks(np.array([3.0, 1.0, 3.0, 2.0])).tolist() == [3.5, 1.0, 3.5, 2.0]
+
+
+def test_spearman_and_partial() -> None:
+    x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+    assert ee.spearman_np(x, x ** 3) == 1.0 and ee.spearman_np(x, -x) == -1.0
+    assert np.isnan(ee.spearman_np(x, np.ones(5)))
+    # x and y both follow z; with z regressed out, little of their link is left.
+    z = np.arange(8.0)
+    x = z + np.array([0, 2, -2, 0, 2, -2, 0, 0]) * 0.4
+    y = z + np.array([1, -1, 0, 2, -2, 0, 1, -1]) * 0.4
+    assert abs(ee.partial_spearman(x, y, z)) < ee.spearman_np(x, y)
+
+
+def test_compose_picks_icons_that_sum_to_the_target() -> None:
+    board = ee.Board(ee.unit(np.array([[1.0, 0, 0], [0, 1.0, 0], [0, 0.9, 0.1], [0, 0, 1.0]])),
+                     ["A1", "A2", "A2", "A3"], ["A1", "A2", "A3"])
+    cos, sums = ee.compose(np.array([1.0, 1.0, 0]), board, n=3)
+    assert cos[1] > cos[0] and np.isclose(cos[1], 1.0)  # A1 + A2 is the target
+    assert np.allclose(sums[1], [1.0, 1.0, 0])
+    # Nothing more helps (A3 would lower it), so the third step repeats the second.
+    assert cos[2] == cos[1] and np.allclose(sums[2], sums[1])
+
+
+def test_target_measures_orientation() -> None:
+    board = ee.Board(ee.unit(np.eye(3)), ["A1", "A2", "A3"], ["A1", "A2", "A3"])
+    vocab = ee.unit(np.array([[1.0, 0, 0], [0.7, 0.7, 0], [0, 0, 1.0]]))
+    near = np.array([1.0, 0.05, 0])
+    far = np.array([0.5, 0.5, 0.6])
+    m_near = ee.target_measures(near, near, [near], board, vocab, None)
+    m_far = ee.target_measures(far, far, [far], board, vocab, None)
+    assert set(m_near) == set(ee.MEASURES)
+    # An icon that matches well: easier (lower) foothold and weakest part.
+    assert m_near["best icon"] < m_far["best icon"]
+    assert m_near["weakest word"] < m_far["weakest word"]
+    # The vocabulary's first word sits right on the near target's composed clue.
+    skip = ee.target_measures(near, near, [near], board, vocab, 0)
+    assert skip["closer words, 1 icon"] <= m_near["closer words, 1 icon"]
+
+
+def test_gain_of_points_with_itself_is_zero() -> None:
+    from rubric_compare import draws
+
+    pts = np.array([0.0, 1, 2, 2, 3, 4, 5, 1, 3, 2, 4, 0, 5, 3, 1, 2, 4, 3, 0, 5, 2])
+    y = pts + np.linspace(0, 1, len(pts))
+    d, ci = ee.gain(pts, pts, [y], np.array(draws(len(pts), boot=50)))
+    assert d == 0.0 and ci == (0.0, 0.0)
