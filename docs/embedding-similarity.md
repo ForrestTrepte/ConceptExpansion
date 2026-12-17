@@ -1,6 +1,6 @@
 # Embedding similarity to the board (plan, 2026-12-16)
 
-**Status: plan approved by the owner (2026-12-16).**
+**Status: plan approved by the owner (2026-12-16); stage 0 done (2026-12-16).**
 Nothing is built or measured yet. Back to [README](../README.md).
 
 **The question.** Can embeddings tell how clueable a prompt is, from how close it sits
@@ -63,7 +63,7 @@ for the four models), growing about 16 KB per new prompt. Committed (owner,
 
 | Set | Items | Used for |
 |---|---|---|
-| Board | 118 icons: 276 labels ([board-icons.md](board-icons.md)); 206 pictured elements, 6 look-alikes, and 70 small details ([pictured-elements.md](pictured-elements.md)); the 12 colors; the icon images from `tools/player_aid.py` | What prompts are compared with |
+| Board | 106 icons and 12 colors: 276 labels ([board-icons.md](board-icons.md)); 206 pictured elements, 6 look-alikes, and 70 small details ([pictured-elements.md](pictured-elements.md)); the 106 icon pictures from `tools/player_aid.py` | What prompts are compared with |
 | IneG rounds | about 1,100 rounds with the icons people placed | Stage 1 |
 | Our logs | text and tabletop playtests | Stage 1, icons only |
 | **Explore** | the 433 IneG targets not in `ineg-confirm` (204 played at least twice); `ineg-sample` (96) is the part with (c) points | Stage 2 |
@@ -137,14 +137,25 @@ where they exist.
 
 Each stage ends with a short write-up in this doc and a pause for the owner.
 
-**0. Setup.** `uv add wordfreq`. Write `tools/embed_board.py`: board texts from
-`tools/board.py`, prompt texts from `data/prompts.csv` or the IneG effort table,
-requests through llmemo (replay by default), one function per measure, and a report
-command that reuses the bootstrap and ρ helpers in `tools/rubric_compare.py`. Tests
-replay a few cached entries for made-up prompts (marked `llm`), never IneG rounds
-(CLAUDE.md). mypy strict. Then a few test calls (estimate first), to check:
-base64 images are accepted, the `dimensions` and input-type options pass through, and
-replies replay.
+**0. Setup (done 2026-12-16).** `tools/embed_board.py` builds the board texts from
+`tools/board.py` (R1–R3), the picture inputs (R4, R5), and OpenRouter embeddings
+requests through llmemo (replay by default). `embed_board.py smoke` made the 15 test
+calls (`LLMEMO_MODE=record ... smoke --spend-limit 0.25`; $0.00026 in all) and replays
+them. Tests cover the board texts and requests and replay two entries (marked `llm`).
+The measure functions, the report command, and `wordfreq` come with the stages that
+use them (1 and 2). Results:
+
+| Model | Full size | `dimensions: 1024` | Pictures | `input_type: "query"` |
+|---|---|---|---|---|
+| Gemini Embedding 2 | 3072 | honored | accepted, alone and with labels | changes the vector (cosine 0.79 with none) |
+| Cohere Embed 5 Pro | 2048 | honored | accepted, alone and with labels | ignored (identical vector); Cohere may need its own names, such as `search_query` |
+| Qwen3 Embedding 8B | 4096 | honored | n/a | n/a (instruction goes in the text) |
+| OpenAI text-embedding-3-large | 3072 | honored | n/a | n/a; a batch of 3 texts returned 3 vectors in order |
+
+- **No picture bytes** in the cache or the ledger: the 4 picture entries hold only
+  `$llmemo.sha256` references.
+- **Size:** 1024-dimension vectors in f32 are 4 KB, as planned.
+- **Cost per call:** text $0.000000–0.000011 (a few tokens), a picture about $0.00012.
 
 **1. Does the space see the board the way clue-givers do?** For each round, rank all
 icons by similarity to the target and see where the icons people placed land: recall
@@ -197,7 +208,8 @@ recording step.
 - **Text embeddings:** per model about 3,000 of our texts, 2,000 IneG texts, and the
   10,000-word vocabulary, mostly 1–15 tokens each: well under 1M tokens in all. Under
   $0.20 per model, under $0.60 for the four (OpenRouter).
-- **Images:** 118 icons, alone and with labels, on two models: about $0.25.
+- **Images:** 106 icons, alone and with labels, on two models: about $0.05 (stage 0
+  measured about $0.00012 a picture).
 - **Glosses:** about 1,200 Haiku calls (our pool and IneG) at about $0.001 each: about
   $1.20 API-equivalent on the Pro plan, a few percent of a 5-hour window (check
   `uv run llmemo limits` first).

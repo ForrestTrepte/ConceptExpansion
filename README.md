@@ -112,6 +112,7 @@ change dependencies, use `uv add` or `uv remove` (`--dev` for dev tools) and com
 | `uv run python tools/rubric.py formulas <rev>` | Compares points formulas and fits level cuts on a rubric version's stored replies (no calls); writes `rubric/compare/formulas-<rev>.md` | [prompt-pipeline.md](docs/prompt-pipeline.md#testing-a-points-formula) |
 | `uv run python tools/rubric.py eval <set>` | Checks a set's rubric scores against play; writes a report to `rubric/evals/` (index: [rubric/evals/README.md](rubric/evals/README.md)) | [prompt-pipeline.md](docs/prompt-pipeline.md#5-evaluate-and-revise) |
 | `uv run llmemo limits` | How much of the Claude Pro 5-hour and weekly windows $1 of API-equivalent calls uses, and how much is left now, from the ledger | [simulated-playtesting.md](docs/simulated-playtesting.md#backends) |
+| `uv run python tools/embed_board.py smoke` | Replays the stage 0 checks of the four embedding models (vector sizes, options, pictures kept by hash only) | [embedding-similarity.md](docs/embedding-similarity.md#stages) |
 | `uv run python tools/cards.py check` | Validates `data/prompts.csv` | [data-and-printing.md](docs/data-and-printing.md#commands) |
 | `uv run python tools/cards.py g5` | Lists base-game duplicates and near matches (G5) by name in `private/base-game/g5-report.md` (needs the private list) | [data-and-printing.md](docs/data-and-printing.md#base-game-duplicates-g5) |
 | `uv run python tools/overlap.py --cards <round> --against <earlier>` | Lists pairs in a round's cards that may overlap each other or earlier rounds' prompts (shared word or route) | [data-and-printing.md](docs/data-and-printing.md#overlapping-prompts-dataoverlap-reviewedcsv) |
@@ -283,9 +284,11 @@ CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmem
    other words can fail first, so pair verbs whose other words are direct.
 3. **Embedding similarity to the board** (about $1 OpenRouter and $1.20 Pro usage, so
    it can run beside 1–2): plan approved in
-   [docs/embedding-similarity.md](docs/embedding-similarity.md). Next: stage 0 (setup,
-   with a few test calls after an estimate), then stage 1 (do the icons people placed
-   rank high in each embedding space).
+   [docs/embedding-similarity.md](docs/embedding-similarity.md). Stage 0 is done: all
+   four models work through OpenRouter at 1024 dimensions, Gemini and Cohere take
+   pictures, and pictures stay out of the cache. Next: stage 1 (do the icons people
+   placed rank high in each embedding space), after an estimate. Open: Cohere ignored
+   `input_type: "query"`; try its own names in stage 1.
 4. **Revise the rubric** one change at a time once the pool rounds add evidence (the
    verbs lesson needs about $21 to record and more support than two pairs). Then repeat
    the loop toward about 25 playtested cards' worth of prompts, then 100, and refill the
