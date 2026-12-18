@@ -1,15 +1,20 @@
 # Other models on the rubric (plan, 2026-12-17)
 
 **Progress (2026-12-18).** Owner's calls: no Fable, a $20 OpenRouter budget for stages
-0–1 (the account had $16.73 of credit left at the start), and batch for the OpenRouter
-models. Setup code is done (`rubric.py score --model`, `rubric.py models`). Smoke test:
-11 of 12 models on `pilot`, all replies valid ([health report](../rubric/compare/models-pilot-35a52d0.md));
-Luna's and DeepSeek's last batches were still running when the session stopped. To
-resume, rerun the same two commands (`LLMEMO_MODE=record uv run python tools/rubric.py
-score pilot --phase rank --model luna --samples 1 --rev 35a52d0 --spend-limit 0.2
---concurrency 5`, then `--model deepseek-flash`); pending batches are collected, not paid
-again. Next: the first look, `ineg-trial` (20 targets) for every model, then the rest of
-`ineg-sample`, plus Opus's sample 4 (`--model opus --samples 4`). $0.47 spent so far.
+0–1 (the account had $16.73 of credit left at the start), batch for the OpenRouter
+models, and Sonnet at low effort on `ineg-trial` only. Setup code is done (`rubric.py
+score --model`, `rubric.py models`). Smoke test: all 12 models valid on `pilot`
+([health](../rubric/compare/models-pilot-35a52d0.md)). `ineg-trial`: 10 models done
+([report](../rubric/compare/models-ineg-trial-35a52d0.md); its ρ are noise, Opus is −0.17
+there). Running: every model but Sonnet on all of `ineg-sample` at 1 sample, and Opus's
+sample 4 (`--model opus --samples 4`). Luna's and DeepSeek's batches are the slowest.
+**To resume after a restart,** rerun for each model
+`LLMEMO_MODE=record uv run python tools/rubric.py score ineg-sample --phase rank --model
+<m> --samples 1 --rev 35a52d0 --spend-limit <limit> --concurrency 15`: finished calls
+replay and pending batches are collected, never paid twice. Limits: argon 5, astra and
+hydrogen 2.5, sol 1.2, the rest 0.6; Opus `--samples 4 --concurrency 3 --spend-limit 5`.
+Then `uv run python tools/rubric.py models ineg-sample <models>`. About $2.60 spent
+before the 100-target run (estimate for it: $8).
 
 **Status: draft.** The owner approved sending IneG targets to the OpenAI and Google
 models and set the pass marks (2026-12-17, README). The models and the budget wait for
