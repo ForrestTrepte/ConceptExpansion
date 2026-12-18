@@ -1,0 +1,268 @@
+{
+  "contentSha256": "1fe5b563439aa1dfe44f99abe2f52a41acdc457af5a957eaf4eadef3b6d1cadb",
+  "entryFormat": 2,
+  "entryId": "cef91d923b9395a3d7467de71df1b103ccdf71f5521e47866eb44a545ad41aa0",
+  "key": {
+    "attempt": 1,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 8000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "0245def1bdfb79f9724fd31ce8b658fe917876987a073669322407e155d6691a"
+            },
+            "role": "system"
+          },
+          {
+            "content": {
+              "$llmemo.text": "e530bbae8e7838c04885dd4d7e3423f745bfefccbd0bda1663ad36ee2337c09b"
+            },
+            "role": "user"
+          }
+        ],
+        "model": "deepseek/deepseek-v4.1-flash",
+        "reasoning": {
+          "effort": "medium"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "d1_foothold": {
+                  "type": "integer"
+                },
+                "d2_parts": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "icons": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "part": {
+                        "type": "string"
+                      },
+                      "rating": {
+                        "enum": [
+                          "direct",
+                          "built",
+                          "far",
+                          "none"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "part",
+                      "rating",
+                      "icons"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "d3_exact_wording": {
+                  "type": "integer"
+                },
+                "d4_neighbors": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "neighbor": {
+                        "type": "string"
+                      },
+                      "separating_icons": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "neighbor",
+                      "separating_icons"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "first_guess": {
+                  "type": "string"
+                },
+                "g1_recognition": {
+                  "type": "integer"
+                },
+                "g2_durable": {
+                  "type": "boolean"
+                },
+                "g3_family_friendly": {
+                  "type": "boolean"
+                },
+                "g6_icon": {
+                  "type": "string"
+                },
+                "g6_pictured": {
+                  "type": "boolean"
+                },
+                "level": {
+                  "enum": [
+                    "too easy",
+                    "easy",
+                    "medium",
+                    "hard",
+                    "too hard"
+                  ],
+                  "type": "string"
+                },
+                "one_icon_gives_away": {
+                  "type": "boolean"
+                },
+                "q1_routes": {
+                  "type": "integer"
+                },
+                "q2_aha_neighbor": {
+                  "type": "boolean"
+                },
+                "q3_picture_play": {
+                  "type": "boolean"
+                },
+                "q4_new_angle": {
+                  "type": "boolean"
+                },
+                "route": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "main_concept": {
+                      "type": "string"
+                    },
+                    "plan": {
+                      "type": "string"
+                    },
+                    "supporting": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "main_concept",
+                    "supporting",
+                    "plan"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "g1_recognition",
+                "g2_durable",
+                "g3_family_friendly",
+                "g6_pictured",
+                "g6_icon",
+                "route",
+                "d1_foothold",
+                "d2_parts",
+                "d3_exact_wording",
+                "d4_neighbors",
+                "q1_routes",
+                "q2_aha_neighbor",
+                "q3_picture_play",
+                "q4_new_angle",
+                "one_icon_gives_away",
+                "first_guess",
+                "level"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "sample-1"
+  },
+  "meta": {
+    "batchId": "batch-1797561307-H64c9p0qJaD9LbsYSTgq",
+    "billing": "api",
+    "codeVersion": "87be9724-dirty",
+    "costUsd": 0.000355272,
+    "latencyMs": 332,
+    "recordedAt": "2026-12-18T04:13:11.926Z",
+    "recordedBy": "claude",
+    "servedBy": "Sail Research",
+    "servedModel": "deepseek/deepseek-v4.1-flash",
+    "tags": {
+      "run": "pilot-rank-35a52d0-deepseek-flash"
+    },
+    "usage": {
+      "cacheReadTokens": 7168,
+      "cacheWriteTokens": 0,
+      "inputTokens": 7187,
+      "outputTokens": 2171,
+      "reasoningTokens": 1866
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": {
+            "$llmemo.text": "d2c708fbc339be17b6c9565748cd11b6b547a9ee2941cb7bcef621289b54f580"
+          },
+          "reasoning": {
+            "$llmemo.text": "26b4cb497ac9b9e960282d229471f27f2c8fad7302747335913657214b1ce9c8"
+          },
+          "reasoning_details": [
+            {
+              "format": "unknown",
+              "index": 0,
+              "text": {
+                "$llmemo.text": "26b4cb497ac9b9e960282d229471f27f2c8fad7302747335913657214b1ce9c8"
+              },
+              "type": "reasoning.text"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797561308,
+    "id": "gen-batch-1797561307-055cfdb33c8f128c605a",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "object": "chat.completion",
+    "provider": "Sail Research",
+    "service_tier": "flex",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 2171,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 1866
+      },
+      "prompt_tokens": 7187,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 7168,
+        "video_tokens": 0
+      },
+      "total_tokens": 9358
+    }
+  }
+}

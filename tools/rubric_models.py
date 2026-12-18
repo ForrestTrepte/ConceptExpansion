@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Compare models on the rubric (`rubric.py models <set> <model> ...`), for the plan in
+docs/rubric-models.md.
+
+Each model's run is `<set>-rank-<rev>-<model>`; the baseline is the default Opus run
+(`<set>-rank-<rev>`) at its first 3 samples, and the control is Opus with one more
+sample (the `-opus` run, 4 samples), so a gain from adding a model's one sample can be
+told apart from averaging one more Opus sample.
+
+- **Reply health** (any set): prompts scored, invalid replies retried, prompts lost,
+  cost and tokens per call. No scores, so it can be run on held-out sets.
+- **Against effort** (IneG sets only; statistics only, never a target): each model's
+  points alone, their agreement with Opus, and Opus + the model by mean rank, as ρ with
+  the mean of the guess and step ratios (the pass marks' measure), with paired 95%
+  bootstrap intervals; level bias against the designers' band; and the keep rate (when
+  the model drops its hardest third, the share of the prompts Opus rates easy or medium
+  that it keeps).
+"""
+
+from __future__ import annotations
+
+import json
+import statistics
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+from outcomes import LEVELS
+from rubric import MODELS, RUBRIC_DIR, is_ineg, run_id, runs_dir
+from rubric_compare import (BAND_LEVEL, BOOT, Stat, bootstrap, ci, draws, full_rev, num,
+                            truncated_feats)
+from rubric_eval import ranks, spearman
+
+BASE_SAMPLES = 3
+EASY_OR_MEDIUM = LEVELS.index("medium")
+
+
+def load(set_name: str, rev: str, model: str | None) -> dict[str, Any] | None:
+    path = runs_dir(set_name) / f"{run_id(set_name, 'rank', rev, model)}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def health_row(name: str, run: dict[str, Any]) -> str:
+    results = run["results"]
+    samples = [s for r in results for s in r["samples"]]
+    valid = sum(1 for s in samples if s["score"])
+    retried = sum(len(s["invalid"]) for s in samples)
+    lost = sum(1 for r in results if r["summary"].get("error"))
+    calls = run["usage"]["calls"] or 1
+    tokens = run["usage"].get("tokens", {})
+    out_tokens = tokens.get("outputTokens", 0) / calls
+    reasoning = tokens.get("reasoningTokens", 0) / calls
+    batch = "batch" if run.get("batch") else run.get("backend", "claude-cli")
+    return (f"| {name} | {batch} | {len(results)} | {valid}/{len(samples)} | {retried} | {lost} |"
+            f" {run['usage']['calls']} | ${run['usage']['cost_usd'] / calls:.4f} |"
+            f" ${run['usage']['cost_usd']:.3f} | {out_tokens:.0f} ({reasoning:.0f}) |")
+
+
+def health(runs: dict[str, dict[str, Any]]) -> list[str]:
+    out = ["## Reply health and cost", "",
+           "Calls include retries. Cost is what was charged (Claude: API-equivalent, on the"
+           " Pro plan). Output tokens per call, reasoning in parentheses.", "",
+           "| Model | Backend | Prompts | Valid samples | Retried | Lost prompts | Calls |"
+           " $/call | $ total | Output tokens |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    out += [health_row(name, run) for name, run in runs.items()]
+    return out + [""]
+
+
+def mean_rank(a: Sequence[float], b: Sequence[float]) -> list[float]:
+    return [(x + y) / 2 for x, y in zip(ranks(a), ranks(b))]
+
+
+def effort_stat(xs: Sequence[float], guess: Sequence[float], step: Sequence[float]) -> Stat:
+    """ρ with the guess ratio and with the step ratio, averaged."""
+    def stat(d: Sequence[int]) -> float | None:
+        a = spearman([xs[i] for i in d], [guess[i] for i in d])
+        b = spearman([xs[i] for i in d], [step[i] for i in d])
+        return None if a is None or b is None else (a + b) / 2
+    return stat
+
+
+def rho_with(xs: Sequence[float], ys: Sequence[float]) -> Stat:
+    return lambda d: spearman([xs[i] for i in d], [ys[i] for i in d])
+
+
+def keep_rate(model: Sequence[float], opus_level: Sequence[float]) -> float | None:
+    """When the model drops the third it scores hardest, the share of the prompts Opus
+    rates easy or medium that are kept."""
+    n = len(model)
+    good = [i for i in range(n) if opus_level[i] <= EASY_OR_MEDIUM]
+    if not good:
+        return None
+    # Drop exactly the hardest third, breaking ties by order, so ties don't keep everything.
+    order = sorted(range(n), key=lambda i: (model[i], i))
+    dropped = set(order[n - n // 3:])
+    return sum(1 for i in good if i not in dropped) / len(good)
+
+
+def effort_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
+                   samples: int | None, boot: int = BOOT) -> list[str]:
+    from outcomes import load_ineg
+
+    targets = load_ineg()
+    opus3 = load(set_name, rev, None)
+    if opus3 is None:
+        return [f"No default Opus run for {set_name} at {rev[:7]}, so nothing to compare with.", ""]
+    base = truncated_feats(opus3, BASE_SAMPLES)
+    control_run = load(set_name, rev, "opus")
+    control = truncated_feats(control_run, BASE_SAMPLES + 1) if control_run else None
+    if control is not None and control_run is not None and control_run["samples"] < BASE_SAMPLES + 1:
+        control = None
+    out = ["## Against people's effort", "",
+           "ρ is with the mean of the guess and step ratios (each model's own targets with"
+           " Opus, so each row is paired). *Opus + model* combines Opus's 3 samples and the"
+           " model's points by mean rank. Δ columns are differences from Opus at 3 samples and"
+           " from Opus at 4 (the control); intervals are paired 95% bootstrap intervals"
+           f" ({boot} resamples). Selection optimism isn't removed: with this many models, the"
+           " best will look better than it is.", ""]
+    if control is None:
+        out += ["(No Opus run with a 4th sample yet, so no control column.)", ""]
+    out += ["| Model | Targets | ρ alone | Agreement with Opus | Opus + model | Δ vs Opus 3 |"
+            " Δ vs Opus 4 | Level bias | Keep rate |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for name, run in runs.items():
+        feats = truncated_feats(run, samples)
+        items = sorted(p for p in feats if p in base and p in targets
+                       and (control is None or p in control))
+        n = len(items)
+        if n < 20:
+            out.append(f"| {name} | {n} | (too few) |")
+            continue
+        guess = [statistics.mean(targets[p].guess_ratios) for p in items]
+        step = [statistics.mean(targets[p].step_ratios) for p in items]
+        mine = [feats[p]["points"] for p in items]
+        opus = [base[p]["points"] for p in items]
+        both = mean_rank(opus, mine)
+        stats = [effort_stat(opus, guess, step), effort_stat(mine, guess, step),
+                 effort_stat(both, guess, step)]
+        if control is not None:
+            stats.append(effort_stat([control[p]["points"] for p in items], guess, step))
+        idx = draws(n, boot)
+        res = bootstrap(stats, n, idx)
+        alone = num(res[1][0]) + ci(res[1][1])
+        combo = num(res[2][0]) + ci(res[2][1])
+        d3 = num(None if res[2][0] is None or res[0][0] is None else res[2][0] - res[0][0]) + ci(res[2][2])
+        d4 = "–"
+        if control is not None:
+            vs4 = bootstrap([stats[3], stats[2]], n, idx)
+            d4 = num(None if vs4[1][0] is None or vs4[0][0] is None else vs4[1][0] - vs4[0][0]) + ci(vs4[1][2])
+        agree = num(rho_with(mine, opus)(range(n)))
+        bias = statistics.mean(feats[p]["level"] - BAND_LEVEL[targets[p].band] for p in items)
+        keep = keep_rate(mine, [base[p]["level"] for p in items])
+        out.append(f"| {name} | {n} | {alone} | {agree} | {combo} | {d3} | {d4} | {num(bias)} |"
+                   f" {'–' if keep is None else f'{keep:.0%}'} |")
+    n0 = len([p for p in base if p in targets])
+    guess0 = [statistics.mean(targets[p].guess_ratios) for p in sorted(base) if p in targets]
+    step0 = [statistics.mean(targets[p].step_ratios) for p in sorted(base) if p in targets]
+    pts0 = [base[p]["points"] for p in sorted(base) if p in targets]
+    res0 = bootstrap([effort_stat(pts0, guess0, step0)], n0, draws(n0, boot))
+    out += ["", f"Opus at 3 samples on all {n0} targets: ρ {num(res0[0][0])}{ci(res0[0][1])}.", ""]
+    return out
+
+
+def report(set_name: str, rev: str, models: Sequence[str], samples: int | None) -> str:
+    runs = {m: r for m in models if (r := load(set_name, rev, m)) is not None}
+    missing = [m for m in models if m not in runs]
+    out = [f"# Models on the rubric: {set_name} at {rev[:7]}", "",
+           "Generated by `tools/rubric.py models`; don't edit by hand. See"
+           " [docs/rubric-models.md](../../docs/rubric-models.md).",
+           "" if not samples else f"\nFirst {samples} sample(s) of each model's run.", ""]
+    if missing:
+        out += [f"Not recorded yet: {', '.join(missing)}.", ""]
+    out += health(runs)
+    if is_ineg(set_name):
+        out += effort_section(set_name, rev, runs, samples)
+    return "\n".join(out)
+
+
+def cmd_models(set_name: str, rev: str, models: Sequence[str], samples: int | None,
+               out_dir: Path = RUBRIC_DIR / "compare") -> int:
+    unknown = [m for m in models if m not in MODELS]
+    if unknown:
+        print(f"error: unknown models {unknown}; choose from {', '.join(MODELS)}")
+        return 1
+    full = full_rev(rev)
+    text = report(set_name, full, models, samples)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"models-{set_name}-{full[:7]}.md"
+    path.write_text(text, encoding="utf-8")
+    print(f"wrote {path.relative_to(RUBRIC_DIR.parent)}")
+    return 0

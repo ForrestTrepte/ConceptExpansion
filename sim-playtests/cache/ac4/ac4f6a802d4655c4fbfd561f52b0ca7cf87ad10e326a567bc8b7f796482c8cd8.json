@@ -1,0 +1,274 @@
+{
+  "contentSha256": "075a1596c15f4263adc81538094be06a9e96bf7d8c74cb53ff5f516fa6f3cc98",
+  "entryFormat": 2,
+  "entryId": "9bbf3cf73dff20eaadbca412a2a09ae2f6a18fa36a93aac326302bca5b72d7b3",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 12000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "0245def1bdfb79f9724fd31ce8b658fe917876987a073669322407e155d6691a"
+            },
+            "role": "system"
+          },
+          {
+            "content": "Prompt: Sloth",
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6.2-sol",
+        "reasoning": {
+          "effort": "high"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "d1_foothold": {
+                  "type": "integer"
+                },
+                "d2_parts": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "icons": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "part": {
+                        "type": "string"
+                      },
+                      "rating": {
+                        "enum": [
+                          "direct",
+                          "built",
+                          "far",
+                          "none"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "part",
+                      "rating",
+                      "icons"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "d3_exact_wording": {
+                  "type": "integer"
+                },
+                "d4_neighbors": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "neighbor": {
+                        "type": "string"
+                      },
+                      "separating_icons": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "neighbor",
+                      "separating_icons"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "first_guess": {
+                  "type": "string"
+                },
+                "g1_recognition": {
+                  "type": "integer"
+                },
+                "g2_durable": {
+                  "type": "boolean"
+                },
+                "g3_family_friendly": {
+                  "type": "boolean"
+                },
+                "g6_icon": {
+                  "type": "string"
+                },
+                "g6_pictured": {
+                  "type": "boolean"
+                },
+                "level": {
+                  "enum": [
+                    "too easy",
+                    "easy",
+                    "medium",
+                    "hard",
+                    "too hard"
+                  ],
+                  "type": "string"
+                },
+                "one_icon_gives_away": {
+                  "type": "boolean"
+                },
+                "q1_routes": {
+                  "type": "integer"
+                },
+                "q2_aha_neighbor": {
+                  "type": "boolean"
+                },
+                "q3_picture_play": {
+                  "type": "boolean"
+                },
+                "q4_new_angle": {
+                  "type": "boolean"
+                },
+                "route": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "main_concept": {
+                      "type": "string"
+                    },
+                    "plan": {
+                      "type": "string"
+                    },
+                    "supporting": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "main_concept",
+                    "supporting",
+                    "plan"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "g1_recognition",
+                "g2_durable",
+                "g3_family_friendly",
+                "g6_pictured",
+                "g6_icon",
+                "route",
+                "d1_foothold",
+                "d2_parts",
+                "d3_exact_wording",
+                "d4_neighbors",
+                "q1_routes",
+                "q2_aha_neighbor",
+                "q3_picture_play",
+                "q4_new_angle",
+                "one_icon_gives_away",
+                "first_guess",
+                "level"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "sample-1"
+  },
+  "meta": {
+    "batchId": "batch-1797561002-8uNJiETFRDUXBR6ewUps",
+    "billing": "api",
+    "codeVersion": "87be9724-dirty",
+    "costUsd": 0.00536115,
+    "latencyMs": 303334,
+    "recordedAt": "2026-12-18T02:35:05.686Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6.2-sol",
+    "tags": {
+      "run": "pilot-rank-35a52d0-sol"
+    },
+    "usage": {
+      "cacheReadTokens": 6903,
+      "cacheWriteTokens": 0,
+      "inputTokens": 6914,
+      "outputTokens": 1001,
+      "reasoningTokens": 606
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": {
+            "$llmemo.text": "f363937ec9da43fdc887a91748be92cbb80ca318539ad545a7e6b27ab07051e5"
+          },
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "60dc4c585e917cad9d3e94474ef36d54bf139cd7b47b121d795fd90232b6d383"
+              },
+              "format": "unknown",
+              "id": "rs_0a260275713be7a4016b249aeca63487d2ac1534374bc66e8a",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "data": {
+                "$llmemo.text": "d6a80e88d0b2f73be0c4fb6da587a2f4fc34bd5a53980ebfceed30d6062b168b"
+              },
+              "format": "unknown",
+              "id": "rs_0a260275713be7a4016b249af0bf9087d2b6c6ad50e001520d",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797561068,
+    "id": "gen-batch-1797561002-4bc47c4ecbabc7f2387b",
+    "model": "openai/gpt-6.2-sol",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1001,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 606
+      },
+      "prompt_tokens": 6914,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 6903,
+        "video_tokens": 0
+      },
+      "total_tokens": 7915
+    }
+  }
+}

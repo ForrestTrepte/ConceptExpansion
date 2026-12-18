@@ -6,6 +6,7 @@
     uv run python tools/rubric.py all                         # replay every run, rewrite outcomes
     uv run python tools/rubric.py eval played                 # check the scores against play
     uv run python tools/rubric.py formulas 35a52d0            # other points formulas, level cuts
+    uv run python tools/rubric.py models ineg-sample sol luna  # other models (rubric-models.md)
     uv run python tools/rubric.py outcomes                    # write the outcome tables
 
 Sets: `played` (prompts with human guessers in playtests/), `pilot` (5 of them),
@@ -69,7 +70,8 @@ INEG_CACHE_DIR = PRIVATE / "cache"
 MAX_ATTEMPTS = 3
 MAX_LENGTH = 24  # G4
 MAX_GUESS = 40  # first_guess: one guess, not a sentence
-SETS = ("played", "pilot", "ineg-trial", "ineg-sample", "ineg-confirm", "ineg", "pool")
+SETS = ("played", "pilot", "ineg-trial", "ineg-sample", "ineg-confirm", "ineg-explore", "ineg",
+        "pool")
 # The pilot: played prompts of different kinds and results that the rubric doesn't name.
 PILOT = ("Lego", "Drone", "Hospital", "Sloth", "Rat race")
 INEG_SAMPLE_PER_BAND = {"Blue": 33, "Red": 33, "Black": 34}
@@ -90,6 +92,46 @@ PHASES = {
     "screen": Phase("screen", "claude-sonnet-5-5", "low", 1),
     "rank": Phase("rank", "claude-opus-5-5", "high", 3),
 }
+
+
+@dataclass(frozen=True)
+class Model:
+    """A model for the rank phase other than its default (docs/rubric-models.md). `name`
+    goes into run names. OpenRouter models set `max_tokens`, since OpenRouter reserves
+    credit for it; `batch` sends them through the Batch API (about half price, replies
+    in minutes to hours)."""
+
+    name: str
+    backend: str  # "claude-cli" or "openrouter"
+    model: str
+    effort: str
+    max_tokens: int | None = None
+    batch: bool = False
+
+
+_STRONG_TOKENS = 12000
+_CHEAP_TOKENS = 8000
+MODELS = {m.name: m for m in (
+    # Claude, on the Pro plan. `opus` is the rank phase's own model: its runs share the
+    # default run's calls but are written under their own name (e.g. with more samples).
+    Model("opus", "claude-cli", "claude-opus-5-5", "high"),
+    Model("sonnet-low", "claude-cli", "claude-sonnet-5-5", "low"),
+    Model("haiku-low", "claude-cli", "claude-haiku-5-5", "low"),
+    # For improvement (strong models).
+    Model("astra", "openrouter", "openai/gpt-6.3-astra", "medium", _STRONG_TOKENS, True),
+    Model("sol", "openrouter", "openai/gpt-6.2-sol", "high", _STRONG_TOKENS, True),
+    Model("argon", "openrouter", "google/gemini-4-argon", "high", _STRONG_TOKENS, True),
+    Model("hydrogen", "openrouter", "google/gemini-4-hydrogen", "high", _STRONG_TOKENS, True),
+    # For the screen (cheap models). Gemma has no batch endpoint.
+    Model("luna", "openrouter", "openai/gpt-6-luna", "medium", _CHEAP_TOKENS, True),
+    Model("terra", "openrouter", "openai/gpt-6.1-terra", "medium", _CHEAP_TOKENS, True),
+    Model("flash-lite", "openrouter", "google/gemini-3.5-flash-lite", "medium", _CHEAP_TOKENS, True),
+    Model("flash", "openrouter", "google/gemini-3.8-flash", "medium", _CHEAP_TOKENS, True),
+    Model("gemma", "openrouter", "google/gemma-4-31b-it", "medium", _CHEAP_TOKENS),
+    Model("deepseek-flash", "openrouter", "deepseek/deepseek-v4.1-flash", "medium",
+          _CHEAP_TOKENS, True),
+)}
+OPENROUTER_TIMEOUT_S = 300  # whole call, for models not batched (high effort is slow)
 
 
 # Docs at a revision -------------------------------------------------------------------
@@ -203,15 +245,36 @@ SCHEMAS: dict[str, dict[str, Any]] = {
 }
 
 
-def request(docs: Docs, phase: str, prompt: str, *, error: str = "") -> dict[str, Any]:
+def loosened(schema: dict[str, Any]) -> dict[str, Any]:
+    """The schema without `minItems`, `maxItems`, `minimum`, and `maximum`, at any depth:
+    strict JSON-schema modes don't support them on every provider. `parse_reply` still
+    checks them and retries a reply outside them."""
+    if isinstance(schema, dict):
+        return {k: loosened(v) for k, v in schema.items()
+                if k not in ("minItems", "maxItems", "minimum", "maximum")}
+    if isinstance(schema, list):
+        return [loosened(v) for v in schema]
+    return schema
+
+
+def request(docs: Docs, phase: str, prompt: str, *, error: str = "",
+            model: Model | None = None) -> dict[str, Any]:
+    """A rubric request. With `model`, for that model (rank phase only); an OpenRouter
+    model gets the same system text and message as a chat request."""
     from llmemo import ClaudeCli
 
     p = PHASES[phase]
     message = f"Prompt: {prompt}"
     if error:
         message += f"\n\nYour last reply was rejected: {error}. Reply again."
-    return ClaudeCli.request(p.model, message, system=system_parts(docs, phase),
-                             json_schema=SCHEMAS[phase], effort=p.effort)
+    if model is None or model.backend == "claude-cli":
+        name, effort = (p.model, p.effort) if model is None else (model.model, model.effort)
+        return ClaudeCli.request(name, message, system=system_parts(docs, phase),
+                                 json_schema=SCHEMAS[phase], effort=effort)
+    from simplay import Role, openrouter_request
+
+    role = Role(model.model, model.effort, "openrouter", model.max_tokens)
+    return openrouter_request(role, system_parts(docs, phase), message, loosened(SCHEMAS[phase]))
 
 
 # Replies and scores -------------------------------------------------------------------
@@ -448,12 +511,15 @@ def set_prompts(set_name: str) -> list[str]:
         if missing:
             raise ValueError(f"pilot prompts not played: {missing}")
         return list(PILOT)
-    if set_name in ("ineg", "ineg-sample", "ineg-trial", "ineg-confirm"):
+    if set_name in ("ineg", "ineg-sample", "ineg-trial", "ineg-confirm", "ineg-explore"):
         from outcomes import load_ineg
 
         targets = load_ineg()
         if set_name == "ineg":
             return sorted(targets)
+        if set_name == "ineg-explore":  # everything outside ineg-confirm
+            confirm = set(ineg_sample(targets, INEG_SAMPLE_PER_BAND, skip=INEG_SAMPLE_PER_BAND))
+            return sorted(p for p in targets if p not in confirm)
         if set_name == "ineg-confirm":
             return ineg_sample(targets, INEG_SAMPLE_PER_BAND, skip=INEG_SAMPLE_PER_BAND)
         return ineg_sample(targets, INEG_TRIAL_PER_BAND if set_name == "ineg-trial" else INEG_SAMPLE_PER_BAND)
@@ -469,7 +535,8 @@ def set_prompts(set_name: str) -> list[str]:
 Ask = Callable[[dict[str, Any], int, int], Awaitable[object]]
 
 
-async def score_prompt(ask: Ask, docs: Docs, phase: str, prompt: str, sample: int) -> dict[str, Any]:
+async def score_prompt(ask: Ask, docs: Docs, phase: str, prompt: str, sample: int,
+                       model: Model | None = None) -> dict[str, Any]:
     """One sample: ask until the reply is valid, at most MAX_ATTEMPTS times, telling the
     model why its last reply was rejected."""
     from llmemo import BackendError, InsufficientCredit, UsageLimitReached
@@ -478,7 +545,8 @@ async def score_prompt(ask: Ask, docs: Docs, phase: str, prompt: str, sample: in
     error = ""
     for attempt in range(MAX_ATTEMPTS):
         try:
-            reply = await ask(request(docs, phase, prompt, error=error), sample, attempt)
+            reply = await ask(request(docs, phase, prompt, error=error, model=model), sample,
+                              attempt)
         except (UsageLimitReached, InsufficientCredit):
             raise
         except BackendError as e:
@@ -495,8 +563,9 @@ async def score_prompt(ask: Ask, docs: Docs, phase: str, prompt: str, sample: in
     return {"sample": sample, "score": None, "computed": None, "invalid": invalid}
 
 
-def run_id(set_name: str, phase: str, rev: str) -> str:
-    return f"{set_name}-{phase}-{rev[:7]}"
+def run_id(set_name: str, phase: str, rev: str, model: str | None = None) -> str:
+    """`<set>-<phase>-<rev>`, plus `-<model>` for a model from MODELS."""
+    return f"{set_name}-{phase}-{rev[:7]}" + (f"-{model}" if model else "")
 
 
 def runs_dir(set_name: str) -> Path:
@@ -506,15 +575,17 @@ def runs_dir(set_name: str) -> Path:
 async def score_set(
     set_name: str, phase: str, prompts: Sequence[str], docs: Docs, *,
     spend_limit: float = 0.0, concurrency: int = 3, samples: int | None = None,
+    model: Model | None = None,
 ) -> tuple[dict[str, Any], Any]:
     """Score every prompt with `samples` samples each (the phase's default if None);
     returns the run (as written to the runs folder) and the cache's totals. Sample k
     is the same call whatever the count, so a later run with more samples replays the
     first ones."""
-    from llmemo import Cache, ClaudeCli, Ledger, Result, git_code_version
-    from simplay import UsageProbe
+    from llmemo import (BackendError, Cache, ClaudeCli, Ledger, OpenRouter, OpenRouterBatch, Result,
+                        git_code_version)
+    from simplay import UsageProbe, in_daemon_thread
 
-    rid = run_id(set_name, phase, docs.rev)
+    rid = run_id(set_name, phase, docs.rev, model.name if model else None)
     entries: set[str] = set()
     usage: dict[str, Any] = {"calls": 0, "cost_usd": 0.0}
     costs: list[float] = []  # summed once at the end: calls finish in any order
@@ -540,11 +611,27 @@ async def score_set(
     )
     probe.spend_limit = cache.spend_limit
     sem = asyncio.Semaphore(concurrency)
+    backend: Callable[[Any], Awaitable[Any]] = claude.acall
+    if model is not None and model.backend == "openrouter":
+        if model.batch:
+            backend = OpenRouterBatch().acall
+        else:
+            openrouter = OpenRouter(timeout_s=OPENROUTER_TIMEOUT_S)
+
+            async def direct(req: Any) -> Any:
+                """A hard limit on the whole call; some providers trickle replies."""
+                try:
+                    return await asyncio.wait_for(in_daemon_thread(openrouter, req),
+                                                  OPENROUTER_TIMEOUT_S)
+                except TimeoutError:
+                    raise BackendError("timeout", f"no reply within {OPENROUTER_TIMEOUT_S} s") from None
+
+            backend = direct
 
     async def ask(req: dict[str, Any], sample: int, attempt: int) -> object:
         from simplay import structured
 
-        result = await cache.acall(req, claude.acall, label=f"rubric-{phase}",
+        result = await cache.acall(req, backend, label=f"rubric-{phase}",
                                    variant=f"sample-{sample}", attempt=attempt)
         meta = result.meta
         usage["calls"] += 1
@@ -557,7 +644,7 @@ async def score_set(
 
     async def one(prompt: str, sample: int) -> dict[str, Any]:
         async with sem:
-            return await score_prompt(ask, docs, phase, prompt, sample)
+            return await score_prompt(ask, docs, phase, prompt, sample, model)
 
     samples = samples or PHASES[phase].samples
     try:
@@ -574,8 +661,10 @@ async def score_set(
         "id": rid,
         "set": set_name,
         "phase": phase,
-        "model": PHASES[phase].model,
-        "effort": PHASES[phase].effort,
+        "model": model.model if model else PHASES[phase].model,
+        "effort": model.effort if model else PHASES[phase].effort,
+        **({"model_name": model.name, "backend": model.backend, "batch": model.batch}
+           if model else {}),
         "samples": samples,
         "docs_rev": docs.rev,
         "prompts": list(prompts),
@@ -663,7 +752,8 @@ def cmd_preview(prompt: str, phase: str) -> int:
 
 def cmd_score(set_name: str, phase: str, rev: str | None, spend_limit: float,
               concurrency: int, prompts: Sequence[str] | None = None,
-              samples: int | None = None) -> int:
+              samples: int | None = None, model_name: str | None = None,
+              first: int | None = None) -> int:
     from llmemo import CacheMiss, InsufficientCredit, UsageLimitReached
     from simplay import call_summary
 
@@ -677,11 +767,17 @@ def cmd_score(set_name: str, phase: str, rev: str | None, spend_limit: float,
         if rev is None and (dirty := dirty_docs()):
             print(f"error: commit the changes to {', '.join(dirty)} before recording")
             return 1
+    model = MODELS[model_name] if model_name else None
+    if model is not None and phase != "rank":
+        print("error: --model is for the rank phase")
+        return 1
     docs = load_docs(rev or docs_rev())
     prompts = list(prompts) if prompts is not None else set_prompts(set_name)
+    if first is not None:
+        prompts = prompts[:first]
     try:
         run, totals = asyncio.run(score_set(set_name, phase, prompts, docs, spend_limit=spend_limit,
-                                            concurrency=concurrency, samples=samples))
+                                            concurrency=concurrency, samples=samples, model=model))
     except UsageLimitReached as e:
         when = e.resets_at.astimezone().strftime("%Y-%m-%d %H:%M %Z") if e.resets_at else "unknown"
         print(f"stopped: the Claude usage limit was reached ({e}). Resets at {when}; rerun"
@@ -692,7 +788,7 @@ def cmd_score(set_name: str, phase: str, rev: str | None, spend_limit: float,
               " models, then rerun; everything recorded so far replays.")
         return 2
     except CacheMiss:
-        print(f"{run_id(set_name, phase, docs.rev)}: not in the cache (nothing written). To"
+        print(f"{run_id(set_name, phase, docs.rev, model_name)}: not in the cache (nothing written). To"
               " record it, set LLMEMO_MODE=record on this one command and pass --spend-limit.")
         return 1
     path = write_run(run)
@@ -711,7 +807,7 @@ def cmd_all() -> int:
     for path in paths:
         old = json.loads(path.read_text(encoding="utf-8"))
         status |= cmd_score(old["set"], old["phase"], old["docs_rev"], 0.0, 3, old["prompts"],
-                            old.get("samples"))
+                            old.get("samples"), old.get("model_name"))
     from rubric_eval import write_index
 
     write_index()
@@ -744,10 +840,19 @@ def main(argv: Sequence[str] | None = None) -> int:
                    help="US dollars, API-equivalent; required when recording")
     p.add_argument("--concurrency", type=int, default=3)
     p.add_argument("--samples", type=int, help="samples per prompt (default: the phase's)")
+    p.add_argument("--model", choices=list(MODELS),
+                   help="rank phase with another model (docs/rubric-models.md); the run is"
+                        " named <set>-rank-<rev>-<model>")
+    p.add_argument("--first", type=int, help="only the set's first N prompts (a trial)")
     sub.add_parser("all", help="replay every run and rewrite the outcome tables")
     p = sub.add_parser("compare", help="compare rubric versions on the same prompts")
     p.add_argument("revs", nargs="+", help="docs revisions, oldest first; the first is the baseline")
     p.add_argument("--samples", type=int, help="use only each run's first N samples")
+    p = sub.add_parser("models", help="compare other models' runs on a set (docs/rubric-models.md)")
+    p.add_argument("set", choices=SETS)
+    p.add_argument("models", nargs="+", help="models from the model table")
+    p.add_argument("--rev", default="35a52d0", help="the docs revision of the runs")
+    p.add_argument("--samples", type=int, help="use only each model's first N samples")
     p = sub.add_parser("formulas", help="compare points formulas and level cuts on stored replies (no calls)")
     p.add_argument("rev", help="the docs revision of the runs")
     p = sub.add_parser("eval", help="check a set's scores against play")
@@ -759,11 +864,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         return cmd_preview(args.prompt, args.phase)
     if args.cmd == "score":
         return cmd_score(args.set, args.phase, args.rev, args.spend_limit, args.concurrency,
-                         samples=args.samples)
+                         samples=args.samples, model_name=args.model, first=args.first)
     if args.cmd == "compare":
         from rubric_compare import cmd_compare
 
         return cmd_compare(args.revs, args.samples)
+    if args.cmd == "models":
+        from rubric_models import cmd_models
+
+        return cmd_models(args.set, args.rev, args.models, args.samples)
     if args.cmd == "formulas":
         from rubric_formulas import cmd_formulas
 

@@ -1,0 +1,264 @@
+{
+  "contentSha256": "82e0d834e978aa982b8976ebca6fa2ae9745922f013bb182697b4cefd2502208",
+  "entryFormat": 2,
+  "entryId": "2fdc7faf3c506adbba2cbb4fc0c4b3611f7d9c71b86cf484ecf02a129d70bc39",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 8000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "0245def1bdfb79f9724fd31ce8b658fe917876987a073669322407e155d6691a"
+            },
+            "role": "system"
+          },
+          {
+            "content": "Prompt: Sloth",
+            "role": "user"
+          }
+        ],
+        "model": "google/gemini-3.8-flash",
+        "reasoning": {
+          "effort": "medium"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "d1_foothold": {
+                  "type": "integer"
+                },
+                "d2_parts": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "icons": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "part": {
+                        "type": "string"
+                      },
+                      "rating": {
+                        "enum": [
+                          "direct",
+                          "built",
+                          "far",
+                          "none"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "part",
+                      "rating",
+                      "icons"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "d3_exact_wording": {
+                  "type": "integer"
+                },
+                "d4_neighbors": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "neighbor": {
+                        "type": "string"
+                      },
+                      "separating_icons": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "neighbor",
+                      "separating_icons"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "first_guess": {
+                  "type": "string"
+                },
+                "g1_recognition": {
+                  "type": "integer"
+                },
+                "g2_durable": {
+                  "type": "boolean"
+                },
+                "g3_family_friendly": {
+                  "type": "boolean"
+                },
+                "g6_icon": {
+                  "type": "string"
+                },
+                "g6_pictured": {
+                  "type": "boolean"
+                },
+                "level": {
+                  "enum": [
+                    "too easy",
+                    "easy",
+                    "medium",
+                    "hard",
+                    "too hard"
+                  ],
+                  "type": "string"
+                },
+                "one_icon_gives_away": {
+                  "type": "boolean"
+                },
+                "q1_routes": {
+                  "type": "integer"
+                },
+                "q2_aha_neighbor": {
+                  "type": "boolean"
+                },
+                "q3_picture_play": {
+                  "type": "boolean"
+                },
+                "q4_new_angle": {
+                  "type": "boolean"
+                },
+                "route": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "main_concept": {
+                      "type": "string"
+                    },
+                    "plan": {
+                      "type": "string"
+                    },
+                    "supporting": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "main_concept",
+                    "supporting",
+                    "plan"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "g1_recognition",
+                "g2_durable",
+                "g3_family_friendly",
+                "g6_pictured",
+                "g6_icon",
+                "route",
+                "d1_foothold",
+                "d2_parts",
+                "d3_exact_wording",
+                "d4_neighbors",
+                "q1_routes",
+                "q2_aha_neighbor",
+                "q3_picture_play",
+                "q4_new_angle",
+                "one_icon_gives_away",
+                "first_guess",
+                "level"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "sample-1"
+  },
+  "meta": {
+    "batchId": "batch-1797561003-M1G9wPrXVIjHMuMsMZaO",
+    "billing": "api",
+    "codeVersion": "87be9724-dirty",
+    "costUsd": 0.0046275,
+    "latencyMs": 242767,
+    "recordedAt": "2026-12-18T02:34:05.734Z",
+    "recordedBy": "claude",
+    "servedBy": "Google",
+    "servedModel": "google/gemini-3.8-flash",
+    "tags": {
+      "run": "pilot-rank-35a52d0-flash"
+    },
+    "usage": {
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 0,
+      "inputTokens": 7610,
+      "outputTokens": 946,
+      "reasoningTokens": 518
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": {
+            "$llmemo.text": "fd8cb19e9e17091ca1f33e0a039998588e608a69c9f89140b89400008c85ad31"
+          },
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "data": {
+                "$llmemo.text": "aadba6ba0b10a52a4b893c27e5a4908bd943a41fe337c9ff83e6fbd93b4cbbd8"
+              },
+              "format": "google-gemini-v1",
+              "index": 0,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "STOP"
+      }
+    ],
+    "created": 1797561138,
+    "id": "gen-batch-1797561003-68b5f885e6cc54b30dac",
+    "model": "google/gemini-3.8-flash",
+    "object": "chat.completion",
+    "provider": "Google",
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 946,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 518
+      },
+      "prompt_tokens": 7610,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "video_tokens": 0
+      },
+      "total_tokens": 8556
+    }
+  }
+}

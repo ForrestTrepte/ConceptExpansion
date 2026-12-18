@@ -1,0 +1,73 @@
+*   Prompt: "Sloth"
+    *   Target: A sloth (the animal).
+
+    *   Main Concept: A4 (Fauna/Animal).
+    *   Features: Slow (C3), Green (Green) or Brown (Brown) color, Lives in trees (B4), maybe tropical/forest (B4).
+    *   Let's try: `?g A4` -> `+ C3` (Slow) -> `+ B4` (Plant/Nature/Tree).
+    *   Could also use colors: `+ Brown` or `+ Green`.
+    *   Looking at the board: C3 is the turtle (obvious symbol for slow). A4 is the animal icon. B4 is the plant/tree icon.
+
+    *   G1 (Recognition): Everyone knows what a sloth is. Score: 5.
+    *   G2 (Durable): Yes, sloths aren't going anywhere. `true`.
+    *   G3 (Family-friendly): Yes. `true`.
+    *   G6 (Pictured): Is a sloth pictured on the board?
+        *   A4: Octopus, bird, ladybug, elephant.
+        *   B4: Tree, cactus, rose, wheat.
+        *   C3: Turtle.
+        *   No sloth pictured. `false`.
+
+    *   Main Concept: `?g A4` (Animal)
+    *   Supporting: `+ C3` (Slow), `+ B4` (Plant/Tree).
+    *   Plan: An animal that is slow and associated with trees/plants.
+
+    *   D1 (Foothold): `?g A4` (Animal) + `C3` (Slow) narrows it down significantly to sloths, snails, turtles. Adding `B4` (Tree/Plant) makes it very likely a sloth. Score: 2 or 3? "Main Concept plus one or two icons is enough for most people". Sloth is a very iconic "slow animal". Actually, `?g A4` + `C3` is a very strong start. Let's go with 3.
+    *   D2 (Parts):
+        *   Part: Sloth (Animal). Rating: Direct. Icons: A4.
+        *   Part: Sloth (Slow). Rating: Direct. Icons: C3.
+        *   Part: Sloth (Tree-dweller). Rating: Direct. Icons: B4.
+        *   All are direct. Count of built/far: 0.
+    *   D3 (Exact wording): No. Just "Sloth". Score: 0.
+    *   D4 (Neighbors):
+        *   Snail: Separated by B4 (Trees - snails aren't typically associated with trees in the same iconic way, though some are). Actually, snails aren't usually the first guess for A4+C3+B4.
+        *   Turtle: Separated by B4 (Trees).
+        *   Koala: Separated by C3 (Slow - koalas are slow-ish but not *the* symbol for slow).
+        *   Let's say "Snail" and "Turtle". Separating icon: B4.
+    *   Q1 (Routes):
+        1. Animal -> Slow -> Tree.
+        2. Animal -> Brown/Green -> Slow.
+        3. Animal -> Tree -> Slow.
+        (These are mostly the same idea: physical traits). Let's say 2.
+    *   Q2 (Aha neighbor): Maybe "Snail" -> "Sloth" (via Tree). `yes`.
+    *   Q3 (Picture play): No. `no`.
+    *   Q4 (New angle): No. `no`.
+
+    *   One icon gives it away? No.
+    *   First guess from `?g A4`, `C3`, `B4`: "Sloth".
+    *   Level: Every part is direct. A person's first guess from the Main Concept plus the two or three most obvious icons is probably right. -> Easy.
+
+    *   G1: 5
+    *   G2: true
+    *   G3: true
+    *   G6: false
+    *   Route: ?g A4, + C3, + B4.
+    *   D1: 3
+    *   D2: Part "sloth", rating "direct", icons [A4, C3, B4]. (Actually, D2 asks for parts along the route. For a single-word noun, there's only one part: the thing itself).
+    *   D3: 0
+    *   D4: Neighbors: Snail (B4), Turtle (B4).
+    *   Q1: 2
+    *   Q2: yes
+    *   Q3: no
+    *   Q4: no
+    *   One icon gives away: false
+    *   First guess: Sloth
+    *   Level: easy
+
+    *   D2 check: "each part... (each word a guesser must say, for phrases and titles; each main feature, for things)".
+    *   Features for "Sloth": Animal (Direct A4), Slow (Direct C3), Tree (Direct B4).
+
+    *   Wait, if the guesser sees A4 (Animal) and C3 (Slow), they might say "Snail" or "Turtle". Adding B4 (Tree) points strongly to Sloth. This fits the "Easy" description: "One near-miss neighbor is fine".
+
+    *   Let's refine the route:
+        `main_concept`: A4
+        `supporting`: C3, B4
+        `plan`: An animal that is slow and lives in trees.

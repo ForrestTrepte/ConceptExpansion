@@ -313,3 +313,56 @@ def test_evals_index_links_our_reports_and_the_private_ones(tmp_path: Path) -> N
     md = rubric_eval.index_markdown([tmp_path / "played-abc1234.md"], [tmp_path / "ineg-sample-abc1234.md"])
     assert "| [played-abc1234.md](played-abc1234.md) | `played`: every prompt" in md
     assert "(../../private/ineg-concept/rubric/evals/ineg-sample-abc1234.md)" in md
+
+
+# Other models (docs/rubric-models.md) --------------------------------------------------
+
+
+def test_opus_from_the_model_table_makes_the_default_request() -> None:
+    # So `--model opus` runs share the default run's cached calls.
+    assert rubric.request(docs(), "rank", "Cash cow", model=rubric.MODELS["opus"]) == \
+        rubric.request(docs(), "rank", "Cash cow")
+
+
+def test_openrouter_request_has_the_same_text_and_a_loosened_schema() -> None:
+    claude = rubric.request(docs(), "rank", "Cash cow")
+    req = rubric.request(docs(), "rank", "Cash cow", model=rubric.MODELS["sol"], error="bad code")
+    assert req["backend"] == "openrouter" and req["endpoint"] == "chat/completions"
+    body = req["body"]
+    assert body["model"] == "openai/gpt-6.2-sol" and body["reasoning"] == {"effort": "high"}
+    assert body["max_tokens"] == rubric.MODELS["sol"].max_tokens
+    system, user = body["messages"]
+    assert system == {"role": "system", "content": "".join(claude["system"])}
+    assert user["content"].startswith("Prompt: Cash cow\n\nYour last reply was rejected: bad code")
+    schema = body["response_format"]["json_schema"]["schema"]
+    text = str(schema)
+    assert all(k not in text for k in ("minItems", "maxItems", "minimum", "maximum"))
+    assert schema["properties"].keys() == rubric.SCHEMAS["rank"]["properties"].keys()
+
+
+def test_claude_models_from_the_table_keep_the_claude_request() -> None:
+    req = rubric.request(docs(), "rank", "Cash cow", model=rubric.MODELS["haiku-low"])
+    assert req["model"] == "claude-haiku-5-5" and req["effort"] == "low"
+    assert req["system"] == rubric.request(docs(), "rank", "Cash cow")["system"]
+
+
+def test_every_openrouter_model_sets_max_tokens_and_names_are_unique() -> None:
+    assert all(m.max_tokens for m in rubric.MODELS.values() if m.backend == "openrouter")
+    assert all(not m.batch for m in rubric.MODELS.values() if m.backend == "claude-cli")
+    assert all(name == m.name for name, m in rubric.MODELS.items())
+
+
+def test_run_names_add_the_model_and_keep_the_default() -> None:
+    assert rubric.run_id("ineg-sample", "rank", "35a52d0abc") == "ineg-sample-rank-35a52d0"
+    assert rubric.run_id("ineg-sample", "rank", "35a52d0abc", "sol") == "ineg-sample-rank-35a52d0-sol"
+
+
+def test_eval_reads_only_the_default_models_runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import json
+
+    for rid, extra in (("played-rank-abc1234", {}), ("played-rank-abc1234-sol", {"model_name": "sol"})):
+        run = {"id": rid, "set": "played", "phase": "rank", "docs_rev": "abc1234", **extra}
+        (tmp_path / f"{rid}.json").write_text(json.dumps(run), encoding="utf-8")
+    monkeypatch.setattr(rubric_eval, "runs_dir", lambda set_name: tmp_path)
+    monkeypatch.setattr(rubric_eval, "ROOT", tmp_path.parent)
+    assert rubric_eval.load_runs("played", "abc")["rank"]["id"] == "played-rank-abc1234"
