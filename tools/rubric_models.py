@@ -13,8 +13,8 @@ told apart from averaging one more Opus sample.
   points alone, their agreement with Opus, and Opus + the model by mean rank, as ρ with
   the mean of the guess and step ratios (the pass marks' measure), with paired 95%
   bootstrap intervals; level bias against the designers' band; and the keep rate (when
-  the model drops its hardest third, the share of the prompts Opus rates easy or medium
-  that it keeps).
+  the model drops its hardest third, the share of Opus's easiest two thirds by points
+  that it keeps; 67% is what chance gives, 100% means the same choice as Opus).
 """
 
 from __future__ import annotations
@@ -25,19 +25,30 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from outcomes import LEVELS
 from rubric import MODELS, RUBRIC_DIR, is_ineg, run_id, runs_dir
 from rubric_compare import (BAND_LEVEL, BOOT, Stat, bootstrap, ci, draws, full_rev, num,
                             truncated_feats)
 from rubric_eval import ranks, spearman
 
 BASE_SAMPLES = 3
-EASY_OR_MEDIUM = LEVELS.index("medium")
 
 
 def load(set_name: str, rev: str, model: str | None) -> dict[str, Any] | None:
     path = runs_dir(set_name) / f"{run_id(set_name, 'rank', rev, model)}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+# Sets whose Opus scores live in a larger set's run (ineg-trial is part of ineg-sample).
+SUPERSETS = {"ineg-trial": "ineg-sample"}
+
+
+def load_opus(set_name: str, rev: str, model: str | None) -> dict[str, Any] | None:
+    """Opus's run for the set (model None: the default run; "opus": more samples), or
+    for the larger set that contains it."""
+    run = load(set_name, rev, model)
+    if run is None and set_name in SUPERSETS:
+        run = load(SUPERSETS[set_name], rev, model)
+    return run
 
 
 def health_row(name: str, run: dict[str, Any]) -> str:
@@ -84,17 +95,20 @@ def rho_with(xs: Sequence[float], ys: Sequence[float]) -> Stat:
     return lambda d: spearman([xs[i] for i in d], [ys[i] for i in d])
 
 
-def keep_rate(model: Sequence[float], opus_level: Sequence[float]) -> float | None:
-    """When the model drops the third it scores hardest, the share of the prompts Opus
-    rates easy or medium that are kept."""
-    n = len(model)
-    good = [i for i in range(n) if opus_level[i] <= EASY_OR_MEDIUM]
+def easiest(xs: Sequence[float], share: float) -> set[int]:
+    """The indexes of the lowest-scoring `share` of items, ties broken by order."""
+    order = sorted(range(len(xs)), key=lambda i: (xs[i], i))
+    return set(order[:round(len(xs) * share)])
+
+
+def keep_rate(model: Sequence[float], opus: Sequence[float]) -> float | None:
+    """When the model drops the third it scores hardest, the share of Opus's easiest two
+    thirds (by points) that it keeps."""
+    good = easiest(opus, 2 / 3)
     if not good:
         return None
-    # Drop exactly the hardest third, breaking ties by order, so ties don't keep everything.
-    order = sorted(range(n), key=lambda i: (model[i], i))
-    dropped = set(order[n - n // 3:])
-    return sum(1 for i in good if i not in dropped) / len(good)
+    kept = easiest(model, 2 / 3)
+    return len(good & kept) / len(good)
 
 
 def effort_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
@@ -102,11 +116,11 @@ def effort_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
     from outcomes import load_ineg
 
     targets = load_ineg()
-    opus3 = load(set_name, rev, None)
+    opus3 = load_opus(set_name, rev, None)
     if opus3 is None:
         return [f"No default Opus run for {set_name} at {rev[:7]}, so nothing to compare with.", ""]
     base = truncated_feats(opus3, BASE_SAMPLES)
-    control_run = load(set_name, rev, "opus")
+    control_run = load_opus(set_name, rev, "opus")
     control = truncated_feats(control_run, BASE_SAMPLES + 1) if control_run else None
     if control is not None and control_run is not None and control_run["samples"] < BASE_SAMPLES + 1:
         control = None
@@ -150,13 +164,15 @@ def effort_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
             d4 = num(None if vs4[1][0] is None or vs4[0][0] is None else vs4[1][0] - vs4[0][0]) + ci(vs4[1][2])
         agree = num(rho_with(mine, opus)(range(n)))
         bias = statistics.mean(feats[p]["level"] - BAND_LEVEL[targets[p].band] for p in items)
-        keep = keep_rate(mine, [base[p]["level"] for p in items])
+        keep = keep_rate(mine, opus)
         out.append(f"| {name} | {n} | {alone} | {agree} | {combo} | {d3} | {d4} | {num(bias)} |"
                    f" {'–' if keep is None else f'{keep:.0%}'} |")
-    n0 = len([p for p in base if p in targets])
-    guess0 = [statistics.mean(targets[p].guess_ratios) for p in sorted(base) if p in targets]
-    step0 = [statistics.mean(targets[p].step_ratios) for p in sorted(base) if p in targets]
-    pts0 = [base[p]["points"] for p in sorted(base) if p in targets]
+    mine0 = set().union(*(set(r["prompts"]) for r in runs.values())) if runs else set(base)
+    keys0 = sorted(p for p in base if p in targets and p in mine0)
+    n0 = len(keys0)
+    guess0 = [statistics.mean(targets[p].guess_ratios) for p in keys0]
+    step0 = [statistics.mean(targets[p].step_ratios) for p in keys0]
+    pts0 = [base[p]["points"] for p in keys0]
     res0 = bootstrap([effort_stat(pts0, guess0, step0)], n0, draws(n0, boot))
     out += ["", f"Opus at 3 samples on all {n0} targets: ρ {num(res0[0][0])}{ci(res0[0][1])}.", ""]
     return out

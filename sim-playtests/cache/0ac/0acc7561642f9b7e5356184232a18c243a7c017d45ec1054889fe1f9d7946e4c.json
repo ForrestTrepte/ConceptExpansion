@@ -1,0 +1,292 @@
+{
+  "contentSha256": "e8f5244d8b28edce46acc69c1542842f26b4844e4d51571ccd3aac8510d794da",
+  "entryFormat": 2,
+  "entryId": "a6c9e75b5ca889535548be63990dcea20463d65c0362d85bb946ac2a9f4b0bc2",
+  "key": {
+    "attempt": 0,
+    "keyFormat": 1,
+    "label": "rubric-rank",
+    "request": {
+      "backend": "openrouter",
+      "body": {
+        "max_tokens": 8000,
+        "messages": [
+          {
+            "content": {
+              "$llmemo.text": "0245def1bdfb79f9724fd31ce8b658fe917876987a073669322407e155d6691a"
+            },
+            "role": "system"
+          },
+          {
+            "content": "Prompt: Hospital",
+            "role": "user"
+          }
+        ],
+        "model": "openai/gpt-6-luna",
+        "reasoning": {
+          "effort": "medium"
+        },
+        "response_format": {
+          "json_schema": {
+            "name": "reply",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "d1_foothold": {
+                  "type": "integer"
+                },
+                "d2_parts": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "icons": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "part": {
+                        "type": "string"
+                      },
+                      "rating": {
+                        "enum": [
+                          "direct",
+                          "built",
+                          "far",
+                          "none"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "part",
+                      "rating",
+                      "icons"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "d3_exact_wording": {
+                  "type": "integer"
+                },
+                "d4_neighbors": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "neighbor": {
+                        "type": "string"
+                      },
+                      "separating_icons": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "neighbor",
+                      "separating_icons"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "first_guess": {
+                  "type": "string"
+                },
+                "g1_recognition": {
+                  "type": "integer"
+                },
+                "g2_durable": {
+                  "type": "boolean"
+                },
+                "g3_family_friendly": {
+                  "type": "boolean"
+                },
+                "g6_icon": {
+                  "type": "string"
+                },
+                "g6_pictured": {
+                  "type": "boolean"
+                },
+                "level": {
+                  "enum": [
+                    "too easy",
+                    "easy",
+                    "medium",
+                    "hard",
+                    "too hard"
+                  ],
+                  "type": "string"
+                },
+                "one_icon_gives_away": {
+                  "type": "boolean"
+                },
+                "q1_routes": {
+                  "type": "integer"
+                },
+                "q2_aha_neighbor": {
+                  "type": "boolean"
+                },
+                "q3_picture_play": {
+                  "type": "boolean"
+                },
+                "q4_new_angle": {
+                  "type": "boolean"
+                },
+                "route": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "main_concept": {
+                      "type": "string"
+                    },
+                    "plan": {
+                      "type": "string"
+                    },
+                    "supporting": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "main_concept",
+                    "supporting",
+                    "plan"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "g1_recognition",
+                "g2_durable",
+                "g3_family_friendly",
+                "g6_pictured",
+                "g6_icon",
+                "route",
+                "d1_foothold",
+                "d2_parts",
+                "d3_exact_wording",
+                "d4_neighbors",
+                "q1_routes",
+                "q2_aha_neighbor",
+                "q3_picture_play",
+                "q4_new_angle",
+                "one_icon_gives_away",
+                "first_guess",
+                "level"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        }
+      },
+      "endpoint": "chat/completions"
+    },
+    "variant": "sample-1"
+  },
+  "meta": {
+    "batchId": "batch-1797561004-i0skR1GAdz0cqxxcsTqn",
+    "billing": "api",
+    "codeVersion": "32c40191-dirty",
+    "costUsd": 0.000330595,
+    "latencyMs": 279,
+    "recordedAt": "2026-12-18T18:35:01.211Z",
+    "recordedBy": "claude",
+    "servedBy": "OpenAI",
+    "servedModel": "openai/gpt-6-luna",
+    "tags": {
+      "run": "pilot-rank-35a52d0-luna"
+    },
+    "usage": {
+      "cacheReadTokens": 6769,
+      "cacheWriteTokens": 0,
+      "inputTokens": 6779,
+      "outputTokens": 1185,
+      "reasoningTokens": 970
+    }
+  },
+  "reply": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": {
+            "$llmemo.text": "bc4ca147faca1bc487218ea3576e22c548650bc4be2875d46ca2da7745255c02"
+          },
+          "reasoning": {
+            "$llmemo.text": "9eedbc9b226f25a92166296c31b58e345f17aa4c76fc411e8a0151021e9cb87e"
+          },
+          "reasoning_details": [
+            {
+              "format": "unknown",
+              "index": 0,
+              "summary": {
+                "$llmemo.text": "9eedbc9b226f25a92166296c31b58e345f17aa4c76fc411e8a0151021e9cb87e"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "af8c3a0346660d319c1f6ba8f6b64822b6ef4bd7423c5ef1e300c7e668526854"
+              },
+              "format": "unknown",
+              "id": "rs_0b87c7355400db3d016b255c84035887d199f2fd721daba3cb",
+              "index": 1,
+              "type": "reasoning.encrypted"
+            },
+            {
+              "format": "unknown",
+              "index": 2,
+              "summary": {
+                "$llmemo.text": "9ebc72b01dd0ece19f1eec5e8df3b25838b8711c442c44f2e0100856d74ed327"
+              },
+              "type": "reasoning.summary"
+            },
+            {
+              "data": {
+                "$llmemo.text": "bfd3b99353e341cf587eb206184d254dd07a1eda65e1fbe95076bbdb9eff3733"
+              },
+              "format": "unknown",
+              "id": "rs_0b87c7355400db3d016b255c9541d887d18f2b1075e5da4323",
+              "index": 3,
+              "type": "reasoning.encrypted"
+            }
+          ],
+          "refusal": null,
+          "role": "assistant"
+        },
+        "native_finish_reason": "completed"
+      }
+    ],
+    "created": 1797610617,
+    "id": "gen-batch-1797561004-7bad4fcd7258ab788a22",
+    "model": "openai/gpt-6-luna",
+    "object": "chat.completion",
+    "provider": "OpenAI",
+    "service_tier": "default",
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1185,
+      "completion_tokens_details": {
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 970
+      },
+      "prompt_tokens": 6779,
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 6769,
+        "video_tokens": 0
+      },
+      "total_tokens": 7964
+    }
+  }
+}

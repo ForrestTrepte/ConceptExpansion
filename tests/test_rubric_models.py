@@ -5,16 +5,16 @@ from __future__ import annotations
 import rubric_models
 
 
-def test_keep_rate_drops_exactly_the_hardest_third() -> None:
-    # Six prompts; Opus rates the first four easy or medium (level <= 2).
-    model = [0.0, 1.0, 5.0, 2.0, 4.0, 3.0]
-    opus_level = [1.0, 2.0, 2.0, 2.0, 3.0, 4.0]
-    # The model drops its two hardest (5.0 and 4.0): of Opus's four, the third is lost.
-    assert rubric_models.keep_rate(model, opus_level) == 0.75
+def test_keep_rate_compares_the_kept_two_thirds_with_opuss_easiest() -> None:
+    opus = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0]  # easiest two thirds: items 0-3
+    assert rubric_models.keep_rate(opus, opus) == 1.0
+    model = [0.0, 1.0, 5.0, 2.0, 4.0, 3.0]  # keeps 0, 1, 3, 5: three of Opus's four
+    assert rubric_models.keep_rate(model, opus) == 0.75
 
 
 def test_keep_rate_breaks_ties_instead_of_keeping_everything() -> None:
-    assert rubric_models.keep_rate([1.0] * 6, [1.0] * 6) == 4 / 6
+    assert rubric_models.keep_rate([1.0] * 6, [1.0] * 6) == 1.0
+    assert rubric_models.keep_rate([1.0] * 6, [5.0, 4.0, 3.0, 2.0, 1.0, 0.0]) == 0.5
 
 
 def test_effort_stat_averages_the_guess_and_step_rhos() -> None:
