@@ -1,26 +1,25 @@
 # Other models on the rubric (plan, 2026-12-17)
 
-**Progress (2026-12-18).** Owner's calls: no Fable, a $20 OpenRouter budget for stages
-0–1 (the account had $16.73 of credit left at the start), batch for the OpenRouter
-models, and Sonnet at low effort on `ineg-trial` only. Setup code is done (`rubric.py
-score --model`, `rubric.py models`). Smoke test: all 12 models valid on `pilot`
-([health](../rubric/compare/models-pilot-35a52d0.md)). `ineg-trial`: 10 models done
-([report](../rubric/compare/models-ineg-trial-35a52d0.md); its ρ are noise, Opus is −0.17
-there). Running: every model but Sonnet on all of `ineg-sample` at 1 sample, and Opus's
-sample 4 (`--model opus --samples 4`). Luna's and DeepSeek's batches are the slowest.
-**To resume after a restart,** rerun for each model
-`LLMEMO_MODE=record uv run python tools/rubric.py score ineg-sample --phase rank --model
-<m> --samples 1 --rev 35a52d0 --spend-limit <limit> --concurrency 15`: finished calls
-replay and pending batches are collected, never paid twice. Limits: argon 5, astra and
-hydrogen 2.5, sol 1.2, the rest 0.6; Opus `--samples 4 --concurrency 3 --spend-limit 5`.
-Then `uv run python tools/rubric.py models ineg-sample <models>`. About $2.60 spent
-before the 100-target run (estimate for it: $8).
+**Progress (2026-12-23).** Owner's calls: no Fable, a $20 OpenRouter budget for stages
+0–1, batch for the OpenRouter models, and Sonnet at low effort on `ineg-trial` only.
+Stages 0 and 1 are done: the smoke test on `pilot`
+([health](../rubric/compare/models-pilot-35a52d0.md)), `ineg-trial`
+([report](../rubric/compare/models-ineg-trial-35a52d0.md); its ρ are noise), and the
+first look, all 11 models but Sonnet at 1 sample on `ineg-sample` with Opus's sample 4
+([report](../rubric/compare/models-ineg-sample-35a52d0.md)). About $9.80 OpenRouter
+spent. Against Opus at 3 samples (ρ +0.21): no model gains +0.05 combined with Opus
+(best Hydrogen and DeepSeek V4.1 Flash +0.04, Astra +0.03, every interval reaching
+zero), and Opus's sample 4 adds nothing. Alone, Hydrogen (+0.27), DeepSeek (+0.26, but
+25 targets lost, its reasoning using up the tokens), Astra (+0.23), and Argon (+0.20)
+reach the screen's +0.20; Hydrogen and Astra cost under $0.02 a prompt. Luna (−0.12),
+Sol, Flash Lite, and Gemma are weak. Stage 2 waits for the owner.
+**Batches:** one batch can take a day to come back, and the collector only runs while
+the codespace is up, so send all of a run's prompts at once (`--concurrency 100`) and
+rerun the same command to collect: finished calls replay and pending batches are
+collected, never paid twice.
 
-**Status: draft.** The owner approved sending IneG targets to the OpenAI and Google
-models and set the pass marks (2026-12-17, README). The models and the budget wait for
-the owner's approval of the costs in this version, which explores at one sample per
-model and proposes sending OpenRouter calls through the Batch API (llmemo 0.6.0) at
-about half price. Nothing has been recorded. Back to [README](../README.md).
+**Status: stages 0–1 done.** The owner approved sending IneG targets to the OpenAI and
+Google models and set the pass marks (2026-12-17, README). Back to [README](../README.md).
 
 **The question.** Every rank-phase score so far comes from Opus 5.5 at high effort.
 Do models from other families (OpenAI, Google), alone or combined with Opus, score the
