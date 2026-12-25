@@ -1,25 +1,35 @@
 # Other models on the rubric (plan, 2026-12-17)
 
-**Progress (2026-12-23).** Owner's calls: no Fable, a $20 OpenRouter budget for stages
-0–1, batch for the OpenRouter models, and Sonnet at low effort on `ineg-trial` only.
-Stages 0 and 1 are done: the smoke test on `pilot`
+**Progress (2026-12-25).** Owner's calls: no Fable, a $20 OpenRouter budget for stages
+0–1, batch for the OpenRouter models, Sonnet at low effort on `ineg-trial` only, and
+stage 2 only within $2. Stages 0 and 1 are done: the smoke test on `pilot`
 ([health](../rubric/compare/models-pilot-35a52d0.md)), `ineg-trial`
 ([report](../rubric/compare/models-ineg-trial-35a52d0.md); its ρ are noise), and the
 first look, all 11 models but Sonnet at 1 sample on `ineg-sample` with Opus's sample 4
-([report](../rubric/compare/models-ineg-sample-35a52d0.md)). About $9.80 OpenRouter
-spent. Against Opus at 3 samples (ρ +0.21): no model gains +0.05 combined with Opus
-(best Hydrogen and DeepSeek V4.1 Flash +0.04, Astra +0.03, every interval reaching
-zero), and Opus's sample 4 adds nothing. Alone, Hydrogen (+0.27), DeepSeek (+0.26, but
-25 targets lost, its reasoning using up the tokens), Astra (+0.23), and Argon (+0.20)
-reach the screen's +0.20; Hydrogen and Astra cost under $0.02 a prompt. Luna (−0.12),
-Sol, Flash Lite, and Gemma are weak. Stage 2 waits for the owner.
-**Batches:** one batch can take a day to come back, and the collector only runs while
-the codespace is up, so send all of a run's prompts at once (`--concurrency 100`) and
-rerun the same command to collect: finished calls replay and pending batches are
-collected, never paid twice.
+([report](../rubric/compare/models-ineg-sample-35a52d0.md)), about $9.80 OpenRouter.
+Against Opus at 3 samples (ρ +0.21): no model gains +0.05 combined with Opus (best
+Hydrogen +0.04, Astra +0.03, every interval reaching zero), and Opus's sample 4 adds
+nothing. Alone, Hydrogen (+0.27), Astra (+0.23), and Argon (+0.20) reach the screen's
++0.20; Hydrogen and Astra cost under $0.02 a prompt. Luna (−0.12), Sol, Flash Lite, and
+Gemma are weak.
 
-**Status: stages 0–1 done.** The owner approved sending IneG targets to the OpenAI and
-Google models and set the pass marks (2026-12-17, README). Back to [README](../README.md).
+Stage 2a, within the owner's $2: DeepSeek V4.1 Flash had reached +0.26 on `ineg-sample`
+but lost 25 targets, 82 replies spending all 8,000 tokens on reasoning and 42 batch
+calls refused (HTTP 403). With 16,000 tokens (`deepseek-flash-16k`) on all 433
+`ineg-explore` targets ($0.59) every target got a valid reply, and ρ alone fell to
++0.13 [+0.04, +0.22] ([report](../rubric/compare/models-ineg-explore-35a52d0.md)); on
+the 100 `ineg-sample` targets it is +0.04, so the earlier +0.26 came from the targets it
+lost. It doesn't reach the screen's +0.20. Hydrogen and Astra on `ineg-explore` (about
+$9.60) and 2b (more samples) were not run. What next waits for the owner.
+
+**Batches:** one batch can take a day to come back, and the collector only runs while
+the codespace is up. Send all of a run's prompts at once (`--concurrency` above the
+number of prompts) and rerun the same command to collect: finished calls replay and
+pending batches are collected, never paid twice.
+
+**Status: stages 0–1 done, stage 2a in part.** The owner approved sending IneG targets
+to the OpenAI and Google models and set the pass marks (2026-12-17, README). Back to
+[README](../README.md).
 
 **The question.** Every rank-phase score so far comes from Opus 5.5 at high effort.
 Do models from other families (OpenAI, Google), alone or combined with Opus, score the

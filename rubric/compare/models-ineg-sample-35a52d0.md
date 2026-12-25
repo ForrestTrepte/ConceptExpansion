@@ -19,6 +19,7 @@ Calls include retries. Cost is what was charged (Claude: API-equivalent, on the 
 | flash (`google/gemini-3.8-flash`, medium, 8k tokens) | batch | 100 | 100/100 | 21 | 0 | 121 | $0.0050 | $0.608 | 1178 (739) |
 | gemma (`google/gemma-4-31b-it`, medium, 8k tokens) | openrouter | 100 | 96/100 | 41 | 4 | 137 | $0.0017 | $0.226 | 2301 (1215) |
 | deepseek-flash (`deepseek/deepseek-v4.1-flash`, medium, 8k tokens) | batch | 100 | 75/100 | 136 | 25 | 169 | $0.0011 | $0.180 | 6610 (6428) |
+| deepseek-flash-16k (`deepseek/deepseek-v4.1-flash`, medium, 16k tokens) | batch | 100 | 100/100 | 6 | 0 | (in ineg-explore) | $0.0013 | – | 8416 (8079) |
 | haiku-low (`claude-haiku-5-5`, low) | claude-cli | 100 | 99/100 | 18 | 1 | 117 | $0.0016 | $0.190 | 2155 (1399) |
 
 ## Against people's effort
@@ -37,6 +38,7 @@ Calls include retries. Cost is what was charged (Claude: API-equivalent, on the 
 | flash (`google/gemini-3.8-flash`, medium, 8k tokens) | 100 | +0.15 [-0.04, +0.32] | +0.63 | +0.19 [+0.00, +0.38] | -0.02 [-0.11, +0.06] | -0.02 [-0.11, +0.06] | -0.12 | 79% |
 | gemma (`google/gemma-4-31b-it`, medium, 8k tokens) | 96 | +0.04 [-0.15, +0.23] | +0.50 | +0.16 [-0.04, +0.35] | -0.07 [-0.18, +0.04] | -0.07 [-0.17, +0.03] | -0.26 | 77% |
 | deepseek-flash (`deepseek/deepseek-v4.1-flash`, medium, 8k tokens) | 75 | +0.26 [+0.03, +0.46] | +0.57 | +0.28 [+0.04, +0.48] | +0.04 [-0.07, +0.15] | +0.04 [-0.07, +0.16] | -0.11 | 80% |
+| deepseek-flash-16k (`deepseek/deepseek-v4.1-flash`, medium, 16k tokens) | 100 | +0.04 [-0.17, +0.23] | +0.55 | +0.14 [-0.06, +0.34] | -0.07 [-0.17, +0.02] | -0.07 [-0.16, +0.02] | +0.03 | 81% |
 | haiku-low (`claude-haiku-5-5`, low) | 99 | +0.14 [-0.06, +0.33] | +0.34 | +0.23 [+0.03, +0.41] | +0.01 [-0.10, +0.12] | +0.01 [-0.11, +0.12] | +0.54 | 79% |
 
 Opus at 3 samples on all 100 targets: ρ +0.21 [+0.02, +0.40].

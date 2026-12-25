@@ -309,10 +309,12 @@ CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmem
     and Claude models on the live rubric (c), with two goals, improving on Opus's points
     and a cheap screen. Stages 0–1 (smoke test, first look at 1 sample on
     `ineg-sample`, about $9.80 OpenRouter through the Batch API) are done: no model
-    adds +0.05 to Opus (best +0.04), and Hydrogen, DeepSeek V4.1 Flash, Astra, and Argon
-    reach ρ +0.20 alone ([report](rubric/compare/models-ineg-sample-35a52d0.md)). Next,
-    the owner picks the stage 2 follow-ups (a screen run on `ineg-explore`, more samples
-    for an improvement candidate, or neither), then finalists are confirmed on
+    adds +0.05 to Opus (best +0.04), and Hydrogen, Astra, and Argon reach ρ +0.20 alone
+    ([report](rubric/compare/models-ineg-sample-35a52d0.md)). In stage 2a, DeepSeek V4.1
+    Flash at 16k tokens on all 433 `ineg-explore` targets ($0.59) reached only ρ +0.13
+    ([report](rubric/compare/models-ineg-explore-35a52d0.md)). Next, the owner decides
+    whether to run Hydrogen and Astra on `ineg-explore` as screens (about $9.60), more
+    samples for an improvement candidate, or stop; finalists are then confirmed on
     `ineg-confirm` and the tabletop prompts. Flex isn't used (owner, 2026-12-17).
   - **A mainly examples-based rubric.** Replace most of the spelled-out measures with a
     varied set of examples with known results, and see whether the model infers the

@@ -25,7 +25,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from rubric import MODELS, RUBRIC_DIR, is_ineg, run_id, runs_dir
+from rubric import MODELS, RUBRIC_DIR, is_ineg, run_id, runs_dir, set_prompts
 from rubric_compare import (BAND_LEVEL, BOOT, Stat, bootstrap, ci, draws, full_rev, num,
                             truncated_feats)
 from rubric_eval import ranks, spearman
@@ -42,9 +42,29 @@ def label(name: str) -> str:
     return f"{name} (`{m.model}`, {m.effort}{tokens})"
 
 
+# Larger sets whose model runs also cover a set's prompts, nearest first.
+MODEL_SUPERSETS = {"ineg-trial": ("ineg-sample", "ineg-explore"), "ineg-sample": ("ineg-explore",)}
+
+
 def load(set_name: str, rev: str, model: str | None) -> dict[str, Any] | None:
+    """A set's run; for a model, else the part of a larger set's run covering the set
+    (marked `from_set`, with no calls or totals of its own)."""
     path = runs_dir(set_name) / f"{run_id(set_name, 'rank', rev, model)}.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
+    if model is None:
+        return None
+    for big in MODEL_SUPERSETS.get(set_name, ()):
+        path = runs_dir(big) / f"{run_id(big, 'rank', rev, model)}.json"
+        if path.exists():
+            return part_of(json.loads(path.read_text(encoding="utf-8")), big,
+                           set(set_prompts(set_name)))
+    return None
+
+
+def part_of(run: dict[str, Any], big: str, prompts: set[str]) -> dict[str, Any]:
+    return {**run, "from_set": big, "prompts": [p for p in run["prompts"] if p in prompts],
+            "results": [r for r in run["results"] if r["prompt"] in prompts]}
 
 
 # Sets whose Opus scores live in a larger set's run (ineg-trial is part of ineg-sample).
@@ -71,9 +91,12 @@ def health_row(name: str, run: dict[str, Any]) -> str:
     out_tokens = tokens.get("outputTokens", 0) / calls
     reasoning = tokens.get("reasoningTokens", 0) / calls
     batch = "batch" if run.get("batch") else run.get("backend", "claude-cli")
+    whole = "from_set" not in run
+    n_calls = run["usage"]["calls"] if whole else f"(in {run['from_set']})"
+    total = f"${run['usage']['cost_usd']:.3f}" if whole else "–"
     return (f"| {label(name)} | {batch} | {len(results)} | {valid}/{len(samples)} | {retried} | {lost} |"
-            f" {run['usage']['calls']} | ${run['usage']['cost_usd'] / calls:.4f} |"
-            f" ${run['usage']['cost_usd']:.3f} | {out_tokens:.0f} ({reasoning:.0f}) |")
+            f" {n_calls} | ${run['usage']['cost_usd'] / calls:.4f} |"
+            f" {total} | {out_tokens:.0f} ({reasoning:.0f}) |")
 
 
 def health(runs: dict[str, dict[str, Any]]) -> list[str]:
@@ -127,7 +150,7 @@ def effort_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
     targets = load_ineg()
     opus3 = load_opus(set_name, rev, None)
     if opus3 is None:
-        return [f"No default Opus run for {set_name} at {rev[:7]}, so nothing to compare with.", ""]
+        return alone_section(set_name, rev, runs, samples, targets, boot)
     base = truncated_feats(opus3, BASE_SAMPLES)
     control_run = load_opus(set_name, rev, "opus")
     control = truncated_feats(control_run, BASE_SAMPLES + 1) if control_run else None
@@ -185,6 +208,32 @@ def effort_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
     res0 = bootstrap([effort_stat(pts0, guess0, step0)], n0, draws(n0, boot))
     out += ["", f"Opus at 3 samples on all {n0} targets: ρ {num(res0[0][0])}{ci(res0[0][1])}.", ""]
     return out
+
+
+def alone_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
+                  samples: int | None, targets: dict[str, Any], boot: int) -> list[str]:
+    """Without an Opus run: each model's points alone (the screen's measure) and level bias."""
+    out = ["## Against people's effort", "",
+           f"No default Opus run for {set_name} at {rev[:7]}, so each model is shown alone:"
+           " ρ of its points with the mean of the guess and step ratios, with a 95% bootstrap"
+           f" interval ({boot} resamples), and level bias against the designers' band.", "",
+           "| Model | Targets | ρ alone | ρ with guesses | ρ with steps | Level bias |",
+           "|---|---|---|---|---|---|"]
+    for name, run in runs.items():
+        feats = truncated_feats(run, samples)
+        items = sorted(p for p in feats if p in targets)
+        n = len(items)
+        if n < 20:
+            out.append(f"| {label(name)} | {n} | (too few) |")
+            continue
+        guess = [statistics.mean(targets[p].guess_ratios) for p in items]
+        step = [statistics.mean(targets[p].step_ratios) for p in items]
+        mine = [feats[p]["points"] for p in items]
+        res = bootstrap([effort_stat(mine, guess, step)], n, draws(n, boot))
+        bias = statistics.mean(feats[p]["level"] - BAND_LEVEL[targets[p].band] for p in items)
+        out.append(f"| {label(name)} | {n} | {num(res[0][0])}{ci(res[0][1])} |"
+                   f" {num(spearman(mine, guess))} | {num(spearman(mine, step))} | {num(bias)} |")
+    return out + [""]
 
 
 def report(set_name: str, rev: str, models: Sequence[str], samples: int | None) -> str:

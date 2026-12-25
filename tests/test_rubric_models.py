@@ -33,3 +33,13 @@ def test_label_names_the_model() -> None:
         "deepseek-flash (`deepseek/deepseek-v4.1-flash`, medium, 8k tokens)")
     assert rubric_models.label("opus") == "opus (`claude-opus-5-5`, high)"
     assert rubric_models.label("unknown") == "unknown"
+
+
+def test_part_of_keeps_only_the_sets_prompts() -> None:
+    run = {"prompts": ["a", "b", "c"], "usage": {"calls": 3},
+           "results": [{"prompt": p, "samples": []} for p in "abc"]}
+    part = rubric_models.part_of(run, "big", {"a", "c"})
+    assert part["from_set"] == "big"
+    assert part["prompts"] == ["a", "c"]
+    assert [r["prompt"] for r in part["results"]] == ["a", "c"]
+    assert run["prompts"] == ["a", "b", "c"]  # the whole run is unchanged
