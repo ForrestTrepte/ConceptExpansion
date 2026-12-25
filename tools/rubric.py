@@ -130,6 +130,9 @@ MODELS = {m.name: m for m in (
     Model("gemma", "openrouter", "google/gemma-4-31b-it", "medium", _CHEAP_TOKENS),
     Model("deepseek-flash", "openrouter", "deepseek/deepseek-v4.1-flash", "medium",
           _CHEAP_TOKENS, True),
+    # On ineg-sample a third of its replies spent all 8000 tokens reasoning.
+    Model("deepseek-flash-16k", "openrouter", "deepseek/deepseek-v4.1-flash", "medium",
+          16000, True),
 )}
 OPENROUTER_TIMEOUT_S = 300  # whole call, for models not batched (high effort is slow)
 

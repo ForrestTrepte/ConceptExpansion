@@ -9,14 +9,15 @@ Calls include retries. Cost is what was charged (Claude: API-equivalent, on the 
 
 | Model | Backend | Prompts | Valid samples | Retried | Lost prompts | Calls | $/call | $ total | Output tokens |
 |---|---|---|---|---|---|---|---|---|---|
-| astra | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0177 | $0.088 | 300 (25) |
-| sol | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0082 | $0.041 | 1035 (644) |
-| argon | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0359 | $0.180 | 2051 (1625) |
-| hydrogen | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0151 | $0.076 | 2496 (2095) |
-| luna | batch | 1 | 1/1 | 0 | 0 | 1 | $0.0007 | $0.001 | 1273 (1034) |
-| terra | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0036 | $0.018 | 863 (507) |
-| flash-lite | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0028 | $0.014 | 1341 (1003) |
-| flash | batch | 5 | 5/5 | 1 | 0 | 6 | $0.0047 | $0.028 | 974 (562) |
-| gemma | openrouter | 5 | 5/5 | 0 | 0 | 5 | $0.0013 | $0.006 | 1504 (1149) |
-| haiku-low | claude-cli | 5 | 5/5 | 0 | 0 | 5 | $0.0037 | $0.018 | 2034 (1176) |
-| sonnet-low | claude-cli | 5 | 5/5 | 0 | 0 | 5 | $0.0640 | $0.320 | 1220 (0) |
+| astra (`openai/gpt-6.3-astra`, medium, 12k tokens) | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0177 | $0.088 | 300 (25) |
+| sol (`openai/gpt-6.2-sol`, high, 12k tokens) | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0082 | $0.041 | 1035 (644) |
+| argon (`google/gemini-4-argon`, high, 12k tokens) | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0359 | $0.180 | 2051 (1625) |
+| hydrogen (`google/gemini-4-hydrogen`, high, 12k tokens) | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0151 | $0.076 | 2496 (2095) |
+| luna (`openai/gpt-6-luna`, medium, 8k tokens) | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0006 | $0.003 | 1470 (1234) |
+| terra (`openai/gpt-6.1-terra`, medium, 8k tokens) | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0036 | $0.018 | 863 (507) |
+| flash-lite (`google/gemini-3.5-flash-lite`, medium, 8k tokens) | batch | 5 | 5/5 | 0 | 0 | 5 | $0.0028 | $0.014 | 1341 (1003) |
+| flash (`google/gemini-3.8-flash`, medium, 8k tokens) | batch | 5 | 5/5 | 1 | 0 | 6 | $0.0047 | $0.028 | 974 (562) |
+| gemma (`google/gemma-4-31b-it`, medium, 8k tokens) | openrouter | 5 | 5/5 | 0 | 0 | 5 | $0.0013 | $0.006 | 1504 (1149) |
+| deepseek-flash (`deepseek/deepseek-v4.1-flash`, medium, 8k tokens) | batch | 5 | 4/5 | 4 | 1 | 8 | $0.0011 | $0.009 | 6336 (6176) |
+| haiku-low (`claude-haiku-5-5`, low) | claude-cli | 5 | 5/5 | 0 | 0 | 5 | $0.0037 | $0.018 | 2034 (1176) |
+| sonnet-low (`claude-sonnet-5-5`, low) | claude-cli | 5 | 5/5 | 0 | 0 | 5 | $0.0640 | $0.320 | 1220 (0) |

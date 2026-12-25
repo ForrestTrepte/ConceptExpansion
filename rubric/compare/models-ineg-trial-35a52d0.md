@@ -9,32 +9,32 @@ Calls include retries. Cost is what was charged (Claude: API-equivalent, on the 
 
 | Model | Backend | Prompts | Valid samples | Retried | Lost prompts | Calls | $/call | $ total | Output tokens |
 |---|---|---|---|---|---|---|---|---|---|
-| sol | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0075 | $0.149 | 1292 (892) |
-| argon | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0402 | $0.804 | 2536 (2035) |
-| hydrogen | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0187 | $0.374 | 3494 (3101) |
-| terra | batch | 20 | 20/20 | 1 | 0 | 21 | $0.0032 | $0.068 | 1094 (710) |
-| flash-lite | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0031 | $0.063 | 1639 (1314) |
-| flash | batch | 20 | 20/20 | 2 | 0 | 22 | $0.0049 | $0.107 | 1083 (662) |
-| gemma | openrouter | 20 | 20/20 | 5 | 0 | 25 | $0.0018 | $0.045 | 2397 (1427) |
-| haiku-low | claude-cli | 20 | 20/20 | 5 | 0 | 25 | $0.0017 | $0.041 | 2233 (1495) |
-| sonnet-low | claude-cli | 20 | 20/20 | 0 | 0 | 20 | $0.0226 | $0.452 | 1125 (67) |
+| astra (`openai/gpt-6.3-astra`, medium, 12k tokens) | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0115 | $0.229 | 310 (24) |
+| sol (`openai/gpt-6.2-sol`, high, 12k tokens) | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0075 | $0.149 | 1292 (892) |
+| argon (`google/gemini-4-argon`, high, 12k tokens) | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0402 | $0.804 | 2536 (2035) |
+| hydrogen (`google/gemini-4-hydrogen`, high, 12k tokens) | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0187 | $0.374 | 3494 (3101) |
+| terra (`openai/gpt-6.1-terra`, medium, 8k tokens) | batch | 20 | 20/20 | 1 | 0 | 21 | $0.0032 | $0.068 | 1094 (710) |
+| flash-lite (`google/gemini-3.5-flash-lite`, medium, 8k tokens) | batch | 20 | 20/20 | 0 | 0 | 20 | $0.0031 | $0.063 | 1639 (1314) |
+| flash (`google/gemini-3.8-flash`, medium, 8k tokens) | batch | 20 | 20/20 | 2 | 0 | 22 | $0.0049 | $0.107 | 1083 (662) |
+| gemma (`google/gemma-4-31b-it`, medium, 8k tokens) | openrouter | 20 | 20/20 | 5 | 0 | 25 | $0.0018 | $0.045 | 2397 (1427) |
+| haiku-low (`claude-haiku-5-5`, low) | claude-cli | 20 | 20/20 | 5 | 0 | 25 | $0.0017 | $0.041 | 2233 (1495) |
+| sonnet-low (`claude-sonnet-5-5`, low) | claude-cli | 20 | 20/20 | 0 | 0 | 20 | $0.0226 | $0.452 | 1125 (67) |
 
 ## Against people's effort
 
 ρ is with the mean of the guess and step ratios (each model's own targets with Opus, so each row is paired). *Opus + model* combines Opus's 3 samples and the model's points by mean rank. Δ columns are differences from Opus at 3 samples and from Opus at 4 (the control); intervals are paired 95% bootstrap intervals (2000 resamples). Selection optimism isn't removed: with this many models, the best will look better than it is.
 
-(No Opus run with a 4th sample yet, so no control column.)
-
 | Model | Targets | ρ alone | Agreement with Opus | Opus + model | Δ vs Opus 3 | Δ vs Opus 4 | Level bias | Keep rate |
 |---|---|---|---|---|---|---|---|---|
-| sol | 20 | -0.20 [-0.54, +0.25] | +0.47 | -0.25 [-0.58, +0.22] | -0.08 [-0.28, +0.11] | – | +0.10 | 70% |
-| argon | 20 | +0.08 [-0.43, +0.53] | +0.52 | -0.08 [-0.52, +0.43] | +0.10 [-0.13, +0.37] | – | -0.45 | 70% |
-| hydrogen | 20 | +0.07 [-0.36, +0.48] | +0.55 | -0.12 [-0.49, +0.35] | +0.05 [-0.12, +0.26] | – | -0.30 | 70% |
-| terra | 20 | -0.10 [-0.58, +0.46] | +0.66 | -0.21 [-0.65, +0.33] | -0.04 [-0.29, +0.17] | – | +0.05 | 70% |
-| flash-lite | 20 | -0.02 [-0.53, +0.46] | +0.45 | -0.11 [-0.54, +0.39] | +0.06 [-0.25, +0.33] | – | +0.05 | 70% |
-| flash | 20 | -0.05 [-0.43, +0.38] | +0.67 | -0.16 [-0.54, +0.31] | +0.01 [-0.18, +0.21] | – | -0.35 | 70% |
-| gemma | 20 | -0.07 [-0.49, +0.37] | +0.58 | -0.15 [-0.56, +0.31] | +0.02 [-0.20, +0.24] | – | -0.15 | 70% |
-| haiku-low | 20 | +0.23 [-0.20, +0.57] | +0.22 | +0.09 [-0.28, +0.42] | +0.26 [-0.15, +0.66] | – | +0.30 | 70% |
-| sonnet-low | 20 | +0.07 [-0.37, +0.51] | +0.70 | -0.15 [-0.55, +0.35] | +0.02 [-0.20, +0.27] | – | +0.40 | 70% |
+| astra (`openai/gpt-6.3-astra`, medium, 12k tokens) | 20 | +0.19 [-0.33, +0.62] | +0.56 | +0.05 [-0.42, +0.52] | +0.22 [-0.05, +0.49] | +0.23 [-0.08, +0.52] | -0.05 | 77% |
+| sol (`openai/gpt-6.2-sol`, high, 12k tokens) | 20 | -0.20 [-0.54, +0.25] | +0.47 | -0.25 [-0.58, +0.22] | -0.08 [-0.28, +0.11] | -0.07 [-0.28, +0.12] | +0.10 | 69% |
+| argon (`google/gemini-4-argon`, high, 12k tokens) | 20 | +0.08 [-0.43, +0.53] | +0.52 | -0.08 [-0.52, +0.43] | +0.10 [-0.13, +0.37] | +0.11 [-0.14, +0.40] | -0.45 | 69% |
+| hydrogen (`google/gemini-4-hydrogen`, high, 12k tokens) | 20 | +0.07 [-0.36, +0.48] | +0.55 | -0.12 [-0.49, +0.35] | +0.05 [-0.12, +0.26] | +0.06 [-0.15, +0.28] | -0.30 | 69% |
+| terra (`openai/gpt-6.1-terra`, medium, 8k tokens) | 20 | -0.10 [-0.58, +0.46] | +0.66 | -0.21 [-0.65, +0.33] | -0.04 [-0.29, +0.17] | -0.02 [-0.22, +0.12] | +0.05 | 77% |
+| flash-lite (`google/gemini-3.5-flash-lite`, medium, 8k tokens) | 20 | -0.02 [-0.53, +0.46] | +0.45 | -0.11 [-0.54, +0.39] | +0.06 [-0.25, +0.33] | +0.07 [-0.26, +0.37] | +0.05 | 69% |
+| flash (`google/gemini-3.8-flash`, medium, 8k tokens) | 20 | -0.05 [-0.43, +0.38] | +0.67 | -0.16 [-0.54, +0.31] | +0.01 [-0.18, +0.21] | +0.02 [-0.21, +0.27] | -0.35 | 77% |
+| gemma (`google/gemma-4-31b-it`, medium, 8k tokens) | 20 | -0.07 [-0.49, +0.37] | +0.58 | -0.15 [-0.56, +0.31] | +0.02 [-0.20, +0.24] | +0.03 [-0.23, +0.30] | -0.15 | 77% |
+| haiku-low (`claude-haiku-5-5`, low) | 20 | +0.23 [-0.20, +0.57] | +0.22 | +0.09 [-0.28, +0.42] | +0.26 [-0.15, +0.66] | +0.27 [-0.18, +0.72] | +0.30 | 69% |
+| sonnet-low (`claude-sonnet-5-5`, low) | 20 | +0.07 [-0.37, +0.51] | +0.70 | -0.15 [-0.55, +0.35] | +0.02 [-0.20, +0.27] | +0.03 [-0.22, +0.33] | +0.40 | 69% |
 
 Opus at 3 samples on all 20 targets: ρ -0.17 [-0.54, +0.30].

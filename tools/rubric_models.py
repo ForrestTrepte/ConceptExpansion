@@ -33,6 +33,15 @@ from rubric_eval import ranks, spearman
 BASE_SAMPLES = 3
 
 
+def label(name: str) -> str:
+    """A table row's model: its run name, the model ID, effort, and any token limit."""
+    m = MODELS.get(name)
+    if m is None:
+        return name
+    tokens = f", {m.max_tokens // 1000}k tokens" if m.max_tokens else ""
+    return f"{name} (`{m.model}`, {m.effort}{tokens})"
+
+
 def load(set_name: str, rev: str, model: str | None) -> dict[str, Any] | None:
     path = runs_dir(set_name) / f"{run_id(set_name, 'rank', rev, model)}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -62,7 +71,7 @@ def health_row(name: str, run: dict[str, Any]) -> str:
     out_tokens = tokens.get("outputTokens", 0) / calls
     reasoning = tokens.get("reasoningTokens", 0) / calls
     batch = "batch" if run.get("batch") else run.get("backend", "claude-cli")
-    return (f"| {name} | {batch} | {len(results)} | {valid}/{len(samples)} | {retried} | {lost} |"
+    return (f"| {label(name)} | {batch} | {len(results)} | {valid}/{len(samples)} | {retried} | {lost} |"
             f" {run['usage']['calls']} | ${run['usage']['cost_usd'] / calls:.4f} |"
             f" ${run['usage']['cost_usd']:.3f} | {out_tokens:.0f} ({reasoning:.0f}) |")
 
@@ -142,7 +151,7 @@ def effort_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
                        and (control is None or p in control))
         n = len(items)
         if n < 20:
-            out.append(f"| {name} | {n} | (too few) |")
+            out.append(f"| {label(name)} | {n} | (too few) |")
             continue
         guess = [statistics.mean(targets[p].guess_ratios) for p in items]
         step = [statistics.mean(targets[p].step_ratios) for p in items]
@@ -165,7 +174,7 @@ def effort_section(set_name: str, rev: str, runs: dict[str, dict[str, Any]],
         agree = num(rho_with(mine, opus)(range(n)))
         bias = statistics.mean(feats[p]["level"] - BAND_LEVEL[targets[p].band] for p in items)
         keep = keep_rate(mine, opus)
-        out.append(f"| {name} | {n} | {alone} | {agree} | {combo} | {d3} | {d4} | {num(bias)} |"
+        out.append(f"| {label(name)} | {n} | {alone} | {agree} | {combo} | {d3} | {d4} | {num(bias)} |"
                    f" {'–' if keep is None else f'{keep:.0%}'} |")
     mine0 = set().union(*(set(r["prompts"]) for r in runs.values())) if runs else set(base)
     keys0 = sorted(p for p in base if p in targets and p in mine0)

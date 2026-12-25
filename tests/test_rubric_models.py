@@ -26,3 +26,10 @@ def test_effort_stat_averages_the_guess_and_step_rhos() -> None:
 
 def test_mean_rank_averages_the_two_rankings() -> None:
     assert rubric_models.mean_rank([1.0, 2.0, 3.0], [3.0, 2.0, 1.0]) == [2.0, 2.0, 2.0]
+
+
+def test_label_names_the_model() -> None:
+    assert rubric_models.label("deepseek-flash") == (
+        "deepseek-flash (`deepseek/deepseek-v4.1-flash`, medium, 8k tokens)")
+    assert rubric_models.label("opus") == "opus (`claude-opus-5-5`, high)"
+    assert rubric_models.label("unknown") == "unknown"
