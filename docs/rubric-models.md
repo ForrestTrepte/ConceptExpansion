@@ -20,16 +20,18 @@ calls refused (HTTP 403). With 16,000 tokens (`deepseek-flash-16k`) on all 433
 +0.13 [+0.04, +0.22] ([report](../rubric/compare/models-ineg-explore-35a52d0.md)); on
 the 100 `ineg-sample` targets it is +0.04, so the earlier +0.26 came from the targets it
 lost. It doesn't reach the screen's +0.20. Hydrogen and Astra on `ineg-explore` (about
-$9.60) and 2b (more samples) were not run. What next waits for the owner.
+$9.60) and 2b (more samples) were not run.
 
 **Batches:** one batch can take a day to come back, and the collector only runs while
 the codespace is up. Send all of a run's prompts at once (`--concurrency` above the
 number of prompts) and rerun the same command to collect: finished calls replay and
 pending batches are collected, never paid twice.
 
-**Status: stages 0–1 done, stage 2a in part.** The owner approved sending IneG targets
-to the OpenAI and Google models and set the pass marks (2026-12-17, README). Back to
-[README](../README.md).
+**Status: ended (owner, 2026-12-26).** No model improved on Opus, and DeepSeek V4.1
+Flash failed as a cheap screen. Hydrogen and Astra weren't tested further as screens and
+aren't used for now: they cost OpenRouter credit, while Opus runs on the subscription.
+The rank phase stays Opus at high effort alone; stages 2b–4 weren't run. See the
+README's Decisions (2026-12-26). Back to [README](../README.md).
 
 **The question.** Every rank-phase score so far comes from Opus 5.5 at high effort.
 Do models from other families (OpenAI, Google), alone or combined with Opus, score the

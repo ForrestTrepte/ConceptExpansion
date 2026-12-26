@@ -256,6 +256,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-17 | Embedding similarity ends after stage 2: no finalists, stages 3–5 not run, and embeddings aren't used to score or filter prompts. The code, caches, and reports stay so the results replay | Owner's call. The best of 36 measures reached ρ +0.18 with people's effort on 433 IneG targets (designers' band +0.21) and added at most +0.03 to the (c) points, short of both goals' pass marks before selection optimism |
 | 2026-12-17 | Other models on the rubric ([plan](docs/rubric-models.md)): rubric requests carrying IneG targets may go to OpenAI and Google models through OpenRouter, with no provider restriction. Pass marks: *improvement* gains at least +0.05 over Opus at 3 samples on `ineg-confirm` (mean of guess and step ratios, paired interval above zero; *promising* if it reaches zero) and is no more than 0.05 below Opus on the tabletop prompts; *screen* reaches ρ +0.20 alone on `ineg-confirm` (interval above zero), is positive against the group's rating, and costs at most $0.02 a prompt | Owner's calls. The same marks as the formula and embedding tests; the earlier approvals covered simulation and embeddings, not rubric scoring |
 | 2026-12-18 | Upgrade to llmemo v0.6.0, which adds `OpenRouterBatch`: OpenRouter requests sent through the Batch API at about half price, with the same keys and cache entries as normal calls, one request per batch, replies in minutes to hours, and resuming after a stop from a gitignored `.pending.lock` record | Asked for (llmemo #16) for the other-models trial, whose cost is mostly expensive OpenRouter models with no other discount; no format change, so existing caches replay as before |
+| 2026-12-26 | The other-models trial ([plan](docs/rubric-models.md)) ends after stages 0–2a: the rank phase stays Opus at high effort alone, with no second model combined with it and no screen before it. Stages 2b–4 aren't run. The code, runs, and reports stay so the results replay | Owner's call. On `ineg-sample` no model added the +0.05 to Opus's points that the pass mark needs (best Hydrogen +0.04 [−0.03, +0.11], Astra +0.03), and Opus's sample 4 added nothing. DeepSeek V4.1 Flash failed as a cheap screen: once a 16k token limit gave every target a valid reply, its ρ alone on 433 `ineg-explore` targets was +0.13 [+0.04, +0.22], short of +0.20. Hydrogen (+0.27) and Astra (+0.23) alone, on 100 targets, weren't tested further as screens and aren't used for now, since they cost OpenRouter credit while Opus runs on the subscription. About $10.35 OpenRouter spent |
 
 ## Next steps
 
@@ -273,7 +274,9 @@ less easy (bias −0.33 against −0.58; see
 pairs gave the verbs lesson little support. The G5 check and the verdicts left most
 cards short. Content version 0.4, not printed. Embedding similarity to the board was
 tried and isn't used (2026-12-17; see
-[embedding-similarity.md](docs/embedding-similarity.md)).
+[embedding-similarity.md](docs/embedding-similarity.md)). Other models on the rubric were tried
+and aren't used: none improved on Opus, and DeepSeek V4.1 Flash failed as a cheap screen
+(2026-12-26; see [rubric-models.md](docs/rubric-models.md)).
 
 Before each recording step, show the owner an estimate and wait for approval (see
 CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmemo limits`.
@@ -304,18 +307,6 @@ CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmem
 - **Rubric experiments** (owner, 2026-12-11), each measured like the examples change
   (`rubric.py compare`, 3 samples, pass marks set first; see [Comparing rubric versions](docs/prompt-pipeline.md#comparing-rubric-versions)), against (c), the live
   rubric, with (a)–(d) as reference points (see [rubric/versions.csv](rubric/versions.csv)):
-  - **Other models, alone or combined.** So far every rank-phase run is Opus at high
-    effort. Plan in [docs/rubric-models.md](docs/rubric-models.md): OpenAI, Google,
-    and Claude models on the live rubric (c), with two goals, improving on Opus's points
-    and a cheap screen. Stages 0–1 (smoke test, first look at 1 sample on
-    `ineg-sample`, about $9.80 OpenRouter through the Batch API) are done: no model
-    adds +0.05 to Opus (best +0.04), and Hydrogen, Astra, and Argon reach ρ +0.20 alone
-    ([report](rubric/compare/models-ineg-sample-35a52d0.md)). In stage 2a, DeepSeek V4.1
-    Flash at 16k tokens on all 433 `ineg-explore` targets ($0.59) reached only ρ +0.13
-    ([report](rubric/compare/models-ineg-explore-35a52d0.md)). Next, the owner decides
-    whether to run Hydrogen and Astra on `ineg-explore` as screens (about $9.60), more
-    samples for an improvement candidate, or stop; finalists are then confirmed on
-    `ineg-confirm` and the tabletop prompts. Flex isn't used (owner, 2026-12-17).
   - **A mainly examples-based rubric.** Replace most of the spelled-out measures with a
     varied set of examples with known results, and see whether the model infers the
     principles better. Hints so far: (a)'s named, played examples beat both reserved
