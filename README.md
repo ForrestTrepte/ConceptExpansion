@@ -295,11 +295,10 @@ tried and isn't used (2026-12-17; see
 and aren't used: none improved on Opus, and DeepSeek V4.1 Flash failed as a cheap screen
 (2026-12-26; see [rubric-models.md](docs/rubric-models.md)).
 
-**Security updates, once CI is on `main`:** confirm Dependabot alerts and security updates
-are on, and make the `tests`, `simulated runs`, and `rubric runs` checks required (owner,
-in GitHub settings). Then refresh `uv.lock`: pypdf needs 7.4.2 or later (Dependabot's PR
-#13 stops at 7.2.0), and Pillow 13.0.0 has CVE-2026-137940, with no fixed version listed
-on 2026-12-26.
+**Security updates:** `uv.lock` was refreshed on 2026-12-26 (pypdf 7.4.2). Pillow 13.0.0
+still has CVE-2026-137940, with no fixed release that day. It affects only Pillow's
+`ImageMath` module, which `tools/` doesn't use. When a fix is out, take Dependabot's PR or
+run `uv lock --upgrade-package pillow`.
 
 Before each recording step, show the owner an estimate and wait for approval (see
 CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmemo limits`.
