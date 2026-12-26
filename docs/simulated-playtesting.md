@@ -10,7 +10,7 @@ points on fresh targets ([Checking against IneG](#checking-against-ineg-plan-202
 The harness and every recorded run still replay.
 
 **Status (2026-11-22): phase 1 done.** LLM calls go through
-[llmemo](https://github.com/ForrestTrepte/llmemo) (v0.5.0 since 2026-12-16), pinned in `pyproject.toml`.
+[llmemo](https://github.com/ForrestTrepte/llmemo) (v0.6.0 since 2026-12-18), pinned in `pyproject.toml`.
 `tools/simplay.py` plays both modes. The dry run (`sim-playtests/runs/dry-run-*.md`)
 cost $0.13 API-equivalent for 6 games, about 8k tokens and 3–5 s per call, nearly all
 of it the shared system prompt. Haiku as guesser solved every prompt, including ones

@@ -1,0 +1,76 @@
+*   Prompt: "Lego"
+    *   Target: Score the prompt using the provided rubric.
+
+    *   What is Lego? A construction toy made of plastic bricks.
+    *   Key features: Plastic, toy, construction/building, colorful, interlocking bricks (rectangles/cubes).
+
+    *   Main Concept: `?g A13` (Game/Toy)
+    *   Supporting markers:
+        *   `+ E7` (Plastic)
+        *   `+ B12` (Tool/Construction) - to indicate "building"
+        *   `+ G6` (Rectangle/Square) or `+ G7` (Cube) - to indicate the shape of the bricks.
+        *   Colors: Maybe `Red`, `Blue`, `Yellow` to show variety.
+    *   Refined Route:
+        *   `?g A13` (Toy)
+        *   `+ E7` (Plastic)
+        *   `+ B12` (Construction/Building)
+        *   `+ G6` (Rectangle)
+        *   `+ Red` / `+ Blue` / `+ Yellow` (Multi-colored)
+
+    *   `g1_recognition`: Lego is globally recognized. 5/5.
+    *   `g2_durable`: Lego is a timeless brand. True.
+    *   `g3_family_friendly`: Yes. True.
+    *   `g6_pictured`: Is Lego pictured anywhere?
+        *   A13 has a teddy bear, die, cards, toy soldier.
+        *   G6 is a rectangle.
+        *   G7 is a cube.
+        *   No specific Lego brick is pictured. False.
+
+    *   `d1_foothold`: `?g A13` (Toy) + `B12` (Construction) + `E7` (Plastic). This narrows it down very quickly to building blocks/Lego. Score: 3 (Main Concept plus 1-2 icons is enough).
+    *   `d2_parts`:
+        *   Part: "Lego" (The brand/toy).
+        *   Rating: Direct. The combination of Toy + Plastic + Building is very direct for Lego. (Or maybe Built if you consider "building blocks" first and then "Lego"). Actually, "Building Toy" is very direct.
+        *   Wait, is "Lego" a brand? Yes. `B7` (Title/Brand) could be used.
+        *   Revised Route: `?g A13` (Toy) -> `B12` (Construction) -> `E7` (Plastic).
+        *   Parts: "Construction Toy" (Direct/Built). Since Lego is the primary example of this, it's basically Direct.
+    *   `d3_exact_wording`: Once you have "plastic building blocks," people usually say "Lego." Score: 0.
+    *   `d4_neighbors`:
+        *   "Building blocks" (Generic). Separating icon: `B7` (Brand) or specific colors. But most people just say Lego.
+        *   "Meccano" (Metal). Separating icon: `E6` (Metal) vs `E7` (Plastic).
+        *   "K'Nex". Separating icon: `G1` (Line) / `H1` (Curve).
+    *   `q1_routes`:
+        1.  Toy -> Construction -> Plastic.
+        2.  Brand -> Toy -> Plastic.
+        3.  Toy -> Rectangles -> Colors.
+        Count: 3.
+    *   `q2_aha_neighbor`: Yes, "Building blocks" -> "Lego".
+    *   `q3_picture_play`: No.
+    *   `q4_new_angle`: No.
+
+    *   `one_icon_gives_away`: No single icon says "Lego". False.
+    *   `first_guess`: From `?g A13` (Toy) + `B12` (Construction) + `E7` (Plastic), the first guess is almost certainly "Lego".
+    *   `level`: Easy.
+
+    *   Points: (3-3) + 0 + 0 + 0 + 0 = 0.
+    *   0 points = Easy.
+
+    *   `g1_recognition`: 5
+    *   `g2_durable`: true
+    *   `g3_family_friendly`: true
+    *   `g6_pictured`: false
+    *   `g6_icon`: ""
+    *   `route`:
+        *   `main_concept`: A13
+        *   `supporting`: [B12, E7, G6, Red, Blue, Yellow]
+        *   `plan`: Start with Toy, add Construction and Plastic to specify building blocks, use Rectangle and colors to reinforce the visual of Lego bricks.
+    *   `d1_foothold`: 3
+    *   `d2_parts`: [{part: "Lego", rating: "direct", icons: [A13, B12, E7]}]
+    *   `d3_exact_wording`: 0
+    *   `d4_neighbors`: [{neighbor: "building blocks", separating_icons: [B7]}, {neighbor: "Meccano", separating_icons: [E7]}]
+    *   `q1_routes`: 3
+    *   `q2_aha_neighbor`: true
+    *   `q3_picture_play`: false
+    *   `q4_new_angle`: false
+    *   `one_icon_gives_away`: false
+    *   `first_guess`: "Lego"
+    *   `level`: "easy"

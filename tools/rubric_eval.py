@@ -88,7 +88,7 @@ def load_runs(set_name: str, rev: str | None) -> dict[str, dict[str, Any]]:
     d = runs_dir(set_name)
     runs = [json.loads(p.read_text(encoding="utf-8"))
             for p in sorted(d.glob(f"{set_name}-*.json"))] if d.exists() else []
-    runs = [r for r in runs if r["set"] == set_name]
+    runs = [r for r in runs if r["set"] == set_name and "model_name" not in r]  # default models only
     if rev:
         runs = [r for r in runs if r["docs_rev"].startswith(rev)]
     if not runs:
