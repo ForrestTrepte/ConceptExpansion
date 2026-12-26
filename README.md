@@ -126,6 +126,21 @@ instead of calling a model. To record, set the mode on that one command, e.g.
 `llm-spend/`. Never export `LLMEMO_MODE` in a shell profile. `run_all.py` always
 replays, even if it is set.
 
+### Dependency updates
+
+Security fixes follow the owner's
+[recommended process](https://github.com/ForrestTrepte/GitHubSecurityAudit#fixing-alerts-recommended-process):
+
+- Dependabot opens one grouped PR for security updates and no routine version bumps
+  ([.github/dependabot.yml](.github/dependabot.yml)).
+- CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs on every PR and on
+  `main`. Merge a Dependabot PR when its checks pass, but review major-version bumps
+  first. The `player aid` check downloads a PDF from Asmodee, so it can fail when their
+  site is down and shouldn't be a required check.
+- CI skips `cards.py check` and `cards.py pdf`, which fail while cards are short.
+- If Dependabot's PR is out of date or can't fix an alert, run `uv lock --upgrade` and
+  `uv sync`, then `uv run python tools/run_all.py`. For harder cases, see the process.
+
 ## Licenses
 
 - **Code** (scripts in `tools/` and so on): MIT. See [LICENSE](LICENSE).
@@ -258,6 +273,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-18 | Upgrade to llmemo v0.6.0, which adds `OpenRouterBatch`: OpenRouter requests sent through the Batch API at about half price, with the same keys and cache entries as normal calls, one request per batch, replies in minutes to hours, and resuming after a stop from a gitignored `.pending.lock` record | Asked for (llmemo #16) for the other-models trial, whose cost is mostly expensive OpenRouter models with no other discount; no format change, so existing caches replay as before |
 | 2026-12-26 | The other-models trial ([plan](docs/rubric-models.md)) ends after stages 0–2a: the rank phase stays Opus at high effort alone, with no second model combined with it and no screen before it. Stages 2b–4 aren't run. The code, runs, and reports stay so the results replay | Owner's call. On `ineg-sample` no model added the +0.05 to Opus's points that the pass mark needs (best Hydrogen +0.04 [−0.03, +0.11], Astra +0.03), and Opus's sample 4 added nothing. DeepSeek V4.1 Flash failed as a cheap screen: once a 16k token limit gave every target a valid reply, its ρ alone on 433 `ineg-explore` targets was +0.13 [+0.04, +0.22], short of +0.20. Hydrogen (+0.27) and Astra (+0.23) alone, on 100 targets, weren't tested further as screens and aren't used for now, since they cost OpenRouter credit while Opus runs on the subscription. About $10.35 OpenRouter spent |
 | 2026-12-26 | Spill the beans is removed (rejected, off card 19). Content v0.5 | Owner's call: it was skipped in round 1, and the clue path to "spill" is tenuous; the pool has plenty of other prompts |
+| 2026-12-26 | Dependabot opens grouped security PRs only, and CI runs the checks that work without `private/`. No auto-merge for now | Follows the owner's [process](https://github.com/ForrestTrepte/GitHubSecurityAudit#fixing-alerts-recommended-process) for fixing alerts; auto-merge can wait until a few Dependabot PRs have gone through CI |
 
 ## Next steps
 
@@ -278,6 +294,12 @@ tried and isn't used (2026-12-17; see
 [embedding-similarity.md](docs/embedding-similarity.md)). Other models on the rubric were tried
 and aren't used: none improved on Opus, and DeepSeek V4.1 Flash failed as a cheap screen
 (2026-12-26; see [rubric-models.md](docs/rubric-models.md)).
+
+**Security updates, once CI is on `main`:** confirm Dependabot alerts and security updates
+are on, and make the `tests`, `simulated runs`, and `rubric runs` checks required (owner,
+in GitHub settings). Then refresh `uv.lock`: pypdf needs 7.4.2 or later (Dependabot's PR
+#13 stops at 7.2.0), and Pillow 13.0.0 has CVE-2026-137940, with no fixed version listed
+on 2026-12-26.
 
 Before each recording step, show the owner an estimate and wait for approval (see
 CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmemo limits`.
