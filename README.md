@@ -257,6 +257,7 @@ Newest at the bottom. Include the date and a one-line reason.
 | 2026-12-17 | Other models on the rubric ([plan](docs/rubric-models.md)): rubric requests carrying IneG targets may go to OpenAI and Google models through OpenRouter, with no provider restriction. Pass marks: *improvement* gains at least +0.05 over Opus at 3 samples on `ineg-confirm` (mean of guess and step ratios, paired interval above zero; *promising* if it reaches zero) and is no more than 0.05 below Opus on the tabletop prompts; *screen* reaches ρ +0.20 alone on `ineg-confirm` (interval above zero), is positive against the group's rating, and costs at most $0.02 a prompt | Owner's calls. The same marks as the formula and embedding tests; the earlier approvals covered simulation and embeddings, not rubric scoring |
 | 2026-12-18 | Upgrade to llmemo v0.6.0, which adds `OpenRouterBatch`: OpenRouter requests sent through the Batch API at about half price, with the same keys and cache entries as normal calls, one request per batch, replies in minutes to hours, and resuming after a stop from a gitignored `.pending.lock` record | Asked for (llmemo #16) for the other-models trial, whose cost is mostly expensive OpenRouter models with no other discount; no format change, so existing caches replay as before |
 | 2026-12-26 | The other-models trial ([plan](docs/rubric-models.md)) ends after stages 0–2a: the rank phase stays Opus at high effort alone, with no second model combined with it and no screen before it. Stages 2b–4 aren't run. The code, runs, and reports stay so the results replay | Owner's call. On `ineg-sample` no model added the +0.05 to Opus's points that the pass mark needs (best Hydrogen +0.04 [−0.03, +0.11], Astra +0.03), and Opus's sample 4 added nothing. DeepSeek V4.1 Flash failed as a cheap screen: once a 16k token limit gave every target a valid reply, its ρ alone on 433 `ineg-explore` targets was +0.13 [+0.04, +0.22], short of +0.20. Hydrogen (+0.27) and Astra (+0.23) alone, on 100 targets, weren't tested further as screens and aren't used for now, since they cost OpenRouter credit while Opus runs on the subscription. About $10.35 OpenRouter spent |
+| 2026-12-26 | Spill the beans is removed (rejected, off card 19). Content v0.5 | Owner's call: it was skipped in round 1, and the clue path to "spill" is tenuous; the pool has plenty of other prompts |
 
 ## Next steps
 
@@ -272,7 +273,7 @@ rubric's levels ranked the group's ratings about as well as choosing by reading 
 less easy (bias −0.33 against −0.58; see
 [Tabletop calibrations](docs/prompt-pipeline.md#tabletop-calibrations)). The two verb
 pairs gave the verbs lesson little support. The G5 check and the verdicts left most
-cards short. Content version 0.4, not printed. Embedding similarity to the board was
+cards short. Content version 0.5, not printed. Embedding similarity to the board was
 tried and isn't used (2026-12-17; see
 [embedding-similarity.md](docs/embedding-similarity.md)). Other models on the rubric were tried
 and aren't used: none improved on Opus, and DeepSeek V4.1 Flash failed as a cheap screen
@@ -285,7 +286,6 @@ CLAUDE.md). Rank-phase calls on Opus cost about $0.037 each; check `uv run llmem
    phase, 3 samples, with `--rev 35a52d0` (the newest docs commit, `e27fd73`, has the
    same docs but would name the run differently), about 1,600 calls, about $60, about two 5-hour windows and 28% of
    the week. It ranks the pool for round 3 and for assembling the deck.
-   - Owner: decide Spill the beans (card 19, skipped on a whim in round 1).
 2. **Round 3 on player sheets,** chosen from the pool scores: about 2/3 top candidates
    and 1/3 to learn from (see [Select a round](docs/prompt-pipeline.md#2-select-a-round)),
    4 per clue-giver, listed in `data/rounds.csv`, checked with `overlap.py` (on a copy of
